@@ -1,0 +1,99 @@
+# Start everything: docker compose up --build
+# Development with auto-reload: make dev (adds compose.dev.yml)
+
+x-backend: &backend
+  build:
+    context: backend
+  image: tnavigator-backend
+  environment: &backend-env
+    TNAV_ENVIRONMENT: ${TNAV_ENVIRONMENT:-dev}
+    TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
+    TNAV_REDIS_URL: redis://redis:6379/0
+    TNAV_JWT_SECRET: ${TNAV_JWT_SECRET:-dev-insecure-secret-change-me}
+    TNAV_COOKIE_SECURE: ${TNAV_COOKIE_SECURE:-false}
+    TNAV_CORS_ORIGINS: ${TNAV_CORS_ORIGINS:-["http://localhost:5173"]}
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tnav
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tnav}
+      POSTGRES_DB: tnavigator
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tnav -d tnavigator"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Applies migrations and exits; the other backend services wait for it.
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    <<: *backend
+    command: ["taskiq", "worker", "tnavigator.worker:broker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  # Sends periodic tasks (crawling, reminders) to the queue. Exactly one instance must run.
+  scheduler:
+    <<: *backend
+    command: ["taskiq", "scheduler", "tnavigator.worker:scheduler"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:
