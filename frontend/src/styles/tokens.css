@@ -1,0 +1,34 @@
+/* Design tokens of T-Navigator. The only source of colours, sizes and radii: components never hard-code them.
+   A project reconstruction, not the official T-Bank UI kit. See docs/design/. */
+:root {
+  color-scheme: light;
+  --nav-brand: #FFDD2D;
+  --nav-brand-hover: #FCC521;
+  --nav-bg: #F6F7F8;
+  --nav-surface: #FFFFFF;
+  --nav-text: #333333;
+  --nav-muted: #696F78;
+  --nav-link: #336FEE;
+  --nav-link-text: #245BCB;
+  --nav-success: #2A9D62;
+  --nav-success-text: #176E40;
+  --nav-error: #D93643;
+  --nav-error-text: #B42330;
+  --nav-warning-text: #805700;
+  --nav-border: #E1E3E6;
+  --nav-control-border: #858B94;
+  --nav-focus: #245BCB;
+  --nav-font: Inter, system-ui, sans-serif;
+  --nav-space-1: 4px; --nav-space-2: 8px; --nav-space-3: 12px;
+  --nav-space-4: 16px; --nav-space-6: 24px; --nav-space-8: 32px;
+  --nav-space-12: 48px; --nav-space-16: 64px;
+  --nav-radius-control: 12px; --nav-radius-card: 20px; --nav-radius-panel: 24px;
+  --nav-control-sm: 40px; --nav-control-md: 48px; --nav-control-lg: 56px;
+  --nav-content-max: 1280px;
+  --nav-motion-fast: 150ms; --nav-motion-normal: 200ms; --nav-motion-slow: 250ms;
+  --nav-shadow-overlay: 0 8px 24px rgb(0 0 0 / 10%);
+  --nav-display: 48px; --nav-h1: 36px; --nav-h2: 28px; --nav-h3: 20px;
+  --nav-body: 16px; --nav-caption: 13px;
+}
+@media (max-width: 767px) { :root { --nav-display: 36px; --nav-h1: 28px; } }
+@media (prefers-reduced-motion: reduce) { :root { --nav-motion-fast: 0ms; --nav-motion-normal: 0ms; --nav-motion-slow: 0ms; } }
