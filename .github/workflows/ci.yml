@@ -12,6 +12,7 @@ concurrency:
 permissions:
   contents: read
 
+# The repository uses SHA-256 object names: actions/checkout supports them from v7.
 jobs:
   backend:
     name: Backend
@@ -34,7 +35,7 @@ jobs:
           --health-timeout 3s
           --health-retries 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
@@ -59,7 +60,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -78,7 +79,7 @@ jobs:
     name: Docker Compose starts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Start everything
         run: docker compose up --build -d --wait
       - name: Check the API
