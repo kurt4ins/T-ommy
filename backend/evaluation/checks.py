@@ -111,10 +111,17 @@ class StepVerdict:
     key: str
     title: str
     problems: tuple[Problem, ...]
+    named_gaps: tuple[str, ...] = ()
+    """Skills the step needs that nothing provides, where the service itself names the gap to the person."""
 
     @property
     def feasible(self) -> bool:
-        return not self.problems
+        return not self.problems and not self.named_gaps
+
+    @property
+    def conditional(self) -> bool:
+        """Nothing is wrong with the step except a gap the plan openly names: neither doable as is nor an error."""
+        return not self.problems and bool(self.named_gaps)
 
 
 def week_of(day: date) -> date:
@@ -195,8 +202,14 @@ def check_plan(
     opportunities: Mapping[uuid.UUID, OpportunityFacts],
     person: PersonFacts,
     today: date,
+    named_gaps: Mapping[str, int] | None = None,
 ) -> list[StepVerdict]:
-    """A verdict for every open step of the plan. Finished steps are history and are not judged."""
+    """A verdict for every open step of the plan. Finished steps are history and are not judged.
+
+    ``named_gaps`` are the skills the plan itself says it cannot cover (code to level): a step that
+    lacks only such a skill is conditional, not infeasible. A gap the plan keeps silent about is a problem.
+    """
+    told = named_gaps or {}
     alive = [s for s in steps if s.status not in ("failed", "skipped", "not_needed")]
     facts_of = {s.key: opportunities.get(s.opportunity_id) if s.opportunity_id else None for s in steps}
     earlier_stages: dict[uuid.UUID, set[uuid.UUID]] = defaultdict(set)
@@ -236,21 +249,34 @@ def check_plan(
         if not step.is_open:
             continue
         problems = _step_problems(step, facts_of[step.key], person, today)
+        gaps: tuple[str, ...] = ()
         known = facts_of[step.key]
         if known is not None:
-            if any(
-                person.skills.get(need.code, 0) < need.level and not provided_before(step, need.code, need.level)
+            missing = [
+                need
                 for need in known.skill_requirements
-            ):
+                if person.skills.get(need.code, 0) < need.level and not provided_before(step, need.code, need.level)
+            ]
+            gaps = tuple(sorted(need.code for need in missing if told.get(need.code, 0) >= need.level))
+            if len(gaps) < len(missing):
                 problems.append(Problem.SKILL_MISSING)
             if not stage_reached(step, known):
                 problems.append(Problem.STAGE_SKIPPED)
         if any(week in overloaded for week in step.weeks) and step.hours_planned > 0:
             problems.append(Problem.WEEK_OVERLOAD)
-        verdicts.append(StepVerdict(step.key, step.title, tuple(dict.fromkeys(problems))))
+        verdicts.append(StepVerdict(step.key, step.title, tuple(dict.fromkeys(problems)), gaps))
     return verdicts
 
 
 def feasible_share(verdicts: Sequence[StepVerdict]) -> float | None:
     """Share of steps a person can actually do. ``None`` for a plan with no open steps."""
     return sum(v.feasible for v in verdicts) / len(verdicts) if verdicts else None
+
+
+def named_skill_gaps(metrics: Mapping[str, Any] | None) -> dict[str, int]:
+    """The skill gaps a version names in ``metrics["uncovered"]``: code to the highest level it lacks."""
+    gaps: dict[str, int] = {}
+    for need in (metrics or {}).get("uncovered", []):
+        if need.get("kind") == "skill" and need.get("subject"):
+            gaps[str(need["subject"])] = max(gaps.get(str(need["subject"]), 0), int(need.get("level") or 0))
+    return gaps

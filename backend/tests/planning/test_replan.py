@@ -139,10 +139,11 @@ async def test_failed_step_changes_the_route_and_the_person_decides(
     version = outcome.version
     assert outcome.resolution is planning.ReplanResolution.PROPOSED
     assert version is not None
-    assert changed(version, "removed") == ["olymp_vp_qualifying"]
+    assert changed(version, "removed") == []
     assert changed(version, "not_needed") == ["olymp_vp_final"]
     assert {s.title: s.status.value for s in version.steps} == {
         "course_algorithms": "done",  # done steps stay, whatever happens to the route
+        "olymp_vp_qualifying": "failed",  # and so does what was tried
         "olymp_itmo": "planned",
         "volunteer_points": "planned",
     }
@@ -312,7 +313,7 @@ async def test_newer_rebuild_replaces_the_one_that_was_waiting(
     assert newer.resolution is planning.ReplanResolution.PROPOSED
     assert newer.version is not None
     assert await versions(client) == {1: "accepted", 2: "superseded", 3: "proposed"}
-    assert "olymp_vp_qualifying" in changed(newer.version, "removed")
+    assert "olymp_vp_final" in changed(newer.version, "removed")
     assert changed(newer.version, "moved") == ["olymp_itmo"]
     stale = await client.post(f"/api/planning/plan/versions/{first.version.id}/accept", json={"based_on_number": 1})
     assert (stale.status_code, stale.json()["code"]) == (409, "plan_version_not_proposed")

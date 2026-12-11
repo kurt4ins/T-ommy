@@ -226,17 +226,17 @@ def replan(request: BuildRequest, current: PlanGraph, event: ReplanEvent) -> Pla
 
 
 def _with_done_steps(draft: PlanDraft, current: PlanGraph, request: BuildRequest) -> PlanDraft:
-    """A done step stays in the plan even when nothing in the new plan needs it any more.
+    """A done or failed step stays in the plan even when nothing in the new plan needs it any more.
 
     The builder keeps a finished step only while it leads to a variant. What the person has
-    already done is their history: it stays where it was, with no hours left to spend.
+    already done or tried is their history: it stays where it was, with no hours left to spend.
     """
-    done = {s.id for s in request.existing if s.status is StepStatus.DONE}
+    history = {s.id: s.status for s in request.existing if s.status in (StepStatus.DONE, StepStatus.FAILED)}
     kept = draft.graph.by_key()
     lost = tuple(
-        replace(step, status=StepStatus.DONE, priority=0, serves_variants_count=0)
+        replace(step, status=history[step.key], priority=0, serves_variants_count=0)
         for step in current.steps
-        if step.key in done and step.key not in kept
+        if step.key in history and step.key not in kept
     )
     if not lost:
         return draft
