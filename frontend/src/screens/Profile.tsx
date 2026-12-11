@@ -277,7 +277,7 @@ export function Profile() {
             <SettingRow title="Анкета" value={value ? studyLabel(value) : 'Не заполнена'} to="/start" />
             <SettingRow title="Цель" value={goal.data?.title ?? 'Не выбрана'} to="/goal" />
             <SettingRow title="Время в неделю" value={value ? (hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)) : 'Не задано'} to="/conditions" />
-            <SettingRow title="Деньги" value={value ? moneyShort(value.paid_prep, value.paid_tuition, value.track === 'school') : 'Не задано'} to="/conditions" />
+            <SettingRow title="Финансы" value={value ? moneyShort(value.paid_prep, value.paid_tuition, value.track === 'school') : 'Не задано'} to="/conditions" />
             <SettingRow title="Достижения" value={achieved ? String(achieved) : 'Пока нет'} to="/achievements" />
           </ul>
           <Link to="/goal" className="textbtn settings-action">
