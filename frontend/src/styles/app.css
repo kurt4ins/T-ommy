@@ -1658,3 +1658,16 @@ a.hero-route:focus-visible {
 .tg-fallback p {
   margin: 6px 0 0;
 }
+
+/* What an achievement gives: long lines wrap inside the card instead of running past its edge. */
+.benefit-badges {
+  gap: 6px;
+  min-width: 0;
+}
+
+.benefit-badges .badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 17px;
+}

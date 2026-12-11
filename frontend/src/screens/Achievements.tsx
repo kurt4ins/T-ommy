@@ -5,27 +5,17 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useAchievementActions, useAchievementOptions, useAchievements } from '../api/hooks'
 import type { Achievement, AchievementResult, Opportunity } from '../api/types'
 import { readIntent } from '../features/onboarding/draft'
-import { kindLabels, resultLabels, subjectLabel } from '../domain/labels'
+import { kindLabels, resultLabels } from '../domain/labels'
 import { formatDate } from '../domain/format'
 import { StepCard } from '../features/route/StepCard'
 import { TaskRow } from '../features/route/TaskRow'
 import { usePlan } from '../features/route/usePlan'
+import { benefitLines } from '../domain/benefits'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, Choice, Field, LoadError, PageHeader, Sheet, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
 /** What the achievement gives at admission, in words. Benefits tied to one program are counted on the admission screen. */
-function benefitLines(achievement: Achievement): string[] {
-  const lines = achievement.benefits.map((benefit) => {
-    const confirm = benefit.confirm_min_score ? `, если подтвердить баллом ЕГЭ от ${benefit.confirm_min_score}` : ''
-    if (benefit.type === 'admission_without_exams') return `Поступление без экзаменов${confirm}`
-    if (benefit.type === 'exam_100' && benefit.subject) return `100 баллов по предмету «${subjectLabel(benefit.subject).toLowerCase()}»${confirm}`
-    if (benefit.type === 'extra_points' && benefit.points) return `Дополнительные баллы при поступлении: ${benefit.points}`
-    return null
-  })
-  return [...new Set(lines.filter((line): line is string => line !== null))]
-}
-
 function AddPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [text, setText] = useState('')
   const [custom, setCustom] = useState('')
@@ -99,16 +89,13 @@ function AchievementCard({ item, onRemove }: { item: Achievement; onRemove: () =
   const lines = benefitLines(item)
   return (
     <Card as="article" className="op-card" aria-label={item.title}>
-      <div className="row-between">
-        <span className="brandicon brandicon-olympiad" aria-hidden>
-          <Award size={22} />
-        </span>
+      <div className="row">
         <Badge tone={item.step_id ? 'success' : item.opportunity_id ? 'neutral' : 'warning'}>{item.step_id ? 'Из маршрута' : item.opportunity_id ? 'Из каталога' : 'Записано тобой'}</Badge>
       </div>
       <h3>{item.title}</h3>
       <p className="muted">{item.result === 'score' ? 'Результат записан' : resultLabels[item.result]}</p>
       {lines.length > 0 && (
-        <div className="row">
+        <div className="row benefit-badges">
           {lines.map((line) => (
             <Badge key={line} tone="brand">
               {line}
