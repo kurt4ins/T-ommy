@@ -5,7 +5,7 @@ import { Choice, Field } from '../../ui'
 
 /**
  * The region, picked from the whole list of the country's regions. The person types the start of the
- * name or a city, and the matching regions appear below; before anything is typed, the popular ones.
+ * name or a city, and the matching regions appear below.
  */
 export function RegionPicker({ value, onChange }: { value: string | null; onChange: (region: string) => void }) {
   const [query, setQuery] = useState('')
@@ -27,13 +27,13 @@ export function RegionPicker({ value, onChange }: { value: string | null; onChan
           if (matches[0]) onChange(matches[0].region)
         }}
         autoComplete="off"
+        autoFocus
         enterKeyHint="done"
       />
-      {typed && matches.length === 0 ? (
-        <p className="muted">Такого региона не нашлось. Проверь написание или введи свой город.</p>
-      ) : (
+      {typed && matches.length === 0 && <p className="muted">Такого региона не нашлось. Проверь написание или введи свой город.</p>}
+      {shown.length > 0 && (
         <Choice
-          legend={typed ? 'Нашлось' : 'Часто выбирают'}
+          legend={typed ? 'Нашлось' : 'Твой регион'}
           columns={2}
           marks
           value={value}

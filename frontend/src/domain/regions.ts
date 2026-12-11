@@ -95,18 +95,6 @@ export const ALL_REGIONS = [
   'Ямало-Ненецкий автономный округ',
 ] as const
 
-/** Shown before anything is typed: where most people of the catalog's audience live. */
-export const POPULAR_REGIONS = [
-  'Москва',
-  'Санкт-Петербург',
-  'Московская область',
-  'Республика Татарстан',
-  'Новосибирская область',
-  'Свердловская область',
-  'Краснодарский край',
-  'Нижегородская область',
-] as const
-
 /** Cities and everyday names people type instead of the region's name. */
 const ALIASES: Record<string, string> = {
   мск: 'Москва',
@@ -191,11 +179,11 @@ function capitalized(text: string): string {
 
 /**
  * Regions for what the person has typed, best first: the name starts with it, a word of the name does,
- * a city of the region does. Empty input gives the popular regions.
+ * a city of the region does. Nothing typed, nothing offered.
  */
 export function searchRegions(input: string): RegionMatch[] {
   const query = normalize(input)
-  if (!query) return POPULAR_REGIONS.map((region) => ({ region, via: null }))
+  if (!query) return []
   const found = new Map<string, RegionMatch>()
   for (const region of ALL_REGIONS) if (normalize(region).startsWith(query)) found.set(region, { region, via: null })
   for (const region of ALL_REGIONS) if (!found.has(region) && wordsMatch(region, query)) found.set(region, { region, via: null })
