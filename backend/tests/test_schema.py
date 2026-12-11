@@ -4,11 +4,11 @@ import uuid
 from datetime import UTC, datetime
 
 import pytest
-from scripts import export_schema_docs
 from sqlalchemy import insert, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scripts import export_schema_docs
 from tests.conftest import run_alembic
 from tnavigator.models import Base, accompaniment, accounts, catalog, planning, profile
 

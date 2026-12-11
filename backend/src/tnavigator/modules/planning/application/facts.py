@@ -42,7 +42,8 @@ def opportunity_facts(opportunity: catalog.Opportunity) -> OpportunityFacts:
         title=opportunity.title,
         status=opportunity.status.value,
         is_stale=opportunity.is_stale,
-        audience_track=opportunity.audience_track,
+        # The catalog writes "any" for an opportunity open to everybody: that is no restriction at all.
+        audience_track=None if opportunity.audience_track == catalog.AudienceTrack.ANY else opportunity.audience_track,
         grade_min=opportunity.grade_min,
         grade_max=opportunity.grade_max,
         format=opportunity.format,

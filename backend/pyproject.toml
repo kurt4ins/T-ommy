@@ -41,7 +41,7 @@ dev = [
 [tool.ruff]
 line-length = 120
 target-version = "py313"
-src = ["src", "tests"]
+src = ["src", "tests", "."]
 
 [tool.ruff.lint]
 select = [
@@ -65,6 +65,7 @@ ignore = [
 "tests/agent/**" = ["ASYNC109", "ASYNC110"]
 "migrations/**" = ["E501", "PLR0915"]
 "scripts/export_schema_docs.py" = ["E501"]
+"evaluation/__main__.py" = ["T201"]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
@@ -72,7 +73,7 @@ ban-relative-imports = "all"
 [tool.mypy]
 strict = true
 python_version = "3.13"
-files = ["src", "tests", "migrations", "scripts"]
+files = ["src", "tests", "migrations", "scripts", "evaluation"]
 mypy_path = "src"
 
 [tool.pytest.ini_options]

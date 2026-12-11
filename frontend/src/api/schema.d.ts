@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/accompaniment/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What has happened to the person's plan lately and what it led to, newest first */
+        get: operations["ApiAccompanimentChangesListChanges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/accompaniment/events": {
         parameters: {
             query?: never;
@@ -67,6 +84,23 @@ export interface paths {
         put?: never;
         /** Create an event by hand (staff only, for demos) */
         post: operations["ApiAccompanimentEventsCreateEvent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accompaniment/events/{event_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One event with what it did to the plans it touched (staff only) */
+        get: operations["ApiAccompanimentEventsEventIdReadEvent"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1013,6 +1047,12 @@ export interface components {
         CalendarResponse: {
             url: string;
         };
+        /**
+         * ChangeOutcome
+         * @description What the person is told about their plan after an event.
+         * @enum {string}
+         */
+        ChangeOutcome: "proposed" | "auto_applied" | "no_change" | "failed";
         /** ChatMessageResponse */
         ChatMessageResponse: {
             content: string;
@@ -1115,6 +1155,7 @@ export interface components {
             created_at: string;
             /** Format: uuid */
             id: string;
+            impacts?: components["schemas"]["ImpactResponse"][];
             opportunity_id: string | null;
             origin: components["schemas"]["EventOrigin"];
             payload: {
@@ -1206,6 +1247,19 @@ export interface components {
         HealthResponse: {
             status: string;
         };
+        /**
+         * ImpactResolution
+         * @enum {string}
+         */
+        ImpactResolution: "auto_applied" | "proposed" | "no_change";
+        /** ImpactResponse */
+        ImpactResponse: {
+            outcome: components["schemas"]["ChangeOutcome"];
+            /** Format: uuid */
+            plan_id: string;
+            plan_version_id: string | null;
+            resolution: components["schemas"]["ImpactResolution"];
+        };
         /** LoginRequest */
         LoginRequest: {
             email: string;
@@ -1296,6 +1350,22 @@ export interface components {
          * @enum {string}
          */
         OutcomeType: "admission_without_exams" | "exam_100" | "extra_points" | "skill" | "certificate" | "portfolio" | "next_stage";
+        /** PlanChangeResponse */
+        PlanChangeResponse: {
+            /** Format: uuid */
+            event_id: string;
+            /** Format: date-time */
+            happened_at: string;
+            origin: components["schemas"]["EventOrigin"];
+            outcome: components["schemas"]["ChangeOutcome"];
+            plan_version_id: string | null;
+            source_url: string | null;
+            summary: string;
+            type: string;
+            version_number: number | null;
+            version_status: string | null;
+            version_summary: string | null;
+        };
         /**
          * PlanErrorCode
          * @enum {string}
@@ -1805,6 +1875,43 @@ export interface operations {
             };
         };
     };
+    ApiAccompanimentChangesListChanges: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanChangeResponse"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
     ApiAccompanimentEventsListEvents: {
         parameters: {
             query?: {
@@ -1857,6 +1964,43 @@ export interface operations {
         responses: {
             /** @description Document created, URL follows */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAccompanimentEventsEventIdReadEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

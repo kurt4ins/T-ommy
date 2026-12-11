@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 
-from tnavigator.modules.accompaniment.domain.values import EventType
+from tnavigator.modules.accompaniment.domain.impact import ChangeOutcome, event_head
 
 MAX_CALLBACK_BYTES = 64  # Telegram's limit for the data of an inline button
 
@@ -185,11 +185,26 @@ def weekly_digest(this_week: Sequence[DigestStep], upcoming: Sequence[DigestStep
     return BotMessage("\n".join(lines))
 
 
-def change_notice(event_type: str, summary: str | None) -> BotMessage:
-    """Sent at once when conditions change. ``summary`` is the producer's one-line description, if it gave one."""
-    head = {
-        EventType.DEADLINE_MOVED.value: "Сдвинулся срок",
-        EventType.RULE_CHANGED.value: "Изменились условия",
-    }.get(event_type, "Есть изменения в плане")
+_CHANGE_TAILS = {
+    ChangeOutcome.PROPOSED: (
+        "Я пересобрал план с учётом этого, всё сделанное сохранено. "
+        "Открой план на сайте: там видно, что изменится, и новую версию можно принять или отклонить."
+    ),
+    ChangeOutcome.AUTO_APPLIED: "Изменились только даты, поэтому план уже обновлён. Новые сроки смотри на сайте.",
+    ChangeOutcome.NO_CHANGE: "Шаги твоего плана остаются прежними.",
+    ChangeOutcome.FAILED: (
+        "Перестроить план автоматически не получилось, поэтому действует прежняя версия. "
+        "Открой план на сайте, чтобы решить, что делать дальше."
+    ),
+}
+
+
+def change_notice(event_type: str, summary: str | None, outcome: ChangeOutcome | None = None) -> BotMessage:
+    """Sent at once when conditions change. ``summary`` is the producer's one-line description, if it gave one.
+
+    ``outcome`` says what the rebuild did to the person's plan; without it the notice only points to the site.
+    """
+    head = event_head(event_type)
     body = f"{head}: {summary.rstrip('.')}." if summary else f"{head}."
-    return BotMessage(f"{body} Открой план на сайте, чтобы посмотреть, что это меняет.")
+    tail = _CHANGE_TAILS[outcome] if outcome else "Открой план на сайте, чтобы посмотреть, что это меняет."
+    return BotMessage(f"{body} {tail}")

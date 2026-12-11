@@ -8,10 +8,11 @@ from zoneinfo import ZoneInfo
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tnavigator.config import get_settings as get_app_settings
-from tnavigator.modules.accompaniment.application import events
+from tnavigator.modules.accompaniment.application import events, replanning
 from tnavigator.modules.accompaniment.application.settings import get_settings
 from tnavigator.modules.accompaniment.application.telegram import TelegramDeliveryError, TelegramGateway
 from tnavigator.modules.accompaniment.domain import messages, schedule
+from tnavigator.modules.accompaniment.domain.impact import event_subject
 from tnavigator.modules.accompaniment.domain.messages import BotMessage, DigestStep
 from tnavigator.modules.accompaniment.domain.schedule import Clock, StepDeadline
 from tnavigator.modules.accompaniment.domain.values import EventOrigin, EventType, NotificationKind, NotificationStatus
@@ -145,12 +146,13 @@ async def _change_message(session: AsyncSession, row: NotificationModel, now: da
     event = await repository.get_event_row(session, row.event_id)
     if event is None:
         return None
-    # A producer's own one-line description wins; the catalog sends the title of the changed opportunity.
-    for key in ("summary", "title"):
-        text = event.payload.get(key)
-        if isinstance(text, str) and text.strip():
-            return messages.change_notice(event.type, text.strip())
-    return messages.change_notice(event.type, None)
+    subject = event_subject(event.payload)
+    if subject is None and event.step_id is not None:
+        # An event about a step (a result, a missed deadline) is described by the step's title.
+        step = await planning.get_step(session, event.step_id)
+        subject = step.title if step else None
+    outcome = await replanning.outcome_for_user(session, event, row.user_id)
+    return messages.change_notice(event.type, subject, outcome)
 
 
 async def _render(session: AsyncSession, row: NotificationModel, now: datetime) -> BotMessage | None:
