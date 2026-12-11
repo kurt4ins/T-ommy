@@ -11,6 +11,10 @@ class EventType(StrEnum):
     STEP_RESULT = "step_result"
     TIME_CHANGED = "time_changed"
     DEADLINE_MISSED = "deadline_missed"
+    # News a person tells about themselves through the profile.
+    PROFILE_CHANGED = "profile_changed"
+    ACHIEVEMENT_ADDED = "achievement_added"
+    EXAM_SCORE_CHANGED = "exam_score_changed"
 
 
 class EventOrigin(StrEnum):
@@ -32,3 +36,18 @@ class NotificationKind(StrEnum):
     WEEKLY_DIGEST = "weekly_digest"
     CHANGE = "change"
     RESULT_REQUEST = "result_request"
+
+
+class NotificationStatus(StrEnum):
+    """Life of a row in the reminder queue. The column is plain text without a CHECK."""
+
+    PENDING = "pending"
+    SENT = "sent"
+    # No longer relevant: the step was finished, the deadline moved, the moment has passed.
+    CANCELLED = "cancelled"
+    # Telegram refused for good, for example the person blocked the bot.
+    FAILED = "failed"
+
+
+CHANNEL_TELEGRAM = "telegram"
+OUTBOX_TOPIC_EVENT = "event"

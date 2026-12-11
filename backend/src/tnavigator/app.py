@@ -24,8 +24,10 @@ from tnavigator import errors
 from tnavigator.broker import broker
 from tnavigator.config import get_settings
 from tnavigator.db import get_engine, get_sessionmaker
+from tnavigator.modules.accompaniment.infrastructure.http import AccompanimentController
 from tnavigator.modules.accounts.infrastructure.auth import jwt_auth
 from tnavigator.modules.accounts.infrastructure.http import AccountsController
+from tnavigator.modules.profile.infrastructure.http import ProfileController
 from tnavigator.web import DB_SESSION_KEY, provide_db_session
 
 _STATUS_BY_ERROR: dict[type[errors.AppError], int] = {
@@ -86,7 +88,7 @@ async def _lifespan(_: Litestar) -> AsyncIterator[None]:
 def create_app() -> Litestar:
     settings = get_settings()
     return Litestar(
-        route_handlers=[health, AccountsController],
+        route_handlers=[health, AccountsController, ProfileController, AccompanimentController],
         dependencies={DB_SESSION_KEY: Provide(provide_db_session)},
         on_app_init=[jwt_auth.on_app_init],
         exception_handlers={errors.AppError: _handle_app_error},

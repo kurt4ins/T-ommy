@@ -3,16 +3,17 @@
 Other modules import only from this file. Every function takes the caller's
 ``AsyncSession`` and takes part in the caller's transaction.
 
-Stub: the signatures are the agreed contract, the bodies arrive with the
-"profile and accompaniment" and "events and quality" work. Change a signature
-only together with its callers.
+The module reads planning, profile and accounts, and those report events here, so this file
+imports only its own ``domain`` on load and reaches for the rest inside the functions.
 """
 
 import uuid
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator.modules.accompaniment.domain.events import Event
 from tnavigator.modules.accompaniment.domain.values import (
     EventOrigin,
     EventType,
@@ -20,7 +21,18 @@ from tnavigator.modules.accompaniment.domain.values import (
     NotificationKind,
 )
 
-__all__ = ["EventOrigin", "EventType", "ImpactResolution", "NotificationKind", "record_event"]
+__all__ = [
+    "Event",
+    "EventHandler",
+    "EventOrigin",
+    "EventType",
+    "ImpactResolution",
+    "NotificationKind",
+    "record_event",
+    "register_event_handler",
+]
+
+type EventHandler = Callable[[AsyncSession, Event], Awaitable[None]]
 
 
 async def record_event(
@@ -38,5 +50,32 @@ async def record_event(
 
     The event is written together with an outbox row in the caller's transaction,
     so it is processed if and only if the caller commits.
+
+    For ``deadline_moved`` and ``rule_changed`` the people whose plans are touched get a Telegram
+    notice at once. Put a one-line description for them into ``payload["summary"]``
+    (Russian, without a trailing period), for example "олимпиада «Высшая проба»: регистрация до 20 октября".
     """
-    raise NotImplementedError
+    from tnavigator.modules.accompaniment.application import events  # noqa: PLC0415
+
+    return await events.record_event(
+        session,
+        type=str(type),
+        origin=origin,
+        user_id=user_id,
+        opportunity_id=opportunity_id,
+        program_id=program_id,
+        step_id=step_id,
+        payload=payload,
+    )
+
+
+def register_event_handler(handler: EventHandler) -> None:
+    """Adds a reaction that runs once for every recorded event, in the worker.
+
+    The handler gets a session and the event. Its database writes are committed together with the
+    mark that the event is processed, or not at all; a failed event is retried for a day.
+    Register at import time of a file loaded by ``tnavigator.worker``.
+    """
+    from tnavigator.modules.accompaniment.application import events  # noqa: PLC0415
+
+    events.register_event_handler(handler)

@@ -1,6 +1,452 @@
 {
   "components": {
     "schemas": {
+      "AchievementRequest": {
+        "properties": {
+          "link": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "obtained_on": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "$ref": "#/components/schemas/AchievementResult"
+          },
+          "title": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "AchievementRequest",
+        "type": "object"
+      },
+      "AchievementResponse": {
+        "properties": {
+          "benefits": {
+            "items": {
+              "$ref": "#/components/schemas/BenefitResponse"
+            },
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "link": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "obtained_on": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "$ref": "#/components/schemas/AchievementResult"
+          },
+          "step_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "benefits",
+          "id",
+          "link",
+          "obtained_on",
+          "opportunity_id",
+          "result",
+          "step_id",
+          "title"
+        ],
+        "title": "AchievementResponse",
+        "type": "object"
+      },
+      "AchievementResult": {
+        "enum": [
+          "participant",
+          "prize_winner",
+          "winner",
+          "score"
+        ],
+        "title": "AchievementResult",
+        "type": "string"
+      },
+      "BenefitResponse": {
+        "properties": {
+          "confirm_min_score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "points": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "program_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirm_min_score",
+          "points",
+          "program_id",
+          "subject",
+          "type"
+        ],
+        "title": "BenefitResponse",
+        "type": "object"
+      },
+      "CalendarResponse": {
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "CalendarResponse",
+        "type": "object"
+      },
+      "EventOrigin": {
+        "enum": [
+          "crawler",
+          "user",
+          "system",
+          "staff"
+        ],
+        "title": "EventOrigin",
+        "type": "string"
+      },
+      "EventRequest": {
+        "properties": {
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payload": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "program_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "step_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "user_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "EventRequest",
+        "type": "object"
+      },
+      "EventResponse": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "origin": {
+            "$ref": "#/components/schemas/EventOrigin"
+          },
+          "payload": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "processed_at": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "program_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "step_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "user_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "created_at",
+          "id",
+          "opportunity_id",
+          "origin",
+          "payload",
+          "processed_at",
+          "program_id",
+          "step_id",
+          "type",
+          "user_id"
+        ],
+        "title": "EventResponse",
+        "type": "object"
+      },
+      "ExamScoreKind": {
+        "enum": [
+          "trial",
+          "predicted",
+          "final"
+        ],
+        "title": "ExamScoreKind",
+        "type": "string"
+      },
+      "ExamScoreRequest": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ExamScoreKind"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "taken_on": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "score",
+          "subject"
+        ],
+        "title": "ExamScoreRequest",
+        "type": "object"
+      },
+      "ExamScoreResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ExamScoreKind"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "taken_on": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "score",
+          "subject",
+          "taken_on"
+        ],
+        "title": "ExamScoreResponse",
+        "type": "object"
+      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -29,6 +475,244 @@
         "title": "LoginRequest",
         "type": "object"
       },
+      "NotificationSettingsBody": {
+        "properties": {
+          "deadline_reminders": {
+            "type": "boolean"
+          },
+          "quiet_hours": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/QuietHoursBody"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weekly_digest": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deadline_reminders",
+          "quiet_hours",
+          "weekly_digest"
+        ],
+        "title": "NotificationSettingsBody",
+        "type": "object"
+      },
+      "ProfilePatchRequest": {
+        "properties": {
+          "format": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StudyFormat"
+              }
+            ]
+          },
+          "grade": {
+            "oneOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "hours_per_week": {
+            "oneOf": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "paid_prep": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "paid_tuition": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "prep_budget_monthly": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "oneOf": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "track": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Track"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "title": "ProfilePatchRequest",
+        "type": "object"
+      },
+      "ProfileRequest": {
+        "properties": {
+          "format": {
+            "$ref": "#/components/schemas/StudyFormat"
+          },
+          "grade": {
+            "type": "integer"
+          },
+          "hours_per_week": {
+            "type": "integer"
+          },
+          "paid_prep": {
+            "type": "boolean"
+          },
+          "paid_tuition": {
+            "type": "boolean"
+          },
+          "prep_budget_monthly": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "type": "string"
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track"
+          }
+        },
+        "required": [
+          "grade",
+          "hours_per_week",
+          "paid_prep",
+          "paid_tuition",
+          "region",
+          "track"
+        ],
+        "title": "ProfileRequest",
+        "type": "object"
+      },
+      "ProfileResponse": {
+        "properties": {
+          "format": {
+            "$ref": "#/components/schemas/StudyFormat"
+          },
+          "grade": {
+            "type": "integer"
+          },
+          "hours_per_week": {
+            "type": "integer"
+          },
+          "paid_prep": {
+            "type": "boolean"
+          },
+          "paid_tuition": {
+            "type": "boolean"
+          },
+          "prep_budget_monthly": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "type": "string"
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track"
+          }
+        },
+        "required": [
+          "format",
+          "grade",
+          "hours_per_week",
+          "paid_prep",
+          "paid_tuition",
+          "prep_budget_monthly",
+          "region",
+          "track"
+        ],
+        "title": "ProfileResponse",
+        "type": "object"
+      },
+      "QuietHoursBody": {
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "QuietHoursBody",
+        "type": "object"
+      },
+      "Reaction": {
+        "enum": [
+          "like",
+          "dislike"
+        ],
+        "title": "Reaction",
+        "type": "string"
+      },
+      "ReactionRequest": {
+        "properties": {
+          "reaction": {
+            "$ref": "#/components/schemas/Reaction"
+          }
+        },
+        "required": [
+          "reaction"
+        ],
+        "title": "ReactionRequest",
+        "type": "object"
+      },
+      "ReactionResponse": {
+        "properties": {
+          "opportunity_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reaction": {
+            "$ref": "#/components/schemas/Reaction"
+          }
+        },
+        "required": [
+          "opportunity_id",
+          "reaction"
+        ],
+        "title": "ReactionResponse",
+        "type": "object"
+      },
       "RegisterRequest": {
         "properties": {
           "age_confirmed": {
@@ -53,6 +737,109 @@
         "title": "RegisterRequest",
         "type": "object"
       },
+      "SkillAnswerRequest": {
+        "properties": {
+          "answer": {
+            "type": "boolean"
+          },
+          "min_level": {
+            "type": "integer"
+          },
+          "skill_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "min_level",
+          "skill_code"
+        ],
+        "title": "SkillAnswerRequest",
+        "type": "object"
+      },
+      "SkillResponse": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SkillSource"
+          }
+        },
+        "required": [
+          "code",
+          "domain",
+          "level",
+          "name",
+          "source"
+        ],
+        "title": "SkillResponse",
+        "type": "object"
+      },
+      "SkillSource": {
+        "enum": [
+          "achievement",
+          "answer",
+          "step",
+          "feedback",
+          "import"
+        ],
+        "title": "SkillSource",
+        "type": "string"
+      },
+      "StudyFormat": {
+        "default": "any",
+        "enum": [
+          "online",
+          "offline",
+          "any"
+        ],
+        "title": "StudyFormat",
+        "type": "string"
+      },
+      "TelegramBotResponse": {
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          },
+          "link_template": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "configured",
+          "link_template",
+          "username"
+        ],
+        "title": "TelegramBotResponse",
+        "type": "object"
+      },
       "TelegramLinkCodeResponse": {
         "properties": {
           "code": {
@@ -69,6 +856,14 @@
         ],
         "title": "TelegramLinkCodeResponse",
         "type": "object"
+      },
+      "Track": {
+        "enum": [
+          "school",
+          "spo"
+        ],
+        "title": "Track",
+        "type": "string"
       },
       "UserResponse": {
         "properties": {
@@ -119,6 +914,388 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/accompaniment/calendar": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentCalendarCalendarLink",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "The personal calendar subscription link",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
+    "/api/accompaniment/calendar/rotate": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentCalendarRotateRotateCalendarLink",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Replace the calendar link; the old one stops working",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
+    "/api/accompaniment/calendar/{token}/plan.ics": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentCalendarTokenPlanIcsCalendarFeed",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/calendar": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "The calendar feed. The token in the address is the only protection",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
+    "/api/accompaniment/events": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentEventsListEvents",
+        "parameters": [
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200.0,
+              "minimum": 1.0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EventResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Recent events, newest first (staff only)",
+        "tags": [
+          "accompaniment"
+        ]
+      },
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentEventsCreateEvent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Create an event by hand (staff only, for demos)",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
+    "/api/accompaniment/notification-settings": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentNotificationSettingsReadSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsBody"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "What the bot sends and when it stays silent",
+        "tags": [
+          "accompaniment"
+        ]
+      },
+      "put": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentNotificationSettingsSaveSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationSettingsBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsBody"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Change notification settings",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
+    "/api/accompaniment/telegram": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentTelegramTelegramBot",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelegramBotResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "How to reach the bot",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
     "/api/accounts/login": {
       "post": {
         "deprecated": false,
@@ -366,6 +1543,759 @@
         "summary": "Liveness and database check",
         "tags": [
           "system"
+        ]
+      }
+    },
+    "/api/profile": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiProfileRead",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Onboarding answers of the current user",
+        "tags": [
+          "profile"
+        ]
+      },
+      "patch": {
+        "deprecated": false,
+        "operationId": "ApiProfileEdit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilePatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Change some of the onboarding answers",
+        "tags": [
+          "profile"
+        ]
+      },
+      "put": {
+        "deprecated": false,
+        "operationId": "ApiProfileSave",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Save onboarding answers (right after registration) or replace them",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/achievements": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiProfileAchievementsListAchievements",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AchievementResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Achievements with the benefits they give",
+        "tags": [
+          "profile"
+        ]
+      },
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiProfileAchievementsAddAchievement",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AchievementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AchievementResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Add an achievement from the catalog or by hand",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/achievements/{achievement_id}": {
+      "delete": {
+        "deprecated": false,
+        "operationId": "ApiProfileAchievementsAchievementIdRemoveAchievement",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "achievement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Request fulfilled, nothing follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Remove an achievement added by the person",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/exam-scores": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiProfileExamScoresListExamScores",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExamScoreResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Exam scores: trial, predicted and final separately",
+        "tags": [
+          "profile"
+        ]
+      },
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiProfileExamScoresAddExamScore",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExamScoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamScoreResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Add an exam score",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/exam-scores/{score_id}": {
+      "delete": {
+        "deprecated": false,
+        "operationId": "ApiProfileExamScoresScoreIdRemoveExamScore",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "score_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Request fulfilled, nothing follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Remove an exam score",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/reactions": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiProfileReactionsListReactions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReactionResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Reactions of the person in the feed",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/reactions/{opportunity_id}": {
+      "delete": {
+        "deprecated": false,
+        "operationId": "ApiProfileReactionsOpportunityIdWithdrawReaction",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "opportunity_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Request fulfilled, nothing follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Withdraw a reaction",
+        "tags": [
+          "profile"
+        ]
+      },
+      "put": {
+        "deprecated": false,
+        "operationId": "ApiProfileReactionsOpportunityIdReact",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "opportunity_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReactionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactionResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Mark an opportunity as interesting or not",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/skills": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiProfileSkillsListSkills",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SkillResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Known skill levels. A skill missing from the list is unknown and counts as zero",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/api/profile/skills/answers": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiProfileSkillsAnswersAnswerSkill",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillAnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Answer yes or no to a requirement of the route",
+        "tags": [
+          "profile"
         ]
       }
     }
