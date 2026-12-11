@@ -702,13 +702,6 @@ textarea.input {
   box-shadow: 0 14px 40px rgb(39 35 65 / 4%);
 }
 
-.quiz-progress {
-  display: grid;
-  gap: var(--nav-space-2);
-  font-size: 14px;
-  font-weight: 600;
-}
-
 .quiz-progress-bar {
   height: 8px;
   border-radius: 4px;

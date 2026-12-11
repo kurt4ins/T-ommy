@@ -3,7 +3,7 @@ import type { FormEvent, ReactNode } from 'react'
 import { Button } from '../../ui'
 
 /**
- * One screen of a questionnaire in a white panel: "Шаг N из M" with a bar, a large question,
+ * One screen of a questionnaire in a white panel: a progress bar, a large question,
  * why it is asked, the answers and the buttons.
  */
 export function QuizStep({
@@ -31,13 +31,16 @@ export function QuizStep({
 }) {
   return (
     <section className="quiz-panel" aria-labelledby="quiz-title">
-      <div className="quiz-progress">
-        <span>
-          Шаг {step + 1} из {total}
-        </span>
-        <div className="quiz-progress-bar" role="progressbar" aria-label="Прогресс анкеты" aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1}>
-          <span style={{ width: `${((step + 1) / total) * 100}%` }} />
-        </div>
+      <div
+        className="quiz-progress-bar"
+        role="progressbar"
+        aria-label="Прогресс анкеты"
+        aria-valuemin={1}
+        aria-valuemax={total}
+        aria-valuenow={step + 1}
+        aria-valuetext={`Шаг ${step + 1} из ${total}`}
+      >
+        <span style={{ width: `${((step + 1) / total) * 100}%` }} />
       </div>
       <h1 id="quiz-title" className="quiz-title">
         {title}
