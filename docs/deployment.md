@@ -52,7 +52,7 @@
 
 ```dotenv
 TNAV_ENVIRONMENT=prod
-TNAV_DATABASE_URL=postgresql+asyncpg://tnav:password@postgres:5432/tnavigator
+TNAV_DATABASE_URL=postgresql://tnav:password@postgres:5432/tnavigator
 TNAV_JWT_SECRET=<результат openssl rand -hex 32>
 TNAV_COOKIE_SECURE=true
 TNAV_CORS_ORIGINS=["https://example.com"]

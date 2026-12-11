@@ -36,6 +36,16 @@ class Settings(BaseSettings):
     # Full days after a deadline before an unmarked step is reported as missed.
     deadline_missed_grace_days: int = Field(default=1, ge=0)
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _async_database_url(cls, value: object) -> object:
+        if isinstance(value, str):
+            if value.startswith("postgresql://"):
+                return "postgresql+asyncpg://" + value.removeprefix("postgresql://")
+            if value.startswith("postgres://"):
+                return "postgresql+asyncpg://" + value.removeprefix("postgres://")
+        return value
+
     @field_validator("telegram_bot_token", "telegram_bot_username", mode="before")
     @classmethod
     def _empty_means_unset(cls, value: object) -> object:
