@@ -15,6 +15,7 @@ from tnavigator.modules.catalog.domain.values import (
     OutcomeCondition,
     OutcomeType,
     RequirementType,
+    SourceKind,
     Subject,
 )
 
@@ -59,6 +60,26 @@ SYSTEM_PROMPT = f"""Ты извлекаешь из текста страницы
 - Если на странице нет возможностей, верни {{"opportunities": []}}."""
 
 
+BENEFITS_PROMPT = f"""Ты читаешь документ вуза о правах победителей и призёров олимпиад школьников при поступлении.
+Отвечай одним объектом JSON без пояснений. Ничего не придумывай: бери только строки, которые есть в тексте.
+
+Формат ответа:
+{{"benefits": [{{
+  "olympiad": "название олимпиады дословно, как в документе",
+  "profile": "профиль или предмет олимпиады дословно",
+  "program": "название образовательной программы дословно",
+  "type": "admission_without_exams" (приём без вступительных испытаний) | "exam_100" (100 баллов по предмету),
+  "condition": "winner" (только победителям) | "prize_winner" (победителям и призёрам),
+  "subject": {_options(Subject)} | null (предмет, по которому засчитывается 100 баллов),
+  "confirm_min_score": число | null (сколько баллов ЕГЭ нужно для подтверждения),
+  "quote": "один непрерывный фрагмент текста без изменений, в котором есть название программы, название олимпиады,
+            профиль и все числа этой строки"
+}}]}}
+
+Одна строка это одна пара «олимпиада с профилем, программа» и одно право. Если в документе нет таких строк,
+верни {{"benefits": []}}."""
+
+
 class OpenAIExtractor:
     """``Extractor`` over the chat completions API. Each call is an independent run."""
 
@@ -96,10 +117,11 @@ class OpenAIExtractor:
             f"Организация: {organization}\nАдрес страницы: {source_url}\nЧто ожидается на странице: {source_kind}\n\n"
             f"Текст страницы:\n{page_text}"
         )
+        system = BENEFITS_PROMPT if source_kind == SourceKind.BENEFITS else SYSTEM_PROMPT
         try:
             completion = await self._client.chat.completions.create(
                 model=self._model,
-                messages=[{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}],
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 response_format={"type": "json_object"},
             )
         except OpenAIError as error:

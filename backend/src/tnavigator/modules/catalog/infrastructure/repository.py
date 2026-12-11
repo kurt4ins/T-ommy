@@ -344,3 +344,19 @@ async def due_source_ids(session: AsyncSession, now: datetime) -> list[uuid.UUID
         for source_id, crawled_at, interval in rows
         if crawled_at is None or crawled_at + timedelta(hours=interval) <= now
     ]
+
+
+async def published_olympiads(session: AsyncSession) -> list[OpportunityModel]:
+    m = OpportunityModel
+    return list(
+        await session.scalars(
+            select(m)
+            .where(m.kind == OpportunityKind.OLYMPIAD, m.status == OpportunityStatus.PUBLISHED)
+            .order_by(m.title)
+        )
+    )
+
+
+async def program_ids_of_organization(session: AsyncSession, organization_id: uuid.UUID) -> set[str]:
+    rows = await session.scalars(select(ProgramModel.id).where(ProgramModel.organization_id == organization_id))
+    return {str(program_id) for program_id in rows}
