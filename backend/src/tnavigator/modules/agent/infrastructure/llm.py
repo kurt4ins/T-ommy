@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from typing import Any
 
 import httpx2
-from openai import AsyncOpenAI, OpenAIError
+from openai import APIStatusError, AsyncOpenAI, OpenAIError
 
 from tnavigator.config import Settings
 from tnavigator.modules.agent.application.ports import ModelReply, ModelUnavailableError, ToolCall, ToolSpec
@@ -64,6 +64,12 @@ class OpenAIChatModel:
             ]
         try:
             completion = await self._client.chat.completions.create(**request)
+        except APIStatusError as error:
+            # The status tells a wrong key (401) from a malformed request (400) or an overload (429).
+            # The API's own text is left out: it may repeat parts of the request.
+            raise ModelUnavailableError(
+                f"the model did not answer: {error.__class__.__name__} {error.status_code}"
+            ) from error
         except OpenAIError as error:
             raise ModelUnavailableError(f"the model did not answer: {error.__class__.__name__}") from error
         if not completion.choices:

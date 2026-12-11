@@ -33,10 +33,15 @@ export function refusalText(run: AgentRun): string {
 }
 
 /**
- * The agent's own "not now" (one run at a time, the day's limit, too few reactions): the person did
- * nothing wrong and nothing is broken, so the screens show it as a note, not as an error.
+ * The agent's own "not now" (one run at a time, the day's limit, too few reactions, a goal the profile
+ * does not fit): the person did nothing wrong and nothing is broken, so the screens show it as a note.
  */
 export function isAgentNotNow(error: unknown): boolean {
   const code = (error as { code?: unknown } | null)?.code
-  return code === 'agent_busy' || code === 'agent_run_limit' || code === 'not_enough_reactions'
+  return code === 'agent_busy' || code === 'agent_run_limit' || code === 'not_enough_reactions' || isGoalUnreachable(error)
+}
+
+/** No route to the goal can be built with the person's answers: the server's words say what stands in the way. */
+export function isGoalUnreachable(error: unknown): boolean {
+  return (error as { code?: unknown } | null)?.code === 'goal_unreachable'
 }

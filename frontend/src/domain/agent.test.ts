@@ -48,6 +48,7 @@ describe('agent runs', () => {
   it('tells "not now" from a breakage', () => {
     expect(isAgentNotNow(new BackendError(409, 'agent_busy', 'Я ещё работаю'))).toBe(true)
     expect(isAgentNotNow(new BackendError(409, 'agent_run_limit', 'Лимит'))).toBe(true)
+    expect(isAgentNotNow(new BackendError(409, 'goal_unreachable', 'Маршрут к этой цели сейчас не построить'))).toBe(true)
     expect(isAgentNotNow(new BackendError(500, 'unknown', 'Сломалось'))).toBe(false)
     expect(isAgentNotNow(null)).toBe(false)
   })

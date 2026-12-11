@@ -526,6 +526,17 @@ async def close_goal(session: AsyncSession, user_id: uuid.UUID, status: GoalStat
     return await _goal(session, await goals.close_goal(session, user_id, status))
 
 
+async def unreachable_goal(session: AsyncSession, user_id: uuid.UUID) -> tuple[str, ...]:
+    """Why no variant of the person's active goal can be reached, one line per variant, in words for the person.
+
+    Empty when a route can be tried: at least one variant is within reach, or there is nothing to tell by.
+    A line names the target and what stands in the way, for example the region or the hours in the profile.
+    """
+    from tnavigator.modules.planning.application import goals  # noqa: PLC0415
+
+    return await goals.unreachable_goal(session, user_id)
+
+
 async def _goal_row(session: AsyncSession, goal_id: uuid.UUID) -> Any:
     from tnavigator.modules.planning.infrastructure import repository  # noqa: PLC0415
 

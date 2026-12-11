@@ -1,12 +1,14 @@
 """Building routes for a goal: the fixed stages, the tools, what is stored and what is refused."""
 
 import asyncio
+import logging
 import threading
 import uuid
 from collections.abc import Callable
 from datetime import date
 from typing import Any
 
+import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -29,7 +31,7 @@ from tests.agent.conftest import (
     tool_calls,
     unavailable,
 )
-from tests.planning.conftest import accept, create_university_goal, propose
+from tests.planning.conftest import accept, create_internship_goal, create_university_goal, propose
 from tnavigator.modules.agent.application.ports import ModelReply
 from tnavigator.modules.agent.infrastructure.models import AgentRunModel
 from tnavigator.modules.catalog import interface as catalog
@@ -606,3 +608,61 @@ def test_today_of_the_world_is_fixed() -> None:
     from tests.planning.world import TODAY  # noqa: PLC0415
 
     assert date(2026, 12, 14) == TODAY
+
+
+async def test_build_is_not_started_for_a_goal_the_profile_does_not_fit(
+    client: Client, schoolgirl: uuid.UUID, use_model: UseModel, db_session: AsyncSession
+) -> None:
+    # Both internships are for college students, and she is at school: no route can pass the check.
+    await create_internship_goal(client, "tbank_internship", "yandex_internship")
+    model = use_model()
+
+    response = await client.post("/api/agent/runs", json={"trigger": "build"})
+
+    assert (response.status_code, response.json()["code"]) == (409, "goal_unreachable")
+    assert response.json()["detail"] == (
+        "Маршрут к этой цели сейчас не построить. «tbank_internship»: она для студентов колледжей. "
+        "«yandex_internship»: она для студентов колледжей. Поменяй это в профиле или выбери другую цель"
+    )
+    assert (await db_session.scalars(select(AgentRunModel))).all() == []
+    assert model.asked == []
+
+
+async def test_build_goes_on_when_one_variant_of_the_goal_is_within_reach(
+    client: Client, student: uuid.UUID, use_model: UseModel
+) -> None:
+    await create_internship_goal(client, "tbank_internship")
+    use_model(*BUILD_SCRIPT[:2])
+
+    response = await client.post("/api/agent/runs", json={"trigger": "build"})
+
+    assert response.status_code == 201, response.text
+
+
+async def test_a_run_that_ends_without_a_result_says_why_in_the_log(
+    client: Client, schoolgirl: uuid.UUID, use_model: UseModel, caplog: pytest.LogCaptureFixture
+) -> None:
+    use_model(*BUILD_SCRIPT[:2])
+
+    with caplog.at_level(logging.WARNING, logger="tnavigator.modules.agent"):
+        run_id = await start(client)
+        await run_view(client, run_id)
+
+    assert f"Agent run {run_id} ended: goal_required" in caplog.text
+
+
+async def test_a_change_asked_in_the_dialog_for_a_goal_out_of_reach_is_answered_with_the_reason(
+    client: Client, schoolgirl: uuid.UUID, use_model: UseModel
+) -> None:
+    await create_internship_goal(client, "tbank_internship")
+    model = use_model(answer(intent="change"))
+
+    sent = await client.post("/api/agent/chat", json={"content": "Убери из плана курс"})
+    run = await run_view(client, sent.json()["active_run"]["id"])
+
+    assert (run["status"], run["error"]) == ("failed", "goal_unreachable")
+    assert run["message"] == (
+        "Маршрут к этой цели сейчас не построить: ты не подходишь под условия самой цели. "
+        "«tbank_internship»: она для студентов колледжей. Поменяй это в профиле или выбери другую цель"
+    )
+    assert len(model.asked) == 1

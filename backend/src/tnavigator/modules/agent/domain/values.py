@@ -71,6 +71,7 @@ class FailureCode(StrEnum):
     PLAN_INVALID = "plan_invalid"
     PROFILE_REQUIRED = "profile_required"
     GOAL_REQUIRED = "goal_required"
+    GOAL_UNREACHABLE = "goal_unreachable"
     NOTHING_TO_EXPLAIN = "nothing_to_explain"
     NO_SUGGESTIONS = "no_suggestions"
     UNGROUNDED_ANSWER = "ungrounded_answer"

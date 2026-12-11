@@ -21,7 +21,7 @@ from tnavigator.modules.agent.application.ports import ChatModel
 from tnavigator.modules.agent.application.recorder import Recorder, SessionScope
 from tnavigator.modules.agent.application.runtime import Runtime
 from tnavigator.modules.agent.application.tools import ToolInputError, goal_arguments, price_of_goal
-from tnavigator.modules.agent.domain.errors import RunInProgressError, RunLimitError
+from tnavigator.modules.agent.domain.errors import GoalUnreachableError, RunInProgressError, RunLimitError
 from tnavigator.modules.agent.domain.limits import RunFailedError, RunLimits
 from tnavigator.modules.agent.domain.texts import failure_text
 from tnavigator.modules.agent.domain.values import (
@@ -101,6 +101,10 @@ async def start_run(
         started = await repository.count_recent_runs(session, user_id, tuple(USER_TRIGGERS), timedelta(days=1))
         if started >= settings.agent_runs_per_day:
             raise RunLimitError
+    if trigger is RunTrigger.BUILD and (reasons := await planning.unreachable_goal(session, user_id)):
+        # The planning rules would refuse every variant: the person hears what stands in the way at once,
+        # instead of a minute of stages and a refusal without a reason.
+        raise GoalUnreachableError(reasons)
     if goal_id is None:
         goal = await planning.get_active_goal(session, user_id)
         goal_id = goal.id if goal else None
@@ -208,13 +212,20 @@ async def execute_run(run_id: uuid.UUID, model: ChatModel | None, *, scope: Sess
             await graph_for(rt, _pricer(claimed, scope)).ainvoke({"repairs": 0})
         await _store(rt)
     except TimeoutError:
-        return await _fail(claimed, scope, FailureCode.LIMIT_EXCEEDED, "seconds", rt)
+        technical = f"seconds: the run took longer than {limits.max_seconds:g}"
+        logger.warning("Agent run %s ended: %s (%s)", run_id, FailureCode.LIMIT_EXCEEDED.value, technical)
+        return await _fail(claimed, scope, FailureCode.LIMIT_EXCEEDED, technical, rt)
     except RunFailedError as failure:
+        # The reason goes to the log as well as to the run: without it a refusal cannot be told from a breakage.
+        logger.warning(
+            "Agent run %s ended: %s (%s) at stage %s after %d model calls",
+            run_id, failure.code.value, failure.technical or "no details", rt.stage.value, rt.budget.model_calls,
+        )  # fmt: skip
         return await _fail(claimed, scope, failure.code, failure.technical, rt, advice=failure.advice)
-    except Exception:
+    except Exception as error:
         # Whatever went wrong, the run ends with a status and the person with an honest line.
-        logger.exception("Agent run %s failed", run_id)
-        return await _fail(claimed, scope, FailureCode.INTERNAL, "unexpected error", rt)
+        logger.exception("Agent run %s failed at stage %s", run_id, rt.stage.value)
+        return await _fail(claimed, scope, FailureCode.INTERNAL, f"{error.__class__.__name__}: {error}", rt)
     return RunStatus.SUCCEEDED.value
 
 

@@ -17,6 +17,7 @@ _BY_CODE: dict[FailureCode, str] = {
         "Сначала ответь на несколько вопросов о себе: класс или курс и сколько часов в неделю у тебя есть"
     ),
     FailureCode.GOAL_REQUIRED: "У тебя пока нет цели. Выбери её, и я построю маршрут",
+    FailureCode.GOAL_UNREACHABLE: "Маршрут к этой цели сейчас не построить: ты не подходишь под условия самой цели",
     FailureCode.NOTHING_TO_EXPLAIN: "Не нашёл изменения плана, которое нужно объяснить. Сохранённый план доступен",
     FailureCode.NO_SUGGESTIONS: (
         "Пока не получилось подобрать цели по твоим отметкам. Отметь ещё несколько возможностей в ленте"
@@ -25,6 +26,14 @@ _BY_CODE: dict[FailureCode, str] = {
         "Не получилось подготовить ответ, в котором я уверен. Сроки и шаги видны на экране маршрута"
     ),
 }
+
+
+UNREACHABLE_ADVICE = "Поменяй это в профиле или выбери другую цель"
+
+
+def unreachable_text(reasons: tuple[str, ...]) -> str:
+    """Why no route to the goal can be built: the target, what stands in the way and what can be done."""
+    return ". ".join(("Маршрут к этой цели сейчас не построить", *reasons, UNREACHABLE_ADVICE))
 
 
 def failure_text(code: str | None, trigger: RunTrigger) -> str:

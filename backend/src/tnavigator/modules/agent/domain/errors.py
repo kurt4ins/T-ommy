@@ -1,6 +1,7 @@
 """Business errors of the agent module."""
 
 from tnavigator.errors import ConflictError, InvalidInputError, NotFoundError
+from tnavigator.modules.agent.domain.texts import unreachable_text
 
 
 class RunNotFoundError(NotFoundError):
@@ -36,3 +37,14 @@ class TriggerNotAllowedError(InvalidInputError):
 class NotEnoughReactionsError(InvalidInputError):
     code = "not_enough_reactions"
     detail = "Отметь ещё несколько возможностей в ленте, и я предложу цели"
+
+
+class GoalUnreachableError(ConflictError):
+    """No variant of the goal can be reached with the person's answers: nothing is built, the person is told why."""
+
+    code = "goal_unreachable"
+    detail = unreachable_text(())
+
+    def __init__(self, reasons: tuple[str, ...]) -> None:
+        super().__init__(unreachable_text(reasons))
+        self.reasons = reasons

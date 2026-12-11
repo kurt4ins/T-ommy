@@ -34,8 +34,13 @@ _SUBJECT_NAMES = {
 }
 
 
+def subject_name(subject: str) -> str:
+    """The school subject in words, or its code when it has no name here."""
+    return _SUBJECT_NAMES.get(subject, subject)
+
+
 def own_prep_title(subject: str) -> str:
-    return f"Подготовка к экзамену: {_SUBJECT_NAMES.get(subject, subject)}"
+    return f"Подготовка к экзамену: {subject_name(subject)}"
 
 
 def own_prep_id(title: str) -> uuid.UUID:

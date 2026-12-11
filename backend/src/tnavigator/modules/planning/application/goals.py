@@ -8,15 +8,18 @@ from datetime import date
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tnavigator.modules.catalog import interface as catalog
+from tnavigator.modules.planning.application.context import load_goal_context
 from tnavigator.modules.planning.domain.errors import (
     GoalExistsError,
     GoalNotFoundError,
+    ProfileRequiredError,
     VariantInvalidError,
     VariantLimitError,
     VariantNotFoundError,
 )
 from tnavigator.modules.planning.domain.goals import NewVariant
-from tnavigator.modules.planning.domain.values import GoalStatus, GoalType, VariantStatus
+from tnavigator.modules.planning.domain.reachability import target_problems
+from tnavigator.modules.planning.domain.values import GoalStatus, GoalType, StepStatus, VariantStatus
 from tnavigator.modules.planning.infrastructure import repository
 from tnavigator.modules.planning.infrastructure.models import GoalModel, GoalVariantModel, PlanModel
 
@@ -158,3 +161,30 @@ async def close_goal(session: AsyncSession, user_id: uuid.UUID, status: GoalStat
     goal.status = status
     await session.flush()
     return goal
+
+
+async def unreachable_goal(session: AsyncSession, user_id: uuid.UUID) -> tuple[str, ...]:
+    """Why no variant of the active goal can be reached, one line per variant.
+
+    Empty when at least one variant can be reached, when a variant is a program (a route to it
+    is decided by the planning rules, not by the program's own conditions), when the person
+    has already started on the target, or when there is no goal or profile to tell by.
+    """
+    goal = await repository.get_active_goal(session, user_id)
+    if goal is None:
+        return ()
+    try:
+        context = await load_goal_context(session, goal, candidate_ids=())
+    except (GoalNotFoundError, ProfileRequiredError):
+        return ()
+    started = {s.opportunity_id for s in context.steps if s.status != StepStatus.PLANNED}
+    lines: list[str] = []
+    for variant in context.variants:
+        target = context.opportunities.get(variant.opportunity_id) if variant.opportunity_id else None
+        if target is None or target.id in started:
+            return ()
+        problems = target_problems(target, context.person, today=context.today)
+        if not problems:
+            return ()
+        lines.append(f"«{target.title}»: " + "; ".join(problems))
+    return tuple(lines)

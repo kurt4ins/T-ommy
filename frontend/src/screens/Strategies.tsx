@@ -2,7 +2,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 
 import { useAcceptedVersion, useBuildRun, useBuildStartError, useGoal, usePlanActions, useProfile, useProposeStrategies, useSkippedStrategies, useStartBuild, useStrategies } from '../api/hooks'
 import type { SkippedStrategy } from '../api/types'
-import { isActive, isAgentNotNow, isRefused, refusalText } from '../domain/agent'
+import { isActive, isAgentNotNow, isGoalUnreachable, isRefused, refusalText } from '../domain/agent'
 import { compareStrategies } from '../domain/comparison'
 import { todayIso } from '../domain/format'
 import { strategyLabels } from '../domain/labels'
@@ -77,6 +77,26 @@ export function Strategies() {
     if (accepted.data && !asked && !isRefused(last)) return <Navigate to="/route" replace />
     // The agent's "no" is not a breakage: the reason in its own words, and what can be done next.
     const refusal = isRefused(last) ? refusalText(last) : null
+    // Asking again changes nothing until the profile or the goal does: the screen leads there instead.
+    if (isGoalUnreachable(startError.data) || last?.error === 'goal_unreachable') {
+      return (
+        <EmptyState
+          title="К этой цели маршрут не построить"
+          action={
+            <div className="row">
+              <Link to="/profile" className="btn btn-primary">
+                Изменить профиль
+              </Link>
+              <Link to="/goal" className="btn">
+                Выбрать другую цель
+              </Link>
+            </div>
+          }
+        >
+          {startError.data ? errorText(startError.data) : refusal}
+        </EmptyState>
+      )
+    }
     return (
       <div className="stack">
         {propose.isError && <Alert tone="error">{errorText(propose.error)}</Alert>}
