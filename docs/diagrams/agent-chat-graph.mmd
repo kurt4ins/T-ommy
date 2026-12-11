@@ -1,0 +1,24 @@
+%% Граф агента для диалога: chat_graph в backend/src/tnavigator/modules/agent/application/graph.py
+flowchart LR
+    start([START]) --> understand["<b>Понять</b><br/>модель определяет намерение"]
+    understand -- why --> why["<b>Ответить на вопрос</b><br/>проверить факты инструментами,<br/>объяснить, FactLedger"]
+    understand -- news --> news["<b>Записать новость</b><br/>record_news: событие<br/>может перестроить план"]
+    understand -- change --> assemble["<b>Собрать маршрут</b><br/>propose_version, проверка кодом"]
+    understand -- "clarify:<br/>один точный вопрос" --> finish([END])
+    understand -- "off_topic:<br/>фиксированный отказ" --> finish
+    assemble --> ok{"Прошёл проверку?"}
+    ok -- нет, 1 раз --> repair["<b>Починка</b>"] --> ok
+    ok -- да --> explainChange["<b>Объяснить изменение</b><br/>новая версия ждёт<br/>подтверждения человека"]
+    ok -- "снова нет" --> invalid(["Отказ plan_invalid"])
+    why --> finish
+    news --> finish
+    explainChange --> finish
+
+    classDef model fill:#FFF6C2,stroke:#C9A800,stroke-width:2px,color:#333333
+    classDef code fill:#E8F6EE,stroke:#2A9D62,stroke-width:2px,color:#333333
+    classDef fail fill:#FDECEE,stroke:#D93643,stroke-width:2px,color:#333333
+    classDef term fill:#333333,stroke:#333333,color:#FFFFFF
+    class understand,why,news,assemble,repair,explainChange model
+    class ok code
+    class invalid fail
+    class start,finish term
