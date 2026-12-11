@@ -72,7 +72,6 @@ async def seed_sources(session: AsyncSession, data: dict[str, Any]) -> dict[str,
 
 
 async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str, int]:
-    verified_at = datetime.fromisoformat(data["verified_on"]).replace(hour=12, tzinfo=UTC)
     added = {"programs": 0, "opportunities": 0}
     for entry in data["programs"]:
         organization = await _organization(session, entry["organization"])
@@ -99,6 +98,7 @@ async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str
         if any(title_key(o.title) == title_key(entry["title"]) for o in siblings):
             continue
         source_id = await session.scalar(select(SourceModel.id).where(SourceModel.url == entry["source_url"]))
+        verified_on = entry.get("verified_on") or data["verified_on"]  # a record checked later says so itself
         opportunity = OpportunityModel(
             organization_id=organization.id,
             source_id=source_id,
@@ -135,14 +135,14 @@ async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str
             snapshot=snapshot,
             diff=None,
             source_excerpt="\n".join(entry["excerpt"]),
-            checks={"passed": True, "manual": {"verified_on": data["verified_on"], "note": entry["note"]}},
+            checks={"passed": True, "manual": {"verified_on": verified_on, "note": entry["note"]}},
             status=VersionStatus.AUTO_PUBLISHED,
         )
         session.add(version)
         await session.flush()
         await publishing.apply_snapshot(session, opportunity, snapshot)
         opportunity.status = OpportunityStatus.PUBLISHED
-        opportunity.verified_at = verified_at
+        opportunity.verified_at = datetime.fromisoformat(verified_on).replace(hour=12, tzinfo=UTC)
         opportunity.current_version = 1
         added["opportunities"] += 1
     await session.flush()

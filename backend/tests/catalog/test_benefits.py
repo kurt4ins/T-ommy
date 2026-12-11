@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Any
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tests.catalog.conftest import Neighbours
@@ -15,7 +15,11 @@ from tnavigator.modules.catalog import interface as catalog
 from tnavigator.modules.catalog.application.crawl import crawl_source
 from tnavigator.modules.catalog.domain import benefits
 from tnavigator.modules.catalog.domain.entities import CrawlReport
-from tnavigator.modules.catalog.infrastructure.models import OpportunityVersionModel, SourceModel
+from tnavigator.modules.catalog.infrastructure.models import (
+    OpportunityOutcomeModel,
+    OpportunityVersionModel,
+    SourceModel,
+)
 
 DOC_URL = "https://ba.hse.ru/mirror/pubs/share/1170753560"
 ROW_SE = "Программная инженерия Высшая проба информатика 75 и более Право на 100 баллов информатика Победителям и призерам 11 класс"
@@ -48,7 +52,9 @@ BVI = row(
 
 
 async def benefits_source(session: AsyncSession) -> SourceModel:
+    """The fixture catalog as it was before any benefit document was read: no outcome names a program."""
     await catalog.load_fixture_catalog(session)
+    await session.execute(delete(OpportunityOutcomeModel).where(OpportunityOutcomeModel.program_id.is_not(None)))
     source = (await session.scalars(select(SourceModel).where(SourceModel.url == DOC_URL))).one()
     await session.commit()
     return source
