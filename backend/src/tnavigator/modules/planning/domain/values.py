@@ -53,3 +53,17 @@ class StepFeedback(StrEnum):
 class EdgeReason(StrEnum):
     REQUIREMENT = "requirement"
     NEXT_STAGE = "next_stage"
+
+
+class VariantStatus(StrEnum):
+    """``goal_variants.status``. A removed variant stays in the table so that old versions keep their links."""
+
+    ACTIVE = "active"
+    REMOVED = "removed"
+
+
+FINISHED_STEP_STATUSES = frozenset({StepStatus.DONE, StepStatus.FAILED, StepStatus.SKIPPED, StepStatus.NOT_NEEDED})
+"""Steps in these statuses take no time in future weeks and are never rescheduled."""
+
+DEAD_STEP_STATUSES = frozenset({StepStatus.FAILED, StepStatus.SKIPPED, StepStatus.NOT_NEEDED})
+"""Steps in these statuses give nothing: their outcomes close no requirement."""
