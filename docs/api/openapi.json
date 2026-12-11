@@ -1,6 +1,623 @@
 {
   "components": {
     "schemas": {
+      "AcceptRequest": {
+        "properties": {
+          "based_on_number": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "title": "AcceptRequest",
+        "type": "object"
+      },
+      "AddVariantRequest": {
+        "properties": {
+          "funding": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Funding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "program_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "title": "AddVariantRequest",
+        "type": "object"
+      },
+      "AdmissionResponse": {
+        "properties": {
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/VariantAdmissionResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "variants"
+        ],
+        "title": "AdmissionResponse",
+        "type": "object"
+      },
+      "AdmissionResult": {
+        "properties": {
+          "admission_year": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "benefits": {
+            "items": {
+              "$ref": "#/components/schemas/BenefitLine"
+            },
+            "type": "array"
+          },
+          "comparisons": {
+            "items": {
+              "$ref": "#/components/schemas/FundingComparison"
+            },
+            "type": "array"
+          },
+          "extra_points": {
+            "type": "integer"
+          },
+          "max_total_score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "type": "array"
+          },
+          "program_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "rules_confirmed": {
+            "type": "boolean"
+          },
+          "rules_year": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subjects": {
+            "items": {
+              "$ref": "#/components/schemas/SubjectLine"
+            },
+            "type": "array"
+          },
+          "total": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "without_exams": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "admission_year",
+          "benefits",
+          "comparisons",
+          "extra_points",
+          "max_total_score",
+          "problems",
+          "program_id",
+          "rules_confirmed",
+          "rules_year",
+          "subjects",
+          "total",
+          "without_exams"
+        ],
+        "title": "AdmissionResult",
+        "type": "object"
+      },
+      "BenefitLine": {
+        "properties": {
+          "confirm_min_score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/BenefitState"
+          },
+          "subject": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirm_min_score",
+          "outcome_id",
+          "state",
+          "subject",
+          "type"
+        ],
+        "title": "BenefitLine",
+        "type": "object"
+      },
+      "BenefitState": {
+        "enum": [
+          "applied",
+          "confirmation_score_missing",
+          "confirmation_score_low",
+          "subject_not_required"
+        ],
+        "title": "BenefitState",
+        "type": "string"
+      },
+      "CloseGoalRequest": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/GoalStatus"
+          }
+        },
+        "required": [],
+        "title": "CloseGoalRequest",
+        "type": "object"
+      },
+      "CreateGoalRequest": {
+        "properties": {
+          "funding": {
+            "$ref": "#/components/schemas/Funding"
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opportunity_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "program_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "target_date": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/GoalType"
+          }
+        },
+        "required": [
+          "title",
+          "type"
+        ],
+        "title": "CreateGoalRequest",
+        "type": "object"
+      },
+      "DraftRequest": {
+        "properties": {
+          "exclude_opportunity_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hours_per_week": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opportunity_ids": {
+            "oneOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          }
+        },
+        "required": [
+          "strategy"
+        ],
+        "title": "DraftRequest",
+        "type": "object"
+      },
+      "DraftResponse": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/PlanErrorResponse"
+            },
+            "type": "array"
+          },
+          "metrics": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/DraftStepResponse"
+            },
+            "type": "array"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          }
+        },
+        "required": [
+          "errors",
+          "metrics",
+          "steps",
+          "strategy"
+        ],
+        "title": "DraftResponse",
+        "type": "object"
+      },
+      "DraftStepResponse": {
+        "properties": {
+          "deadline_on": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hours_planned": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "serves_variant_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StepStatus"
+          },
+          "step_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "week_end": {
+            "format": "date",
+            "type": "string"
+          },
+          "week_start": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deadline_on",
+          "hours_planned",
+          "kind",
+          "opportunity_id",
+          "priority",
+          "serves_variant_ids",
+          "status",
+          "step_id",
+          "title",
+          "week_end",
+          "week_start"
+        ],
+        "title": "DraftStepResponse",
+        "type": "object"
+      },
+      "EdgeReason": {
+        "enum": [
+          "requirement",
+          "next_stage"
+        ],
+        "title": "EdgeReason",
+        "type": "string"
+      },
+      "EdgeResponse": {
+        "properties": {
+          "from_step_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/EdgeReason"
+          },
+          "to_step_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_step_id",
+          "reason",
+          "to_step_id"
+        ],
+        "title": "EdgeResponse",
+        "type": "object"
+      },
+      "ExamKind": {
+        "default": "ege",
+        "enum": [
+          "ege",
+          "internal"
+        ],
+        "title": "ExamKind",
+        "type": "string"
+      },
+      "Feasibility": {
+        "enum": [
+          "confirmed",
+          "conditional"
+        ],
+        "title": "Feasibility",
+        "type": "string"
+      },
+      "Funding": {
+        "default": "budget",
+        "enum": [
+          "budget",
+          "paid"
+        ],
+        "title": "Funding",
+        "type": "string"
+      },
+      "FundingComparison": {
+        "properties": {
+          "funding": {
+            "type": "string"
+          },
+          "gap": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "passing_score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "passing_year": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          }
+        },
+        "required": [
+          "funding",
+          "gap",
+          "passing_score",
+          "passing_year",
+          "reasons",
+          "verdict"
+        ],
+        "title": "FundingComparison",
+        "type": "object"
+      },
+      "GoalResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GoalStatus"
+          },
+          "target_date": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/GoalType"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/VariantResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "target_date",
+          "title",
+          "type",
+          "variants"
+        ],
+        "title": "GoalResponse",
+        "type": "object"
+      },
+      "GoalStatus": {
+        "default": "archived",
+        "enum": [
+          "active",
+          "achieved",
+          "archived"
+        ],
+        "title": "GoalStatus",
+        "type": "string"
+      },
+      "GoalType": {
+        "enum": [
+          "university",
+          "internship",
+          "exploration"
+        ],
+        "title": "GoalType",
+        "type": "string"
+      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -29,6 +646,214 @@
         "title": "LoginRequest",
         "type": "object"
       },
+      "PlanErrorCode": {
+        "enum": [
+          "deadline_in_past",
+          "deadline_changed",
+          "unmet_requirement",
+          "week_overload",
+          "unknown_opportunity",
+          "opportunity_unavailable",
+          "wrong_order",
+          "outside_dates",
+          "cycle"
+        ],
+        "title": "PlanErrorCode",
+        "type": "string"
+      },
+      "PlanErrorResponse": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/PlanErrorCode"
+          },
+          "details": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "message": {
+            "type": "string"
+          },
+          "step_key": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "details",
+          "message",
+          "step_key"
+        ],
+        "title": "PlanErrorResponse",
+        "type": "object"
+      },
+      "PlanResponse": {
+        "properties": {
+          "accepted": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VersionResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proposed": {
+            "items": {
+              "$ref": "#/components/schemas/VersionResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "accepted",
+          "proposed"
+        ],
+        "title": "PlanResponse",
+        "type": "object"
+      },
+      "PlanVersionStatus": {
+        "enum": [
+          "proposed",
+          "accepted",
+          "rejected",
+          "superseded"
+        ],
+        "title": "PlanVersionStatus",
+        "type": "string"
+      },
+      "Problem": {
+        "properties": {
+          "choice_group": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exam_kind": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Reason"
+          },
+          "subjects": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "Problem",
+        "type": "object"
+      },
+      "ProposeRequest": {
+        "properties": {
+          "exclude_opportunity_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hours_per_week": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opportunity_ids": {
+            "oneOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "strategies": {
+            "oneOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Strategy"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "title": "ProposeRequest",
+        "type": "object"
+      },
+      "ProposeResponse": {
+        "properties": {
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/SkippedStrategyResponse"
+            },
+            "type": "array"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/VersionResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "skipped",
+          "versions"
+        ],
+        "title": "ProposeResponse",
+        "type": "object"
+      },
+      "Reason": {
+        "enum": [
+          "no_exam_rules",
+          "missing_score",
+          "minimum_unknown",
+          "below_minimum",
+          "below_passing",
+          "passing_score_unknown"
+        ],
+        "title": "Reason",
+        "type": "string"
+      },
       "RegisterRequest": {
         "properties": {
           "age_confirmed": {
@@ -51,6 +876,361 @@
           "password"
         ],
         "title": "RegisterRequest",
+        "type": "object"
+      },
+      "ReorderVariantsRequest": {
+        "properties": {
+          "variant_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "variant_ids"
+        ],
+        "title": "ReorderVariantsRequest",
+        "type": "object"
+      },
+      "SkipReason": {
+        "description": "Why a strategy was not proposed.",
+        "enum": [
+          "empty",
+          "duplicate",
+          "invalid"
+        ],
+        "title": "SkipReason",
+        "type": "string"
+      },
+      "SkippedStrategyResponse": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/PlanErrorResponse"
+            },
+            "type": "array"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/SkipReason"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          }
+        },
+        "required": [
+          "errors",
+          "reason",
+          "strategy"
+        ],
+        "title": "SkippedStrategyResponse",
+        "type": "object"
+      },
+      "StepFeedback": {
+        "enum": [
+          "easy",
+          "ok",
+          "hard"
+        ],
+        "title": "StepFeedback",
+        "type": "string"
+      },
+      "StepResponse": {
+        "properties": {
+          "actual_hours": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completed_at": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deadline_on": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "feedback": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StepFeedback"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hours_planned": {
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "result": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result_comment": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result_score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serves_variant_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StepStatus"
+          },
+          "title": {
+            "type": "string"
+          },
+          "week_end": {
+            "format": "date",
+            "type": "string"
+          },
+          "week_start": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actual_hours",
+          "completed_at",
+          "deadline_on",
+          "feedback",
+          "hours_planned",
+          "id",
+          "kind",
+          "opportunity_id",
+          "priority",
+          "result",
+          "result_comment",
+          "result_score",
+          "serves_variant_ids",
+          "status",
+          "title",
+          "week_end",
+          "week_start"
+        ],
+        "title": "StepResponse",
+        "type": "object"
+      },
+      "StepStatus": {
+        "enum": [
+          "planned",
+          "in_progress",
+          "done",
+          "failed",
+          "skipped",
+          "not_needed"
+        ],
+        "title": "StepStatus",
+        "type": "string"
+      },
+      "StepStatusRequest": {
+        "properties": {
+          "actual_hours": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "feedback": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StepFeedback"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/StepStatus"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "StepStatusRequest",
+        "type": "object"
+      },
+      "Strategy": {
+        "enum": [
+          "exams",
+          "olympiads",
+          "combined",
+          "custom"
+        ],
+        "title": "Strategy",
+        "type": "string"
+      },
+      "SubjectLine": {
+        "properties": {
+          "basis": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "choice_group": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exam_kind": {
+            "type": "string"
+          },
+          "min_score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "passes_minimum": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "basis",
+          "choice_group",
+          "exam_kind",
+          "min_score",
+          "passes_minimum",
+          "score",
+          "subject"
+        ],
+        "title": "SubjectLine",
         "type": "object"
       },
       "TelegramLinkCodeResponse": {
@@ -98,6 +1278,299 @@
           "telegram_linked"
         ],
         "title": "UserResponse",
+        "type": "object"
+      },
+      "VariantAdmissionResponse": {
+        "properties": {
+          "funding": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "program_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/AdmissionResult"
+          },
+          "variant_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "funding",
+          "label",
+          "program_id",
+          "result",
+          "variant_id"
+        ],
+        "title": "VariantAdmissionResponse",
+        "type": "object"
+      },
+      "VariantResponse": {
+        "properties": {
+          "funding": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Funding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "program_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "funding",
+          "id",
+          "label",
+          "opportunity_id",
+          "priority",
+          "program_id"
+        ],
+        "title": "VariantResponse",
+        "type": "object"
+      },
+      "Verdict": {
+        "enum": [
+          "passes",
+          "fails",
+          "unknown",
+          "without_exams"
+        ],
+        "title": "Verdict",
+        "type": "string"
+      },
+      "VersionResponse": {
+        "properties": {
+          "based_on_number": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff": {
+            "oneOf": [
+              {
+                "additionalProperties": {},
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/EdgeResponse"
+            },
+            "type": "array"
+          },
+          "feasibility": {
+            "$ref": "#/components/schemas/Feasibility"
+          },
+          "goal_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "metrics": {
+            "oneOf": [
+              {
+                "additionalProperties": {},
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "number": {
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PlanVersionStatus"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepResponse"
+            },
+            "type": "array"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/Strategy"
+          },
+          "summary": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "based_on_number",
+          "created_at",
+          "diff",
+          "edges",
+          "feasibility",
+          "goal_id",
+          "id",
+          "metrics",
+          "number",
+          "status",
+          "steps",
+          "strategy",
+          "summary"
+        ],
+        "title": "VersionResponse",
+        "type": "object"
+      },
+      "WhatIfRequest": {
+        "properties": {
+          "delta": {
+            "type": "integer"
+          },
+          "exam_kind": {
+            "$ref": "#/components/schemas/ExamKind"
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "delta",
+          "subject"
+        ],
+        "title": "WhatIfRequest",
+        "type": "object"
+      },
+      "WhatIfResponse": {
+        "properties": {
+          "delta": {
+            "type": "integer"
+          },
+          "exam_kind": {
+            "$ref": "#/components/schemas/ExamKind"
+          },
+          "score_after": {
+            "type": "integer"
+          },
+          "score_before": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfVariantResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "delta",
+          "exam_kind",
+          "score_after",
+          "score_before",
+          "subject",
+          "variants"
+        ],
+        "title": "WhatIfResponse",
+        "type": "object"
+      },
+      "WhatIfVariantResponse": {
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/AdmissionResult"
+          },
+          "before": {
+            "$ref": "#/components/schemas/AdmissionResult"
+          },
+          "label": {
+            "type": "string"
+          },
+          "program_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "variant_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "after",
+          "before",
+          "label",
+          "program_id",
+          "variant_id"
+        ],
+        "title": "WhatIfVariantResponse",
         "type": "object"
       }
     },
@@ -366,6 +1839,1186 @@
         "summary": "Liveness and database check",
         "tags": [
           "system"
+        ]
+      }
+    },
+    "/api/planning/admission": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningAdmissionReadAdmission",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdmissionResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "The person's total, last year's passing score and the gap for every program",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/goal": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningGoalReadGoal",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "The active goal with its variants",
+        "tags": [
+          "planning"
+        ]
+      },
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningGoalCreateGoal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGoalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Create the goal",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/goal/close": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningGoalCloseCloseGoal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseGoalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Mark the goal achieved or put it aside",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/goal/variants": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningGoalVariantsAddVariant",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddVariantRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Add a variant to the goal",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/goal/variants/order": {
+      "put": {
+        "deprecated": false,
+        "operationId": "ApiPlanningGoalVariantsOrderReorderVariants",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderVariantsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Set the order of preference of the variants",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/goal/variants/{variant_id}": {
+      "delete": {
+        "deprecated": false,
+        "operationId": "ApiPlanningGoalVariantsVariantIdRemoveVariant",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "variant_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Remove a variant from the goal",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/plan": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningReadPlan",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "The accepted version of the plan and the versions that wait for a decision",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/plan/draft": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningDraftDraft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Build and check a route without storing it",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/plan/versions": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningVersionsListVersions",
+        "parameters": [
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PlanVersionStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VersionResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "All versions of the plan, oldest first",
+        "tags": [
+          "planning"
+        ]
+      },
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningVersionsPropose",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposeResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Build and propose routes to compare",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/plan/versions/{version_id}": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningVersionsVersionIdReadVersion",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "One version of the plan",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/plan/versions/{version_id}/accept": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningVersionsVersionIdAcceptAcceptVersion",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Accept a proposed version",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/plan/versions/{version_id}/reject": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningVersionsVersionIdRejectRejectVersion",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Reject a proposed version",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/plan/versions/{version_id}/validation": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningVersionsVersionIdValidationValidateVersion",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlanErrorResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Check a version against today's catalog and profile",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/steps/{step_id}": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningStepsStepIdReadStep",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "step_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StepResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "One step with its schedule",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/steps/{step_id}/status": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningStepsStepIdStatusMarkStep",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "step_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StepStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StepResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Mark progress, a result or feedback",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/what-if": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiPlanningWhatIfWhatIf",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatIfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Shift one subject's score and see the gaps. Stores nothing",
+        "tags": [
+          "planning"
         ]
       }
     }

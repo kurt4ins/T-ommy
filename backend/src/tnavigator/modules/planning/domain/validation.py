@@ -21,7 +21,7 @@ from tnavigator.modules.planning.domain.facts import (
 )
 from tnavigator.modules.planning.domain.graph import GraphStep, PlanGraph
 from tnavigator.modules.planning.domain.requirements import result_prerequisites, skill_gaps, unmet_personal
-from tnavigator.modules.planning.domain.values import DEAD_STEP_STATUSES, StepStatus
+from tnavigator.modules.planning.domain.values import DEAD_STEP_STATUSES, SkipReason, StepStatus, Strategy
 
 _EPSILON = 1e-9
 
@@ -48,6 +48,15 @@ class PlanError:
     message: str
     step_key: uuid.UUID | None = None
     details: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class SkippedStrategy:
+    """A strategy that was not proposed, with the errors when its plan did not pass the check."""
+
+    strategy: Strategy
+    reason: SkipReason
+    errors: tuple[PlanError, ...] = ()
 
 
 class _Validator:

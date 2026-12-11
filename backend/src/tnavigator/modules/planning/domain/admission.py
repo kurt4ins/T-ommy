@@ -136,6 +136,17 @@ class AdmissionResult:
     comparisons: tuple[FundingComparison, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class VariantAdmission:
+    """The admission numbers of one program variant of the goal."""
+
+    variant_id: uuid.UUID
+    program_id: uuid.UUID
+    funding: str | None
+    """The kind of place the person prefers in this variant."""
+    result: AdmissionResult
+
+
 def effective_scores(scores: Iterable[Score]) -> dict[str, KnownScore]:
     """One score per subject: a final one beats a predicted one, which beats a trial one.
 

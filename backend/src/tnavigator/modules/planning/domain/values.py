@@ -67,3 +67,19 @@ FINISHED_STEP_STATUSES = frozenset({StepStatus.DONE, StepStatus.FAILED, StepStat
 
 DEAD_STEP_STATUSES = frozenset({StepStatus.FAILED, StepStatus.SKIPPED, StepStatus.NOT_NEEDED})
 """Steps in these statuses give nothing: their outcomes close no requirement."""
+
+
+class SkipReason(StrEnum):
+    """Why a strategy was not proposed."""
+
+    EMPTY = "empty"
+    DUPLICATE = "duplicate"
+    INVALID = "invalid"
+
+
+class ReplanResolution(StrEnum):
+    AUTO_APPLIED = "auto_applied"
+    PROPOSED = "proposed"
+    NO_CHANGE = "no_change"
+    # The rebuilt plan did not pass the check. Nothing is stored, the accepted version stays.
+    INVALID = "invalid"

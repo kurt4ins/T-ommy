@@ -12,8 +12,10 @@ from tnavigator.modules.planning.domain.graph import GraphStep, PlanGraph
 from tnavigator.modules.planning.domain.validation import validate_plan
 from tnavigator.modules.planning.domain.values import GoalType, StepStatus, Strategy
 from tnavigator.modules.planning.domain.versions import (
+    DiffKind,
     ReplanEvent,
     affected_steps,
+    changes_of,
     compute_metrics,
     diff_graphs,
     is_pure_reschedule,
@@ -76,6 +78,10 @@ def moved(candidates: tuple[OpportunityFacts, ...], name: str, **changes: Any) -
     return tuple(replace(o, **changes) if o.title == name else o for o in candidates)
 
 
+def titles_of(diff: dict[str, Any], kind: DiffKind) -> list[str]:
+    return [entry["title"] for entry in changes_of(diff, kind)]
+
+
 def titles(graph: PlanGraph) -> dict[str, GraphStep]:
     return {s.title: s for s in graph.steps}
 
@@ -117,9 +123,9 @@ def test_moved_deadline_touches_only_that_step_and_what_follows_it() -> None:
     assert affected_steps(current, event, request=request) == {
         uid("step." + str(uid(n))) for n in ("tbank_test", "tbank_internship")
     }
-    assert [m["title"] for m in diff["moved"]] == ["tbank_test"]
-    assert diff["moved"][0]["from"]["deadline_on"] == "2027-04-01"
-    assert diff["moved"][0]["to"]["deadline_on"] == "2027-03-01"
+    assert titles_of(diff, DiffKind.MOVED) == ["tbank_test"]
+    assert diff["changed"][0]["from"]["deadline_on"] == "2027-04-01"
+    assert diff["changed"][0]["to"]["deadline_on"] == "2027-03-01"
     assert is_pure_reschedule(diff)
     before, after = weeks(current), weeks(draft.graph)
     assert {t for t in before if before[t] != after[t]} == set()  # the weeks themselves still fit
@@ -141,7 +147,7 @@ def test_moved_deadline_reschedules_the_step_when_its_weeks_no_longer_fit() -> N
     assert before["course_sql"][0] > course_end  # it used to come after the python course
     assert after["course_python"] == before["course_python"]  # which stays where it was
     assert after["yandex_internship"] == before["yandex_internship"]
-    assert [m["title"] for m in diff["moved"]] == ["course_sql"]
+    assert titles_of(diff, DiffKind.MOVED) == ["course_sql"]
 
 
 def test_event_is_recognised_by_the_changed_date_even_without_naming_the_opportunity() -> None:
@@ -151,7 +157,7 @@ def test_event_is_recognised_by_the_changed_date_even_without_naming_the_opportu
 
     _, diff = rebuild(replace(request, candidates=changed), current, ReplanEvent("deadline_moved"))
 
-    assert [m["title"] for m in diff["moved"]] == ["tbank_test"]
+    assert titles_of(diff, DiffKind.MOVED) == ["tbank_test"]
 
 
 def test_failed_selection_keeps_the_progress_and_drops_only_the_closed_branch() -> None:
@@ -169,11 +175,14 @@ def test_failed_selection_keeps_the_progress_and_drops_only_the_closed_branch() 
     assert set(after) == {"course_python", "yandex_internship"}
     assert after["course_python"].status is StepStatus.DONE
     assert weeks(draft.graph)["course_python"] == weeks(current)["course_python"]
-    assert {r["title"] for r in diff["removed"]} == {"tbank_test", "tbank_internship", "course_sql"}
+    assert titles_of(diff, DiffKind.REMOVED) == ["tbank_internship", "tbank_test"]
     # The sql course was needed only for the closed internship: the person decides what to do with it.
     assert draft.not_needed == (titles(current)["course_sql"].key,)
-    assert diff["not_needed"] == [str(titles(current)["course_sql"].key)]
-    assert diff["preserved_done"] == [str(after["course_python"].key)]
+    assert titles_of(diff, DiffKind.NOT_NEEDED) == ["course_sql"]
+    assert diff["kept"] == [
+        {"step_id": str(after["course_python"].key), "title": "course_python", "status": "done"},
+        {"step_id": str(after["yandex_internship"].key), "title": "yandex_internship", "status": "planned"},
+    ]
     assert [n.variant_id for n in draft.uncovered] == [uid("variant.tbank_internship")]
 
 
@@ -204,7 +213,7 @@ def test_done_steps_are_never_removed_by_a_rebuild() -> None:
 
         assert {t for t, s in titles(draft.graph).items() if s.status is StepStatus.DONE} == set(done)
         assert weeks(draft.graph)["course_math"] == weeks(current)["course_math"]
-        assert not [r for r in diff["removed"] if r["status"] == "done"]
+        assert not set(titles_of(diff, DiffKind.REMOVED)) & set(done)
 
 
 def test_less_time_reschedules_all_future_steps_into_the_new_hours() -> None:
@@ -215,7 +224,7 @@ def test_less_time_reschedules_all_future_steps_into_the_new_hours() -> None:
 
     assert draft.hours_per_week == 7
     assert max(draft.graph.week_loads(since=TODAY).values()) <= 7
-    assert {m["title"] for m in diff["moved"]} == set(titles(current))
+    assert set(titles_of(diff, DiffKind.MOVED)) == set(titles(current))
     assert is_pure_reschedule(diff)
 
 
@@ -226,8 +235,8 @@ def test_removed_variant_takes_away_the_steps_that_served_only_it() -> None:
 
     draft, diff = rebuild(without_itmo_ai, current, ReplanEvent("goal_changed"))
 
-    assert [r["title"] for r in diff["removed"]] == ["olymp_itmo"]
-    assert not diff["added"]
+    assert titles_of(diff, DiffKind.REMOVED) == ["olymp_itmo"]
+    assert not titles_of(diff, DiffKind.ADDED)
     kept = titles(draft.graph)
     assert kept["volunteer_points"].serves_variants_count == 3
     assert weeks(draft.graph)["olymp_vp_final"] == weeks(current)["olymp_vp_final"]
@@ -240,9 +249,9 @@ def test_added_variant_adds_steps_around_the_ones_already_planned() -> None:
 
     draft, diff = rebuild(bigger, current, ReplanEvent("goal_changed"))
 
-    assert [a["title"] for a in diff["added"]] == ["olymp_itmo"]
+    assert titles_of(diff, DiffKind.ADDED) == ["olymp_itmo"]
     assert draft.new_keys == {uid("olymp_itmo")}
-    assert not diff["moved"]
+    assert not titles_of(diff, DiffKind.MOVED)
     assert (
         validate_plan(
             draft.graph,
@@ -275,8 +284,8 @@ def test_withdrawn_benefit_replaces_the_olympiad_with_what_is_left() -> None:
 
     draft, diff = rebuild(replace(request, candidates=no_benefit), current, event)
 
-    assert [r["title"] for r in diff["removed"]] == ["olymp_itmo"]
-    assert [a["title"] for a in diff["added"]] == ["volunteer_points"]
+    assert titles_of(diff, DiffKind.REMOVED) == ["olymp_itmo"]
+    assert titles_of(diff, DiffKind.ADDED) == ["volunteer_points"]
     assert weeks(draft.graph)["olymp_vp_final"] == weeks(current)["olymp_vp_final"]
     assert titles(draft.graph)["course_algorithms"].status is StepStatus.DONE
     assert not is_pure_reschedule(diff)
@@ -293,9 +302,29 @@ def test_missed_deadline_drops_the_step_and_keeps_the_rest_in_place() -> None:
     draft, diff = rebuild(replace(request, today=later), current, event, {"olymp_vp_qualifying": "prize_winner"})
 
     assert "olymp_itmo" not in titles(draft.graph)
-    assert [r["title"] for r in diff["removed"]] == ["olymp_itmo"]
+    assert titles_of(diff, DiffKind.REMOVED) == ["olymp_itmo"]
     assert weeks(draft.graph)["olymp_vp_final"] == weeks(current)["olymp_vp_final"]
     assert [n.variant_id for n in draft.uncovered] == []  # the extra points still cover itmo_ai
+
+
+def test_done_step_stays_in_the_plan_when_nothing_needs_it_any_more() -> None:
+    """The course was taken for the final; the qualifying round is failed, so the final is out of reach."""
+    request = university_request(Strategy.OLYMPIADS)
+    statuses = {
+        "course_algorithms": StepStatus.DONE,
+        "olymp_vp_qualifying": StepStatus.FAILED,
+        "olymp_vp_final": StepStatus.IN_PROGRESS,
+    }
+    current = accepted(build_plan(request), statuses)
+    event = ReplanEvent("step_result", step_id=titles(current)["olymp_vp_qualifying"].key)
+
+    draft, diff = rebuild(request, current, event)
+
+    assert titles(draft.graph)["course_algorithms"].status is StepStatus.DONE
+    assert weeks(draft.graph)["course_algorithms"] == weeks(current)["course_algorithms"]
+    assert titles_of(diff, DiffKind.REMOVED) == ["olymp_vp_qualifying"]
+    assert titles_of(diff, DiffKind.NOT_NEEDED) == ["olymp_vp_final"]
+    assert [s.key for s in draft.graph.steps if s.key in draft.not_needed] == []
 
 
 # --- diff ---------------------------------------------------------------------------------------------
@@ -306,8 +335,9 @@ def test_first_version_has_everything_added() -> None:
 
     diff = diff_graphs(None, graph)
 
-    assert len(diff["added"]) == 5
-    assert diff["removed"] == diff["moved"] == diff["kept"] == []
+    assert len(titles_of(diff, DiffKind.ADDED)) == 5
+    assert len(diff["changed"]) == 5
+    assert diff["kept"] == []
 
 
 def test_diff_is_plain_json() -> None:
@@ -317,10 +347,13 @@ def test_diff_is_plain_json() -> None:
 
     _, diff = rebuild(replace(request, candidates=changed), current, ReplanEvent("deadline_moved"))
 
-    assert diff["moved"] == [
+    assert diff["changed"] == [
         {
             "step_id": str(titles(current)["tbank_test"].key),
             "title": "tbank_test",
+            "kind": "moved",
+            "before": "25.01–31.01.2027, срок 01.04.2027",
+            "after": "25.01–31.01.2027, срок 01.03.2027",
             "from": {
                 "week_start": "2027-01-25",
                 "week_end": "2027-01-25",
@@ -351,7 +384,11 @@ def metrics_of(request: BuildRequest, previous: PlanGraph | None = None) -> dict
 def test_metrics_for_comparing_strategies() -> None:
     metrics = metrics_of(internship_request())
 
-    assert metrics["hours_per_week"] == {"capacity": 10, "max": 10.0, "average": 9.1}
+    assert (metrics["hours_per_week"], metrics["hours_per_week_average"], metrics["hours_per_week_capacity"]) == (
+        10.0,
+        9.1,
+        10,
+    )
     assert metrics["total_hours"] == 64
     assert metrics["money"] == 0
     assert (metrics["steps_total"], metrics["shared_steps"], metrics["shared_step_share"]) == (5, 1, 0.2)
@@ -378,6 +415,9 @@ def test_metrics_carry_the_facts_that_wait_for_confirmation_and_the_uncovered_ne
     metrics = metrics_of(request)
 
     assert metrics["unconfirmed_facts"] == [
+        "hse_se: Условия 2028 года пока не подтверждены, расчёт по правилам 2026 года"
+    ]
+    assert metrics["unconfirmed_fact_details"] == [
         {
             "kind": "admission_rules",
             "ref_id": str(uid("hse_se")),

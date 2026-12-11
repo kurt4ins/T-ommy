@@ -3,7 +3,8 @@
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from datetime import date
+from datetime import date, timedelta
+from enum import StrEnum
 from typing import Any
 
 from tnavigator.modules.planning.domain.builder import BuildRequest, PlanDraft, build_plan
@@ -35,35 +36,69 @@ def _schedule(step: GraphStep) -> dict[str, Any]:
     }
 
 
+def _phrase(step: GraphStep) -> str:
+    """The schedule of a step in words, for the "was" and "now" of a change."""
+    last_day = step.week_end + timedelta(days=6)
+    weeks = f"{step.week_start:%d.%m}–{last_day:%d.%m.%Y}"
+    return f"{weeks}, срок {step.deadline_on:%d.%m.%Y}" if step.deadline_on else weeks
+
+
+class DiffKind(StrEnum):
+    ADDED = "added"
+    REMOVED = "removed"
+    MOVED = "moved"
+    NOT_NEEDED = "not_needed"
+
+
 def diff_graphs(old: PlanGraph | None, new: PlanGraph, *, not_needed: Sequence[uuid.UUID] = ()) -> dict[str, Any]:
-    """What a new version changes against the one it is based on, ready to be stored as JSON."""
+    """What a new version changes against the one it is based on and what it keeps, ready to be stored as JSON.
+
+    ``changed`` lists steps that were added, removed, moved in time or are not needed for the goal
+    anymore; ``kept`` lists the steps that stay exactly as they were, finished ones among them.
+    """
     before = old.by_key() if old else {}
     after = new.by_key()
-    moved = [
-        {"step_id": str(key), "title": step.title, "from": _schedule(before[key]), "to": _schedule(step)}
-        for key, step in after.items()
-        if key in before and _schedule(before[key]) != _schedule(step)
-    ]
-    moved_ids = {entry["step_id"] for entry in moved}
-    return {
-        "added": [{"step_id": str(k), "title": s.title} for k, s in after.items() if k not in before],
-        "removed": [
-            {"step_id": str(k), "title": s.title, "status": s.status.value} for k, s in before.items() if k not in after
-        ],
-        "moved": moved,
-        "kept": [str(k) for k in after if k in before and str(k) not in moved_ids],
-        "preserved_done": [str(k) for k, s in after.items() if s.status is StepStatus.DONE],
-        "not_needed": [str(k) for k in not_needed],
-    }
+
+    def entry(step: GraphStep, kind: DiffKind, was: GraphStep | None, now: GraphStep | None) -> dict[str, Any]:
+        return {
+            "step_id": str(step.key),
+            "title": step.title,
+            "kind": kind.value,
+            "before": _phrase(was) if was else None,
+            "after": _phrase(now) if now else None,
+            "from": _schedule(was) if was else None,
+            "to": _schedule(now) if now else None,
+        }
+
+    changed: list[dict[str, Any]] = []
+    kept: list[dict[str, Any]] = []
+    for key, step in after.items():
+        if key not in before:
+            changed.append(entry(step, DiffKind.ADDED, None, step))
+        elif _schedule(before[key]) != _schedule(step):
+            changed.append(entry(step, DiffKind.MOVED, before[key], step))
+        else:
+            kept.append({"step_id": str(key), "title": step.title, "status": step.status.value})
+    for key, step in before.items():
+        if key not in after:
+            kind = DiffKind.NOT_NEEDED if key in not_needed else DiffKind.REMOVED
+            changed.append(entry(step, kind, step, None))
+    order = list(DiffKind)
+    changed.sort(key=lambda e: (order.index(DiffKind(e["kind"])), e["title"], e["step_id"]))
+    return {"changed": changed, "kept": kept}
+
+
+def changes_of(diff: Mapping[str, Any], kind: DiffKind) -> list[dict[str, Any]]:
+    return [entry for entry in diff["changed"] if entry["kind"] == kind]
 
 
 def is_unchanged(diff: Mapping[str, Any]) -> bool:
-    return not (diff["added"] or diff["removed"] or diff["moved"] or diff["not_needed"])
+    return not diff["changed"]
 
 
 def is_pure_reschedule(diff: Mapping[str, Any]) -> bool:
     """Only dates moved: no step appeared, disappeared or lost its purpose."""
-    return bool(diff["moved"]) and not (diff["added"] or diff["removed"] or diff["not_needed"])
+    return bool(diff["changed"]) and all(entry["kind"] == DiffKind.MOVED for entry in diff["changed"])
 
 
 def compute_metrics(
@@ -84,11 +119,10 @@ def compute_metrics(
     )
     unknown_hours = _unknown_hours(draft)
     metrics: dict[str, Any] = {
-        "hours_per_week": {
-            "capacity": draft.hours_per_week,
-            "max": round(max(loads.values(), default=0.0), 1),
-            "average": round(sum(loads.values()) / len(loads), 1) if loads else 0.0,
-        },
+        # The busiest week: this is the number strategies are compared by.
+        "hours_per_week": round(max(loads.values(), default=0.0), 1),
+        "hours_per_week_average": round(sum(loads.values()) / len(loads), 1) if loads else 0.0,
+        "hours_per_week_capacity": draft.hours_per_week,
         "total_hours": sum(s.hours_planned for s in open_steps),
         "money": sum(
             opportunities[s.opportunity_id].price or 0
@@ -106,7 +140,8 @@ def compute_metrics(
             }
             for s in upcoming[:NEAREST_DEADLINES]
         ],
-        "unconfirmed_facts": [
+        "unconfirmed_facts": [f"{f.title}: {f.detail}" for f in draft.unconfirmed],
+        "unconfirmed_fact_details": [
             {"kind": f.kind.value, "ref_id": str(f.ref_id), "title": f.title, "detail": f.detail}
             for f in draft.unconfirmed
         ],
@@ -174,7 +209,7 @@ def replan(request: BuildRequest, current: PlanGraph, event: ReplanEvent) -> Pla
     """
     affected = affected_steps(current, event, request=request)
     hours = event.payload.get("hours_per_week") if event.type == EVENT_TIME_CHANGED else None
-    return build_plan(
+    draft = build_plan(
         replace(
             request,
             hours_per_week=hours if isinstance(hours, int) else request.hours_per_week,
@@ -182,3 +217,23 @@ def replan(request: BuildRequest, current: PlanGraph, event: ReplanEvent) -> Pla
             preferred=frozenset(s.opportunity_id for s in current.steps if s.opportunity_id is not None),
         )
     )
+    return _with_done_steps(draft, current, request)
+
+
+def _with_done_steps(draft: PlanDraft, current: PlanGraph, request: BuildRequest) -> PlanDraft:
+    """A done step stays in the plan even when nothing in the new plan needs it any more.
+
+    The builder keeps a finished step only while it leads to a variant. What the person has
+    already done is their history: it stays where it was, with no hours left to spend.
+    """
+    done = {s.id for s in request.existing if s.status is StepStatus.DONE}
+    kept = draft.graph.by_key()
+    lost = tuple(
+        replace(step, status=StepStatus.DONE, priority=0, serves_variants_count=0)
+        for step in current.steps
+        if step.key in done and step.key not in kept
+    )
+    if not lost:
+        return draft
+    steps = sorted((*draft.graph.steps, *lost), key=lambda s: (s.week_start, s.title, str(s.key)))
+    return replace(draft, graph=replace(draft.graph, steps=tuple(steps)))
