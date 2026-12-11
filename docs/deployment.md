@@ -37,43 +37,52 @@
 | `TNAV_CRAWLER_TIMEOUT_SECONDS` | `30` | Сколько ждать ответа сайта |
 
 `docker compose` дополнительно понимает переменные из файла `.env` в корне репозитория
-(образец в `.env.example`): `POSTGRES_PASSWORD`, `POSTGRES_PORT`, `REDIS_PORT`, `API_PORT`.
+(образец в `.env.example`): `POSTGRES_PASSWORD`, `POSTGRES_PORT` (для dev), `REDIS_PORT`, `API_PORT`.
 
 Тесты берут базу из `TNAV_TEST_DATABASE_URL`, по умолчанию
 `postgresql+asyncpg://tnav:tnav@localhost:5432/tnavigator_test`.
 
 ## Запуск на сервере
 
-Целевая схема из спецификации: один сервер, Docker Compose, домен с HTTPS. В каркасе готова только
-первая часть: `compose.yml` поднимает все процессы бэкенда. HTTPS, домен, раздача собранного фронтенда
-и автоматическая выкладка пока не настроены, это отдельная задача.
+Нужны внешняя Docker-сеть `proxy_net`, PostgreSQL с заранее созданными базой и пользователем,
+а также основной Caddy, подключённый к `proxy_net`. PostgreSQL должен быть доступен из этой сети
+по имени контейнера или другому доступному адресу. `localhost` внутри контейнера — не адрес хоста.
 
-Минимум, без которого сервис нельзя открывать наружу:
+В корневом `.env` задайте:
 
-```bash
-# .env в корне репозитория на сервере
+```dotenv
 TNAV_ENVIRONMENT=prod
-TNAV_JWT_SECRET=<openssl rand -hex 32>
+TNAV_DATABASE_URL=postgresql://tnav:password@postgres:5432/tnavigator
+TNAV_JWT_SECRET=<результат openssl rand -hex 32>
 TNAV_COOKIE_SECURE=true
-TNAV_CORS_ORIGINS=["https://<домен>"]
-POSTGRES_PASSWORD=<надёжный пароль>
+TNAV_CORS_ORIGINS=["https://example.com"]
+TNAV_PUBLIC_BASE_URL=https://example.com
 ```
+
+Замените адрес, учётные данные и домен. Специальные символы в логине и пароле необходимо закодировать для URL (например, `@` как `%40`).
+Если PostgreSQL работает на хосте, предоставьте контейнерам
+доступ к его адресу и настройте PostgreSQL и firewall соответствующим образом.
+При необходимости задайте переменные модели и Telegram из `.env.example`.
 
 ```bash
 docker compose up --build -d --wait
+docker compose run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
 ```
 
-Что стоит знать:
+В основной Caddyfile сервера добавьте, заменив домен:
 
-- PostgreSQL и Redis слушают только `127.0.0.1` сервера. API слушает порт `API_PORT` на всех адресах:
-  перед ним должен стоять обратный прокси с HTTPS, а сам порт стоит закрыть снаружи.
-- Миграции применяет сервис `migrate` при каждом запуске, остальные сервисы ждут его успешного завершения.
-- Данные лежат в томах `postgres-data` и `redis-data`. `docker compose down` их сохраняет,
-  `docker compose down -v` удаляет.
-- Сервис `scheduler` должен работать в одном экземпляре, иначе периодические задачи задвоятся.
-- Сервис `bot` тоже должен работать в одном экземпляре: Telegram отдаёт обновления только одному получателю.
-  Бот работает опросом, входящий адрес и HTTPS ему не нужны.
-- Ссылка на календарь содержит секрет в адресе. Обратный прокси не должен писать полные адреса
-  `/api/accompaniment/calendar/...` в общедоступные журналы.
-  `worker` можно запускать в нескольких.
-- Резервные копии базы не настроены.
+```caddy
+example.com {
+    reverse_proxy tnavigator-web:80
+}
+```
+
+Основной Caddy должен быть подключён к `proxy_net`. Внутренний Caddy `web` слушает порт 80
+только в Docker-сети, раздаёт собранный фронтенд и отправляет `/api` и `/schema` на API.
+После изменения основного Caddyfile проверьте и перезагрузите конфигурацию вашего Caddy.
+Откройте `https://example.com`, состояние API — `https://example.com/api/health`.
+
+Миграции выполняются автоматически. Redis хранит данные в Docker-томе; база PostgreSQL и её
+резервное копирование управляются отдельно. `scheduler` и `bot` запускайте в одном экземпляре.
+Не записывайте полные URL `/api/accompaniment/calendar/...` в общедоступные журналы прокси:
+ссылка календаря содержит секрет.

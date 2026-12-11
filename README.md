@@ -8,39 +8,19 @@
 и заготовка фронтенда. Остальные модули объявлены типизированными интерфейсами и наполняются
 в следующих задачах.
 
-## Быстрый старт
+## Быстрый старт для разработки
 
-Нужен только Docker.
+Нужен Docker. Из корня проекта выполните `make dev` и откройте http://localhost:5173.
+API доступен на http://localhost:8000/api/health. Фронтенд собирается при запуске;
+после его изменения перезапустите `make dev`, чтобы пересобрать его.
 
-```bash
-docker compose up --build
-```
-
-Команда поднимает PostgreSQL, Redis, применяет миграции и запускает API, обработчик фоновых задач
-и планировщик. После запуска:
-
-| Что | Адрес |
-| --- | --- |
-| API | http://localhost:8000 |
-| Проверка состояния | http://localhost:8000/api/health |
-| Документация API (Scalar) | http://localhost:8000/schema |
-| Документация API (Swagger) | http://localhost:8000/schema/swagger |
-| Описание API в OpenAPI | http://localhost:8000/schema/openapi.json |
-
-Проверить, что всё работает:
+Для заполнения каталога:
 
 ```bash
-curl -c cookies.txt -X POST http://localhost:8000/api/accounts/register \
-  -H 'Content-Type: application/json' \
-  -d '{"email": "me@example.com", "password": "long-enough-password", "age_confirmed": true, "consent": true}'
-curl -b cookies.txt http://localhost:8000/api/accounts/me
+docker compose -f compose.yml -f compose.dev.yml run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
 ```
 
-Фронтенд запускается отдельно:
-
-```bash
-cd frontend && npm ci && npm run dev   # http://localhost:5173
-```
+Производственный запуск описан в [docs/deployment.md](docs/deployment.md).
 
 ## Состав репозитория
 
@@ -76,7 +56,7 @@ compose.yml         Запуск всего одной командой
 Частые действия собраны в `Makefile`, список выводит `make help`.
 
 ```bash
-make up        # поднять всё в Docker
+make up        # поднять production (нужны внешний PostgreSQL и proxy_net)
 make infra     # поднять только PostgreSQL и Redis, чтобы запускать код и тесты с хоста
 make check     # всё, что проверяет CI для бэкенда: линтер, границы модулей, типы, тесты
 make openapi   # обновить описание API и типы для фронтенда
