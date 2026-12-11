@@ -1,0 +1,627 @@
+{
+  "verified_on": "2026-12-10",
+  "about": "Небольшой набор, сверенный вручную с официальными страницами в указанный день. Цифры и даты взяты со страниц дословно; что является нашей оценкой или допущением, сказано в note.",
+  "programs": [
+    {
+      "organization": "НИУ ВШЭ",
+      "name": "Прикладная математика и информатика",
+      "code": "01.03.02",
+      "level": "bachelor",
+      "tuition_price": null,
+      "max_total_score": 300,
+      "sources": [
+        "https://ba.hse.ru/minkrit",
+        "https://ba.hse.ru/result2026"
+      ],
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": null,
+          "places": null
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 259,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 75,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 75,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        }
+      ],
+      "note": "Проходного балла на бюджет нет: «В 2026 году все бюджетные места данных программ были заняты поступившими в приоритетном порядке»"
+    },
+    {
+      "organization": "НИУ ВШЭ",
+      "name": "Программная инженерия",
+      "code": "09.03.04",
+      "level": "bachelor",
+      "tuition_price": null,
+      "max_total_score": 300,
+      "sources": [
+        "https://ba.hse.ru/minkrit",
+        "https://ba.hse.ru/result2026"
+      ],
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 297,
+          "places": null
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 221,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 70,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 70,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        }
+      ],
+      "note": null
+    },
+    {
+      "organization": "НИУ ВШЭ",
+      "name": "Компьютерные науки и анализ данных",
+      "code": "01.03.02",
+      "level": "bachelor",
+      "tuition_price": null,
+      "max_total_score": 300,
+      "sources": [
+        "https://ba.hse.ru/minkrit",
+        "https://ba.hse.ru/result2026"
+      ],
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": null,
+          "places": null
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 206,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 70,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 65,
+          "choice_group": 1
+        },
+        {
+          "year": 2026,
+          "subject": "physics",
+          "exam_kind": "ege",
+          "min_score": 65,
+          "choice_group": 1
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        }
+      ],
+      "note": "Информатика или физика на выбор. Проходного балла на бюджет нет по той же причине, что у ПМИ"
+    },
+    {
+      "organization": "НИУ ВШЭ",
+      "name": "Информационная безопасность",
+      "code": "10.03.01",
+      "level": "bachelor",
+      "tuition_price": null,
+      "max_total_score": 300,
+      "sources": [
+        "https://ba.hse.ru/minkrit",
+        "https://ba.hse.ru/result2026"
+      ],
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 298,
+          "places": null
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 212,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "physics",
+          "exam_kind": "ege",
+          "min_score": 65,
+          "choice_group": 1
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 65,
+          "choice_group": 1
+        },
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 65,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        }
+      ],
+      "note": "Физика или информатика на выбор"
+    },
+    {
+      "organization": "Университет ИТМО",
+      "name": "Компьютерные технологии",
+      "code": "01.03.02",
+      "level": "bachelor",
+      "tuition_price": 649000,
+      "max_total_score": 300,
+      "sources": [
+        "https://abit.itmo.ru/program/bachelor/programming"
+      ],
+      "admission_stats": [],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 75,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 75,
+          "choice_group": null
+        }
+      ],
+      "note": "Год у минимальных баллов на странице не указан, записан 2026. Проходного балла на странице нет"
+    },
+    {
+      "organization": "Университет ИТМО",
+      "name": "Разработка программного обеспечения / Software Engineering",
+      "code": "09.03.02",
+      "level": "bachelor",
+      "tuition_price": 599000,
+      "max_total_score": 300,
+      "sources": [
+        "https://abit.itmo.ru/program/bachelor/software_engineering"
+      ],
+      "admission_stats": [],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 60,
+          "choice_group": null
+        }
+      ],
+      "note": "Год у минимальных баллов на странице не указан, записан 2026. Проходного балла на странице нет"
+    }
+  ],
+  "opportunities": [
+    {
+      "organization": "НИУ ВШЭ",
+      "source_url": "https://olymp.hse.ru/mmo/",
+      "kind": "olympiad",
+      "title": "Олимпиада «Высшая проба»: информатика",
+      "url": "https://olymp.hse.ru/mmo/",
+      "audience_track": "school",
+      "format": null,
+      "grade_min": 7,
+      "grade_max": 11,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": "2026-09-25",
+      "deadline_on": "2026-09-22",
+      "ends_on": "2027-02-15",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 7,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "admission_without_exams",
+          "condition": "prize_winner",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_informatics",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "20 августа – 22 сентября (14:00 мск) 2026 года",
+        "1 тур: 25 сентября – 11 октября 2026 года",
+        "2 тур: 13 – 22 ноября 2026 года",
+        "5 – 15 февраля 2027 года",
+        "Победители и призеры олимпиад поступают без вступительных испытаний на программы в соответствии с профилем олимпиады",
+        "Победители и призеры олимпиад могут получить зачет максимального балла ЕГЭ по профилю олимпиады"
+      ],
+      "note": "Льготы записаны без привязки к программам: какие программы каких вузов принимают диплом, страницы не говорят, это в документах вузов. Регистрация 2026/27 уже закрыта"
+    },
+    {
+      "organization": "НИУ ВШЭ",
+      "source_url": "https://olymp.hse.ru/mmo/",
+      "kind": "olympiad",
+      "title": "Олимпиада «Высшая проба»: математика",
+      "url": "https://olymp.hse.ru/mmo/",
+      "audience_track": "school",
+      "format": null,
+      "grade_min": 7,
+      "grade_max": 11,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": "2026-09-25",
+      "deadline_on": "2026-09-22",
+      "ends_on": "2027-02-15",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 7,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "admission_without_exams",
+          "condition": "prize_winner",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_math",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "20 августа – 22 сентября (14:00 мск) 2026 года",
+        "1 тур: 25 сентября – 11 октября 2026 года",
+        "2 тур: 13 – 22 ноября 2026 года",
+        "5 – 15 февраля 2027 года",
+        "Победители и призеры олимпиад поступают без вступительных испытаний на программы в соответствии с профилем олимпиады",
+        "Победители и призеры олимпиад могут получить зачет максимального балла ЕГЭ по профилю олимпиады"
+      ],
+      "note": "Льготы записаны без привязки к программам: какие программы каких вузов принимают диплом, страницы не говорят, это в документах вузов. Регистрация 2026/27 уже закрыта"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: самостоятельные онлайн-курсы",
+      "url": "https://lyceum.yandex.ru/",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Учёба в Лицее бесплатная.",
+        "Самостоятельные курсы проходят в онлайне без преподавателей и дедлайнов.",
+        "Начать можно прямо сейчас, не дожидаясь набора группы или нового учебного года."
+      ],
+      "note": "Название записи составлено нами по разделу страницы. Навык и его уровень это наша оценка, на странице их нет"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: очные курсы",
+      "url": "https://lyceum.yandex.ru/",
+      "audience_track": "any",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "python",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Учёба в Лицее бесплатная.",
+        "На очных курсах ты учишься на площадке в своём городе, преподаватель помогает в течение семестра или года.",
+        "Студенты колледжей и техникумов и школьники, которым на момент поступления от 13 до 20 лет."
+      ],
+      "note": "Название записи составлено нами по разделу страницы. Навык и его уровень это наша оценка, на странице их нет. Набор идёт через заявку и отборочное задание, дат на странице нет"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: онлайн-специализации",
+      "url": "https://lyceum.yandex.ru/",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "python",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Учёба в Лицее бесплатная.",
+        "На специализациях будут трёхмесячные онлайн-интенсивы с наставником и финальный проект."
+      ],
+      "note": "Название записи составлено нами по разделу страницы. Навык и его уровень это наша оценка, на странице их нет. Набор идёт через отбор, дат на странице нет"
+    },
+    {
+      "organization": "Яндекс",
+      "source_url": "https://yandex.ru/yaintern",
+      "kind": "internship",
+      "title": "Стажировка в Яндексе",
+      "url": "https://yandex.ru/yaintern",
+      "audience_track": "any",
+      "format": null,
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "algorithms",
+          "min_level": 2,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Оплачиваемая стажировка в сервисах и продуктах Яндекса.",
+        "Выберите одно из направлений стажировки в десятках сервисов и продуктов Яндекса.",
+        "Языки программирования: C++, Python, Java, Kotlin или Go."
+      ],
+      "note": "Набор идёт круглый год, срока подачи нет. Уровни навыков это наша оценка: страница называет языки программирования и техническое собеседование, но не уровни"
+    }
+  ]
+}
