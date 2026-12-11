@@ -41,7 +41,7 @@ async def program_named(session: AsyncSession, name: str) -> catalog.Program:
 async def test_seed_fills_the_catalog_and_can_be_repeated(db_session: AsyncSession) -> None:
     first = await seed_catalog(db_session)
     await db_session.commit()
-    assert first == {"organizations": 13, "sources": 20, "programs": 6, "opportunities": 6}
+    assert first == {"organizations": 13, "sources": 21, "programs": 6, "opportunities": 6}
 
     second = await seed_catalog(db_session)
     await db_session.commit()
@@ -82,7 +82,7 @@ def test_seed_files_are_consistent() -> None:
     urls = [s["url"] for s in sources["sources"]]
     assert len(urls) == len(set(urls))
     assert {s["organization"] for s in sources["sources"]} <= organizations
-    assert {s["kind"] for s in sources["sources"]} == {"programs", "olympiad", "course", "internship"}
+    assert {s["kind"] for s in sources["sources"]} == {"programs", "olympiad", "course", "internship", "benefits"}
     assert all(s["check"]["robots"] in {"allowed", "unverified"} for s in sources["sources"])
     for opportunity in fixtures["opportunities"]:
         assert opportunity["source_url"] in urls

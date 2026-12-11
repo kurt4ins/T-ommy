@@ -16,7 +16,7 @@ from tnavigator.modules.catalog.application.ports import (
     RobotsDisallowedError,
 )
 from tnavigator.modules.catalog.application.reading import find_organizations
-from tnavigator.modules.catalog.domain import checks, pagetext
+from tnavigator.modules.catalog.domain import benefits, checks, pagetext
 from tnavigator.modules.catalog.domain import snapshot as snapshots
 from tnavigator.modules.catalog.domain.entities import CrawlReport, SourceNotFoundError
 from tnavigator.modules.catalog.domain.extraction import (
@@ -25,7 +25,7 @@ from tnavigator.modules.catalog.domain.extraction import (
     parse_extraction,
     title_key,
 )
-from tnavigator.modules.catalog.domain.values import CrawlStatus, OpportunityStatus, VersionStatus
+from tnavigator.modules.catalog.domain.values import CrawlStatus, OpportunityStatus, SourceKind, VersionStatus
 from tnavigator.modules.catalog.infrastructure import repository
 from tnavigator.modules.catalog.infrastructure.models import (
     OpportunityModel,
@@ -44,7 +44,7 @@ async def due_source_ids(session: AsyncSession, now: datetime) -> list[uuid.UUID
     return await repository.due_source_ids(session, now)
 
 
-async def crawl_source(
+async def crawl_source(  # noqa: PLR0912 - one branch per outcome of a visit
     session: AsyncSession,
     source_id: uuid.UUID,
     *,
@@ -82,6 +82,12 @@ async def crawl_source(
             opportunity.is_stale = False
             opportunity.verified_at = now
         return _finish(source, CrawlStatus.UNCHANGED, now, CrawlReport(CrawlStatus.UNCHANGED, unchanged=len(confirmed)))
+
+    if source.kind == SourceKind.BENEFITS:
+        report = await _crawl_benefits(session, source, organization, extractor, page_text=text, now=now)
+        if report.status != CrawlStatus.EXTRACTION_FAILED:
+            source.content_hash = page_hash
+        return _finish(source, CrawlStatus(report.status), now, report)
 
     try:
         runs = []
@@ -164,6 +170,15 @@ async def _process_item(
         program_ids=await _resolve_programs(session, item),
         next_ids={title_key(o.title): str(o.id) for o in siblings},
     )
+    if previous is not None:
+        # Links to programs come from universities' own documents: the olympiad's page does not withdraw them.
+        known = {tuple(o[name] for name in snapshots.OUTCOME_IDENTITY) for o in snapshot["outcomes"]}
+        snapshot["outcomes"] += [
+            o
+            for o in previous["outcomes"]
+            if o["program_id"] and tuple(o[name] for name in snapshots.OUTCOME_IDENTITY) not in known
+        ]
+        snapshot = snapshots.canonical(snapshot)
     report = checks.ChecksReport(
         grounding=checks.check_grounding(item, page_text),
         agreement=checks.check_agreement(item, other),
@@ -190,6 +205,29 @@ async def _process_item(
         await session.flush()
         by_title[title_key(item.title)] = opportunity
 
+    return await _record_version(
+        session,
+        opportunity,
+        snapshot=snapshot,
+        previous=previous,
+        report=report,
+        excerpt=checks.source_excerpt(item),
+        now=now,
+    )
+
+
+async def _record_version(
+    session: AsyncSession,
+    opportunity: OpportunityModel,
+    *,
+    snapshot: snapshots.Snapshot,
+    previous: snapshots.Snapshot | None,
+    report: checks.ChecksReport,
+    excerpt: str,
+    now: datetime,
+) -> str:
+    """Stores an extraction as a version: published when the checks passed, quarantined otherwise."""
+    is_published = opportunity.status == OpportunityStatus.PUBLISHED
     latest = await repository.latest_version(session, opportunity.id)
     if (
         not report.passed
@@ -204,7 +242,7 @@ async def _process_item(
         version=await publishing.next_version_number(session, opportunity),
         snapshot=snapshot,
         diff=snapshots.diff(previous, snapshot) if previous is not None else None,
-        source_excerpt=checks.source_excerpt(item) or None,
+        source_excerpt=excerpt or None,
         checks=report.as_dict(),
         status=VersionStatus.AUTO_PUBLISHED if report.passed else VersionStatus.QUARANTINED,
     )
@@ -219,3 +257,87 @@ async def _process_item(
         session, opportunity, version, previous=previous, now=now, origin=accompaniment.EventOrigin.CRAWLER
     )
     return "event" if has_event else "published"
+
+
+async def _crawl_benefits(
+    session: AsyncSession,
+    source: SourceModel,
+    organization: OrganizationModel,
+    extractor: Extractor,
+    *,
+    page_text: str,
+    now: datetime,
+) -> CrawlReport:
+    """A university's document on olympiad benefits: links olympiads of the catalog to this university's programs.
+
+    The document is the authority on its own programs: for every olympiad it mentions, the links to this
+    university's programs become exactly what the document says. Everything else in the record stays.
+    """
+    try:
+        runs = []
+        dropped: list[str] = []
+        for _ in range(2):
+            raw = await extractor.extract(
+                page_text, source_url=source.url, source_kind=source.kind, organization=organization.name
+            )
+            rows, unusable = benefits.parse_benefits(raw)
+            runs.append({row.key: row for row in rows})
+            dropped += unusable
+    except (ExtractionError, ValueError) as error:
+        logger.warning("Extraction from %s failed: %s", source.url, error)
+        return CrawlReport(status=CrawlStatus.EXTRACTION_FAILED)
+
+    first_run, second_run = runs
+    olympiads = await repository.published_olympiads(session)
+    own_programs = await repository.program_ids_of_organization(session, organization.id)
+    per_olympiad: dict[uuid.UUID, list[tuple[benefits.ExtractedBenefit, benefits.ExtractedBenefit | None, str]]] = {}
+    for key in dict.fromkeys([*first_run, *second_run]):
+        row = first_run.get(key) or second_run[key]
+        other = second_run.get(key) if key in first_run else first_run.get(key)
+        matching = [o for o in olympiads if benefits.matches_olympiad(row, o.title)]
+        program = await repository.find_program(session, organization.id, row.program)
+        if len(matching) != 1 or program is None:
+            dropped.append(f"{row.label}: the olympiad or the program is not in the catalog")
+            continue
+        per_olympiad.setdefault(matching[0].id, []).append((row, other, str(program.id)))
+    if dropped:
+        logger.info("Benefits of %s: %d rows left out", source.url, len(dropped))
+
+    counts = {"published": 0, "quarantined": 0, "unchanged": 0, "event": 0}
+    for opportunity in olympiads:
+        found = per_olympiad.get(opportunity.id)
+        if not found:
+            continue
+        previous = await publishing.current_snapshot(session, opportunity)
+        kept = [o for o in previous["outcomes"] if o["program_id"] not in own_programs]
+        linked = {
+            tuple(outcome[name] for name in snapshots.OUTCOME_IDENTITY): outcome
+            for outcome in (benefits.as_outcome(row, program_id) for row, _, program_id in found)
+        }
+        snapshot = snapshots.canonical({**previous, "outcomes": [*kept, *linked.values()]})
+        grounding = [benefits.check_benefit_grounding(row, page_text) for row, _, _ in found]
+        agreement = [benefits.check_benefit_agreement(row, other) for row, other, _ in found]
+        report = checks.ChecksReport(
+            grounding=_merge(grounding),
+            agreement=_merge(agreement),
+            sanity=checks.check_sanity(snapshot, previous, now.date()),
+            provenance=checks.check_provenance(snapshot, source_url=source.url, verified_at=now),
+            dropped=tuple(dropped),
+        )
+        if report.passed and not snapshots.diff(previous, snapshot):
+            counts["unchanged"] += 1
+            continue
+        excerpt = "\n".join(dict.fromkeys(row.quote for row, _, _ in found if row.quote))
+        outcome = await _record_version(
+            session, opportunity, snapshot=snapshot, previous=previous, report=report, excerpt=excerpt, now=now
+        )
+        counts[outcome] += 1
+    status = CrawlStatus.QUARANTINED if counts["quarantined"] else CrawlStatus.OK
+    return CrawlReport(
+        status, counts["published"] + counts["event"], counts["quarantined"], counts["unchanged"], counts["event"]
+    )
+
+
+def _merge(results: list[checks.CheckResult]) -> checks.CheckResult:
+    problems = tuple(problem for result in results for problem in result.problems)
+    return checks.CheckResult(passed=not problems, problems=problems)
