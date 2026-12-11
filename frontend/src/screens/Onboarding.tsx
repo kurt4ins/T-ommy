@@ -27,7 +27,7 @@ interface Answers {
 export function Onboarding() {
   const navigate = useNavigate()
   const me = useMe()
-  const existing = useProfile()
+  const existing = useProfile(Boolean(me.data))
   const saveProfile = useSaveProfile()
   const [step, setStep] = useState(0)
   const [started, setStarted] = useState(false)

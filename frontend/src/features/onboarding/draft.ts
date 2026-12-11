@@ -1,9 +1,9 @@
-import type { Profile } from '../../api/types'
+import type { ProfileInput } from '../../api/types'
 
 export type Intent = 'university' | 'internship' | 'unknown'
 
 export interface OnboardingDraft {
-  profile: Profile
+  profile: ProfileInput
   intent: Intent
 }
 

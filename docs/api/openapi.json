@@ -478,6 +478,90 @@
         "title": "CalendarResponse",
         "type": "object"
       },
+      "ChatMessageResponse": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "proposal_version_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "$ref": "#/components/schemas/ChatRole"
+          },
+          "run_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "created_at",
+          "id",
+          "proposal_version_id",
+          "role",
+          "run_id"
+        ],
+        "title": "ChatMessageResponse",
+        "type": "object"
+      },
+      "ChatRole": {
+        "enum": [
+          "user",
+          "assistant"
+        ],
+        "title": "ChatRole",
+        "type": "string"
+      },
+      "ChatStateResponse": {
+        "properties": {
+          "active_run": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RunResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessageResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "active_run",
+          "messages"
+        ],
+        "title": "ChatStateResponse",
+        "type": "object"
+      },
       "CloseGoalRequest": {
         "properties": {
           "status": {
@@ -2297,6 +2381,126 @@
         "title": "RequirementType",
         "type": "string"
       },
+      "RunResponse": {
+        "properties": {
+          "completed_stages": {
+            "items": {
+              "$ref": "#/components/schemas/Stage"
+            },
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "current_stage": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Stage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finished_at": {
+            "oneOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "message": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proposal_version_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RunStatus"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/RunTrigger"
+          }
+        },
+        "required": [
+          "completed_stages",
+          "created_at",
+          "current_stage",
+          "error",
+          "finished_at",
+          "id",
+          "message",
+          "proposal_version_ids",
+          "status",
+          "trigger"
+        ],
+        "title": "RunResponse",
+        "type": "object"
+      },
+      "RunStatus": {
+        "description": "``agent_runs.status``. The column is plain text without a CHECK.",
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed",
+          "limit_exceeded"
+        ],
+        "title": "RunStatus",
+        "type": "string"
+      },
+      "RunTrigger": {
+        "enum": [
+          "build",
+          "replan",
+          "chat",
+          "suggest_goals"
+        ],
+        "title": "RunTrigger",
+        "type": "string"
+      },
+      "SendMessageRequest": {
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "title": "SendMessageRequest",
+        "type": "object"
+      },
       "SkillAnswerRequest": {
         "properties": {
           "answer": {
@@ -2387,6 +2591,31 @@
           "strategy"
         ],
         "title": "SkippedStrategyResponse",
+        "type": "object"
+      },
+      "Stage": {
+        "description": "The fixed stages of the graph, in the order the dialog panel shows them.",
+        "enum": [
+          "understand",
+          "search",
+          "check",
+          "assemble",
+          "compare",
+          "explain"
+        ],
+        "title": "Stage",
+        "type": "string"
+      },
+      "StartRunRequest": {
+        "properties": {
+          "trigger": {
+            "$ref": "#/components/schemas/RunTrigger"
+          }
+        },
+        "required": [
+          "trigger"
+        ],
+        "title": "StartRunRequest",
         "type": "object"
       },
       "StepFeedback": {
@@ -2703,6 +2932,110 @@
           "subject"
         ],
         "title": "SubjectLine",
+        "type": "object"
+      },
+      "SuggestedGoalResponse": {
+        "properties": {
+          "duration": {
+            "type": "string"
+          },
+          "hours_per_week": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "key_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "opportunity_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "program_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "steps_with_unknown_hours": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "total_hours": {
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/GoalType"
+          },
+          "why": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "duration",
+          "hours_per_week",
+          "id",
+          "key_steps",
+          "opportunity_id",
+          "program_ids",
+          "steps_with_unknown_hours",
+          "title",
+          "total_hours",
+          "type",
+          "why"
+        ],
+        "title": "SuggestedGoalResponse",
+        "type": "object"
+      },
+      "SuggestionsResponse": {
+        "properties": {
+          "reactions_needed": {
+            "type": "integer"
+          },
+          "run": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RunResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suggested_goals": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestedGoalResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "reactions_needed",
+          "run",
+          "suggested_goals"
+        ],
+        "title": "SuggestionsResponse",
         "type": "object"
       },
       "TelegramBotResponse": {
@@ -3712,6 +4045,369 @@
         "summary": "Issue a one-time code for linking the Telegram bot",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/api/agent/chat": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAgentChatReadChat",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatStateResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "The dialog panel: messages and the run in progress",
+        "tags": [
+          "agent"
+        ]
+      },
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAgentChatSend",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatStateResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Send a message. The answer comes with a run",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/exploration": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAgentExplorationExplore",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          }
+        },
+        "summary": "No goal chosen: create an exploration goal and build a route of easy steps",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/goal-suggestions": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAgentGoalSuggestionsReadSuggestions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionsResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Goals suggested from reactions in the feed",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/runs": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAgentRunsStart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Start a run: build routes or suggest goals",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/runs/latest": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAgentRunsLatestLatest",
+        "parameters": [
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "in": "query",
+            "name": "trigger",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/RunTrigger"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/RunResponse"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "The latest run of a kind, or null",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/runs/{run_id}": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAgentRunsRunIdRead",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "A run: its state, the stage in progress and the stages passed",
+        "tags": [
+          "agent"
         ]
       }
     },

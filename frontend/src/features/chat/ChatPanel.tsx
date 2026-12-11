@@ -3,7 +3,8 @@ import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useChat, useSendChatMessage } from '../../api/hooks'
-import { Alert, Button, LoadError, Sheet, Spinner } from '../../ui'
+import { backend } from '../../api/index'
+import { Alert, Button, LoadError, SampleDataNotice, Sheet, Spinner } from '../../ui'
 import { errorText } from '../../ui/errors'
 import { AgentStages } from '../route/AgentStages'
 
@@ -36,6 +37,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   return (
     <Sheet open={open} onClose={onClose} title="Спросить о маршруте" side>
       <div className="chat">
+        {backend.mocked.chat && <SampleDataNotice />}
         <div className="chat-log" aria-live="polite">
           {chat.isPending && <Spinner />}
           {chat.isError && <LoadError error={chat.error} onRetry={() => void chat.refetch()} />}

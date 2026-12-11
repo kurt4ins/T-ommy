@@ -17,8 +17,25 @@ export function formatDate(iso: string, withYear = true): string {
   return withYear ? `${day} ${name} ${year}` : `${day} ${name}`
 }
 
+/** "8 часов", "7,5 часа": a fraction always takes the form "часа". */
 export function formatHours(hours: number): string {
+  if (!Number.isInteger(hours)) return `${String(hours).replace('.', ',')} часа`
   return `${hours} ${plural(hours, 'час', 'часа', 'часов')}`
+}
+
+/**
+ * The last day of a step. The plan is scheduled by weeks: `week_end` is the Monday of the step's last week,
+ * so the step runs until the Sunday after it.
+ */
+export function lastDayOfWeek(weekStart: string): string {
+  const sunday = new Date(Date.parse(`${weekStart.slice(0, 10)}T00:00:00Z`) + 6 * 86_400_000)
+  return sunday.toISOString().slice(0, 10)
+}
+
+/** "+5", "−15", "0": a difference with its sign, with a real minus. */
+export function formatSigned(value: number): string {
+  if (value === 0) return '0'
+  return value > 0 ? `+${value}` : `−${Math.abs(value)}`
 }
 
 export function formatMoney(amount: number): string {

@@ -4,9 +4,12 @@
  */
 
 import type {
+  AdmissionResult,
+  ExamScore,
   Goal,
   Opportunity,
   Organization,
+  Outcome,
   PlanDiff,
   PlanStep,
   PlanVersion,
@@ -54,6 +57,8 @@ export const programs: Program[] = organizations.flatMap((organization, orgIndex
       organization_name: organization.name,
       name,
       code,
+      level: 'bachelor',
+      is_active: true,
       tuition_price: 420_000 + orgIndex * 35_000 + index * 20_000,
       max_total_score: 300 + (orgIndex === 3 ? 100 : 0),
       admission_stats:
@@ -61,12 +66,29 @@ export const programs: Program[] = organizations.flatMap((organization, orgIndex
         orgIndex === 4 && index === 3
           ? []
           : [
-              { year: 2026, funding: 'budget', passing_score: base + (orgIndex === 3 ? 92 : -8) },
-              { year: 2026, funding: 'paid', passing_score: base + (orgIndex === 3 ? 40 : -58) },
+              { year: 2026, funding: 'budget', passing_score: base + (orgIndex === 3 ? 92 : -8), places: null },
+              { year: 2026, funding: 'paid', passing_score: base + (orgIndex === 3 ? 40 : -58), places: null },
             ],
     } satisfies Program
   }),
 )
+
+/** What a sample opportunity gives, in the catalog's single format. */
+function gives(type: Outcome['type'], extra: Partial<Outcome> = {}): Outcome {
+  return {
+    id: `outcome-${type}-${extra.subject ?? extra.skill_code ?? ''}`,
+    type,
+    condition: type === 'exam_100' || type === 'next_stage' ? 'prize_winner' : 'participation',
+    confirm_min_score: null,
+    skill_code: null,
+    level: null,
+    program_id: null,
+    subject: null,
+    points: null,
+    next_opportunity_id: null,
+    ...extra,
+  }
+}
 
 function opportunity(
   id: string,
@@ -78,18 +100,25 @@ function opportunity(
   return {
     id,
     kind,
+    organization_id: `org-${organization_name}`,
     organization_name,
     title,
     url: null,
+    audience_track: 'any',
+    grade_min: null,
+    grade_max: null,
     format: 'online',
     price: 0,
     hours_total: null,
     hours_per_week: null,
     starts_on: null,
     deadline_on: null,
+    ends_on: null,
+    status: 'published',
     is_stale: false,
     verified_at: null,
-    outcome_summary: null,
+    requirements: [],
+    outcomes: [],
     ...extra,
   }
 }
@@ -101,44 +130,44 @@ export function sampleOpportunities(now: Date): Opportunity[] {
     opportunity('opp-olymp-inf', 'olympiad', 'Всероссийская олимпиада', 'Всероссийская олимпиада по информатике, школьный этап', {
       deadline_on: inWeeks(3),
       hours_per_week: 4,
-      outcome_summary: 'Призёрам: приглашение на следующий этап',
+      outcomes: [gives('next_stage')],
     }),
     opportunity('opp-olymp-hse', 'olympiad', 'ВШЭ', '«Высшая проба» по информатике, отборочный этап', {
       deadline_on: inWeeks(5),
       hours_per_week: 5,
-      outcome_summary: 'Диплом даёт 100 баллов по информатике в нескольких вузах',
+      outcomes: [gives('exam_100', { subject: 'informatics' })],
     }),
     opportunity('opp-olymp-mipt', 'olympiad', 'МФТИ', 'Олимпиада «Физтех» по математике, отборочный этап', {
       deadline_on: inWeeks(6),
       hours_per_week: 5,
-      outcome_summary: 'Диплом даёт 100 баллов по математике',
+      outcomes: [gives('exam_100', { subject: 'math' })],
     }),
     opportunity('opp-olymp-itmo', 'olympiad', 'ИТМО', 'Олимпиада ИТМО по информатике, отборочный этап', {
       deadline_on: inWeeks(8),
       hours_per_week: 4,
       is_stale: true,
-      outcome_summary: 'Диплом даёт 100 баллов по информатике',
+      outcomes: [gives('exam_100', { subject: 'informatics' })],
     }),
     opportunity('opp-course-algo', 'course', 'Т-Образование', 'Алгоритмы и структуры данных', {
       starts_on: inWeeks(1),
       deadline_on: inWeeks(1),
       hours_per_week: 4,
       hours_total: 64,
-      outcome_summary: 'Навык: алгоритмы, средний уровень',
+      outcomes: [gives('skill', { skill_code: 'algorithms', level: 2 })],
     }),
     opportunity('opp-course-python', 'course', 'Яндекс Лицей', 'Основы программирования на Python', {
       starts_on: inWeeks(2),
       deadline_on: inWeeks(2),
       hours_per_week: 4,
       hours_total: 96,
-      outcome_summary: 'Навык: Python, начальный уровень. Сертификат',
+      outcomes: [gives('skill', { skill_code: 'python', level: 1 }), gives('certificate')],
     }),
     opportunity('opp-course-math', 'course', 'Сириус.Курсы', 'Математика для олимпиад: комбинаторика', {
       starts_on: inWeeks(1),
       deadline_on: inWeeks(2),
       hours_per_week: 3,
       hours_total: 36,
-      outcome_summary: 'Навык: олимпиадная математика, начальный уровень',
+      outcomes: [gives('skill', { skill_code: 'olymp_math', level: 1 })],
     }),
     opportunity('opp-course-ege', 'course', 'Т-Образование', 'Подготовка к ЕГЭ по профильной математике', {
       starts_on: inWeeks(1),
@@ -146,30 +175,30 @@ export function sampleOpportunities(now: Date): Opportunity[] {
       hours_per_week: 4,
       hours_total: 120,
       price: 4_900,
-      outcome_summary: 'Навык: профильная математика, средний уровень',
+      outcomes: [gives('skill', { skill_code: 'math', level: 2 })],
     }),
     opportunity('opp-intern-tbank', 'internship', 'Т-Банк', 'Стажировка: разработчик бэкенда', {
       deadline_on: inWeeks(10),
       hours_per_week: 20,
       format: 'any',
-      outcome_summary: 'Оплачиваемая стажировка, строка в портфолио',
+      outcomes: [gives('portfolio')],
     }),
     opportunity('opp-intern-yandex', 'internship', 'Яндекс', 'Стажировка: разработчик интерфейсов', {
       deadline_on: inWeeks(12),
       hours_per_week: 20,
       format: 'any',
-      outcome_summary: 'Оплачиваемая стажировка, строка в портфолио',
+      outcomes: [gives('portfolio')],
     }),
     opportunity('opp-intern-vk', 'internship', 'VK', 'Стажировка: аналитик данных', {
       deadline_on: inWeeks(9),
       hours_per_week: 20,
       format: 'offline',
-      outcome_summary: 'Оплачиваемая стажировка, строка в портфолио',
+      outcomes: [gives('portfolio')],
     }),
     opportunity('opp-event-hack', 'event', 'Сбер', 'Хакатон для студентов колледжей', {
       deadline_on: inWeeks(4),
       hours_total: 30,
-      outcome_summary: 'Проект в портфолио',
+      outcomes: [gives('portfolio')],
     }),
   ]
   return all.map((item) => ({ ...item, verified_at: verified }))
@@ -194,7 +223,8 @@ interface StepSeed {
 const universitySeeds: Record<string, StepSeed> = {
   diag: { id: 'step-diag', title: 'Пробный ЕГЭ: узнать стартовый уровень', kind: 'exam', weeks: [0, 1], hours: 6, serves: 'all', deadline: true },
   egeMath: { id: 'step-ege-math', title: 'Курс подготовки к ЕГЭ по профильной математике', kind: 'course', opportunity_id: 'opp-course-ege', weeks: [1, 24], hours: 96, serves: 'all' },
-  egeInf: { id: 'step-ege-inf', title: 'Подготовка к ЕГЭ по информатике', kind: 'course', weeks: [2, 24], hours: 70, serves: 'all' },
+  // Own preparation: no catalog record behind it, so nobody knows the hours and there is no deadline.
+  egeInf: { id: 'step-ege-inf', title: 'Подготовка к экзамену: информатика', kind: 'exam_prep', weeks: [0, 0], hours: 0, serves: 'all' },
   python: { id: 'step-python', title: 'Основы программирования на Python', kind: 'course', opportunity_id: 'opp-course-python', weeks: [1, 10], hours: 40, serves: 'all' },
   algo: { id: 'step-algo', title: 'Алгоритмы и структуры данных', kind: 'course', opportunity_id: 'opp-course-algo', weeks: [3, 14], hours: 48, serves: [0, 1, 2] },
   olympHse: { id: 'step-olymp-hse', title: '«Высшая проба» по информатике, отборочный этап', kind: 'olympiad', opportunity_id: 'opp-olymp-hse', weeks: [4, 5], hours: 10, serves: [0, 1], deadline: true },
@@ -345,8 +375,11 @@ export function buildStrategies(goal: Goal, now: Date): PlanVersion[] {
           priority: serves.length,
           serves_variant_ids: serves,
           result: null,
+          result_score: null,
+          result_comment: null,
           actual_hours: null,
           feedback: null,
+          completed_at: null,
         }
       })
       // A step that serves none of the chosen universities has no place in the plan.
@@ -367,6 +400,7 @@ export function buildStrategies(goal: Goal, now: Date): PlanVersion[] {
       summary: seed.summary,
       metrics: {
         hours_per_week: Math.max(1, Math.round(totalHours / weeks) + (seed.strategy === 'combined' ? 2 : 0)),
+        hours_unknown: steps.filter((step) => step.kind === 'exam_prep').map((step) => step.id),
         money: seed.money,
         risk: seed.risk,
         unconfirmed_facts: seed.conditional ?? [],
@@ -411,8 +445,11 @@ export function buildReplan(accepted: PlanVersion, number: number, reason: strin
       priority: anchor.serves_variant_ids.length,
       serves_variant_ids: anchor.serves_variant_ids,
       result: null,
+      result_score: null,
+      result_comment: null,
       actual_hours: null,
       feedback: null,
+      completed_at: null,
     })
     edges.push({ from_step_id: 'step-extra', to_step_id: anchor.id, reason: 'requirement' })
     changed.push({ step_id: 'step-extra', title: 'Разбор новых правил и тренировочный вариант', kind: 'added', before: null, after: '6 часов' })
@@ -476,22 +513,101 @@ export function suggestGoals(liked: Opportunity[]): SuggestedGoal[] {
 }
 
 export function sampleQuarantine(now: Date): QuarantineItem[] {
+  const check = (problems: string[] = []) => ({ passed: problems.length === 0, problems })
+  const item = (id: string, title: string, hoursAgo: number, checks: QuarantineItem['checks'], excerpt: string | null): QuarantineItem => ({
+    id,
+    opportunity_id: `opp-${id}`,
+    version: 2,
+    title,
+    organization_name: 'Пример',
+    source_url: 'https://example.org/source',
+    is_new_record: false,
+    created_at: new Date(now.getTime() - hoursAgo * 60 * 60 * 1000).toISOString(),
+    checks,
+    diff: null,
+    snapshot: {},
+    source_excerpt: excerpt,
+  })
   return [
-    {
-      id: 'quarantine-1',
-      opportunity_title: 'Олимпиада ИТМО по информатике, отборочный этап',
-      source_url: 'https://example.org/olymp/informatics',
-      created_at: new Date(now.getTime() - 5 * 60 * 60 * 1000).toISOString(),
-      failed_checks: ['Два прогона извлечения дали разные даты', 'Дедлайн сдвинулся больше чем на год'],
-      source_excerpt: 'Регистрация участников открыта до 15 января',
-    },
-    {
-      id: 'quarantine-2',
-      opportunity_title: 'Основы программирования на Python',
-      source_url: 'https://example.org/courses/python',
-      created_at: new Date(now.getTime() - 26 * 60 * 60 * 1000).toISOString(),
-      failed_checks: ['Значение «96 часов» не найдено в тексте страницы'],
-      source_excerpt: null,
-    },
+    item(
+      'quarantine-1',
+      'Олимпиада ИТМО по информатике, отборочный этап',
+      5,
+      {
+        grounding: check(),
+        agreement: check(['Два прогона извлечения дали разные даты']),
+        sanity: check(['Дедлайн сдвинулся больше чем на год']),
+        provenance: check(),
+        passed: false,
+        dropped: [],
+      },
+      'Регистрация участников открыта до 15 января',
+    ),
+    item(
+      'quarantine-2',
+      'Основы программирования на Python',
+      26,
+      { grounding: check(['Значение «96 часов» не найдено в тексте страницы']), agreement: check(), sanity: check(), provenance: check(), passed: false, dropped: [] },
+      null,
+    ),
   ]
+}
+
+const SAMPLE_SUBJECTS = ['math', 'informatics', 'russian']
+const SAMPLE_MINIMUM = 40
+
+/**
+ * The sample admission count for one program: three exams, the freshest score of each subject,
+ * a total only when all three are known. The real rules live in the backend's planning module.
+ */
+export function sampleAdmission(program: Program, scores: ExamScore[], fundings: ('budget' | 'paid')[]): AdmissionResult {
+  const subjects = SAMPLE_SUBJECTS.map((subject) => {
+    const known = scores.findLast((score) => score.subject === subject)
+    return {
+      subject,
+      exam_kind: 'ege',
+      choice_group: null,
+      score: known?.score ?? null,
+      basis: known?.kind ?? null,
+      min_score: SAMPLE_MINIMUM,
+      passes_minimum: known ? known.score >= SAMPLE_MINIMUM : null,
+    }
+  })
+  const missing = subjects.filter((line) => line.score === null).map((line) => line.subject)
+  const low = subjects.filter((line) => line.passes_minimum === false).map((line) => line.subject)
+  const total = missing.length === 0 ? subjects.reduce((sum, line) => sum + (line.score ?? 0), 0) : null
+  return {
+    program_id: program.id,
+    total,
+    max_total_score: program.max_total_score,
+    rules_year: 2026,
+    admission_year: 2027,
+    rules_confirmed: false,
+    subjects,
+    extra_points: 0,
+    without_exams: false,
+    problems: [
+      ...(missing.length > 0 ? [{ reason: 'missing_score' as const, subjects: missing, exam_kind: 'ege' }] : []),
+      ...(low.length > 0 ? [{ reason: 'below_minimum' as const, subjects: low, exam_kind: 'ege' }] : []),
+    ],
+    benefits: [],
+    comparisons: fundings.map((funding) => {
+      const stat = program.admission_stats.find((item) => item.funding === funding && item.passing_score !== null)
+      const passing = stat?.passing_score ?? null
+      const gap = total !== null && passing !== null ? total - passing : null
+      const reasons = [
+        ...(passing === null ? (['passing_score_unknown'] as const) : []),
+        ...(low.length > 0 ? (['below_minimum'] as const) : []),
+        ...(gap !== null && gap < 0 ? (['below_passing'] as const) : []),
+      ]
+      return {
+        funding,
+        verdict: total === null || passing === null ? ('unknown' as const) : reasons.length > 0 ? ('fails' as const) : ('passes' as const),
+        passing_score: passing,
+        passing_year: stat?.year ?? null,
+        gap,
+        reasons,
+      }
+    }),
+  }
 }

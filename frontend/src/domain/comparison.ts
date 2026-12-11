@@ -9,7 +9,12 @@ export interface Deadline {
 
 export interface StrategySummary {
   version: PlanVersion
+  /** Hours in the busiest week: this is the number strategies are compared by. */
   hoursPerWeek: number | null
+  /** Hours in an average week, when the backend counted them. */
+  hoursAverage: number | null
+  /** Steps whose effort nobody knows: the hours above do not include them. */
+  hoursUnknownSteps: number
   money: number | null
   /** Up to three deadlines that are still ahead, the nearest first. */
   nearestDeadlines: Deadline[]
@@ -50,6 +55,8 @@ export function summarizeStrategy(
   return {
     version,
     hoursPerWeek,
+    hoursAverage: metrics?.hours_per_week_average ?? null,
+    hoursUnknownSteps: model.nodes.filter((node) => node.hoursUnknown).length,
     money: metrics?.money ?? null,
     nearestDeadlines,
     risk: metrics?.risk?.trim() || null,
