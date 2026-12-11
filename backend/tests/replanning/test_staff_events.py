@@ -11,6 +11,7 @@ from tests.planning.world import uid
 from tests.replanning.conftest import accepted_plan, plan_versions
 from tnavigator.modules.accompaniment.infrastructure import tasks
 from tnavigator.modules.accounts.infrastructure.models import UserModel
+from tnavigator.modules.planning.infrastructure.models import StepModel
 
 
 async def make_staff(session: AsyncSession, user_id: uuid.UUID) -> None:
@@ -63,6 +64,9 @@ async def test_event_created_by_hand_for_one_person_shows_a_failed_rebuild(
 ) -> None:
     await accepted_plan(client, db_session)
     await make_staff(db_session, schoolgirl)
+    # Started steps are never taken out by the code, so there is no lighter plan to propose.
+    await db_session.execute(update(StepModel).values(status="in_progress"))
+    await db_session.commit()
 
     created = await client.post(
         "/api/accompaniment/events",

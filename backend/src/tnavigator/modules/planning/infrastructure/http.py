@@ -190,6 +190,8 @@ class SkippedStrategyResponse(msgspec.Struct):
     strategy: Strategy
     reason: SkipReason
     errors: list[PlanErrorResponse]
+    message: str
+    """Why the route is not shown, in words for the person."""
 
 
 class ProposeRequest(msgspec.Struct):
@@ -478,7 +480,9 @@ class PlanningController(Controller):
         )
         return ProposeResponse(
             versions=[_version_response(v) for v in proposals.versions],
-            skipped=[SkippedStrategyResponse(s.strategy, s.reason, _errors(s.errors)) for s in proposals.skipped],
+            skipped=[
+                SkippedStrategyResponse(s.strategy, s.reason, _errors(s.errors), s.message) for s in proposals.skipped
+            ],
         )
 
     @post("/plan/draft", status_code=HTTP_200_OK, summary="Build and check a route without storing it")

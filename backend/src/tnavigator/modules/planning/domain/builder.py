@@ -120,6 +120,8 @@ class NeedKind(StrEnum):
     BENEFIT = "benefit"
     TARGET = "target"
     EXPLORATION = "exploration"
+    SKILL = "skill"
+    """A skill the goal's own opportunity asks for that nothing in the catalog gives."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -129,12 +131,15 @@ class UncoveredNeed:
     kind: NeedKind
     variant_id: uuid.UUID | None = None
     subject: str | None = None
+    """The exam subject, or the skill code for a skill."""
+    level: int | None = None
 
 
 class FactKind(StrEnum):
     ADMISSION_RULES = "admission_rules"
     DEADLINE = "deadline"
     BENEFIT = "benefit"
+    REQUIREMENT = "requirement"
 
 
 @dataclass(frozen=True, slots=True)
@@ -199,6 +204,7 @@ class _Builder:
         self.selection = _Selection()
         self._selected: set[uuid.UUID] = set()
         self._prerequisites_memo: dict[uuid.UUID, list[_Prerequisite] | None] = {}
+        self._open_gaps: dict[uuid.UUID, list[tuple[str, int]]] = {}
         self._subject_needs = self._find_subject_needs()
 
     # --- what the person already has -------------------------------------------------
@@ -260,8 +266,13 @@ class _Builder:
         return found
 
     def _collect_prerequisites(
-        self, opportunity: OpportunityFacts, visiting: frozenset[uuid.UUID]
+        self,
+        opportunity: OpportunityFacts,
+        visiting: frozenset[uuid.UUID],
+        *,
+        gaps: list[tuple[str, int]] | None = None,
     ) -> list[_Prerequisite] | None:
+        """``gaps``, when given, collects the skills nothing gives instead of giving up on the opportunity."""
         needed: list[_Prerequisite] = []
         for requirement in opportunity.requirements:
             if requirement.type != REQUIREMENT_SKILL or requirement.skill_code is None:
@@ -272,6 +283,11 @@ class _Builder:
                 needed.append(finished)
             elif self.person.skill(code) < level:
                 provider = self._skill_provider(opportunity, code, level, visiting)
+                if provider is None and gaps is not None:
+                    gaps.append((code, level))
+                    provider = self._closest_skill_provider(opportunity, code, level, visiting)
+                    if provider is None:
+                        continue
                 if provider is None:
                     return None
                 needed.append(provider)
@@ -313,6 +329,16 @@ class _Builder:
         for candidate, outcome in sorted(options, key=lambda pair: self._rank(pair[0])):
             if self._prerequisites(candidate.id, visiting) is not None:
                 return _Prerequisite(candidate.id, EdgeReason.REQUIREMENT, outcome.id)
+        return None
+
+    def _closest_skill_provider(
+        self, opportunity: OpportunityFacts, code: str, level: int, visiting: frozenset[uuid.UUID]
+    ) -> _Prerequisite | None:
+        """When nothing gives the level asked for: the step that brings the person closest to it."""
+        for lower in range(level - 1, self.person.skill(code), -1):
+            provider = self._skill_provider(opportunity, code, lower, visiting)
+            if provider is not None:
+                return provider
         return None
 
     def _previous_stage(
@@ -532,8 +558,25 @@ class _Builder:
                 continue
             if variant.opportunity_id in self.usable and self._closable(variant.opportunity_id):
                 self._select(variant.opportunity_id, {(variant.id, None)})
+            elif variant.opportunity_id in self.usable and self._closable_except_skills(variant.opportunity_id):
+                # The goal is the person's own choice: the way to it is shown as far as the catalog
+                # goes, and the skills nothing gives are named instead of hiding the whole route.
+                self._select(variant.opportunity_id, {(variant.id, None)})
+                self.selection.uncovered.extend(
+                    UncoveredNeed(NeedKind.SKILL, variant.id, code, level)
+                    for code, level in self._open_gaps[variant.opportunity_id]
+                )
             else:
                 self.selection.uncovered.append(UncoveredNeed(NeedKind.TARGET, variant.id))
+
+    def _closable_except_skills(self, opportunity_id: uuid.UUID) -> bool:
+        gaps: list[tuple[str, int]] = []
+        found = self._collect_prerequisites(self.usable[opportunity_id], frozenset({opportunity_id}), gaps=gaps)
+        if found is None:
+            return False
+        self._prerequisites_memo[opportunity_id] = found
+        self._open_gaps[opportunity_id] = gaps
+        return True
 
     def _select_exploration(self) -> None:
         """Up to three light steps in different directions, none of which needs preparation."""
@@ -541,11 +584,19 @@ class _Builder:
             (
                 o
                 for o in self.usable.values()
-                if o.id not in self._selected and self._prerequisites(o.id) == [] and self._status(o.id) is None
+                if o.id not in self._selected
+                and self._prerequisites(o.id) == []
+                and self._status(o.id) in (None, StepStatus.PLANNED)
             ),
             key=lambda o: self._rank(o)[1:],
         )
         chosen = [self.usable[i] for i in self._selected if i in self.usable]
+        # Steps the plan already has stay: an event that changes nothing must not reshuffle the route.
+        for opportunity in light:
+            kept = self._status(opportunity.id) is StepStatus.PLANNED and opportunity.id in self.request.preferred
+            if kept and len(chosen) < EXPLORATION_STEPS:
+                chosen.append(opportunity)
+                self._select(opportunity.id, set())
         directions: tuple[Callable[[OpportunityFacts], object], ...] = (
             lambda o: o.kind,
             lambda o: o.organization_id,
@@ -698,6 +749,9 @@ class _Builder:
                 facts.append(UnconfirmedFact(kind, opportunity.id, opportunity.title, "Данные источника уточняются"))
             elif opportunity.due_on is None and opportunity.kind != OWN_PREP_KIND:
                 facts.append(UnconfirmedFact(FactKind.DEADLINE, opportunity.id, opportunity.title, "Срок неизвестен"))
+            for code, level in self._open_gaps.get(opportunity_id, ()):
+                detail = f"В каталоге сейчас нет открытого шага, который даёт навык «{code}» уровня {level}"
+                facts.append(UnconfirmedFact(FactKind.REQUIREMENT, opportunity.id, opportunity.title, detail))
         return tuple(dict.fromkeys(facts))
 
 

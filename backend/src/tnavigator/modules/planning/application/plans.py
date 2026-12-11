@@ -13,7 +13,7 @@ from tnavigator.modules.planning.application.context import (
     load_context,
     load_goal_context,
 )
-from tnavigator.modules.planning.domain.builder import BuildRequest, ExistingStep, PlanDraft, build_plan
+from tnavigator.modules.planning.domain.builder import BuildRequest, ExistingStep, NeedKind, PlanDraft, build_plan
 from tnavigator.modules.planning.domain.errors import (
     GoalNotFoundError,
     PlanInvalidError,
@@ -23,7 +23,7 @@ from tnavigator.modules.planning.domain.errors import (
 )
 from tnavigator.modules.planning.domain.graph import PlanGraph
 from tnavigator.modules.planning.domain.ownprep import OWN_PREP_KIND, stored_opportunity_id
-from tnavigator.modules.planning.domain.validation import PlanError, SkippedStrategy, validate_plan
+from tnavigator.modules.planning.domain.validation import PlanError, PlanErrorCode, SkippedStrategy, validate_plan
 from tnavigator.modules.planning.domain.values import (
     Feasibility,
     GoalType,
@@ -139,8 +139,22 @@ def _check(context: PlanningContext, draft: PlanDraft) -> tuple[PlanError, ...]:
             person=context.person_with_steps,
             today=context.today,
             hours_per_week=draft.hours_per_week,
+            open_gaps=_open_gaps(context, [(n.kind.value, n.variant_id, n.subject) for n in draft.uncovered]),
         )
     )
+
+
+def _open_gaps(
+    context: PlanningContext, uncovered: Sequence[tuple[str, uuid.UUID | None, str | None]]
+) -> set[tuple[uuid.UUID, str]]:
+    """Skills of the goal's own opportunities that the plan itself reports as not covered by the catalog."""
+    targets = {v.id: v.opportunity_id for v in context.variants}
+    return {
+        (opportunity_id, code)
+        for kind, variant_id, code in uncovered
+        if kind == NeedKind.SKILL and code is not None and variant_id is not None
+        if (opportunity_id := targets.get(variant_id)) is not None
+    }
 
 
 async def _base_graph(session: AsyncSession, context: PlanningContext) -> PlanGraph | None:
@@ -183,6 +197,15 @@ def _replan_summary(reason: str, diff: dict[str, Any]) -> str:
     )
 
 
+def _overload_note(overload: dict[str, Any]) -> str:
+    enough = overload["enough_hours_per_week"]
+    back = f"вернуть часы (хватит {enough} в неделю)" if enough else "добавить часы"
+    return (
+        f"В {overload['capacity']} ч в неделю прежний план не помещается, поэтому убрано: "
+        f"{', '.join(overload['dropped'])}. Другие выходы: {back} или убрать вариант цели"
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class _VersionExtras:
     """What comes with a version besides the plan itself."""
@@ -193,6 +216,8 @@ class _VersionExtras:
     source_url: str | None = None
     trigger_event_id: uuid.UUID | None = None
     agent_run_id: uuid.UUID | None = None
+    overload: dict[str, Any] | None = None
+    """Set when steps were taken out because the rebuilt plan did not fit the person's hours."""
 
 
 async def _store(
@@ -229,6 +254,9 @@ async def _store(
     summary = extras.summary or (
         _replan_summary(extras.reason, diff) if extras.reason else _summary(draft.strategy, metrics)
     )
+    if extras.overload is not None:
+        metrics["overload"] = extras.overload
+        summary = f"{summary}. {_overload_note(extras.overload)}"
     version = PlanVersionModel(
         plan_id=context.plan.id,
         number=await repository.next_version_number(session, context.plan.id),
@@ -458,6 +486,13 @@ async def validate_version(session: AsyncSession, version_id: uuid.UUID) -> tupl
             hours_per_week=max(
                 context.person.hours_per_week, (version.metrics or {}).get("hours_per_week_capacity", 0)
             ),
+            open_gaps=_open_gaps(
+                context,
+                [
+                    (n["kind"], uuid.UUID(n["variant_id"]) if n.get("variant_id") else None, n.get("subject"))
+                    for n in (version.metrics or {}).get("uncovered", [])
+                ],
+            ),
         )
     )
 
@@ -494,15 +529,120 @@ async def replan_plan(
     if is_unchanged(diff_graphs(current, draft.graph, not_needed=draft.not_needed)):
         return ReplanOutcome(ReplanResolution.NO_CHANGE)
     errors = _check(context, draft)
+    overload: dict[str, Any] | None = None
     if errors:
-        return ReplanOutcome(ReplanResolution.INVALID, errors=errors)
+        lighter = _lighter_plan(context, request, current, event, errors)
+        if lighter is None:
+            return ReplanOutcome(ReplanResolution.INVALID, errors=errors)
+        draft, overload = lighter
     extras = _VersionExtras(
         reason=reason or _EVENT_REASONS.get(event.type, "Изменились условия"),
         source_url=source_url,
         trigger_event_id=trigger_event_id,
+        overload=overload,
     )
-    version = await _store(session, context, draft, extras)
-    if auto_apply and is_pure_reschedule(version.diff or {"changed": []}):
+    waiting = [
+        v
+        for v in await repository.list_versions(session, plan.id, status=PlanVersionStatus.PROPOSED)
+        if (v.diff or {}).get("reason") is not None
+    ]
+    async with session.begin_nested() as attempt:
+        version = await _store(session, context, draft, extras)
+        twin = next((v for v in waiting if _same_change(v, version)), None)
+        if twin is not None:
+            # Exactly this rebuild already waits for the person: one proposal, not a pile of copies.
+            await attempt.rollback()
+    if twin is not None:
+        return ReplanOutcome(ReplanResolution.PROPOSED, twin)
+    # An earlier rebuild was made before this event and does not know about it: it must not be accepted.
+    for old in waiting:
+        old.status = PlanVersionStatus.SUPERSEDED
+    await session.flush()
+    if auto_apply and overload is None and is_pure_reschedule(version.diff or {"changed": []}):
         await _make_accepted(session, plan, version)
         return ReplanOutcome(ReplanResolution.AUTO_APPLIED, version)
     return ReplanOutcome(ReplanResolution.PROPOSED, version)
+
+
+def _same_change(one: PlanVersionModel, other: PlanVersionModel) -> bool:
+    first, second = one.diff or {}, other.diff or {}
+    return first.get("base_version") == second.get("base_version") and first.get("changed") == second.get("changed")
+
+
+MAX_HOURS_PER_WEEK = 60
+
+
+def _lighter_plan(
+    context: PlanningContext,
+    request: BuildRequest,
+    current: PlanGraph,
+    event: ReplanEvent,
+    errors: Sequence[PlanError],
+) -> tuple[PlanDraft, dict[str, Any]] | None:
+    """A plan that fits the hours the person has, when the rebuilt one does not.
+
+    The specification gives the person three ways out of an overloaded week: drop a variant,
+    replace a step with a lighter one, add hours. This takes the second for them and names the
+    others: steps that were not started are taken out one by one, those that serve the fewest
+    variants and take the most hours first, and the builder puts a lighter step in their place
+    where the catalog has one. Returns ``None`` when the plan fails for another reason or when
+    even that does not help: then nothing is proposed.
+    """
+    if any(error.code is not PlanErrorCode.WEEK_OVERLOAD for error in errors):
+        return None
+    targets = {v.opportunity_id for v in request.variants if v.opportunity_id is not None}
+    excluded = set(request.excluded)
+    needed: set[uuid.UUID] = set()
+    dropped: list[str] = []
+    draft = replan(request, current, event)
+    gaps = _skill_gaps(draft)
+    while errors:
+        if any(error.code is not PlanErrorCode.WEEK_OVERLOAD for error in errors):
+            return None
+        heavy = [
+            step
+            for step in draft.graph.steps
+            if step.status is StepStatus.PLANNED
+            and step.hours_planned > 0
+            and step.opportunity_id is not None
+            and step.opportunity_id not in targets
+            and step.opportunity_id not in excluded
+            and step.opportunity_id not in needed
+        ]
+        if not heavy:
+            return None
+        victim = min(heavy, key=lambda s: (s.serves_variants_count, -s.hours_planned, s.title, str(s.key)))
+        assert victim.opportunity_id is not None  # noqa: S101 - narrowed above
+        lighter = replan(replace(request, excluded=frozenset(excluded | {victim.opportunity_id})), current, event)
+        if _skill_gaps(lighter) - gaps:
+            # Without this step the goal would be left with a skill nothing gives: it stays.
+            needed.add(victim.opportunity_id)
+            continue
+        excluded.add(victim.opportunity_id)
+        dropped.append(victim.title)
+        draft = lighter
+        errors = _check(context, draft)
+    if is_unchanged(diff_graphs(current, draft.graph, not_needed=draft.not_needed)):
+        return None
+    return draft, {
+        "capacity": draft.hours_per_week,
+        "dropped": dropped,
+        "enough_hours_per_week": _enough_hours(context, request, current, event, draft.hours_per_week),
+        "options": ["remove_variant", "replace_step", "add_hours"],
+    }
+
+
+def _skill_gaps(draft: PlanDraft) -> set[tuple[uuid.UUID | None, str | None]]:
+    return {(need.variant_id, need.subject) for need in draft.uncovered if need.kind is NeedKind.SKILL}
+
+
+def _enough_hours(
+    context: PlanningContext, request: BuildRequest, current: PlanGraph, event: ReplanEvent, capacity: int
+) -> int | None:
+    """The fewest hours a week with which the whole plan fits, for the "add hours" way out."""
+    for hours in range(capacity + 1, MAX_HOURS_PER_WEEK + 1):
+        with_hours = replace(event, payload={**event.payload, "hours_per_week": hours})
+        draft = replan(replace(request, hours_per_week=hours), current, with_hours)
+        if not _check(context, draft):
+            return hours
+    return None

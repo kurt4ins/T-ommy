@@ -5,7 +5,7 @@ from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -27,6 +27,7 @@ from tnavigator.modules.accompaniment.infrastructure.models import EventModel
 from tnavigator.modules.agent import interface as agent
 from tnavigator.modules.catalog import interface as catalog
 from tnavigator.modules.planning import interface as planning
+from tnavigator.modules.planning.infrastructure.models import StepModel
 
 NOW = datetime.now(UTC)
 
@@ -295,7 +296,10 @@ async def test_rebuild_that_does_not_pass_the_check_keeps_the_accepted_plan_and_
 ) -> None:
     plan_id, _ = await accepted_plan(client, db_session)
     gateway = await telegram_chat()
-    # Four hours a week are not enough for this plan, whatever the order of the steps.
+    # Everything is already started, so the code may not take a step out to make the plan lighter,
+    # and four hours a week are not enough for this plan, whatever the order of the steps.
+    await db_session.execute(update(StepModel).values(status="in_progress"))
+    await db_session.commit()
     event_id = await record(
         neighbours,
         db_session,

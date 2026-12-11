@@ -2727,6 +2727,9 @@
             },
             "type": "array"
           },
+          "message": {
+            "type": "string"
+          },
           "reason": {
             "$ref": "#/components/schemas/SkipReason"
           },
@@ -2736,6 +2739,7 @@
         },
         "required": [
           "errors",
+          "message",
           "reason",
           "strategy"
         ],
