@@ -3,17 +3,23 @@ import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useAchievementActions, useAchievementOptions, useAchievements } from '../api/hooks'
-import type { AchievementResult, Opportunity } from '../api/types'
+import type { Achievement, AchievementResult, Opportunity } from '../api/types'
 import { readIntent } from '../features/onboarding/draft'
-import { kindLabels } from '../domain/labels'
+import { kindLabels, resultLabels, subjectLabel } from '../domain/labels'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, Choice, EmptyState, Field, LoadError, PageHeader, Sheet, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
-const resultLabels: Record<AchievementResult, string> = {
-  participant: 'Участник',
-  prize_winner: 'Призёр',
-  winner: 'Победитель',
+/** What the achievement gives at admission, in words. Benefits tied to one program are counted on the admission screen. */
+function benefitLines(achievement: Achievement): string[] {
+  const lines = achievement.benefits.map((benefit) => {
+    const confirm = benefit.confirm_min_score ? `, если подтвердить баллом ЕГЭ от ${benefit.confirm_min_score}` : ''
+    if (benefit.type === 'admission_without_exams') return `Поступление без экзаменов${confirm}`
+    if (benefit.type === 'exam_100' && benefit.subject) return `100 баллов по предмету «${subjectLabel(benefit.subject).toLowerCase()}»${confirm}`
+    if (benefit.type === 'extra_points' && benefit.points) return `Дополнительные баллы при поступлении: ${benefit.points}`
+    return null
+  })
+  return [...new Set(lines.filter((line): line is string => line !== null))]
 }
 
 /** "What you already have": pick from the catalogue, nothing to rate or describe. Can be skipped. */
@@ -62,7 +68,7 @@ export function Achievements() {
                 {taken.has(item.id) ? (
                   <Badge tone="success">Добавлено</Badge>
                 ) : (
-                  <Button size="sm" onClick={() => (item.kind === 'olympiad' ? setPicking(item) : add.mutate({ opportunity_id: item.id, title: item.title, result: 'participant' }))}>
+                  <Button size="sm" onClick={() => (item.kind === 'olympiad' ? setPicking(item) : add.mutate({ opportunity_id: item.id, title: null, result: 'participant' }))}>
                     <Plus size={16} aria-hidden />
                     Добавить
                   </Button>
@@ -78,7 +84,7 @@ export function Achievements() {
               Добавить
             </Button>
           </form>
-          {add.isError && <Alert tone="error">{errorText(add.error)}</Alert>}
+          {(add.isError || remove.isError) && <Alert tone="error">{errorText(add.error ?? remove.error)}</Alert>}
         </Card>
         <div className="stack">
           {achievements.isPending && <Spinner />}
@@ -92,11 +98,21 @@ export function Achievements() {
                   <li key={item.id} className="option">
                     <div className="grow">
                       <div className="option-title">{item.title}</div>
-                      <div className="caption">{resultLabels[item.result]}</div>
+                      <div className="caption">{item.result === 'score' ? 'Результат записан' : resultLabels[item.result]}</div>
+                      {benefitLines(item).map((line) => (
+                        <div key={line} className="caption">
+                          {line}
+                        </div>
+                      ))}
                     </div>
-                    <button type="button" className="icon-btn" aria-label={`Убрать: ${item.title}`} onClick={() => remove.mutate(item.id)}>
-                      <X size={18} aria-hidden />
-                    </button>
+                    {/* What a finished step of the plan gave stays: progress is never taken away. */}
+                    {item.step_id ? (
+                      <Badge>Из маршрута</Badge>
+                    ) : (
+                      <button type="button" className="icon-btn" aria-label={`Убрать: ${item.title}`} onClick={() => remove.mutate(item.id)}>
+                        <X size={18} aria-hidden />
+                      </button>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -112,7 +128,7 @@ export function Achievements() {
           legend="С каким результатом"
           value={null}
           onChange={(result: AchievementResult) => {
-            if (picking) add.mutate({ opportunity_id: picking.id, title: picking.title, result })
+            if (picking) add.mutate({ opportunity_id: picking.id, title: null, result })
             setPicking(null)
           }}
           options={(Object.keys(resultLabels) as AchievementResult[]).map((value) => ({ value, label: resultLabels[value] }))}

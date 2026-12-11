@@ -4,24 +4,27 @@ import type {
   AgentRun,
   AgentStage,
   ChatMessage,
+  ExamScore,
   Goal,
   NotificationSettings,
   PlanVersion,
   Profile,
   Reaction,
   User,
+  VariantAdmission,
 } from '../types'
 import {
   buildReplan,
   buildStrategies,
   organizations,
   programs,
+  sampleAdmission,
   sampleOpportunities,
   sampleQuarantine,
   suggestGoals,
 } from './data'
 
-const STORAGE_KEY = 'tnav-mock-v1'
+const STORAGE_KEY = 'tnav-mock-v2'
 const STAGES: AgentStage[] = ['understand', 'search', 'check', 'assemble', 'compare', 'explain']
 const REACTIONS_FOR_SUGGESTIONS = 5
 
@@ -43,12 +46,16 @@ interface State {
   session_user_id: string | null
   profile: Profile | null
   achievements: Achievement[]
+  exam_scores: ExamScore[]
   goal: Goal | null
   versions: PlanVersion[]
   reactions: Record<string, Reaction>
   messages: ChatMessage[]
   runs: StoredRun[]
   settings: NotificationSettings
+  calendar_token: number
+  /** Quarantine entries the staff has already decided on. */
+  reviewed: string[]
   seq: number
 }
 
@@ -56,12 +63,15 @@ function emptyDomain(): Omit<State, 'users' | 'session_user_id' | 'seq'> {
   return {
     profile: null,
     achievements: [],
+    exam_scores: [],
     goal: null,
     versions: [],
     reactions: {},
     messages: [],
     runs: [],
-    settings: { deadline_reminders: true, weekly_digest: true, quiet_hours: '22:00-08:00' },
+    settings: { deadline_reminders: true, weekly_digest: true, quiet_hours: { from: '22:00', to: '08:00' } },
+    calendar_token: 1,
+    reviewed: [],
   }
 }
 
@@ -155,6 +165,27 @@ export function createMockBackend(
     return state.versions.find((version) => version.status === 'accepted') ?? null
   }
 
+  function admission(state: State): VariantAdmission[] {
+    const paid = state.profile?.paid_tuition ?? false
+    return (state.goal?.variants ?? []).flatMap((variant) => {
+      const program = programs.find((item) => item.id === variant.program_id)
+      if (!program) return []
+      return [
+        {
+          variant_id: variant.id,
+          program_id: program.id,
+          label: variant.label,
+          funding: variant.funding,
+          result: sampleAdmission(program, state.exam_scores, paid ? ['budget', 'paid'] : ['budget']),
+        },
+      ]
+    })
+  }
+
+  function calendarUrl(state: State): string {
+    return `${window.location.origin}/api/accompaniment/calendar/sample-token-${state.calendar_token}/plan.ics`
+  }
+
   const accounts: AccountsApi = {
     async me() {
       const state = load()
@@ -220,7 +251,7 @@ export function createMockBackend(
       return load().profile
     },
     async saveProfile(profile) {
-      return update((state) => (state.profile = profile))
+      return update((state) => (state.profile = { format: 'any', prep_budget_monthly: null, ...profile }))
     },
 
     async searchAchievementOptions(text) {
@@ -234,7 +265,19 @@ export function createMockBackend(
     },
     async addAchievement(body) {
       return update((state) => {
-        const achievement: Achievement = { id: nextId(state, 'ach'), obtained_on: null, ...body }
+        const picked = sampleOpportunities(now()).find((item) => item.id === body.opportunity_id)
+        const title = picked?.title ?? body.title?.trim()
+        if (!title) throw new BackendError(422, 'achievement_invalid', 'Выбери достижение из каталога или впиши название')
+        const achievement: Achievement = {
+          id: nextId(state, 'ach'),
+          opportunity_id: body.opportunity_id,
+          title,
+          result: body.result,
+          obtained_on: null,
+          link: null,
+          step_id: null,
+          benefits: [],
+        }
         state.achievements.push(achievement)
         return achievement
       })
@@ -242,6 +285,29 @@ export function createMockBackend(
     async removeAchievement(id) {
       update((state) => {
         state.achievements = state.achievements.filter((item) => item.id !== id)
+      })
+    },
+
+    async getExamScores() {
+      return load().exam_scores
+    },
+    async addExamScore(body) {
+      return update((state) => {
+        if (!Number.isInteger(body.score) || body.score < 0 || body.score > 100) {
+          throw new BackendError(422, 'exam_score_invalid', 'Балл должен быть целым числом от 0 до 100')
+        }
+        const score: ExamScore = { id: nextId(state, 'score'), taken_on: null, ...body }
+        // One final and one predicted score per subject; trial scores pile up.
+        if (body.kind !== 'trial') {
+          state.exam_scores = state.exam_scores.filter((item) => !(item.subject === body.subject && item.kind === body.kind))
+        }
+        state.exam_scores.push(score)
+        return score
+      })
+    },
+    async removeExamScore(id) {
+      update((state) => {
+        state.exam_scores = state.exam_scores.filter((item) => item.id !== id)
       })
     },
 
@@ -278,6 +344,8 @@ export function createMockBackend(
           id: nextId(state, 'goal'),
           type: body.type,
           title: body.title,
+          status: 'active',
+          target_date: null,
           variants:
             body.type === 'university'
               ? body.program_ids.map((id, index) => {
@@ -309,6 +377,16 @@ export function createMockBackend(
       })
     },
 
+    async proposeStrategies() {
+      update((state) => {
+        if (!state.goal) throw new BackendError(404, 'goal_not_found', 'У тебя пока нет цели. Выбери её, и мы построим маршрут')
+        const kept = state.versions.filter((version) => version.status !== 'proposed' || version.diff !== null)
+        const first = Math.max(0, ...kept.map((version) => version.number))
+        const fresh = buildStrategies(state.goal, now()).map((version, index) => ({ ...version, id: `version-${first + index + 1}`, number: first + index + 1 }))
+        state.versions = [...kept, ...fresh]
+      })
+      return []
+    },
     async getBuildRun() {
       return activeRun(load(), 'build')
     },
@@ -331,7 +409,7 @@ export function createMockBackend(
         }
         const current = accepted(state)
         if (version.diff !== null && current && current.number !== basedOnNumber) {
-          throw new BackendError(409, 'version_conflict', 'Маршрут уже изменился. Посмотри свежую версию')
+          throw new BackendError(409, 'plan_version_stale', 'План успел измениться. Посмотри свежую версию и реши ещё раз')
         }
         // Progress lives on the step, not on the version: carry it into the version being accepted.
         if (current) {
@@ -339,7 +417,16 @@ export function createMockBackend(
           version.steps = version.steps.map((step) => {
             const previous = progress.get(step.id)
             return previous
-              ? { ...step, status: previous.status, result: previous.result, actual_hours: previous.actual_hours, feedback: previous.feedback }
+              ? {
+                  ...step,
+                  status: previous.status,
+                  result: previous.result,
+                  result_score: previous.result_score,
+                  result_comment: previous.result_comment,
+                  actual_hours: previous.actual_hours,
+                  feedback: previous.feedback,
+                  completed_at: previous.completed_at,
+                }
               : step
           })
           current.status = 'superseded'
@@ -363,25 +450,59 @@ export function createMockBackend(
           if (version.status !== 'accepted' && version.status !== 'proposed') continue
           version.steps = version.steps.map((step) => {
             if (step.id !== stepId) return step
+            // What is done stays done, as on the real backend.
+            if (step.status === 'done' && body.status !== 'done') {
+              throw new BackendError(409, 'step_already_done', 'Этот шаг уже выполнен. Сделанное не отменяется')
+            }
             return {
               ...step,
               status: body.status,
-              result: body.result === undefined ? step.result : body.result,
-              actual_hours: body.actual_hours === undefined ? step.actual_hours : body.actual_hours,
-              feedback: body.feedback === undefined ? step.feedback : body.feedback,
+              result: body.result ?? step.result,
+              result_score: body.score ?? step.result_score,
+              result_comment: body.comment ?? step.result_comment,
+              actual_hours: body.actual_hours ?? step.actual_hours,
+              feedback: body.feedback ?? step.feedback,
+              completed_at: body.status === 'done' ? (step.completed_at ?? now().toISOString()) : step.completed_at,
             }
           })
         }
       })
     },
 
+    async getAdmission() {
+      return admission(load())
+    },
+    async whatIf(body) {
+      const state = load()
+      const current = state.exam_scores.findLast((score) => score.subject === body.subject)
+      if (!current) throw new BackendError(422, 'what_if_no_score', 'По этому предмету пока нет балла. Добавь его в профиле, и сценарий заработает')
+      if (body.delta % 5 !== 0) throw new BackendError(422, 'what_if_step', 'Сдвигать балл можно шагами по 5')
+      const after = Math.min(100, Math.max(0, current.score + body.delta))
+      const shifted = admission({ ...state, exam_scores: [...state.exam_scores, { ...current, score: after }] })
+      return {
+        subject: body.subject,
+        exam_kind: body.exam_kind ?? 'ege',
+        delta: after - current.score,
+        score_before: current.score,
+        score_after: after,
+        variants: admission(state).map((item, index) => ({
+          variant_id: item.variant_id,
+          program_id: item.program_id,
+          label: item.label,
+          before: item.result,
+          after: shifted[index]!.result,
+        })),
+      }
+    },
+
     async getFeed() {
       const state = load()
-      const items = sampleOpportunities(now())
+      const all = sampleOpportunities(now())
       const count = Object.keys(state.reactions).length
-      const liked = items.filter((item) => state.reactions[item.id] === 'like')
+      const liked = all.filter((item) => state.reactions[item.id] === 'like')
       return {
-        items,
+        // As on the real backend: what the person has reacted to leaves the feed.
+        items: all.filter((item) => !(item.id in state.reactions)),
         reactions: state.reactions,
         suggested_goals: count >= REACTIONS_FOR_SUGGESTIONS ? suggestGoals(liked) : [],
         reactions_needed: Math.max(0, REACTIONS_FOR_SUGGESTIONS - count),
@@ -416,8 +537,17 @@ export function createMockBackend(
       return domain.getChat()
     },
 
+    async getTelegramBot() {
+      return { configured: true, username: 'tnavigator_sample_bot', link_template: 'https://t.me/tnavigator_sample_bot?start={code}' }
+    },
     async getCalendarUrl() {
-      return `${window.location.origin}/api/calendar/sample-token.ics`
+      return calendarUrl(load())
+    },
+    async rotateCalendarUrl() {
+      return update((state) => {
+        state.calendar_token += 1
+        return calendarUrl(state)
+      })
     },
     async getNotificationSettings() {
       return load().settings
@@ -427,7 +557,14 @@ export function createMockBackend(
     },
 
     async getQuarantine() {
-      return sampleQuarantine(now())
+      const reviewed = new Set(load().reviewed)
+      return sampleQuarantine(now()).filter((item) => !reviewed.has(item.id))
+    },
+    async acceptQuarantined(id) {
+      update((state) => void state.reviewed.push(id))
+    },
+    async rejectQuarantined(id) {
+      update((state) => void state.reviewed.push(id))
     },
     async getStaffEventTargets() {
       const current = accepted(load())

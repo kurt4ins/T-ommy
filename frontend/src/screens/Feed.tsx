@@ -1,10 +1,12 @@
 import { ThumbsDown, ThumbsUp } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import { useCreateGoal, useFeed, useGoal, useReact } from '../api/hooks'
+import { backend } from '../api/index'
 import type { Opportunity, Reaction, SuggestedGoal } from '../api/types'
 import { formatDate, formatHours, formatMoney, plural } from '../domain/format'
 import { kindLabels } from '../domain/labels'
+import { outcomeLines } from '../domain/opportunity'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
@@ -20,11 +22,18 @@ function OpportunityCard({ item, reaction, onReact }: { item: Opportunity; react
         <h3>{item.title}</h3>
         <p className="caption">{item.organization_name}</p>
       </div>
-      {item.outcome_summary && <p>{item.outcome_summary}</p>}
+      {outcomeLines(item).length > 0 && (
+        <ul className="plain-list stack-sm">
+          {outcomeLines(item).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      )}
       <p className="caption">
         {[
           item.deadline_on ? `Срок: ${formatDate(item.deadline_on)}` : null,
           item.hours_per_week ? `${formatHours(item.hours_per_week)} в неделю` : null,
+          item.hours_per_week === null && item.hours_total ? `${formatHours(item.hours_total)} всего` : null,
           item.price === null ? null : formatMoney(item.price),
           item.verified_at ? `Проверено ${formatDate(item.verified_at)}` : null,
         ]
@@ -103,19 +112,31 @@ export function Feed() {
   if (feed.isError) return <LoadError error={feed.error} onRetry={() => void feed.refetch()} />
   const { items, reactions, suggested_goals, reactions_needed } = feed.data
   const hasGoal = Boolean(goal.data)
+  const suggestionsPending = backend.pending.goalSuggestions
+  const reacted = Object.keys(reactions).length
   return (
     <div className="stack-lg">
-      <PageHeader title="Возможности" lead={hasGoal ? 'Отмечай, что интересно: это учтём при следующей перестройке маршрута.' : 'Отмечай, что интересно, а что нет. По реакциям предложим цели.'} />
+      <PageHeader title="Возможности" lead={hasGoal ? 'Отмечай, что интересно: это учтём при следующей перестройке маршрута.' : suggestionsPending ? 'Отмечай, что интересно, а что нет.' : 'Отмечай, что интересно, а что нет. По реакциям предложим цели.'} />
       <DomainSampleNotice />
       {!hasGoal && suggested_goals.length > 0 && <SuggestedGoals goals={suggested_goals} />}
-      {!hasGoal && suggested_goals.length === 0 && reactions_needed > 0 && (
+      {!hasGoal && suggestionsPending && (
+        <Alert title="Цели по реакциям пока не предлагаем" action={<Link to="/goal" className="btn btn-sm">Выбрать цель</Link>}>
+          Эта часть ещё не подключена. Реакции сохраняются и пригодятся позже, а цель можно выбрать самому.
+        </Alert>
+      )}
+      {!hasGoal && !suggestionsPending && suggested_goals.length === 0 && reactions_needed > 0 && (
         <Alert>
           Ещё {reactions_needed} {plural(reactions_needed, 'реакция', 'реакции', 'реакций')}, и предложим цели.
         </Alert>
       )}
       {react.isError && <Alert tone="error">{errorText(react.error)}</Alert>}
+      {reacted > 0 && items.length > 0 && (
+        <p className="caption">
+          Уже отмечено: {reacted}. Отмеченное из ленты уходит, чтобы не показывать одно и то же.
+        </p>
+      )}
       {items.length === 0 ? (
-        <EmptyState title="Не нашли подходящие варианты">Каталог обновляется сам. Загляни позже.</EmptyState>
+        <EmptyState title={reacted > 0 ? 'Ты отметил всё, что есть' : 'Не нашли подходящие варианты'}>Каталог обновляется сам. Загляни позже.</EmptyState>
       ) : (
         <div className="grid-cards">
           {items.map((item) => (

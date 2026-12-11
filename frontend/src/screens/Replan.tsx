@@ -39,7 +39,7 @@ export function Replan() {
       <DomainSampleNotice />
       <Card className="stack-sm">
         <h3>Что произошло</h3>
-        <p>{version.diff.reason}</p>
+        <p>{version.diff.reason ?? version.summary}</p>
         {version.diff.source_url && (
           <a href={version.diff.source_url} target="_blank" rel="noreferrer">
             Открыть источник

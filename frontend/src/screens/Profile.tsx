@@ -1,4 +1,4 @@
-import { CalendarDays, Copy, Send } from 'lucide-react'
+import { CalendarDays, Copy, RefreshCw, Send } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -8,23 +8,32 @@ import {
   useMe,
   useNotificationSettings,
   useProfile,
+  useRotateCalendarUrl,
   useSaveNotificationSettings,
   useTelegramActions,
+  useTelegramBot,
 } from '../api/hooks'
+import type { QuietHours } from '../api/types'
 import { backend } from '../api/index'
 import { formatHours } from '../domain/format'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Badge, Button, Card, Checkbox, LoadError, PageHeader, SampleDataNotice, Spinner } from '../ui'
+import { Alert, Badge, Button, Card, Checkbox, Field, LoadError, PageHeader, SampleDataNotice, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
-const BOT = import.meta.env.VITE_TELEGRAM_BOT as string | undefined
-const QUIET_HOURS = '22:00-08:00'
+/** What the server uses until the person saves their own. */
+const DEFAULT_QUIET_HOURS: QuietHours = { from: '22:00', to: '08:00' }
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
 
 function TelegramCard() {
   const me = useMe()
+  const bot = useTelegramBot()
   const { createCode, unlink } = useTelegramActions()
   const linked = me.data?.telegram_linked ?? false
   const code = createCode.data?.code
+  // The server tells how to reach the bot. Without a bot on the server a code would lead nowhere.
+  const configured = bot.data?.configured ?? false
+  const link = code && bot.data?.link_template ? bot.data.link_template.replace('{code}', code) : null
+  const username = bot.data?.username
   return (
     <Card className="stack">
       <div className="row-between">
@@ -43,22 +52,30 @@ function TelegramCard() {
       ) : code ? (
         <div className="stack-sm">
           <p>
-            {BOT ? (
+            {link ? (
               <>
-                Открой <a href={`https://t.me/${BOT}?start=${code}`} target="_blank" rel="noreferrer">бота @{BOT}</a> и нажми «Запустить». Или отправь ему команду:
+                Открой <a href={link} target="_blank" rel="noreferrer">бота{username ? ` @${username}` : ''}</a> и нажми «Запустить». Или отправь ему команду:
               </>
             ) : (
               'Отправь боту Т-Навигатора команду:'
             )}
           </p>
           <span className="code">/start {code}</span>
-          <p className="caption">Код действует 15 минут. После привязки обнови страницу.</p>
-          <Button onClick={() => void me.refetch()}>Проверить привязку</Button>
+          <p className="caption">Код одноразовый и действует недолго. После привязки нажми «Проверить привязку».</p>
+          <Button loading={me.isFetching} onClick={() => void me.refetch()}>
+            Проверить привязку
+          </Button>
         </div>
-      ) : (
+      ) : bot.isPending ? (
+        <Spinner />
+      ) : bot.isError ? (
+        <LoadError error={bot.error} onRetry={() => void bot.refetch()} />
+      ) : configured ? (
         <Button variant="primary" loading={createCode.isPending} onClick={() => createCode.mutate()}>
           Привязать Telegram
         </Button>
+      ) : (
+        <Alert tone="warning">Бот на этом сервере пока не настроен, поэтому привязать Telegram нельзя. Дедлайны можно получать через календарь.</Alert>
       )}
       {(createCode.isError || unlink.isError) && <Alert tone="error">{errorText(createCode.error ?? unlink.error)}</Alert>}
     </Card>
@@ -67,6 +84,7 @@ function TelegramCard() {
 
 function CalendarCard() {
   const calendar = useCalendarUrl()
+  const rotate = useRotateCalendarUrl()
   const [copied, setCopied] = useState<boolean | null>(null)
   return (
     <Card className="stack">
@@ -99,9 +117,44 @@ function CalendarCard() {
             </span>
           </div>
           <p className="caption">Ссылка секретная: по ней виден твой план. Не делись ей.</p>
+          <div className="row">
+            <Button
+              size="sm"
+              variant="ghost"
+              loading={rotate.isPending}
+              onClick={() => {
+                setCopied(null)
+                rotate.mutate()
+              }}
+            >
+              <RefreshCw size={16} aria-hidden />
+              Выдать новую ссылку
+            </Button>
+            <span role="status" className="caption">
+              {rotate.isSuccess && 'Ссылка заменена. Прежняя больше не работает: добавь в календарь новую'}
+            </span>
+          </div>
+          {rotate.isError && <Alert tone="error">{errorText(rotate.error)}</Alert>}
         </>
       )}
     </Card>
+  )
+}
+
+/** Quiet hours as two times. Saved when both are valid; the time zone is the server's (Moscow). */
+function QuietHoursFields({ value, disabled, onSave }: { value: QuietHours; disabled: boolean; onSave: (value: QuietHours) => void }) {
+  const [from, setFrom] = useState(value.from)
+  const [to, setTo] = useState(value.to)
+  const valid = TIME.test(from) && TIME.test(to) && from !== to
+  const changed = from !== value.from || to !== value.to
+  return (
+    <div className="row quiet-hours">
+      <Field label="С" type="time" value={from} onChange={(event) => setFrom(event.target.value)} disabled={disabled} />
+      <Field label="До" type="time" value={to} onChange={(event) => setTo(event.target.value)} disabled={disabled} />
+      <Button size="sm" disabled={!valid || !changed || disabled} onClick={() => onSave({ from, to })} style={{ alignSelf: 'flex-end' }}>
+        Сохранить
+      </Button>
+    </div>
   )
 }
 
@@ -111,6 +164,7 @@ function NotificationsCard() {
   if (settings.isPending) return <Spinner />
   if (settings.isError) return <LoadError error={settings.error} onRetry={() => void settings.refetch()} />
   const value = settings.data
+  const quiet = value.quiet_hours
   return (
     <Card className="stack">
       <h3>Уведомления</h3>
@@ -118,8 +172,19 @@ function NotificationsCard() {
       <div>
         <Checkbox label="Напоминания о дедлайнах: за 7 дней и за день" checked={value.deadline_reminders} disabled={save.isPending} onChange={(event) => save.mutate({ ...value, deadline_reminders: event.target.checked })} />
         <Checkbox label="Недельная сводка" checked={value.weekly_digest} disabled={save.isPending} onChange={(event) => save.mutate({ ...value, weekly_digest: event.target.checked })} />
-        <Checkbox label="Не беспокоить с 22:00 до 08:00" checked={value.quiet_hours !== null} disabled={save.isPending} onChange={(event) => save.mutate({ ...value, quiet_hours: event.target.checked ? QUIET_HOURS : null })} />
+        <Checkbox
+          label={quiet ? `Не беспокоить с ${quiet.from} до ${quiet.to}` : 'Не беспокоить ночью'}
+          checked={quiet !== null}
+          disabled={save.isPending}
+          onChange={(event) => save.mutate({ ...value, quiet_hours: event.target.checked ? DEFAULT_QUIET_HOURS : null })}
+        />
       </div>
+      {quiet && (
+        <>
+          <QuietHoursFields key={`${quiet.from}-${quiet.to}`} value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />
+          <p className="caption">Время московское. В тихие часы бот молчит, а накопившееся пришлёт после них.</p>
+        </>
+      )}
       {save.isError && <Alert tone="error">{errorText(save.error)}</Alert>}
     </Card>
   )
@@ -172,6 +237,9 @@ function AnswersCard() {
         </Link>
         <Link to="/goal" className="btn btn-sm">
           Цель
+        </Link>
+        <Link to="/admission" className="btn btn-sm">
+          Баллы и проходные
         </Link>
       </div>
     </Card>

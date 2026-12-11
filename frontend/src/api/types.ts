@@ -1,110 +1,61 @@
 /**
- * Draft contract for the endpoints that are not in docs/api/openapi.json yet.
+ * What the screens work with.
  *
- * Accounts come from the generated `schema.d.ts`. Everything else here mirrors the
- * dataclasses in the backend `interface.py` files (snake_case, UUID strings, ISO dates)
- * plus the few fields the screens need on top. When a module's HTTP API is merged,
- * its types move to the generated schema and the matching block here is deleted.
+ * Everything the backend already serves comes from the generated `schema.d.ts` (docs/api/openapi.json).
+ * Two kinds of types are written by hand here:
+ * - the free-form JSON of a plan version (`metrics`, `diff`), which the schema leaves as an open object;
+ * - the draft contract of the agent and of manual events, whose endpoints are not merged yet.
  */
 
 import type { components } from './schema'
 
-export type User = components['schemas']['UserResponse']
+type Schema = components['schemas']
 
-export type Track = 'school' | 'spo'
-export type Funding = 'budget' | 'paid'
-export type GoalType = 'university' | 'internship' | 'exploration'
-export type Strategy = 'exams' | 'olympiads' | 'combined' | 'custom'
-export type StepStatus = 'planned' | 'in_progress' | 'done' | 'failed' | 'skipped' | 'not_needed'
-export type StepFeedback = 'easy' | 'ok' | 'hard'
-export type PlanVersionStatus = 'proposed' | 'accepted' | 'rejected' | 'superseded'
-export type Feasibility = 'confirmed' | 'conditional'
-export type EdgeReason = 'requirement' | 'next_stage'
-export type OpportunityKind = 'olympiad' | 'course' | 'internship' | 'exam' | 'event'
-export type AchievementResult = 'participant' | 'prize_winner' | 'winner'
-export type Reaction = 'like' | 'dislike'
+export type User = Schema['UserResponse']
+export type TelegramLinkCode = Schema['TelegramLinkCodeResponse']
+export type TelegramBot = Schema['TelegramBotResponse']
+
+export type Track = Schema['Track']
+export type Funding = Schema['Funding']
+export type GoalType = Schema['GoalType']
+export type Strategy = Schema['Strategy']
+export type StepStatus = Schema['StepStatus']
+export type StepFeedback = Schema['StepFeedback']
+export type PlanVersionStatus = Schema['PlanVersionStatus']
+export type Feasibility = Schema['Feasibility']
+export type EdgeReason = Schema['EdgeReason']
+export type OpportunityKind = Schema['OpportunityKind']
+export type Reaction = Schema['Reaction']
+export type ExamScoreKind = Schema['ExamScoreKind']
+export type ExamKind = Schema['ExamKind']
 
 /** Answers of the onboarding. Collected before registration, saved right after it. */
-export interface Profile {
-  track: Track
-  /** School grade (8–11) or college year (1–4). */
-  grade: number
-  region: string
-  hours_per_week: number
-  paid_prep: boolean
-  paid_tuition: boolean
-}
+export type Profile = Schema['ProfileResponse']
+export type ProfileInput = Schema['ProfileRequest']
 
-export interface Achievement {
-  id: string
-  opportunity_id: string | null
-  title: string
-  result: AchievementResult
-  obtained_on: string | null
-}
-
+/** `score` exists in the database but is never offered to a person (decision 12). */
+export type AchievementResult = Exclude<Schema['AchievementResult'], 'score'>
+export type Achievement = Schema['AchievementResponse']
+export type AchievementBenefit = Schema['BenefitResponse']
 export interface NewAchievement {
   opportunity_id: string | null
-  title: string
+  /** Needed only for an achievement that is not in the catalog. */
+  title: string | null
   result: AchievementResult
 }
 
-export interface Opportunity {
-  id: string
-  organization_name: string
-  kind: OpportunityKind
-  title: string
-  url: string | null
-  format: string | null
-  price: number | null
-  hours_total: number | null
-  hours_per_week: number | null
-  starts_on: string | null
-  deadline_on: string | null
-  is_stale: boolean
-  verified_at: string | null
-  /** What it gives, already phrased for a person by the backend. */
-  outcome_summary: string | null
-}
+export type ExamScore = Schema['ExamScoreResponse']
+export type NewExamScore = Schema['ExamScoreRequest']
 
-export interface AdmissionStat {
-  year: number
-  funding: Funding
-  passing_score: number | null
-}
+export type Opportunity = Schema['Opportunity']
+export type Outcome = Schema['Outcome']
+export type AdmissionStat = Schema['AdmissionStat']
+/** A program with its passing scores: the goal screen shows last year's number next to the name. */
+export type Program = Schema['Program'] & { admission_stats: AdmissionStat[] }
+export type Organization = Pick<Schema['Organization'], 'id' | 'name'>
 
-export interface Program {
-  id: string
-  organization_id: string
-  organization_name: string
-  name: string
-  code: string | null
-  tuition_price: number | null
-  max_total_score: number | null
-  admission_stats: AdmissionStat[]
-}
-
-export interface Organization {
-  id: string
-  name: string
-}
-
-export interface GoalVariant {
-  id: string
-  program_id: string | null
-  opportunity_id: string | null
-  funding: Funding | null
-  priority: number
-  /** Short name for chips: "ИТМО · ПМИ". */
-  label: string
-}
-
-export interface Goal {
-  id: string
-  type: GoalType
-  title: string
-  variants: GoalVariant[]
-}
+export type GoalVariant = Schema['VariantResponse']
+export type Goal = Schema['GoalResponse']
 
 export interface NewGoal {
   type: GoalType
@@ -114,39 +65,25 @@ export interface NewGoal {
   opportunity_id: string | null
 }
 
-export interface PlanStep {
-  id: string
-  opportunity_id: string | null
-  kind: string
-  title: string
-  status: StepStatus
-  week_start: string
-  week_end: string
-  deadline_on: string | null
-  hours_planned: number
-  priority: number
-  /** Goal variants the step works for. More than one makes it a shared node. */
-  serves_variant_ids: string[]
-  result: string | null
-  actual_hours: number | null
-  feedback: StepFeedback | null
-}
+export type PlanStep = Schema['StepResponse']
+export type StepEdge = Schema['EdgeResponse']
 
-export interface StepEdge {
-  from_step_id: string
-  to_step_id: string
-  reason: EdgeReason
-}
-
+/** `plan_versions.metrics`: counted by the backend code, `risk` is added only by the agent. */
 export interface PlanMetrics {
+  /** The busiest week, not the average. */
   hours_per_week: number
+  hours_per_week_average?: number
+  /** Hours a week the plan was fitted into. */
+  hours_per_week_capacity?: number
   money: number
   /** 0..1. Absent when the backend did not count it; the client then counts it from the steps. */
   shared_step_share?: number
   /** Risk in words, written by the agent. */
   risk?: string
-  /** Facts the version relies on that are not confirmed for the current year. */
+  /** Facts the version relies on that are not confirmed for the current year, ready to show. */
   unconfirmed_facts?: string[]
+  /** Ids of the steps whose effort nobody knows: their hours are zero and must not be shown as a number. */
+  hours_unknown?: string[]
 }
 
 export type DiffKind = 'added' | 'removed' | 'moved' | 'replaced' | 'not_needed'
@@ -155,42 +92,51 @@ export interface PlanDiffItem {
   step_id: string
   title: string
   kind: DiffKind
+  /** The schedule before and after, already in words. */
   before: string | null
   after: string | null
 }
 
+/** `plan_versions.diff`: what a version changes against the accepted one it was built on. */
 export interface PlanDiff {
-  /** What happened, in one sentence, with the source. */
-  reason: string
+  /** What happened, in one sentence. Null for strategies proposed for comparison: nothing happened. */
+  reason: string | null
   source_url: string | null
   changed: PlanDiffItem[]
-  /** Titles of the steps that stay exactly as they were. */
+  /** The steps that stay exactly as they were. */
   kept: { step_id: string; title: string; status: StepStatus }[]
 }
 
-export interface PlanVersion {
-  id: string
-  goal_id: string
-  number: number
-  strategy: Strategy
-  status: PlanVersionStatus
-  feasibility: Feasibility
-  summary: string | null
+export type PlanVersion = Omit<Schema['VersionResponse'], 'metrics' | 'diff' | 'created_at'> & {
   metrics: PlanMetrics | null
-  steps: PlanStep[]
-  edges: StepEdge[]
-  /** Present on a version proposed by a replan. */
   diff: PlanDiff | null
-  /** Number of the accepted version the proposal was built on. Sent back on accept. */
-  based_on_number: number | null
 }
 
-export interface StepProgress {
-  status: StepStatus
-  result?: string | null
-  actual_hours?: number | null
-  feedback?: StepFeedback | null
+export type StepProgress = Schema['StepStatusRequest']
+
+export type SkipReason = Schema['SkipReason']
+/** A strategy that gave no route to show, with the reasons in words. */
+export interface SkippedStrategy {
+  strategy: Strategy
+  reason: SkipReason
+  messages: string[]
 }
+
+export type AdmissionResult = Schema['AdmissionResult']
+export type FundingComparison = Schema['FundingComparison']
+export type SubjectLine = Schema['SubjectLine']
+export type AdmissionReason = Schema['Reason']
+export type BenefitState = Schema['BenefitState']
+export type VariantAdmission = Schema['VariantAdmissionResponse']
+export type WhatIfRequest = Schema['WhatIfRequest']
+export type WhatIf = Schema['WhatIfResponse']
+
+export type NotificationSettings = Schema['NotificationSettingsBody']
+export type QuietHours = Schema['QuietHoursBody']
+
+export type QuarantineItem = Schema['QuarantinedVersion']
+
+// --- Draft contract: the agent (its HTTP API is not merged yet) -----------------------------------
 
 export interface SuggestedGoal {
   id: string
@@ -239,24 +185,7 @@ export interface ChatState {
   active_run: AgentRun | null
 }
 
-export interface NotificationSettings {
-  deadline_reminders: boolean
-  weekly_digest: boolean
-  /** "22:00-08:00" or null when notifications may come at any time. */
-  quiet_hours: string | null
-}
-
-export type TelegramLinkCode = components['schemas']['TelegramLinkCodeResponse']
-
-export interface QuarantineItem {
-  id: string
-  opportunity_title: string
-  source_url: string
-  created_at: string
-  /** Names of the automatic checks that failed. */
-  failed_checks: string[]
-  source_excerpt: string | null
-}
+// --- Draft contract: manual events for the demo (connected together with the replanning pipeline) ---
 
 export type StaffEventType = 'deadline_moved' | 'rule_changed'
 

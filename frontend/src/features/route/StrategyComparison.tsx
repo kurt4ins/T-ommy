@@ -37,7 +37,22 @@ function StrategyCard({ item, comparison, onChoose, busy }: { item: StrategySumm
             <span className="muted">Неизвестно</span>
           ) : (
             <>
-              <span className="metric-value">{formatHours(item.hoursPerWeek)} в неделю</span>
+              {/* Zero with unknown steps is not "no load": it is "nobody has counted". */}
+              {item.hoursPerWeek === 0 && item.hoursUnknownSteps > 0 ? (
+                <span className="metric-value">Не оценена</span>
+              ) : (
+                <>
+                  <span className="metric-value">до {formatHours(item.hoursPerWeek)} в неделю</span>
+                  <span className="muted">
+                    В самую загруженную неделю{item.hoursAverage !== null && item.hoursAverage !== item.hoursPerWeek ? `, в среднем ${formatHours(item.hoursAverage)}` : ''}
+                  </span>
+                </>
+              )}
+              {item.hoursUnknownSteps > 0 && (
+                <span className="muted">
+                  Без {item.hoursUnknownSteps} {plural(item.hoursUnknownSteps, 'шага', 'шагов', 'шагов')}, время которых не оценено
+                </span>
+              )}
               {comparison.leastHours.includes(version.id) && <Badge tone="success">Меньше всего</Badge>}
               {item.overloadHours > 0 && (
                 <Badge tone="error" icon={<TriangleAlert size={14} aria-hidden />}>
