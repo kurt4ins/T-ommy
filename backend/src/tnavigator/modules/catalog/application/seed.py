@@ -73,7 +73,15 @@ async def seed_sources(session: AsyncSession, data: dict[str, Any]) -> dict[str,
     return added
 
 
-async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str, int]:
+MANUAL = "manual"
+"""Mark in ``opportunity_versions.checks`` of a version written from the hand-verified data set."""
+SYNTHETIC = "synthetic"
+"""Mark in ``opportunity_versions.checks`` of a version written from the synthetic demo set."""
+
+
+async def seed_fixtures(session: AsyncSession, data: dict[str, Any], *, synthetic: bool = False) -> dict[str, int]:
+    """Programs and opportunities of a data set. A synthetic set gets no verification date and says so in ``checks``."""
+    mark = SYNTHETIC if synthetic else MANUAL
     added = {"programs": 0, "opportunities": 0, "updated": 0}
     for entry in data["programs"]:
         organization = await _organization(session, entry["organization"])
@@ -94,11 +102,16 @@ async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str
         added["programs"] += 1
     await session.flush()
 
-    for entry in data["opportunities"]:
+    for entry in _next_stages_first(data["opportunities"]):
         organization = await _organization(session, entry["organization"])
         siblings = await repository.opportunities_of_organization(session, organization.id)
-        verified_on = entry.get("verified_on") or data["verified_on"]  # a record checked later says so itself
-        verified_at = datetime.fromisoformat(verified_on).replace(hour=12, tzinfo=UTC)
+        if synthetic:
+            verified_at = None
+            checks: dict[str, Any] = {"passed": True, SYNTHETIC: {"note": entry["note"]}}
+        else:
+            verified_on = entry.get("verified_on") or data["verified_on"]  # a record checked later says so itself
+            verified_at = datetime.fromisoformat(verified_on).replace(hour=12, tzinfo=UTC)
+            checks = {"passed": True, MANUAL: {"verified_on": verified_on, "note": entry["note"]}}
         snapshot = snapshots.canonical(
             {
                 **entry,
@@ -119,12 +132,11 @@ async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str
                 ],
             }
         )
-        checks = {"passed": True, "manual": {"verified_on": verified_on, "note": entry["note"]}}
         excerpt = "\n".join(entry["excerpt"])
         existing = next((o for o in siblings if title_key(o.title) == title_key(entry["title"])), None)
         if existing is not None:
             added["updated"] += await _follow_the_set(
-                session, existing, snapshot=snapshot, excerpt=excerpt, checks=checks, verified_at=verified_at
+                session, existing, snapshot=snapshot, excerpt=excerpt, checks=checks, verified_at=verified_at, mark=mark
             )
             continue
         source_id = await session.scalar(select(SourceModel.id).where(SourceModel.url == entry["source_url"]))
@@ -165,19 +177,20 @@ async def _follow_the_set(
     snapshot: snapshots.Snapshot,
     excerpt: str,
     checks: dict[str, Any],
-    verified_at: datetime,
+    verified_at: datetime | None,
+    mark: str,
 ) -> int:
     """Brings a record that came from the data set up to the set. Returns 1 when a new version was published.
 
     The record is ours to update only while its latest version is the published one and was written
-    from the data set: anything the crawler or a person did after that wins over the set.
+    from this kind of data set: anything the crawler or a person did after that wins over the set.
     """
     latest = await repository.latest_version(session, opportunity.id)
     from_the_set = (
         latest is not None
         and latest.version == opportunity.current_version
         and latest.status == VersionStatus.AUTO_PUBLISHED
-        and "manual" in (latest.checks or {})
+        and mark in (latest.checks or {})
     )
     if not from_the_set or opportunity.status != OpportunityStatus.PUBLISHED:
         return 0
@@ -197,9 +210,21 @@ async def _follow_the_set(
     session.add(version)
     await session.flush()
     await publishing.publish(
-        session, opportunity, version, previous=previous, now=verified_at, origin=accompaniment.EventOrigin.STAFF
+        session,
+        opportunity,
+        version,
+        previous=previous,
+        now=verified_at or datetime.now(UTC),
+        origin=accompaniment.EventOrigin.STAFF,
     )
+    opportunity.verified_at = verified_at  # a synthetic record is never shown as verified
     return 1
+
+
+def _next_stages_first(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A record another one leads to is written first, so that the link to it is found on the first run."""
+    targets = {title_key(o["next_title"]) for e in entries for o in e["outcomes"] if o.get("next_title")}
+    return sorted(entries, key=lambda e: title_key(e["title"]) not in targets)
 
 
 async def _organization(session: AsyncSession, name: str) -> OrganizationModel:

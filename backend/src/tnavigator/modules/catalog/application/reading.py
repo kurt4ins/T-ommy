@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from tnavigator.modules.catalog.application.skills import skill_codes
 from tnavigator.modules.catalog.domain.entities import Opportunity, OpportunityFilter, Organization
 from tnavigator.modules.catalog.domain.extraction import title_key
-from tnavigator.modules.catalog.domain.feed import arrange_feed
+from tnavigator.modules.catalog.domain.feed import arrange_feed, in_region
 from tnavigator.modules.catalog.domain.values import OpportunityKind, OpportunityStatus
 from tnavigator.modules.catalog.infrastructure import repository
 
@@ -53,8 +53,9 @@ async def get_feed(
     exclude_ids: Iterable[uuid.UUID],
     today: date,
     limit: int,
+    region: str | None = None,
 ) -> list[Opportunity]:
-    """Published opportunities a person can still act on, mixed by kind."""
+    """Published opportunities a person can still act on, mixed by kind. Offers tied to other regions are left out."""
     filter_ = OpportunityFilter(
         kinds=FEED_KINDS,
         track=track,
@@ -65,7 +66,7 @@ async def get_feed(
         statuses=(OpportunityStatus.PUBLISHED,),
     )
     pool = await search_opportunities(session, filter_, limit=FEED_POOL_SIZE, exclude_ids=exclude_ids)
-    still_open = [o for o in pool if o.ends_on is None or o.ends_on >= today]
+    still_open = [o for o in pool if (o.ends_on is None or o.ends_on >= today) and in_region(o, region)]
     return arrange_feed(still_open, limit=limit)
 
 

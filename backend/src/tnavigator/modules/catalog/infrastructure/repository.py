@@ -295,6 +295,11 @@ async def latest_version(session: AsyncSession, opportunity_id: uuid.UUID) -> Op
     return await session.scalar(select(m).where(m.opportunity_id == opportunity_id).order_by(m.version.desc()).limit(1))
 
 
+async def version(session: AsyncSession, opportunity_id: uuid.UUID, number: int) -> OpportunityVersionModel | None:
+    m = OpportunityVersionModel
+    return await session.scalar(select(m).where(m.opportunity_id == opportunity_id, m.version == number))
+
+
 async def opportunity_ids_awaiting_review(session: AsyncSession, ids: Sequence[uuid.UUID]) -> set[uuid.UUID]:
     """Opportunities with a quarantined extraction newer than what is published."""
     if not ids:
