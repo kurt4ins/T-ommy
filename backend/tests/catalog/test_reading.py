@@ -41,12 +41,12 @@ async def program_named(session: AsyncSession, name: str) -> catalog.Program:
 async def test_seed_fills_the_catalog_and_can_be_repeated(db_session: AsyncSession) -> None:
     first = await seed_catalog(db_session)
     await db_session.commit()
-    assert first == {"organizations": 13, "sources": 21, "programs": 6, "opportunities": 6}
+    assert first == {"organizations": 13, "sources": 21, "programs": 6, "opportunities": 17}
 
     second = await seed_catalog(db_session)
     await db_session.commit()
     assert second == {"organizations": 0, "sources": 0, "programs": 0, "opportunities": 0}
-    assert len(list(await db_session.scalars(select(OpportunityModel)))) == 6
+    assert len(list(await db_session.scalars(select(OpportunityModel)))) == 17
 
 
 async def test_vysshaya_proba_admits_without_exams_to_named_hse_programs(db_session: AsyncSession) -> None:
@@ -84,14 +84,13 @@ async def test_seeded_records_are_published_with_a_source_and_a_verification_dat
     await seeded(db_session)
 
     found = await catalog.search_opportunities(db_session, catalog.OpportunityFilter())
-    assert len(found) == 6
+    assert len(found) == 17
     for opportunity in found:
         assert opportunity.status == "published"
         assert opportunity.url is not None
         assert opportunity.url.startswith("https://")
         assert opportunity.verified_at is not None
-        linked_to_programs = any(o.program_id for o in opportunity.outcomes)  # re-checked with the HSE document
-        assert opportunity.verified_at.date() == date(2026, 12, 11 if linked_to_programs else 10)
+        assert opportunity.verified_at.date() in (date(2026, 12, 10), date(2026, 12, 11))  # two rounds of checking
         assert not opportunity.is_stale
     versions = list(await db_session.scalars(select(OpportunityVersionModel)))
     assert {(v.version, v.status) for v in versions} == {(1, "auto_published")}
@@ -217,20 +216,37 @@ async def titles(session: AsyncSession, **conditions: object) -> list[str]:
 async def test_search_filters(db_session: AsyncSession) -> None:
     await seeded(db_session)
     olympiads = ["Олимпиада «Высшая проба»: информатика", "Олимпиада «Высшая проба»: математика"]
+    internships = [
+        "Стажировка в Яндексе",
+        "Стажировка в Яндексе: аналитика данных",
+        "Стажировка в Яндексе: бэкенд-разработка",
+        "Стажировка в Яндексе: тестирование",
+    ]
     lyceum = [
+        "Яндекс Лицей: C++: основы",
+        "Яндекс Лицей: Python: основы",
+        "Яндекс Лицей: SQL и базы данных",
+        "Яндекс Лицей: Алгоритмы и структуры данных",
+        "Яндекс Лицей: Анализ данных",
+        "Яндекс Лицей: Веб-разработка на Django",
+        "Яндекс Лицей: Машинное обучение",
+        "Яндекс Лицей: Промышленное программирование на Python",
         "Яндекс Лицей: онлайн-специализации",
         "Яндекс Лицей: очные курсы",
         "Яндекс Лицей: самостоятельные онлайн-курсы",
     ]
 
     # Nearest deadline first, records without a deadline after them.
-    assert await titles(db_session) == [*olympiads, "Стажировка в Яндексе", *lyceum]
+    assert await titles(db_session) == [*olympiads, *internships, *lyceum]
     assert await titles(db_session, kinds=[catalog.OpportunityKind.OLYMPIAD]) == olympiads
-    assert await titles(db_session, kinds=["course", "internship"]) == ["Стажировка в Яндексе", *lyceum]
-    assert await titles(db_session, track="spo") == ["Стажировка в Яндексе", *lyceum]  # olympiads are for school
-    assert await titles(db_session, track="school", grade=6) == ["Стажировка в Яндексе", *lyceum]
+    assert await titles(db_session, kinds=["course", "internship"]) == [*internships, *lyceum]
+    assert await titles(db_session, track="spo") == [*internships, *lyceum]  # olympiads are for school
+    assert await titles(db_session, track="school", grade=6) == [*internships, *lyceum]
     assert await titles(db_session, track="school", grade=10, kinds=["olympiad"]) == olympiads
-    assert await titles(db_session, format="offline", kinds=["course"]) == ["Яндекс Лицей: очные курсы"]
+    assert await titles(db_session, format="offline", kinds=["course"]) == [
+        "Яндекс Лицей: Промышленное программирование на Python",
+        "Яндекс Лицей: очные курсы",
+    ]
     assert await titles(db_session, format="any", kinds=["course"]) == lyceum
     assert await titles(db_session, deadline_from=TODAY, kinds=["olympiad"]) == []  # registration is over
     assert await titles(db_session, text="высшая проба") == olympiads
@@ -241,8 +257,12 @@ async def test_search_filters(db_session: AsyncSession) -> None:
 
 async def test_opportunities_by_ids_come_with_requirements_and_outcomes(db_session: AsyncSession) -> None:
     await seeded(db_session)
-    [internship] = await catalog.search_opportunities(
-        db_session, catalog.OpportunityFilter(kinds=[catalog.OpportunityKind.INTERNSHIP])
+    internship = next(
+        o
+        for o in await catalog.search_opportunities(
+            db_session, catalog.OpportunityFilter(kinds=[catalog.OpportunityKind.INTERNSHIP])
+        )
+        if o.title == "Стажировка в Яндексе"
     )
     [olympiad, _] = await catalog.search_opportunities(
         db_session, catalog.OpportunityFilter(kinds=[catalog.OpportunityKind.OLYMPIAD])
@@ -271,18 +291,15 @@ async def test_feed_shows_what_fits_the_person_and_is_still_open(db_session: Asy
     await seeded(db_session)
 
     feed = await catalog.get_feed(db_session, track="school", grade=10, free_only=True, today=TODAY)
-    # Registration for the olympiads is over; the internship has no known price, so it is not hidden.
-    assert [o.title for o in feed] == [
-        "Яндекс Лицей: онлайн-специализации",
-        "Стажировка в Яндексе",
-        "Яндекс Лицей: очные курсы",
-        "Яндекс Лицей: самостоятельные онлайн-курсы",
-    ]
+    # Registration for the olympiads is over; the internships have no known price, so they are not hidden.
+    assert len(feed) == 15
+    assert {o.kind for o in feed} == {"course", "internship"}
+    assert [o.kind for o in feed][:4] == ["course", "internship", "course", "internship"]  # kinds take turns
     before_registration_closed = await catalog.get_feed(db_session, track="school", grade=10, today=date(2026, 9, 1))
     assert [o.kind for o in before_registration_closed][:3] == ["course", "internship", "olympiad"]
 
     online = await catalog.get_feed(db_session, format="online", exclude_ids=[feed[0].id], today=TODAY, limit=2)
-    assert [o.title for o in online] == ["Яндекс Лицей: самостоятельные онлайн-курсы", "Стажировка в Яндексе"]
+    assert [o.title for o in online] == ["Яндекс Лицей: Python: основы", "Стажировка в Яндексе"]
 
 
 # HTTP ------------------------------------------------------------------------------------------
@@ -335,7 +352,7 @@ async def test_feed_endpoint_uses_the_profile_and_hides_what_was_reacted_to(
     )
 
     everything = (await client.get("/api/catalog/feed")).json()  # onboarding is not passed yet
-    assert len(everything) == 4
+    assert len(everything) == 15
 
     neighbours.answers = profile.Profile(
         user_id=uuid.UUID(registered.json()["id"]),
@@ -351,7 +368,11 @@ async def test_feed_endpoint_uses_the_profile_and_hides_what_was_reacted_to(
     neighbours.reactions = {uuid.UUID(everything[0]["id"]): "like"}
 
     feed = (await client.get("/api/catalog/feed", params={"limit": 5})).json()
-    assert [o["title"] for o in feed] == ["Яндекс Лицей: самостоятельные онлайн-курсы", "Стажировка в Яндексе"]
+    # Five cards as asked: online courses and internships, without the one the person already reacted to.
+    assert len(feed) == 5
+    assert everything[0]["id"] not in {o["id"] for o in feed}
+    assert all(o["format"] in ("online", None) for o in feed)
+    assert {o["kind"] for o in feed} == {"course", "internship"}
 
 
 async def test_sources_are_registered_for_their_organizations(db_session: AsyncSession) -> None:

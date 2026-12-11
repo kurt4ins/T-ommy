@@ -105,17 +105,63 @@ async def test_schoolgirl_goes_from_a_goal_to_a_result_on_the_real_catalog(
     assert what_if.status_code == 200, what_if.text
 
 
-async def test_college_student_gets_a_route_to_an_internship_with_the_missing_skills_named(
+async def test_college_student_gets_a_route_to_an_internship_through_the_courses_that_give_its_skills(
     client: Client, real_catalog: None, db_session: AsyncSession
 ) -> None:
-    """The internship of the verified data set has no deadline and asks for skills no record gives in full."""
+    """The internship of the verified data set has no deadline; the Lyceum courses give the skills it asks for."""
     await register(client)
     await client.put("/api/profile", json={**ANSWERS, "track": "spo", "grade": 3, "region": "Казань"})
     found = await catalog.search_opportunities(db_session, catalog.OpportunityFilter())
-    internship = next(o for o in found if o.kind is catalog.OpportunityKind.INTERNSHIP)
+    internship = next(o for o in found if o.title == "Стажировка в Яндексе")
     created = await client.post(
         "/api/planning/goal",
         json={"type": "internship", "title": "Стажировка в Яндексе", "opportunity_id": str(internship.id)},
+    )
+    assert created.status_code == 201, created.text
+
+    proposals = await propose(client)
+
+    assert proposals["skipped"] == []
+    route = proposals["versions"][0]
+    steps = by_title(route)
+    assert set(steps) == {
+        "Яндекс Лицей: C++: основы",
+        "Яндекс Лицей: Python: основы",
+        "Яндекс Лицей: Алгоритмы и структуры данных",
+        "Яндекс Лицей: Промышленное программирование на Python",
+        "Стажировка в Яндексе",
+    }
+    target = steps["Стажировка в Яндексе"]
+    # Each course comes after the one that opens it, and the application comes last.
+    titles = {s["id"]: s["title"] for s in route["steps"]}
+    assert {(titles[e["from_step_id"]], titles[e["to_step_id"]]) for e in route["edges"]} == {
+        ("Яндекс Лицей: C++: основы", "Яндекс Лицей: Алгоритмы и структуры данных"),
+        ("Яндекс Лицей: Python: основы", "Яндекс Лицей: Промышленное программирование на Python"),
+        ("Яндекс Лицей: Алгоритмы и структуры данных", "Стажировка в Яндексе"),
+        ("Яндекс Лицей: Промышленное программирование на Python", "Стажировка в Яндексе"),
+    }
+    assert all(s["week_end"] < target["week_start"] for s in route["steps"] if s["id"] != target["id"])
+    assert target["deadline_on"] is None
+    # Every skill the internship asks for is given by a step; the route is conditional only because of dates.
+    assert route["metrics"]["uncovered"] == []
+    assert route["feasibility"] == "conditional"
+    assert "Стажировка в Яндексе: Срок неизвестен" in route["metrics"]["unconfirmed_facts"]
+    accepted = await accept(client, route)
+    assert accepted["status"] == "accepted"
+    assert (await client.get(f"/api/planning/plan/versions/{route['id']}/validation")).json() == []
+
+
+async def test_internship_whose_skill_no_record_gives_still_gets_a_route_with_the_gap_named(
+    client: Client, real_catalog: None, db_session: AsyncSession
+) -> None:
+    """The testing internship asks for a skill that nothing in the verified data set gives."""
+    await register(client)
+    await client.put("/api/profile", json={**ANSWERS, "track": "spo", "grade": 3, "region": "Казань"})
+    found = await catalog.search_opportunities(db_session, catalog.OpportunityFilter())
+    internship = next(o for o in found if o.title == "Стажировка в Яндексе: тестирование")
+    created = await client.post(
+        "/api/planning/goal",
+        json={"type": "internship", "title": internship.title, "opportunity_id": str(internship.id)},
     )
     variant = created.json()["variants"][0]["id"]
 
@@ -123,22 +169,12 @@ async def test_college_student_gets_a_route_to_an_internship_with_the_missing_sk
 
     assert proposals["skipped"] == []
     route = proposals["versions"][0]
-    steps = by_title(route)
-    assert set(steps) == {"Яндекс Лицей: самостоятельные онлайн-курсы", "Стажировка в Яндексе"}
-    course, target = steps["Яндекс Лицей: самостоятельные онлайн-курсы"], steps["Стажировка в Яндексе"]
-    # The course that brings the person closest comes first, then the application itself.
-    assert course["week_end"] < target["week_start"]
-    assert {(e["from_step_id"], e["to_step_id"]) for e in route["edges"]} == {(course["id"], target["id"])}
-    assert target["deadline_on"] is None
+    assert internship.title in by_title(route)
     # What the catalog cannot give is said plainly, and the route is conditional because of it.
     assert route["feasibility"] == "conditional"
-    assert route["metrics"]["uncovered"] == [
-        {"kind": "skill", "variant_id": variant, "subject": "algorithms", "level": 2},
-        {"kind": "skill", "variant_id": variant, "subject": "programming", "level": 2},
-    ]
-    assert "Стажировка в Яндексе: Срок неизвестен" in route["metrics"]["unconfirmed_facts"]
+    assert route["metrics"]["uncovered"] == [{"kind": "skill", "variant_id": variant, "subject": "testing", "level": 1}]
     assert (
-        "Стажировка в Яндексе: В каталоге сейчас нет открытого шага, который даёт навык «algorithms» уровня 2"
+        f"{internship.title}: В каталоге сейчас нет открытого шага, который даёт навык «testing» уровня 1"
         in route["metrics"]["unconfirmed_facts"]
     )
     accepted = await accept(client, route)
