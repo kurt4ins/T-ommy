@@ -1,7 +1,9 @@
 """What the catalog answers to other modules and to the API, on the hand-verified data set."""
 
+import copy
 import uuid
 from datetime import date
+from typing import Any
 
 from litestar import Litestar
 from litestar.testing import AsyncTestClient
@@ -10,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from tests.catalog.conftest import Neighbours
 from tnavigator.modules.catalog import interface as catalog
-from tnavigator.modules.catalog.application.seed import load_seed_file, seed_catalog
+from tnavigator.modules.catalog.application.seed import load_seed_file, seed_catalog, seed_fixtures, seed_sources
 from tnavigator.modules.catalog.infrastructure.models import (
     OpportunityModel,
     OpportunityVersionModel,
@@ -41,11 +43,11 @@ async def program_named(session: AsyncSession, name: str) -> catalog.Program:
 async def test_seed_fills_the_catalog_and_can_be_repeated(db_session: AsyncSession) -> None:
     first = await seed_catalog(db_session)
     await db_session.commit()
-    assert first == {"organizations": 13, "sources": 21, "programs": 6, "opportunities": 17}
+    assert first == {"organizations": 13, "sources": 21, "programs": 6, "opportunities": 17, "updated": 0}
 
     second = await seed_catalog(db_session)
     await db_session.commit()
-    assert second == {"organizations": 0, "sources": 0, "programs": 0, "opportunities": 0}
+    assert second == {"organizations": 0, "sources": 0, "programs": 0, "opportunities": 0, "updated": 0}
     assert len(list(await db_session.scalars(select(OpportunityModel)))) == 17
 
 
@@ -68,6 +70,90 @@ async def test_vysshaya_proba_admits_without_exams_to_named_hse_programs(db_sess
         "Компьютерные науки и анализ данных": ("prize_winner", 75, "informatics"),
         "Информационная безопасность": ("prize_winner", 75, "informatics"),
     }
+
+
+def set_before_the_benefit_links() -> dict[str, Any]:
+    """The data set as it was first shipped: the olympiad benefits name no program."""
+    data = copy.deepcopy(load_seed_file("fixtures.json"))
+    for entry in data["opportunities"]:
+        if "Высшая проба" in entry["title"]:
+            entry["verified_on"] = "2026-12-10"
+            entry["outcomes"] = [
+                {**o, "program": None, "subject": None, "confirm_min_score": None, "condition": "prize_winner"}
+                for o in entry["outcomes"]
+                if o["program"] is None or o["program"]["name"] == "Программная инженерия"
+            ]
+    return data
+
+
+async def linked_programs(session: AsyncSession) -> set[str]:
+    [olympiad] = await catalog.search_opportunities(
+        session, catalog.OpportunityFilter(text="высшая проба»: информатика")
+    )
+    names = {p.id: p.name for p in await catalog.search_programs(session)}
+    return {names[o.program_id] for o in olympiad.outcomes if o.program_id is not None}
+
+
+async def test_seed_over_an_older_set_brings_its_records_up_to_date(
+    db_session: AsyncSession, neighbours: Neighbours
+) -> None:
+    await seed_sources(db_session, load_seed_file("sources.json"))
+    await seed_fixtures(db_session, set_before_the_benefit_links())
+    await db_session.commit()
+    assert await linked_programs(db_session) == set()
+
+    again = await seed_catalog(db_session)
+    await db_session.commit()
+
+    # Only the two olympiads differ from the older set; each gets a new version by the usual rules.
+    assert again == {"organizations": 0, "sources": 0, "programs": 0, "opportunities": 0, "updated": 2}
+    assert await linked_programs(db_session) == {
+        "Прикладная математика и информатика",
+        "Программная инженерия",
+        "Компьютерные науки и анализ данных",
+        "Информационная безопасность",
+    }
+    [olympiad] = await catalog.search_opportunities(
+        db_session, catalog.OpportunityFilter(text="высшая проба»: информатика")
+    )
+    assert olympiad.verified_at is not None
+    assert olympiad.verified_at.date() == date(2026, 12, 11)
+    versions = list(
+        await db_session.scalars(
+            select(OpportunityVersionModel)
+            .where(OpportunityVersionModel.opportunity_id == olympiad.id)
+            .order_by(OpportunityVersionModel.version)
+        )
+    )
+    assert [(v.version, v.status) for v in versions] == [(1, "auto_published"), (2, "auto_published")]
+    assert versions[1].diff is not None
+    assert set(versions[1].diff) == {"outcomes"}
+    # Plans that hold the olympiad are told that its rules changed, and for which programs.
+    assert sorted((e["type"], e["origin"]) for e in neighbours.events) == [("rule_changed", "staff")] * 2
+    event = next(e for e in neighbours.events if e["opportunity_id"] == olympiad.id)
+    assert len(event["payload"]["program_ids"]) == 4
+
+    third = await seed_catalog(db_session)
+    await db_session.commit()
+    assert third["updated"] == 0
+    assert len(neighbours.events) == 2
+    assert len(list(await db_session.scalars(select(OpportunityVersionModel)))) == 17 + 2
+
+
+async def test_seed_leaves_a_record_the_crawler_has_changed_since(db_session: AsyncSession) -> None:
+    await seed_sources(db_session, load_seed_file("sources.json"))
+    await seed_fixtures(db_session, set_before_the_benefit_links())
+    # The crawler published its own reading of both olympiads after the first seed.
+    for version in await db_session.scalars(select(OpportunityVersionModel)):
+        if "Высшая проба" in version.snapshot["title"]:
+            version.checks = {"passed": True}
+    await db_session.commit()
+
+    again = await seed_catalog(db_session)
+    await db_session.commit()
+
+    assert again["updated"] == 0
+    assert await linked_programs(db_session) == set()
 
 
 async def test_seed_does_not_overwrite_what_changed_since(db_session: AsyncSession) -> None:
