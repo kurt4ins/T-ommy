@@ -62,6 +62,11 @@ export function RouteScreen() {
           Текущий маршрут действует, пока ты не примешь новый.
         </Alert>
       )}
+      {!proposal.data && (
+        <p className="caption">
+          Что менялось в маршруте и почему, смотри в разделе <Link to="/replan">«Изменения»</Link>.
+        </p>
+      )}
       {goal.data.type === 'university' && (
         <p className="caption">
           Как твои баллы соотносятся с проходными прошлого года, смотри в разделе <Link to="/admission">«Баллы»</Link>.

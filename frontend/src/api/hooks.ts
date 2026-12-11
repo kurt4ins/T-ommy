@@ -46,6 +46,8 @@ export const keys = {
   settings: ['settings'] as const,
   quarantine: ['staff', 'quarantine'] as const,
   staffTargets: ['staff', 'targets'] as const,
+  staffEvent: (id: string) => ['staff', 'event', id] as const,
+  changes: ['plan-changes'] as const,
 }
 
 export const useMe = () => useQuery({ queryKey: keys.me, queryFn: accounts.me, staleTime: 60_000 })
@@ -342,6 +344,22 @@ export function useCreateStaffEvent() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: (body: StaffEvent) => domain.createStaffEvent(body),
-    onSuccess: () => client.invalidateQueries({ queryKey: keys.plan }),
+    onSuccess: (event) => client.setQueryData(keys.staffEvent(event.id), event),
   })
 }
+
+/** Events are handed to the worker about once a minute, so the screen keeps asking until the event is processed. */
+export function useStaffEvent(id: string | null) {
+  const client = useQueryClient()
+  const event = useQuery({
+    queryKey: keys.staffEvent(id ?? ''),
+    queryFn: () => domain.getStaffEvent(id!),
+    enabled: id !== null,
+    refetchInterval: (query) => (query.state.data?.processed ? false : 3000),
+  })
+  // The staff member's own plan may be among the touched ones.
+  useRunEnd(event.data ? !event.data.processed : false, () => void Promise.all([client.invalidateQueries({ queryKey: keys.plan }), client.invalidateQueries({ queryKey: keys.changes })]))
+  return event
+}
+
+export const usePlanChanges = () => useQuery({ queryKey: keys.changes, queryFn: domain.getPlanChanges })

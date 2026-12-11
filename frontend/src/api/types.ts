@@ -2,9 +2,8 @@
  * What the screens work with.
  *
  * Everything the backend already serves comes from the generated `schema.d.ts` (docs/api/openapi.json).
- * Two kinds of types are written by hand here:
- * - the free-form JSON of a plan version (`metrics`, `diff`), which the schema leaves as an open object;
- * - the draft contract of manual events, whose endpoints are not merged yet.
+ * Written by hand here: the free-form JSON of a plan version (`metrics`, `diff`), which the schema
+ * leaves as an open object, and the shape of the staff's event form.
  */
 
 import type { components } from './schema'
@@ -165,14 +164,21 @@ export interface ChatState {
   active_run: AgentRun | null
 }
 
-// --- Draft contract: manual events for the demo (connected together with the replanning pipeline) ---
+// --- Events: what happened to the plan, and the staff's hand-made events for the demo --------------
+
+/** How an event ended for a plan: a new version waits, the plan was updated, nothing changed, the rebuild failed. */
+export type ChangeOutcome = Schema['ChangeOutcome']
+/** One thing that happened to the person's plan and what it led to. */
+export type PlanChange = Schema['PlanChangeResponse']
 
 export type StaffEventType = 'deadline_moved' | 'rule_changed'
 
+/** What the hidden form sends. `real.ts` turns it into the API's event. */
 export interface StaffEvent {
   type: StaffEventType
   /** Program for `rule_changed`, opportunity for `deadline_moved`. */
   target_id: string
+  /** One line for people: it becomes the reason of the rebuild. */
   note: string
 }
 
@@ -180,4 +186,11 @@ export interface StaffEventTarget {
   id: string
   title: string
   kind: 'program' | 'opportunity'
+}
+
+/** A created event as the staff sees it: whether it is processed and what it did to every plan it touched. */
+export interface StaffEventState {
+  id: string
+  processed: boolean
+  outcomes: ChangeOutcome[]
 }

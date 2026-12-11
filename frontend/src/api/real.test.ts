@@ -217,6 +217,51 @@ describe('real backend', () => {
     expect(chat.active_run).toMatchObject({ trigger: 'chat', status: 'queued' })
   })
 
+  it('turns the staff form into an event about a program or an opportunity', async () => {
+    const sent: unknown[] = []
+    routes.set('POST /api/accompaniment/events', async (request) => {
+      sent.push(await request.json())
+      return reply({ id: 'e1', type: 'rule_changed', processed_at: null, impacts: [] }, 201)
+    })
+    expect(await realDomain.createStaffEvent({ type: 'rule_changed', target_id: 'p1', note: 'Новый минимальный балл' })).toEqual({ id: 'e1', processed: false, outcomes: [] })
+    await realDomain.createStaffEvent({ type: 'deadline_moved', target_id: 'o1', note: '' })
+    expect(sent).toEqual([
+      { type: 'rule_changed', program_id: 'p1', payload: { summary: 'Новый минимальный балл' } },
+      { type: 'deadline_moved', opportunity_id: 'o1', payload: {} },
+    ])
+  })
+
+  it('reads what a processed event did to the plans, a failed rebuild included', async () => {
+    routes.set('GET /api/accompaniment/events/e1', () => ({
+      id: 'e1',
+      processed_at: '2026-12-11T05:01:00Z',
+      impacts: [
+        { plan_id: 'a', resolution: 'proposed', outcome: 'proposed', plan_version_id: 'v2' },
+        { plan_id: 'b', resolution: 'no_change', outcome: 'failed', plan_version_id: null },
+      ],
+    }))
+    expect(await realDomain.getStaffEvent('e1')).toEqual({ id: 'e1', processed: true, outcomes: ['proposed', 'failed'] })
+  })
+
+  it("offers the staff member's own programs and unfinished steps as what an event can be about", async () => {
+    routes.set('GET /api/planning/goal', () => ({ id: 'g', variants: [{ id: 'var1', program_id: 'p1', label: 'ВШЭ · ПИ' }] }))
+    routes.set('GET /api/planning/plan', () => ({
+      accepted: version(1, {
+        status: 'accepted',
+        steps: [
+          { id: 's1', opportunity_id: 'o1', title: 'Олимпиада', status: 'planned' },
+          { id: 's2', opportunity_id: 'o2', title: 'Курс', status: 'done' },
+          { id: 's3', opportunity_id: null, title: 'Подготовка', status: 'planned' },
+        ],
+      }),
+      proposed: [],
+    }))
+    expect(await realDomain.getStaffEventTargets()).toEqual([
+      { id: 'p1', title: 'ВШЭ · ПИ', kind: 'program' },
+      { id: 'o1', title: 'Олимпиада', kind: 'opportunity' },
+    ])
+  })
+
   it('searches achievements among olympiads and courses only', async () => {
     routes.set('GET /api/catalog/opportunities', () => [])
     await realDomain.searchAchievementOptions('  проба ')

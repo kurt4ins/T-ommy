@@ -4,6 +4,7 @@ import uuid
 from collections.abc import Callable
 from typing import Any
 
+import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -22,6 +23,7 @@ from tests.agent.conftest import (
 )
 from tests.planning.world import uid
 from tnavigator.modules.agent.application.ports import ModelReply
+from tnavigator.modules.catalog import interface as catalog
 from tnavigator.modules.planning.infrastructure.models import GoalModel, PlanVersionModel
 from tnavigator.modules.profile import interface as profile
 
@@ -240,3 +242,72 @@ async def test_exploration_goal_stays_in_place_while_other_goals_are_priced(
     assert len((await suggestions(client))["suggested_goals"]) == 1
     goals = list(await db_session.scalars(select(GoalModel)))
     assert [(g.type, g.status, g.title) for g in goals] == [("exploration", "active", "Пробую разное")]
+
+
+# --- a thin catalog: fewer cards in the feed than the setting asks for --------------------------------
+
+FOUR_CARDS = ("olymp_itmo", "olymp_vp_qualifying", "course_algorithms", "course_informatics")
+
+
+@pytest.fixture
+def thin_feed(agent_world: Neighbours, monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """The feed of this person has only the cards named in the returned list."""
+    cards = list(FOUR_CARDS)
+
+    async def get_feed(_: AsyncSession, **kwargs: Any) -> list[catalog.Opportunity]:
+        excluded = set(kwargs.get("exclude_ids") or ())
+        shown = [agent_world.catalog.opportunities[uid(name)] for name in cards if uid(name) not in excluded]
+        return shown[: kwargs.get("limit", 20)]
+
+    monkeypatch.setattr(catalog, "get_feed", get_feed)
+    return cards
+
+
+async def test_with_fewer_cards_than_the_setting_all_of_them_are_enough(
+    client: Client, schoolgirl: uuid.UUID, agent_world: Neighbours, thin_feed: list[str], use_model: UseModel
+) -> None:
+    # Two of the four cards are marked: the other two are all that is left to ask for, not three.
+    react(agent_world, liked=FOUR_CARDS[:2], disliked=())
+    refused = await client.post("/api/agent/runs", json={"trigger": "suggest_goals"})
+    assert (refused.status_code, refused.json()["detail"]) == (422, "Отметь ещё 2 в ленте, и я предложу цели")
+    assert (await suggestions(client))["reactions_needed"] == 2
+
+    react(agent_world, liked=FOUR_CARDS[:3], disliked=FOUR_CARDS[3:])
+    assert (await suggestions(client))["reactions_needed"] == 0
+    use_model(*script({**ITMO, "title": "Поступить в ИТМО", "why": "Нравятся олимпиады"}))
+
+    run = await run_view(client, await start(client, "suggest_goals"))
+
+    # The run itself agrees with the screen: four reactions are enough for it too.
+    assert (run["status"], run["error"]) == ("succeeded", None)
+    assert len((await suggestions(client))["suggested_goals"]) == 1
+
+
+async def test_cards_the_person_marked_count_even_when_they_left_the_feed(
+    client: Client, schoolgirl: uuid.UUID, agent_world: Neighbours, thin_feed: list[str]
+) -> None:
+    # Three marked cards are no longer shown, one new card is: four reachable, three given.
+    react(agent_world, liked=("course_math", "course_python", "course_sql"), disliked=())
+    del thin_feed[1:]
+
+    assert (await suggestions(client))["reactions_needed"] == 1
+
+
+async def test_with_an_empty_feed_one_reaction_is_still_asked_for(
+    client: Client, schoolgirl: uuid.UUID, agent_world: Neighbours, thin_feed: list[str]
+) -> None:
+    agent_world.profile.reactions = {}
+    thin_feed.clear()
+
+    assert (await suggestions(client))["reactions_needed"] == 1
+    refused = await client.post("/api/agent/runs", json={"trigger": "suggest_goals"})
+    assert refused.json()["detail"] == "Отметь ещё 1 в ленте, и я предложу цели"
+
+
+async def test_rich_feed_keeps_the_setting(
+    client: Client, schoolgirl: uuid.UUID, agent_world: Neighbours, settings: Callable[..., None]
+) -> None:
+    react(agent_world, liked=("olymp_itmo",), disliked=())
+    assert (await suggestions(client))["reactions_needed"] == 4
+    settings(agent_suggest_min_reactions=3)
+    assert (await suggestions(client))["reactions_needed"] == 2

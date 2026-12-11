@@ -1,7 +1,7 @@
 import { type AccountsApi, BackendError, type DomainApi } from './backend'
 import { api, isApiError } from './client'
 import type { components } from './schema'
-import type { FeedState, PlanDiff, PlanMetrics, PlanVersion, Reaction } from './types'
+import type { FeedState, PlanDiff, PlanMetrics, PlanVersion, Reaction, StaffEventState, StaffEventTarget } from './types'
 
 type Schema = components['schemas']
 
@@ -123,11 +123,12 @@ function startRun(trigger: 'build' | 'suggest_goals') {
   return api.POST('/api/agent/runs', { body: { trigger } }).then(body)
 }
 
-/**
- * `DomainApi` on the backend: profile, catalog, planning, the agent, accompaniment and the staff's
- * quarantine list. Manual events are not served yet and are added in `index.ts`.
- */
-export const realDomain: Omit<DomainApi, 'getStaffEventTargets' | 'createStaffEvent'> = {
+function toStaffEvent(event: Schema['EventResponse']): StaffEventState {
+  return { id: event.id, processed: event.processed_at !== null, outcomes: (event.impacts ?? []).map((impact) => impact.outcome) }
+}
+
+/** `DomainApi` on the backend. */
+export const realDomain: DomainApi = {
   async getProfile() {
     return bodyOrNull(await api.GET('/api/profile'), 'profile_not_found')
   },
@@ -222,6 +223,9 @@ export const realDomain: Omit<DomainApi, 'getStaffEventTargets' | 'createStaffEv
     // The newest one: a later event replaces what an earlier one proposed.
     return (await readPlan()).proposed.filter(isReplan).sort((a, b) => b.number - a.number)[0] ?? null
   },
+  async getPlanChanges() {
+    return body(await api.GET('/api/accompaniment/changes'))
+  },
   async acceptVersion(versionId, basedOnNumber) {
     const answer = await api.POST('/api/planning/plan/versions/{version_id}/accept', {
       params: { path: { version_id: versionId } },
@@ -281,5 +285,27 @@ export const realDomain: Omit<DomainApi, 'getStaffEventTargets' | 'createStaffEv
   },
   async rejectQuarantined(id) {
     done(await api.POST('/api/catalog/staff/quarantine/{version_id}/reject', { params: { path: { version_id: id } } }))
+  },
+
+  async getStaffEventTargets() {
+    // The staff member demonstrates on their own plan: what it names is what an event can be about.
+    const [goal, plan] = await Promise.all([realDomain.getGoal(), readPlan()])
+    const targets = new Map<string, StaffEventTarget>()
+    for (const variant of goal?.variants ?? []) {
+      if (variant.program_id) targets.set(variant.program_id, { id: variant.program_id, title: variant.label, kind: 'program' })
+    }
+    for (const step of plan.accepted?.steps ?? []) {
+      if (step.opportunity_id && step.status !== 'done') targets.set(step.opportunity_id, { id: step.opportunity_id, title: step.title, kind: 'opportunity' })
+    }
+    return [...targets.values()]
+  },
+  async createStaffEvent(input) {
+    const about = input.type === 'rule_changed' ? { program_id: input.target_id } : { opportunity_id: input.target_id }
+    // `summary` is the line people read as the reason of the rebuild.
+    const event = { type: input.type, ...about, payload: input.note ? { summary: input.note } : {} }
+    return toStaffEvent(body(await api.POST('/api/accompaniment/events', { body: event })))
+  },
+  async getStaffEvent(id) {
+    return toStaffEvent(body(await api.GET('/api/accompaniment/events/{event_id}', { params: { path: { event_id: id } } })))
   },
 }

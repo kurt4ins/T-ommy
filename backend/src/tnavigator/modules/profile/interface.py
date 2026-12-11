@@ -9,6 +9,7 @@ from datetime import date
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator.modules.profile.application import onboarding
 from tnavigator.modules.profile.application import skills as skill_cases
 from tnavigator.modules.profile.domain.entities import Achievement, ExamScore, Profile, ProfileSnapshot
 from tnavigator.modules.profile.domain.values import (
@@ -46,6 +47,7 @@ __all__ = [
     "get_snapshot",
     "list_user_ids",
     "record_step_result",
+    "set_hours_per_week",
 ]
 
 
@@ -140,3 +142,13 @@ async def apply_step_feedback(
     await skill_cases.apply_step_feedback(
         session, user_id, step_id=step_id, feedback=feedback, actual_hours=actual_hours, planned_hours=planned_hours
     )
+
+
+async def set_hours_per_week(session: AsyncSession, user_id: uuid.UUID, hours: int) -> bool:
+    """Stores the hours per week a person reported outside the profile form, for example to the agent.
+
+    Returns ``False`` when the profile already holds this number. Writes no event: the caller is
+    reacting to the ``time_changed`` event that carried the number. Raises ``ProfileNotFoundError``
+    before onboarding and ``InvalidHoursError`` for an unrealistic number.
+    """
+    return await onboarding.set_hours_per_week(session, user_id, hours)

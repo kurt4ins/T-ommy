@@ -24,11 +24,12 @@ from tnavigator.modules.accompaniment.domain import impact as impacts
 from tnavigator.modules.accompaniment.domain.events import Event
 from tnavigator.modules.accompaniment.domain.impact import ChangeOutcome, FailureKind, Impact
 from tnavigator.modules.accompaniment.domain.schedule import Reminder
-from tnavigator.modules.accompaniment.domain.values import ImpactResolution, NotificationKind
+from tnavigator.modules.accompaniment.domain.values import EventType, ImpactResolution, NotificationKind
 from tnavigator.modules.accompaniment.infrastructure import repository
 from tnavigator.modules.accompaniment.infrastructure.models import EventImpactModel, EventModel
 from tnavigator.modules.agent import interface as agent
 from tnavigator.modules.planning import interface as planning
+from tnavigator.modules.profile import interface as profile
 
 logger = logging.getLogger(__name__)
 
@@ -231,12 +232,35 @@ async def _rebuild(session: AsyncSession, event: Event, plan_id: uuid.UUID, owne
         return _Rebuilt(ChangeOutcome.FAILED, failure=FailureKind.ERROR)
 
 
+async def _store_reported_hours(session: AsyncSession, event: Event) -> None:
+    """Writes the hours a person told the agent into the profile, so the rebuild and every later plan use them.
+
+    The agent reports a plain number. The profile form reports ``{"old": ..., "new": ...}`` after it has
+    stored the number itself, and that is left alone. The profile writes no second event for this change.
+    """
+    hours = event.payload.get("hours_per_week")
+    if event.type != EventType.TIME_CHANGED or event.user_id is None:
+        return
+    if not isinstance(hours, int) or isinstance(hours, bool):
+        return
+    savepoint = await session.begin_nested()
+    try:
+        await profile.set_hours_per_week(session, event.user_id, hours)
+    except AppError as error:
+        # No profile yet, or an unrealistic number: the plan is still rebuilt, on what the profile holds.
+        await savepoint.rollback()
+        logger.warning("Hours from event %s were not stored in the profile: %s", event.id, error.code)
+    else:
+        await savepoint.commit()
+
+
 async def rebuild_affected_plans(session: AsyncSession, event: Event) -> None:
     """The reaction to every event: rebuild the plans it touches and tell their owners.
 
     Idempotent: a plan the event has already been applied to is skipped, so a repeated delivery
     neither builds a second version nor sends a second notice.
     """
+    await _store_reported_hours(session, event)
     for plan_id in await affected_plan_ids(session, event):
         if await repository.get_impact(session, event.id, plan_id) is not None:
             continue
