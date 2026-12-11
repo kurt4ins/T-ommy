@@ -19,7 +19,7 @@ a suitable opportunity is reported in ``PlanDraft.uncovered`` instead of being f
 
 import uuid
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from enum import StrEnum
@@ -61,6 +61,7 @@ from tnavigator.modules.planning.domain.values import (
 PRIORITY_PER_VARIANT = 10
 """A step's priority is proportional to the number of goal variants it serves."""
 
+ALTERNATIVES_SHOWN = 3
 EXPLORATION_STEPS = 3
 _UNKNOWN_HOURS = 10**6
 _BENEFIT_STRENGTH = {OUTCOME_ADMISSION_WITHOUT_EXAMS: 3, OUTCOME_EXAM_100: 2}
@@ -112,6 +113,8 @@ class BuildRequest:
     excluded: frozenset[uuid.UUID] = frozenset()
     """Opportunities that must not be used."""
     preferred: frozenset[uuid.UUID] = frozenset()
+    skill_names: Mapping[str, str] = field(default_factory=dict)
+    """Skill code to the name shown to people. A code without a name is shown as it is."""
     """Opportunities to take first when several fit equally, so that a rebuild stays close to the plan."""
 
 
@@ -140,6 +143,8 @@ class FactKind(StrEnum):
     DEADLINE = "deadline"
     BENEFIT = "benefit"
     REQUIREMENT = "requirement"
+    TARGET = "target"
+    """The goal's own opportunity did not work out and nothing in the catalog replaces it yet."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -205,6 +210,7 @@ class _Builder:
         self._selected: set[uuid.UUID] = set()
         self._prerequisites_memo: dict[uuid.UUID, list[_Prerequisite] | None] = {}
         self._open_gaps: dict[uuid.UUID, list[tuple[str, int]]] = {}
+        self._failed_targets: list[uuid.UUID] = []
         self._subject_needs = self._find_subject_needs()
 
     # --- what the person already has -------------------------------------------------
@@ -568,6 +574,46 @@ class _Builder:
                 )
             else:
                 self.selection.uncovered.append(UncoveredNeed(NeedKind.TARGET, variant.id))
+                if self._status(variant.opportunity_id) is StepStatus.FAILED:
+                    self._keep_preparation(variant)
+
+    def _keep_preparation(self, variant: VariantTarget) -> None:
+        """The person was turned down, but the goal stays: so does the preparation that leads to it.
+
+        The skills the opportunity asked for are what the next attempt will ask for too, so the
+        steps that give them stay in the plan. The plan says that there is nothing to apply to now.
+        """
+        assert variant.opportunity_id is not None  # noqa: S101 - the caller checked
+        target = self.catalog.get(variant.opportunity_id)
+        self._failed_targets.append(variant.opportunity_id)
+        if target is None:
+            return
+        gaps: list[tuple[str, int]] = []
+        for prerequisite in self._collect_prerequisites(target, frozenset({target.id}), gaps=gaps) or []:
+            provider = self.usable.get(prerequisite.provider_id)
+            if provider is not None and self._status(provider.id) is not StepStatus.FAILED:
+                self._select(provider.id, {(variant.id, prerequisite.outcome_id)})
+
+    def _after_failure(self, failed: OpportunityFacts) -> str:
+        """What to say when the goal's own opportunity did not work out: where else the person could apply."""
+        taken = {v.opportunity_id for v in self.request.variants}
+        others = sorted(
+            (
+                o
+                for o in self.usable.values()
+                if o.kind == failed.kind and o.id not in taken and self._status(o.id) is None
+            ),
+            key=self._rank,
+        )
+        if others:
+            names = ", ".join(f"«{o.title}»" for o in others[:ALTERNATIVES_SHOWN])
+            return (
+                f"Здесь не получилось. В каталоге есть другие варианты: {names}. Добавь их в цель, и маршрут их учтёт"
+            )
+        return (
+            "Здесь не получилось. Других подходящих вариантов в каталоге сейчас нет: "
+            "они появятся при обновлении каталога, а подготовка остаётся в плане"
+        )
 
     def _closable_except_skills(self, opportunity_id: uuid.UUID) -> bool:
         gaps: list[tuple[str, int]] = []
@@ -669,7 +715,8 @@ class _Builder:
         for opportunity_id in selected:
             opportunity = self.usable[opportunity_id]
             hours = self._hours(opportunity, targets)
-            if hours is None:
+            # The goal itself takes no hours of the plan, but hours the catalog does not know stay unknown.
+            if hours is None or (opportunity_id in targets and opportunity.planned_hours() is None):
                 hours_unknown.append(self._key(opportunity_id))
             priority = PRIORITY_PER_VARIANT * len(variants_of[opportunity_id])
             items.append(self._work_item(opportunity, priority, hours or 0))
@@ -750,9 +797,21 @@ class _Builder:
             elif opportunity.due_on is None and opportunity.kind != OWN_PREP_KIND:
                 facts.append(UnconfirmedFact(FactKind.DEADLINE, opportunity.id, opportunity.title, "Срок неизвестен"))
             for code, level in self._open_gaps.get(opportunity_id, ()):
-                detail = f"В каталоге сейчас нет открытого шага, который даёт навык «{code}» уровня {level}"
+                name = self.request.skill_names.get(code, code)
+                detail = f"В каталоге сейчас нет открытого шага, который даёт навык «{name}» ({_level_name(level)})"
                 facts.append(UnconfirmedFact(FactKind.REQUIREMENT, opportunity.id, opportunity.title, detail))
+        for opportunity_id in self._failed_targets:
+            failed = self.catalog.get(opportunity_id)
+            if failed is not None:
+                facts.append(UnconfirmedFact(FactKind.TARGET, failed.id, failed.title, self._after_failure(failed)))
         return tuple(dict.fromkeys(facts))
+
+
+_LEVEL_NAMES = {1: "начальный уровень", 2: "уверенный уровень", 3: "продвинутый уровень"}
+
+
+def _level_name(level: int) -> str:
+    return _LEVEL_NAMES.get(level, f"уровень {level}")
 
 
 def build_plan(request: BuildRequest) -> PlanDraft:

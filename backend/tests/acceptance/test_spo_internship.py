@@ -85,10 +85,11 @@ async def test_college_student_fails_the_selection_and_keeps_the_progress(
     status, rebuilt = await student.accept(proposed, waiting["accepted"]["number"])
     assert status == 200
 
-    # Progress is kept: every finished course is still done. The failed selection is not planned again.
+    # Progress is kept: every finished course is still done. The failed selection stays in the history
+    # as failed and is not planned again.
     statuses = {step["title"]: step["status"] for step in rebuilt["steps"]}
     assert {course["title"] for course in courses} == {title for title, status in statuses.items() if status == "done"}
-    assert SELECTION not in statuses
+    assert statuses[SELECTION] == "failed"
     assert INTERNSHIP not in statuses, "the internship behind the failed selection is out of reach this year"
     assert statuses[OTHER_INTERNSHIP] == "planned", "the other internship of the goal stays in the plan"
     assert (await student.plan())["accepted"]["id"] == rebuilt["id"]

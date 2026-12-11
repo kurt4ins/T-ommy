@@ -7,13 +7,21 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator.modules.catalog import interface as catalog
 from tnavigator.modules.planning.application.context import (
     PlanningContext,
     existing_steps,
     load_context,
     load_goal_context,
 )
-from tnavigator.modules.planning.domain.builder import BuildRequest, ExistingStep, NeedKind, PlanDraft, build_plan
+from tnavigator.modules.planning.domain.builder import (
+    BuildRequest,
+    ExistingStep,
+    FactKind,
+    NeedKind,
+    PlanDraft,
+    build_plan,
+)
 from tnavigator.modules.planning.domain.errors import (
     GoalNotFoundError,
     PlanInvalidError,
@@ -128,6 +136,7 @@ def _request(
         keep_schedule=frozenset(s.id for s in existing if s.status is not StepStatus.PLANNED),
         excluded=context.excluded | frozenset(options.excluded_ids),
         preferred=context.preferred,
+        skill_names=catalog.SKILL_VOCABULARY,
     )
 
 
@@ -254,6 +263,9 @@ async def _store(
     summary = extras.summary or (
         _replan_summary(extras.reason, diff) if extras.reason else _summary(draft.strategy, metrics)
     )
+    turned_down = [fact.detail for fact in draft.unconfirmed if fact.kind is FactKind.TARGET]
+    if extras.reason and turned_down:
+        summary = f"{summary}. {turned_down[0]}"
     if extras.overload is not None:
         metrics["overload"] = extras.overload
         summary = f"{summary}. {_overload_note(extras.overload)}"
@@ -526,7 +538,9 @@ async def replan_plan(
         context, Strategy(context.accepted.strategy), BuildOptions(), await existing_steps(session, context)
     )
     draft = replan(request, current, event)
-    if is_unchanged(diff_graphs(current, draft.graph, not_needed=draft.not_needed)):
+    # The same steps may now cover less of the goal (an application was turned down): the person must see it.
+    covers_the_same = _uncovered(draft) == _uncovered_before(context.accepted)
+    if covers_the_same and is_unchanged(diff_graphs(current, draft.graph, not_needed=draft.not_needed)):
         return ReplanOutcome(ReplanResolution.NO_CHANGE)
     errors = _check(context, draft)
     overload: dict[str, Any] | None = None
@@ -558,15 +572,30 @@ async def replan_plan(
     for old in waiting:
         old.status = PlanVersionStatus.SUPERSEDED
     await session.flush()
-    if auto_apply and overload is None and is_pure_reschedule(version.diff or {"changed": []}):
+    only_dates = overload is None and covers_the_same and is_pure_reschedule(version.diff or {"changed": []})
+    if auto_apply and only_dates:
         await _make_accepted(session, plan, version)
         return ReplanOutcome(ReplanResolution.AUTO_APPLIED, version)
     return ReplanOutcome(ReplanResolution.PROPOSED, version)
 
 
+type _Need = tuple[str, str | None, str | None, int | None]
+
+
+def _uncovered(draft: PlanDraft) -> set[_Need]:
+    return {(n.kind.value, str(n.variant_id) if n.variant_id else None, n.subject, n.level) for n in draft.uncovered}
+
+
+def _uncovered_before(version: PlanVersionModel) -> set[_Need]:
+    stored = (version.metrics or {}).get("uncovered", [])
+    return {(n["kind"], n.get("variant_id"), n.get("subject"), n.get("level")) for n in stored}
+
+
 def _same_change(one: PlanVersionModel, other: PlanVersionModel) -> bool:
     first, second = one.diff or {}, other.diff or {}
-    return first.get("base_version") == second.get("base_version") and first.get("changed") == second.get("changed")
+    same_cover = (one.metrics or {}).get("uncovered") == (other.metrics or {}).get("uncovered")
+    same_steps = first.get("changed") == second.get("changed")
+    return first.get("base_version") == second.get("base_version") and same_steps and same_cover
 
 
 MAX_HOURS_PER_WEEK = 60
