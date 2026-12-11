@@ -1594,6 +1594,7 @@ export interface components {
         /** SkippedStrategyResponse */
         SkippedStrategyResponse: {
             errors: components["schemas"]["PlanErrorResponse"][];
+            message: string;
             reason: components["schemas"]["SkipReason"];
             strategy: components["schemas"]["Strategy"];
         };

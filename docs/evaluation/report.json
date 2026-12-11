@@ -1,65 +1,70 @@
 {
- "generated_at": "2026-12-11T05:30:36.398180+00:00",
+ "generated_at": "2026-12-11T07:27:53.489335+00:00",
  "today": "2026-09-01",
  "summaries": [
   {
    "mode": "verified",
    "people": 8,
    "build": {
-    "people_with_route": 7,
-    "people_without_route": [
-     "spo-3-kazan-yandex"
-    ],
+    "people_with_route": 8,
+    "people_without_route": [],
     "build_errors": [],
-    "routes_shown": 7,
+    "routes_shown": 8,
     "routes_not_shown": {
      "combined:duplicate": 6,
-     "combined:empty": 1,
      "olympiads:empty": 6
     },
     "feasible": {
-     "hit": 21,
-     "total": 21
+     "hit": 22,
+     "total": 23
     },
-    "problems": {},
+    "problems": {
+     "skill_missing": 1
+    },
     "routes_failing_own_validator": 0,
-    "conditional_routes": 7,
-    "routes_with_unknown_hours": 7,
+    "conditional_routes": 8,
+    "routes_with_unknown_hours": 8,
     "reuse_mean": 1.0,
     "reuse_routes": 6,
-    "seconds_median": 0.475,
-    "seconds_max": 0.544,
-    "requests_median": 6
+    "seconds_median": 0.274,
+    "seconds_max": 0.32,
+    "requests_median": 5.5
    },
    "replan_success": {
-    "hit": 44,
-    "total": 44
+    "hit": 46,
+    "total": 49
    },
    "preserved_progress": {
-    "hit": 44,
-    "total": 44
+    "hit": 49,
+    "total": 49
    },
    "useful_progress": {
     "hit": 40,
-    "total": 44
+    "total": 49
    },
    "steps_after_events": {
-    "hit": 74,
-    "total": 74
+    "hit": 84,
+    "total": 87
    },
-   "event_problems": {},
+   "event_problems": {
+    "skill_missing": 3
+   },
    "by_source": {
     "crawler": {
      "hit": 4,
      "total": 4
     },
     "user": {
-     "hit": 33,
-     "total": 33
+     "hit": 34,
+     "total": 36
+    },
+    "system": {
+     "hit": 1,
+     "total": 1
     },
     "staff": {
      "hit": 7,
-     "total": 7
+     "total": 8
     }
    },
    "by_event": [
@@ -82,49 +87,49 @@
     {
      "event_id": "user-step-failed",
      "source": "user",
-     "affected": 6,
+     "affected": 7,
      "outcomes": {
-      "proposed": 6
+      "proposed": 7
      },
      "success": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      },
      "preserved": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      }
     },
     {
      "event_id": "user-hours-halved",
      "source": "user",
-     "affected": 7,
+     "affected": 8,
      "outcomes": {
-      "no_change": 7
+      "no_change": 8
      },
      "success": {
       "hit": 7,
-      "total": 7
+      "total": 8
      },
      "preserved": {
-      "hit": 7,
-      "total": 7
+      "hit": 8,
+      "total": 8
      }
     },
     {
      "event_id": "user-hours-raised",
      "source": "user",
-     "affected": 7,
+     "affected": 8,
      "outcomes": {
-      "no_change": 7
+      "no_change": 8
      },
      "success": {
       "hit": 7,
-      "total": 7
+      "total": 8
      },
      "preserved": {
-      "hit": 7,
-      "total": 7
+      "hit": 8,
+      "total": 8
      }
     },
     {
@@ -162,38 +167,40 @@
     {
      "event_id": "system-deadline-missed",
      "source": "system",
-     "affected": 0,
-     "outcomes": {},
+     "affected": 1,
+     "outcomes": {
+      "proposed": 1
+     },
      "success": {
-      "hit": 0,
-      "total": 0
+      "hit": 1,
+      "total": 1
      },
      "preserved": {
-      "hit": 0,
-      "total": 0
+      "hit": 1,
+      "total": 1
      }
     },
     {
      "event_id": "staff-rule-changed-by-hand",
      "source": "staff",
-     "affected": 7,
+     "affected": 8,
      "outcomes": {
-      "no_change": 7
+      "no_change": 8
      },
      "success": {
       "hit": 7,
-      "total": 7
+      "total": 8
      },
      "preserved": {
-      "hit": 7,
-      "total": 7
+      "hit": 8,
+      "total": 8
      }
     }
    ],
-   "not_applicable": 12,
+   "not_applicable": 15,
    "outcomes": {
-    "no_change": 38,
-    "proposed": 6
+    "no_change": 41,
+    "proposed": 8
    }
   },
   {
@@ -224,12 +231,12 @@
     "routes_with_unknown_hours": 13,
     "reuse_mean": 0.601,
     "reuse_routes": 33,
-    "seconds_median": 0.493,
-    "seconds_max": 0.747,
+    "seconds_median": 0.278,
+    "seconds_max": 0.484,
     "requests_median": 5
    },
    "replan_success": {
-    "hit": 175,
+    "hit": 174,
     "total": 181
    },
    "preserved_progress": {
@@ -237,16 +244,16 @@
     "total": 177
    },
    "useful_progress": {
-    "hit": 121,
+    "hit": 123,
     "total": 177
    },
    "steps_after_events": {
-    "hit": 470,
-    "total": 488
+    "hit": 481,
+    "total": 489
    },
    "event_problems": {
-    "closed": 1,
-    "week_overload": 17
+    "skill_missing": 6,
+    "week_overload": 2
    },
    "by_source": {
     "crawler": {
@@ -254,11 +261,11 @@
      "total": 36
     },
     "user": {
-     "hit": 97,
+     "hit": 99,
      "total": 102
     },
     "system": {
-     "hit": 19,
+     "hit": 16,
      "total": 20
     },
     "staff": {
@@ -286,36 +293,35 @@
     {
      "event_id": "crawler-olympiad-registration-extended",
      "source": "crawler",
-     "affected": 8,
+     "affected": 6,
      "outcomes": {
       "auto_applied": 4,
-      "no_change": 2,
-      "proposed": 2
+      "no_change": 2
      },
      "success": {
-      "hit": 8,
-      "total": 8
+      "hit": 6,
+      "total": 6
      },
      "preserved": {
-      "hit": 8,
-      "total": 8
+      "hit": 6,
+      "total": 6
      }
     },
     {
      "event_id": "crawler-olympiad-cancelled",
      "source": "crawler",
-     "affected": 8,
+     "affected": 10,
      "outcomes": {
       "no_change": 1,
-      "proposed": 7
+      "proposed": 9
      },
      "success": {
-      "hit": 8,
-      "total": 8
+      "hit": 10,
+      "total": 10
      },
      "preserved": {
-      "hit": 8,
-      "total": 8
+      "hit": 10,
+      "total": 10
      }
     },
     {
@@ -376,7 +382,7 @@
       "proposed": 20
      },
      "success": {
-      "hit": 20,
+      "hit": 18,
       "total": 20
      },
      "preserved": {
@@ -389,13 +395,13 @@
      "source": "user",
      "affected": 23,
      "outcomes": {
-      "auto_applied": 11,
-      "failed": 5,
+      "auto_applied": 14,
+      "failed": 1,
       "no_change": 4,
-      "proposed": 3
+      "proposed": 4
      },
      "success": {
-      "hit": 18,
+      "hit": 22,
       "total": 23
      },
      "preserved": {
@@ -408,9 +414,8 @@
      "source": "user",
      "affected": 23,
      "outcomes": {
-      "auto_applied": 16,
-      "no_change": 4,
-      "proposed": 3
+      "auto_applied": 19,
+      "no_change": 4
      },
      "success": {
       "hit": 23,
@@ -461,8 +466,7 @@
      "source": "user",
      "affected": 15,
      "outcomes": {
-      "no_change": 13,
-      "proposed": 2
+      "no_change": 15
      },
      "success": {
       "hit": 15,
@@ -478,11 +482,10 @@
      "source": "system",
      "affected": 20,
      "outcomes": {
-      "failed": 1,
-      "proposed": 19
+      "proposed": 20
      },
      "success": {
-      "hit": 19,
+      "hit": 16,
       "total": 20
      },
      "preserved": {
@@ -495,9 +498,8 @@
      "source": "staff",
      "affected": 23,
      "outcomes": {
-      "auto_applied": 5,
-      "no_change": 15,
-      "proposed": 3
+      "auto_applied": 7,
+      "no_change": 16
      },
      "success": {
       "hit": 23,
@@ -511,10 +513,10 @@
    ],
    "not_applicable": 141,
    "outcomes": {
-    "auto_applied": 49,
-    "failed": 6,
-    "no_change": 58,
-    "proposed": 68
+    "auto_applied": 57,
+    "failed": 1,
+    "no_change": 61,
+    "proposed": 62
    }
   }
  ],
@@ -547,7 +549,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.399,
+     "seconds_to_first_plan": 0.243,
      "requests": 4,
      "versions": [
       {
@@ -579,7 +581,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.525,
+     "seconds_to_first_plan": 0.291,
      "requests": 7,
      "versions": [
       {
@@ -611,7 +613,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.529,
+     "seconds_to_first_plan": 0.29,
      "requests": 7,
      "versions": [
       {
@@ -643,7 +645,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.344,
+     "seconds_to_first_plan": 0.217,
      "requests": 4,
      "versions": [
       {
@@ -675,7 +677,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.544,
+     "seconds_to_first_plan": 0.32,
      "requests": 7,
      "versions": [
       {
@@ -707,7 +709,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.342,
+     "seconds_to_first_plan": 0.251,
      "requests": 4,
      "versions": [
       {
@@ -739,15 +741,24 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.359,
+     "seconds_to_first_plan": 0.259,
      "requests": 5,
-     "versions": [],
-     "skipped": [
-      [
-       "combined",
-       "empty"
-      ]
+     "versions": [
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 2,
+       "feasible_steps": 1,
+       "problems": {
+        "skill_missing": 1
+       },
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
+       "uncovered": 2
+      }
      ],
+     "skipped": [],
      "error": null
     },
     {
@@ -755,7 +766,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.475,
+     "seconds_to_first_plan": 0.32,
      "requests": 6,
      "versions": [
       {
@@ -894,6 +905,24 @@
     {
      "event_id": "crawler-program-raises-minimum",
      "source": "crawler",
+     "person_id": "spo-3-kazan-yandex",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-program-raises-minimum",
+     "source": "crawler",
      "person_id": "explorer-9-school-verified",
      "applicable": false,
      "note": "not affected",
@@ -1032,7 +1061,7 @@
     {
      "event_id": "user-step-failed",
      "source": "user",
-     "person_id": "explorer-9-school-verified",
+     "person_id": "spo-3-kazan-yandex",
      "applicable": false,
      "note": "no open step to fail",
      "outcome": "not_touched",
@@ -1046,6 +1075,26 @@
      "done_kept": 0,
      "done_useful": 0,
      "success": false
+    },
+    {
+     "event_id": "user-step-failed",
+     "source": "user",
+     "person_id": "explorer-9-school-verified",
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика",
+     "outcome": "proposed",
+     "event_types": [
+      "step_result"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
     },
     {
      "event_id": "user-hours-halved",
@@ -1170,6 +1219,28 @@
     {
      "event_id": "user-hours-halved",
      "source": "user",
+     "person_id": "spo-3-kazan-yandex",
+     "applicable": true,
+     "note": "10 → 5 ч",
+     "outcome": "no_change",
+     "event_types": [
+      "time_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 0,
+     "problems": {
+      "skill_missing": 1
+     },
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "user-hours-halved",
+     "source": "user",
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "4 → 2 ч",
@@ -1179,8 +1250,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -1310,6 +1381,28 @@
     {
      "event_id": "user-hours-raised",
      "source": "user",
+     "person_id": "spo-3-kazan-yandex",
+     "applicable": true,
+     "note": "10 → 16 ч",
+     "outcome": "no_change",
+     "event_types": [
+      "time_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 0,
+     "problems": {
+      "skill_missing": 1
+     },
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "user-hours-raised",
+     "source": "user",
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "4 → 10 ч",
@@ -1319,8 +1412,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -1446,6 +1539,24 @@
      "done_kept": 1,
      "done_useful": 1,
      "success": true
+    },
+    {
+     "event_id": "user-variant-removed",
+     "source": "user",
+     "person_id": "spo-3-kazan-yandex",
+     "applicable": false,
+     "note": "the goal has a single variant",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
     },
     {
      "event_id": "user-variant-removed",
@@ -1600,6 +1711,24 @@
     {
      "event_id": "user-scores-reported",
      "source": "user",
+     "person_id": "spo-3-kazan-yandex",
+     "applicable": false,
+     "note": "exam scores are for school students",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "user-scores-reported",
+     "source": "user",
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "math 92, informatics 94, russian 88",
@@ -1611,8 +1740,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -1730,7 +1859,7 @@
     {
      "event_id": "system-deadline-missed",
      "source": "system",
-     "person_id": "explorer-9-school-verified",
+     "person_id": "spo-3-kazan-yandex",
      "applicable": false,
      "note": "no open step with a deadline",
      "outcome": "not_touched",
@@ -1744,6 +1873,26 @@
      "done_kept": 0,
      "done_useful": 0,
      "success": false
+    },
+    {
+     "event_id": "system-deadline-missed",
+     "source": "system",
+     "person_id": "explorer-9-school-verified",
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
     },
     {
      "event_id": "staff-rule-changed-by-hand",
@@ -1868,6 +2017,28 @@
     {
      "event_id": "staff-rule-changed-by-hand",
      "source": "staff",
+     "person_id": "spo-3-kazan-yandex",
+     "applicable": true,
+     "note": "Вуз изменил правила приёма",
+     "outcome": "no_change",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 0,
+     "problems": {
+      "skill_missing": 1
+     },
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "staff-rule-changed-by-hand",
+     "source": "staff",
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "Вуз изменил правила приёма",
@@ -1877,8 +2048,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -1896,7 +2067,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.376,
+     "seconds_to_first_plan": 0.233,
      "requests": 4,
      "versions": [
       {
@@ -1935,7 +2106,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.529,
+     "seconds_to_first_plan": 0.315,
      "requests": 7,
      "versions": [
       {
@@ -1980,7 +2151,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.656,
+     "seconds_to_first_plan": 0.346,
      "requests": 7,
      "versions": [
       {
@@ -2025,7 +2196,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.393,
+     "seconds_to_first_plan": 0.251,
      "requests": 4,
      "versions": [
       {
@@ -2064,7 +2235,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.592,
+     "seconds_to_first_plan": 0.353,
      "requests": 7,
      "versions": [
       {
@@ -2109,7 +2280,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.399,
+     "seconds_to_first_plan": 0.21,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2133,7 +2304,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.456,
+     "seconds_to_first_plan": 0.247,
      "requests": 4,
      "versions": [
       {
@@ -2172,7 +2343,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.625,
+     "seconds_to_first_plan": 0.339,
      "requests": 6,
      "versions": [
       {
@@ -2217,7 +2388,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.67,
+     "seconds_to_first_plan": 0.352,
      "requests": 7,
      "versions": [
       {
@@ -2256,7 +2427,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 3,
-     "seconds_to_first_plan": 0.526,
+     "seconds_to_first_plan": 0.228,
      "requests": 4,
      "versions": [
       {
@@ -2301,7 +2472,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.553,
+     "seconds_to_first_plan": 0.268,
      "requests": 4,
      "versions": [
       {
@@ -2340,7 +2511,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 1,
-     "seconds_to_first_plan": 0.493,
+     "seconds_to_first_plan": 0.215,
      "requests": 4,
      "versions": [
       {
@@ -2372,7 +2543,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 8,
-     "seconds_to_first_plan": 0.747,
+     "seconds_to_first_plan": 0.484,
      "requests": 9,
      "versions": [
       {
@@ -2417,7 +2588,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.52,
+     "seconds_to_first_plan": 0.36,
      "requests": 6,
      "versions": [
       {
@@ -2456,7 +2627,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.443,
+     "seconds_to_first_plan": 0.248,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2480,7 +2651,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.423,
+     "seconds_to_first_plan": 0.269,
      "requests": 5,
      "versions": [
       {
@@ -2503,7 +2674,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.363,
+     "seconds_to_first_plan": 0.265,
      "requests": 4,
      "versions": [
       {
@@ -2526,7 +2697,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.493,
+     "seconds_to_first_plan": 0.302,
      "requests": 6,
      "versions": [
       {
@@ -2549,7 +2720,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 3,
-     "seconds_to_first_plan": 0.435,
+     "seconds_to_first_plan": 0.25,
      "requests": 4,
      "versions": [
       {
@@ -2572,7 +2743,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.34,
+     "seconds_to_first_plan": 0.219,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2588,7 +2759,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 2,
-     "seconds_to_first_plan": 0.428,
+     "seconds_to_first_plan": 0.278,
      "requests": 5,
      "versions": [
       {
@@ -2611,7 +2782,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.391,
+     "seconds_to_first_plan": 0.268,
      "requests": 4,
      "versions": [
       {
@@ -2634,7 +2805,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 2,
-     "seconds_to_first_plan": 0.543,
+     "seconds_to_first_plan": 0.375,
      "requests": 9,
      "versions": [
       {
@@ -2657,7 +2828,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.438,
+     "seconds_to_first_plan": 0.342,
      "requests": 6,
      "versions": [
       {
@@ -2680,7 +2851,7 @@
      "track": "spo",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.494,
+     "seconds_to_first_plan": 0.39,
      "requests": 7,
      "versions": [
       {
@@ -2703,7 +2874,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.316,
+     "seconds_to_first_plan": 0.215,
      "requests": 4,
      "versions": [
       {
@@ -3523,21 +3694,19 @@
      "event_id": "crawler-olympiad-registration-extended",
      "source": "crawler",
      "person_id": "explorer-9-school-verified",
-     "applicable": true,
-     "note": "",
-     "outcome": "proposed",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": 200,
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 0,
+     "feasible_steps": 0,
      "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
+     "done_before": 0,
+     "done_kept": 0,
      "done_useful": 0,
-     "success": true
+     "success": false
     },
     {
      "event_id": "crawler-olympiad-registration-extended",
@@ -3561,21 +3730,19 @@
      "event_id": "crawler-olympiad-registration-extended",
      "source": "crawler",
      "person_id": "explorer-10-school-no-reactions",
-     "applicable": true,
-     "note": "",
-     "outcome": "proposed",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": 200,
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 0,
+     "feasible_steps": 0,
      "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
+     "done_before": 0,
+     "done_kept": 0,
      "done_useful": 0,
-     "success": true
+     "success": false
     },
     {
      "event_id": "crawler-olympiad-cancelled",
@@ -3957,19 +4124,21 @@
      "event_id": "crawler-olympiad-cancelled",
      "source": "crawler",
      "person_id": "explorer-9-school-verified",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "",
+     "outcome": "proposed",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
+     "done_before": 1,
+     "done_kept": 1,
      "done_useful": 0,
-     "success": false
+     "success": true
     },
     {
      "event_id": "crawler-olympiad-cancelled",
@@ -3993,19 +4162,21 @@
      "event_id": "crawler-olympiad-cancelled",
      "source": "crawler",
      "person_id": "explorer-10-school-no-reactions",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "",
+     "outcome": "proposed",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
+     "done_before": 1,
+     "done_kept": 1,
      "done_useful": 0,
-     "success": false
+     "success": true
     },
     {
      "event_id": "crawler-course-becomes-paid",
@@ -5547,13 +5718,15 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
+     "open_steps": 1,
      "feasible_steps": 0,
-     "problems": {},
+     "problems": {
+      "skill_missing": 1
+     },
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
-     "success": true
+     "done_useful": 1,
+     "success": false
     },
     {
      "event_id": "user-step-failed",
@@ -5647,13 +5820,15 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "problems": {},
+     "open_steps": 2,
+     "feasible_steps": 1,
+     "problems": {
+      "skill_missing": 1
+     },
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
-     "success": true
+     "done_useful": 1,
+     "success": false
     },
     {
      "event_id": "user-step-failed",
@@ -5678,7 +5853,7 @@
      "source": "user",
      "person_id": "explorer-9-school-verified",
      "applicable": true,
-     "note": "Олимпиада ИТМО по информатике",
+     "note": "Олимпиада «Физтех» по информатике: отборочный этап",
      "outcome": "proposed",
      "event_types": [
       "step_result"
@@ -5698,7 +5873,7 @@
      "source": "user",
      "person_id": "explorer-2-spo",
      "applicable": true,
-     "note": "Базы данных и SQL: первый курс",
+     "note": "Хакатон для начинающих",
      "outcome": "proposed",
      "event_types": [
       "step_result"
@@ -5718,7 +5893,7 @@
      "source": "user",
      "person_id": "explorer-10-school-no-reactions",
      "applicable": true,
-     "note": "Олимпиада ИТМО по информатике",
+     "note": "Олимпиада «Физтех» по информатике: отборочный этап",
      "outcome": "proposed",
      "event_types": [
       "step_result"
@@ -5739,21 +5914,19 @@
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
      "note": "8 → 4 ч",
-     "outcome": "failed",
+     "outcome": "proposed",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 0,
-     "problems": {
-      "week_overload": 4
-     },
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
-     "success": false
+     "done_useful": 0,
+     "success": true
     },
     {
      "event_id": "user-hours-halved",
@@ -5781,21 +5954,19 @@
      "person_id": "school-11-kazan-four-hse-programs-paid",
      "applicable": true,
      "note": "15 → 8 ч",
-     "outcome": "failed",
+     "outcome": "proposed",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 6,
-     "feasible_steps": 1,
-     "problems": {
-      "week_overload": 5
-     },
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
-     "success": false
+     "done_useful": 0,
+     "success": true
     },
     {
      "event_id": "user-hours-halved",
@@ -5803,21 +5974,19 @@
      "person_id": "school-9-novosibirsk-early-start",
      "applicable": true,
      "note": "5 → 2 ч",
-     "outcome": "failed",
+     "outcome": "proposed",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 3,
+     "open_steps": 0,
      "feasible_steps": 0,
-     "problems": {
-      "week_overload": 3
-     },
+     "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
-     "success": false
+     "done_useful": 0,
+     "success": true
     },
     {
      "event_id": "user-hours-halved",
@@ -5845,21 +6014,19 @@
      "person_id": "school-10-moscow-four-universities",
      "applicable": true,
      "note": "10 → 5 ч",
-     "outcome": "failed",
+     "outcome": "proposed",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 1,
-     "problems": {
-      "week_overload": 3
-     },
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "problems": {},
      "done_before": 1,
      "done_kept": 1,
      "done_useful": 1,
-     "success": false
+     "success": true
     },
     {
      "event_id": "user-hours-halved",
@@ -6149,11 +6316,11 @@
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "4 → 2 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -6169,11 +6336,11 @@
      "person_id": "explorer-2-spo",
      "applicable": true,
      "note": "6 → 3 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -6189,11 +6356,11 @@
      "person_id": "explorer-10-school-no-reactions",
      "applicable": true,
      "note": "5 → 2 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -6609,11 +6776,11 @@
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "4 → 10 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -6629,11 +6796,11 @@
      "person_id": "explorer-2-spo",
      "applicable": true,
      "note": "6 → 12 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -6649,11 +6816,11 @@
      "person_id": "explorer-10-school-no-reactions",
      "applicable": true,
      "note": "5 → 11 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -7951,13 +8118,13 @@
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "math 92, informatics 94, russian 88",
-     "outcome": "proposed",
+     "outcome": "no_change",
      "event_types": [
       "exam_score_changed",
       "exam_score_changed",
       "exam_score_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -7991,13 +8158,13 @@
      "person_id": "explorer-10-school-no-reactions",
      "applicable": true,
      "note": "math 92, informatics 94, russian 88",
-     "outcome": "proposed",
+     "outcome": "no_change",
      "event_types": [
       "exam_score_changed",
       "exam_score_changed",
       "exam_score_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -8279,13 +8446,15 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
+     "open_steps": 1,
      "feasible_steps": 0,
-     "problems": {},
+     "problems": {
+      "skill_missing": 1
+     },
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
-     "success": true
+     "done_useful": 1,
+     "success": false
     },
     {
      "event_id": "system-deadline-missed",
@@ -8299,13 +8468,15 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "problems": {},
+     "open_steps": 3,
+     "feasible_steps": 2,
+     "problems": {
+      "skill_missing": 1
+     },
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
-     "success": true
+     "done_useful": 1,
+     "success": false
     },
     {
      "event_id": "system-deadline-missed",
@@ -8339,13 +8510,15 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 7,
+     "open_steps": 8,
      "feasible_steps": 7,
-     "problems": {},
+     "problems": {
+      "skill_missing": 1
+     },
      "done_before": 1,
      "done_kept": 1,
      "done_useful": 1,
-     "success": true
+     "success": false
     },
     {
      "event_id": "system-deadline-missed",
@@ -8379,13 +8552,15 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "problems": {},
+     "open_steps": 2,
+     "feasible_steps": 1,
+     "problems": {
+      "skill_missing": 1
+     },
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
-     "success": true
+     "done_useful": 1,
+     "success": false
     },
     {
      "event_id": "system-deadline-missed",
@@ -8410,39 +8585,35 @@
      "source": "system",
      "person_id": "explorer-9-school-verified",
      "applicable": true,
-     "note": "Олимпиада ИТМО по информатике (2026-12-01)",
-     "outcome": "failed",
-     "event_types": [
-      "deadline_missed"
-     ],
-     "accept_status": null,
-     "validator_errors": [
-      "deadline_in_past"
-     ],
-     "open_steps": 2,
-     "feasible_steps": 1,
-     "problems": {
-      "closed": 1
-     },
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "system-deadline-missed",
-     "source": "system",
-     "person_id": "explorer-2-spo",
-     "applicable": true,
-     "note": "Базы данных и SQL: первый курс (2027-01-31)",
+     "note": "Олимпиада «Физтех» по информатике: отборочный этап (2026-11-15)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "system-deadline-missed",
+     "source": "system",
+     "person_id": "explorer-2-spo",
+     "applicable": true,
+     "note": "Хакатон для начинающих (2026-11-08)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 2,
+     "feasible_steps": 2,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -8454,7 +8625,7 @@
      "source": "system",
      "person_id": "explorer-10-school-no-reactions",
      "applicable": true,
-     "note": "Олимпиада ИТМО по информатике (2026-12-01)",
+     "note": "Олимпиада «Физтех» по информатике: отборочный этап (2026-11-15)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
@@ -8875,11 +9046,11 @@
      "person_id": "explorer-9-school-verified",
      "applicable": true,
      "note": "Вуз изменил правила приёма",
-     "outcome": "proposed",
+     "outcome": "no_change",
      "event_types": [
       "rule_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -8895,11 +9066,11 @@
      "person_id": "explorer-2-spo",
      "applicable": true,
      "note": "Вуз изменил правила приёма",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "rule_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,
@@ -8915,11 +9086,11 @@
      "person_id": "explorer-10-school-no-reactions",
      "applicable": true,
      "note": "Вуз изменил правила приёма",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "rule_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 2,
      "feasible_steps": 2,

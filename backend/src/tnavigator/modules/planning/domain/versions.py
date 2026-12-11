@@ -146,7 +146,12 @@ def compute_metrics(
             for f in draft.unconfirmed
         ],
         "uncovered": [
-            {"kind": n.kind.value, "variant_id": str(n.variant_id) if n.variant_id else None, "subject": n.subject}
+            {
+                "kind": n.kind.value,
+                "variant_id": str(n.variant_id) if n.variant_id else None,
+                "subject": n.subject,
+                "level": n.level,
+            }
             for n in draft.uncovered
         ],
         "hours_unknown": [str(s.key) for s in graph.steps if s.opportunity_id in unknown_hours],

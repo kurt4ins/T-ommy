@@ -16,7 +16,7 @@ from tnavigator.modules.planning.domain.builder import (
     PlanDraft,
     build_plan,
 )
-from tnavigator.modules.planning.domain.facts import OpportunityFacts, Person
+from tnavigator.modules.planning.domain.facts import OpportunityFacts, OutcomeFacts, Person
 from tnavigator.modules.planning.domain.graph import GraphStep
 from tnavigator.modules.planning.domain.ownprep import (
     OWN_PREP_KIND,
@@ -25,6 +25,7 @@ from tnavigator.modules.planning.domain.ownprep import (
     planning_opportunity_id,
     stored_opportunity_id,
 )
+from tnavigator.modules.planning.domain.validation import PlanErrorCode, validate_plan
 from tnavigator.modules.planning.domain.values import EdgeReason, GoalType, StepStatus, Strategy
 
 FOUR = ("itmo_se", "itmo_ai", "hse_se", "mipt_ami")
@@ -454,6 +455,42 @@ def test_internship_that_is_closed_is_reported() -> None:
     assert [(n.kind, n.variant_id) for n in draft.uncovered] == [(NeedKind.TARGET, uid("variant.yandex_internship"))]
     assert "yandex_internship" not in steps(draft)
     assert served(draft, "course_python") == {"tbank_internship"}
+
+
+def test_goal_with_a_skill_nothing_gives_still_gets_a_route_and_the_gap_is_named() -> None:
+    level_one = OutcomeFacts(id=uid("outcome.course_python.skill"), type="skill", skill_code="python", level=1)
+    weaker = changed("course_python", outcomes=(level_one,))
+
+    draft = build(goal=GoalType.INTERNSHIP, targets=("yandex_internship",), person=STUDENT, candidates=weaker)
+
+    # The course that brings the person closest is in the plan, the missing level is reported, not hidden.
+    assert edges(draft) == {("course_python", "yandex_internship", EdgeReason.REQUIREMENT)}
+    assert [(n.kind, n.variant_id, n.subject, n.level) for n in draft.uncovered] == [
+        (NeedKind.SKILL, uid("variant.yandex_internship"), "python", 2)
+    ]
+    assert [(f.kind, f.title) for f in draft.unconfirmed] == [(FactKind.REQUIREMENT, "yandex_internship")]
+    facts = {o.id: o for o in weaker}
+    strict = validate_plan(draft.graph, opportunities=facts, person=STUDENT, today=TODAY, hours_per_week=10)
+    aware = validate_plan(
+        draft.graph,
+        opportunities=facts,
+        person=STUDENT,
+        today=TODAY,
+        hours_per_week=10,
+        open_gaps={(uid("yandex_internship"), "python")},
+    )
+    assert [e.code for e in strict] == [PlanErrorCode.UNMET_REQUIREMENT]
+    assert aware == []
+
+
+def test_step_on_the_way_is_never_taken_with_an_open_skill_gap() -> None:
+    """Only the goal itself may have a named gap: a test that needs a skill nothing gives stays out."""
+    draft = build(
+        goal=GoalType.INTERNSHIP, targets=("tbank_internship",), person=STUDENT, candidates=without("course_python")
+    )
+
+    assert [n.kind for n in draft.uncovered] == [NeedKind.TARGET]
+    assert not draft.graph.steps
 
 
 def test_requirement_about_the_person_cannot_be_closed_by_a_step() -> None:

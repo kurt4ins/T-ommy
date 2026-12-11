@@ -239,18 +239,99 @@ async def test_proposal_goes_stale_when_another_rebuild_is_applied_first(
     assert await versions(client) == {1: "superseded", 2: "superseded", 3: "accepted"}
 
 
-async def test_less_time_than_the_plan_needs_is_reported_and_nothing_is_stored(
-    client: Client, schoolgirl: uuid.UUID, db_session: AsyncSession
+async def test_less_time_than_the_plan_needs_proposes_a_lighter_plan_and_names_the_other_ways_out(
+    client: Client, schoolgirl: uuid.UUID, neighbours: Neighbours, db_session: AsyncSession
 ) -> None:
-    plan_id, _ = await accepted_plan(client, db_session)
+    plan_id, steps = await accepted_plan(client, db_session)
+    await mark(client, steps["olymp_vp_qualifying"], "done")
+    neighbours.profile.onboard(schoolgirl, hours=7)
 
     outcome = await planning.replan(
-        db_session, plan_id, planning.ReplanEvent("time_changed", payload={"hours_per_week": 4})
+        db_session, plan_id, planning.ReplanEvent("time_changed", payload={"hours_per_week": 7})
+    )
+    await db_session.commit()
+
+    version = outcome.version
+    assert outcome.resolution is planning.ReplanResolution.PROPOSED  # never applied without the person
+    assert version is not None
+    assert version.metrics is not None
+    overload = version.metrics["overload"]
+    assert overload["capacity"] == 7
+    assert overload["options"] == ["remove_variant", "replace_step", "add_hours"]
+    assert overload["enough_hours_per_week"] == 8
+    assert overload["dropped"]
+    assert set(changed(version, "removed")) >= set(overload["dropped"])
+    assert version.summary is not None
+    assert "В 7 ч в неделю прежний план не помещается" in version.summary
+    # What is left fits the week, and what was done is still there.
+    assert version.metrics["hours_per_week"] <= 7
+    assert {s.title: s.status.value for s in version.steps}["olymp_vp_qualifying"] == "done"
+    assert (await client.get(f"/api/planning/plan/versions/{version.id}/validation")).json() == []
+    accepted = await client.post(f"/api/planning/plan/versions/{version.id}/accept", json={"based_on_number": 1})
+    assert accepted.status_code == 200, accepted.text
+
+
+async def test_plan_that_cannot_be_made_lighter_is_reported_and_nothing_is_stored(
+    client: Client, schoolgirl: uuid.UUID, db_session: AsyncSession
+) -> None:
+    plan_id, steps = await accepted_plan(client, db_session, "exams")
+    for step in steps.values():
+        await mark(client, step, "in_progress")  # started work is never taken out by the code
+
+    outcome = await planning.replan(
+        db_session, plan_id, planning.ReplanEvent("time_changed", payload={"hours_per_week": 1})
     )
 
     assert (outcome.resolution, outcome.version) == (planning.ReplanResolution.INVALID, None)
     assert {e.code for e in outcome.errors} == {planning.PlanErrorCode.WEEK_OVERLOAD}
-    assert outcome.errors[0].details["capacity"] == 4
+    assert outcome.errors[0].details["capacity"] == 1
+    assert await versions(client) == {1: "accepted"}
+
+
+async def test_newer_rebuild_replaces_the_one_that_was_waiting(
+    client: Client, schoolgirl: uuid.UUID, neighbours: Neighbours, db_session: AsyncSession
+) -> None:
+    plan_id, steps = await accepted_plan(client, db_session, "olympiads")
+    failed = planning.ReplanEvent("step_result", step_id=uuid.UUID(steps["olymp_vp_qualifying"]["id"]))
+    await mark(client, steps["olymp_vp_qualifying"], "failed")
+    first = await planning.replan(db_session, plan_id, failed)
+    again = await planning.replan(db_session, plan_id, failed)  # the same event delivered twice
+    await db_session.commit()
+    assert first.version is not None
+    assert again.version is not None
+    assert again.version.id == first.version.id
+    assert await versions(client) == {1: "accepted", 2: "proposed"}
+
+    # The source moves a date. The waiting proposal was built before that and would no longer pass the check.
+    neighbours.catalog.change("olymp_itmo", deadline_on=date(2027, 2, 20))
+    newer = await planning.replan(
+        db_session, plan_id, planning.ReplanEvent("deadline_moved", opportunity_id=uid("olymp_itmo"))
+    )
+    await db_session.commit()
+
+    assert newer.resolution is planning.ReplanResolution.PROPOSED
+    assert newer.version is not None
+    assert await versions(client) == {1: "accepted", 2: "superseded", 3: "proposed"}
+    assert "olymp_vp_qualifying" in changed(newer.version, "removed")
+    assert changed(newer.version, "moved") == ["olymp_itmo"]
+    stale = await client.post(f"/api/planning/plan/versions/{first.version.id}/accept", json={"based_on_number": 1})
+    assert (stale.status_code, stale.json()["code"]) == (409, "plan_version_not_proposed")
+
+
+async def test_route_of_light_steps_stays_as_it_is_when_an_event_changes_nothing(
+    client: Client, schoolgirl: uuid.UUID, db_session: AsyncSession
+) -> None:
+    await client.post("/api/planning/goal", json={"type": "exploration", "title": "Осмотреться"})
+    version = (await propose(client))["versions"][0]
+    await accept(client, version)
+    plan = (await db_session.scalars(select(PlanModel))).one()
+
+    untouched = await planning.replan(db_session, plan.id, planning.ReplanEvent("rule_changed"))
+    await mark(client, version["steps"][0], "done")
+    after_progress = await planning.replan(db_session, plan.id, planning.ReplanEvent("step_result"))
+
+    assert untouched.resolution is planning.ReplanResolution.NO_CHANGE
+    assert after_progress.resolution is planning.ReplanResolution.NO_CHANGE
     assert await versions(client) == {1: "accepted"}
 
 

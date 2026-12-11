@@ -105,3 +105,65 @@ async def test_schoolgirl_goes_from_a_goal_to_a_result_on_the_real_catalog(
     # "What if informatics were 10 points higher": the gap moves, nothing is stored.
     what_if = await client.post("/api/planning/what-if", json={"subject": "informatics", "delta": 10})
     assert what_if.status_code == 200, what_if.text
+
+
+async def test_college_student_gets_a_route_to_an_internship_with_the_missing_skills_named(
+    client: Client, real_catalog: None, db_session: AsyncSession
+) -> None:
+    """The internship of the verified data set has no deadline and asks for skills no record gives in full."""
+    await register(client)
+    await client.put("/api/profile", json={**ANSWERS, "track": "spo", "grade": 3, "region": "Казань"})
+    found = await catalog.search_opportunities(db_session, catalog.OpportunityFilter())
+    internship = next(o for o in found if o.kind is catalog.OpportunityKind.INTERNSHIP)
+    created = await client.post(
+        "/api/planning/goal",
+        json={"type": "internship", "title": "Стажировка в Яндексе", "opportunity_id": str(internship.id)},
+    )
+    variant = created.json()["variants"][0]["id"]
+
+    proposals = await propose(client)
+
+    assert proposals["skipped"] == []
+    route = proposals["versions"][0]
+    steps = by_title(route)
+    assert set(steps) == {"Яндекс Лицей: самостоятельные онлайн-курсы", "Стажировка в Яндексе"}
+    course, target = steps["Яндекс Лицей: самостоятельные онлайн-курсы"], steps["Стажировка в Яндексе"]
+    # The course that brings the person closest comes first, then the application itself.
+    assert course["week_end"] < target["week_start"]
+    assert {(e["from_step_id"], e["to_step_id"]) for e in route["edges"]} == {(course["id"], target["id"])}
+    assert target["deadline_on"] is None
+    # What the catalog cannot give is said plainly, and the route is conditional because of it.
+    assert route["feasibility"] == "conditional"
+    assert route["metrics"]["uncovered"] == [
+        {"kind": "skill", "variant_id": variant, "subject": "algorithms", "level": 2},
+        {"kind": "skill", "variant_id": variant, "subject": "programming", "level": 2},
+    ]
+    assert "Стажировка в Яндексе: Срок неизвестен" in route["metrics"]["unconfirmed_facts"]
+    assert (
+        "Стажировка в Яндексе: В каталоге сейчас нет открытого шага, который даёт навык «algorithms» уровня 2"
+        in route["metrics"]["unconfirmed_facts"]
+    )
+    accepted = await accept(client, route)
+    assert accepted["status"] == "accepted"
+    assert (await client.get(f"/api/planning/plan/versions/{route['id']}/validation")).json() == []
+
+
+async def test_route_through_olympiads_is_skipped_with_a_reason_when_their_registration_is_over(
+    client: Client, real_catalog: None, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(clock, "today", lambda: date(2026, 12, 11))  # registration closed on 22 September
+    await register(client)
+    await client.put("/api/profile", json=ANSWERS)
+    hse = await program_id(db_session, "ВШЭ", "Программная инженерия")
+    itmo = await program_id(db_session, "ИТМО", "Компьютерные технологии")
+    await client.post(
+        "/api/planning/goal", json={"type": "university", "title": "Поступить", "program_ids": [str(hse), str(itmo)]}
+    )
+
+    proposals = await propose(client)
+
+    assert [v["strategy"] for v in proposals["versions"]] == ["exams"]
+    assert [(s["strategy"], s["reason"], s["message"]) for s in proposals["skipped"]] == [
+        ("olympiads", "empty", "В каталоге сейчас нет подходящих и открытых шагов для этого пути"),
+        ("combined", "duplicate", "Этот путь совпадает с другим маршрутом из списка"),
+    ]

@@ -426,7 +426,7 @@ def test_metrics_carry_the_facts_that_wait_for_confirmation_and_the_uncovered_ne
         }
     ]
     assert metrics["uncovered"] == [
-        {"kind": "exam_subject", "variant_id": str(uid("variant.hse_se")), "subject": "russian"}
+        {"kind": "exam_subject", "variant_id": str(uid("variant.hse_se")), "subject": "russian", "level": None}
     ]
 
 

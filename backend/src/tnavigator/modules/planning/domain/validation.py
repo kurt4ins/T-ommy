@@ -5,7 +5,7 @@ A plan that does not pass is never shown to the person as a result.
 
 import uuid
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from enum import StrEnum
@@ -58,6 +58,18 @@ class SkippedStrategy:
     reason: SkipReason
     errors: tuple[PlanError, ...] = ()
 
+    @property
+    def message(self) -> str:
+        """Why the route is not shown, in words for the person."""
+        return _SKIP_MESSAGES[self.reason]
+
+
+_SKIP_MESSAGES = {
+    SkipReason.EMPTY: "В каталоге сейчас нет подходящих и открытых шагов для этого пути",
+    SkipReason.DUPLICATE: "Этот путь совпадает с другим маршрутом из списка",
+    SkipReason.INVALID: "Маршрут не проходит проверку: причины перечислены в ошибках",
+}
+
 
 class _Validator:
     def __init__(
@@ -67,7 +79,10 @@ class _Validator:
         person: Person,
         today: date,
         capacity: int,
+        *,
+        open_gaps: frozenset[tuple[uuid.UUID, str]] = frozenset(),
     ) -> None:
+        self.open_gaps = open_gaps
         self.graph = graph
         self.opportunities = opportunities
         self.person = person
@@ -180,6 +195,8 @@ class _Validator:
         earlier = self.before[step.key]
         for gap in skill_gaps(opportunity, self.person):
             code, level = gap.skill_code or "", gap.min_level or 0
+            if (opportunity.id, code) in self.open_gaps:
+                continue
             if not any(self._gives_skill(s, code, level) for s in earlier):
                 unmet("skill", skill_code=code, min_level=level, actual=self.person.skill(code))
         earlier_opportunities = {s.opportunity_id for s in earlier}
@@ -261,10 +278,14 @@ def validate_plan(
     person: Person,
     today: date,
     hours_per_week: int,
+    open_gaps: Collection[tuple[uuid.UUID, str]] = (),
 ) -> list[PlanError]:
     """Everything wrong with the plan: deadlines, requirements, order of steps, weekly load.
+
+    ``open_gaps`` are (opportunity, skill code) pairs the plan itself reports as not covered by
+    the catalog: the person sees them next to the plan, so they are not errors of the plan.
 
     ``person`` should already include the plan's finished steps (see ``with_finished_steps``).
     Finished steps themselves are not checked: what is done stays done.
     """
-    return _Validator(graph, opportunities, person, today, hours_per_week).run()
+    return _Validator(graph, opportunities, person, today, hours_per_week, open_gaps=frozenset(open_gaps)).run()
