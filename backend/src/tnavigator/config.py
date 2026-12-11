@@ -23,6 +23,17 @@ class Settings(BaseSettings):
 
     telegram_link_code_ttl_minutes: int = Field(default=15, gt=0)
 
+    # Language model behind an OpenAI-compatible API. Without these the crawler does not extract anything.
+    llm_base_url: str | None = None
+    llm_api_key: str | None = None
+    llm_model: str | None = None
+    llm_timeout_seconds: float = Field(default=120, gt=0)
+
+    # The crawler introduces itself with this name and pauses between requests to one site.
+    crawler_user_agent: str = "TNavigatorBot/0.1 (educational project; reads public pages)"
+    crawler_delay_seconds: float = Field(default=3, ge=0)
+    crawler_timeout_seconds: float = Field(default=30, gt=0)
+
     @model_validator(mode="after")
     def _forbid_dev_secret_in_prod(self) -> "Settings":
         if self.environment == "prod" and self.jwt_secret == DEV_JWT_SECRET:
