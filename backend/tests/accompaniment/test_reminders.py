@@ -545,3 +545,28 @@ async def test_without_a_bot_token_nothing_is_sent(
 
     assert result.return_value == 0
     assert [row.status for row in await rows(db_session)] == ["pending"]
+
+
+async def test_change_notice_names_the_opportunity_when_the_catalog_gives_only_a_title(
+    client: Client, db_session: AsyncSession, fake_planning: FakePlanning, link_telegram: LinkTelegram
+) -> None:
+    user_id = await register(client)
+    await link_telegram()
+    now = datetime.now(UTC).replace(hour=9)
+    event_id = await accompaniment.record_event(
+        db_session,
+        type=accompaniment.EventType.DEADLINE_MOVED,
+        origin=accompaniment.EventOrigin.CRAWLER,
+        user_id=user_id,
+        payload={"title": "Олимпиада «Высшая проба»", "url": "https://example.com", "version": 2, "changes": {}},
+    )
+    await events.process_event(db_session, event_id, now)
+    await db_session.commit()
+    gateway = FakeGateway()
+    (row,) = await rows(db_session)
+
+    await reminders.deliver(db_session, row.id, gateway, now)
+
+    assert gateway.texts == [
+        "Сдвинулся срок: Олимпиада «Высшая проба». Открой план на сайте, чтобы посмотреть, что это меняет."
+    ]

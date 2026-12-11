@@ -145,8 +145,12 @@ async def _change_message(session: AsyncSession, row: NotificationModel, now: da
     event = await repository.get_event_row(session, row.event_id)
     if event is None:
         return None
-    summary = event.payload.get("summary")
-    return messages.change_notice(event.type, summary if isinstance(summary, str) and summary.strip() else None)
+    # A producer's own one-line description wins; the catalog sends the title of the changed opportunity.
+    for key in ("summary", "title"):
+        text = event.payload.get(key)
+        if isinstance(text, str) and text.strip():
+            return messages.change_notice(event.type, text.strip())
+    return messages.change_notice(event.type, None)
 
 
 async def _render(session: AsyncSession, row: NotificationModel, now: datetime) -> BotMessage | None:

@@ -172,9 +172,10 @@ class ProfileController(Controller):
 
 - Для `deadline_moved` и `rule_changed` люди, чьи планы затронуты, сразу получают уведомление в Telegram.
   Кого затронуло, определяется так: если у события есть `user_id`, то только этот человек, иначе владельцы
-  планов из `planning.find_plan_ids_affected_by` по `opportunity_id` и `program_id` события.
-- Текст для человека кладётся в `payload["summary"]`: одна строка по-русски без точки в конце, например
-  «олимпиада «Высшая проба»: регистрация до 20 октября». Без неё уведомление будет общим.
+  планов из `planning.find_plan_ids_affected_by` по `opportunity_id`, `program_id` и списку
+  `payload["program_ids"]` (его присылает каталог).
+- В уведомление попадает `payload["summary"]` (одна строка по-русски), а если её нет, `payload["title"]`:
+  каталог кладёт туда название изменившейся возможности. Без обоих уведомление будет общим.
 - Отметка шага через бота записывает `step_result` с `payload` вида
   `{"status": "done", "previous_status": "planned", "result": "prize_winner", "via": "telegram"}`.
 - Шаг без отметки после дедлайна порождает `deadline_missed` с `origin=system` и

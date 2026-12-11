@@ -52,8 +52,9 @@ async def record_event(
     so it is processed if and only if the caller commits.
 
     For ``deadline_moved`` and ``rule_changed`` the people whose plans are touched get a Telegram
-    notice at once. Put a one-line description for them into ``payload["summary"]``
-    (Russian, without a trailing period), for example "олимпиада «Высшая проба»: регистрация до 20 октября".
+    notice at once: the owner named by ``user_id``, or else the owners of plans using ``opportunity_id``,
+    ``program_id`` or any of ``payload["program_ids"]``. The notice quotes ``payload["summary"]``
+    (one line in Russian) or, without it, ``payload["title"]``.
     """
     from tnavigator.modules.accompaniment.application import events  # noqa: PLC0415
 

@@ -313,3 +313,24 @@ async def test_staff_event_with_a_bad_type_is_rejected(client: Client, db_sessio
 
     assert response.status_code == 422
     assert response.json()["code"] == "invalid_event_type"
+
+
+async def test_catalog_event_reaches_plans_through_the_programs_it_lists(
+    client: Client, db_session: AsyncSession, fake_planning: FakePlanning
+) -> None:
+    """The catalog lists affected programs in the payload: a changed olympiad touches the programs it serves."""
+    user_id = await register(client)
+    step = await fake_planning.add_step(db_session, user_id)
+    fake_planning.affected_plan_ids = [step.plan_id]
+    event_id = await record(
+        db_session,
+        type="rule_changed",
+        origin=accompaniment.EventOrigin.CRAWLER,
+        payload={"title": "Олимпиада «Физтех»", "program_ids": [str(uuid.uuid4()), "not-an-id"], "changes": {}},
+    )
+
+    await events.process_event(db_session, event_id, NOW)
+    await db_session.commit()
+
+    (row,) = (await db_session.scalars(select(NotificationModel))).all()
+    assert (row.user_id, row.kind, row.event_id) == (user_id, "change", event_id)
