@@ -57,7 +57,7 @@ export type Organization = Pick<Schema['Organization'], 'id' | 'name'>
 export interface PreviewRequest {
   track: Track
   grade: number
-  intent: 'university' | 'internship' | 'unknown'
+  intent: 'college' | 'university' | 'internship'
   /** "YYYY-MM-DD": deadlines before it have passed. */
   today: string
 }

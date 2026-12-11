@@ -1,6 +1,9 @@
 import type { Opportunity, Track } from '../api/types'
 
-export type Intent = 'university' | 'internship' | 'unknown'
+/** The four goals the questionnaire offers. A college is entered only after the 9th grade. */
+export type Intent = 'college' | 'university' | 'internship'
+
+export const INTENTS: readonly Intent[] = ['college', 'university', 'internship']
 
 /** Track and grade picked with one tap: "school-10", "spo-2". */
 export type StudyValue = `${Track}-${number}`
@@ -11,7 +14,26 @@ export interface Study {
 }
 
 export const SCHOOL_GRADES = [8, 9, 10, 11] as const
-export const SPO_YEARS = [1, 2, 3, 4] as const
+
+/**
+ * A college student is asked only whether this is the last year: the plan does not depend on the exact year.
+ * The profile stores a number, so each answer has one.
+ */
+export const SPO_STAGES = [
+  { value: 'studying', grade: 2, label: 'Не на выпускном курсе' },
+  { value: 'final', grade: 4, label: 'На выпускном курсе' },
+] as const
+/** "Я уже окончил колледж": stored as the year after the last one. */
+export const SPO_GRADUATE_GRADE = 5
+const SPO_MAX_GRADE = 5
+
+export type SpoStage = (typeof SPO_STAGES)[number]['value'] | 'graduate'
+
+/** Which of the offered answers a stored college year means. */
+export function spoStage(grade: number): SpoStage {
+  if (grade >= SPO_GRADUATE_GRADE) return 'graduate'
+  return grade >= 4 ? 'final' : 'studying'
+}
 
 export function studyValue(study: Study): StudyValue {
   return `${study.track}-${study.grade}`
@@ -22,30 +44,50 @@ export function parseStudy(value: string): Study | null {
   if (!match) return null
   const track = match[1] as Track
   const grade = Number(match[2])
-  const allowed: readonly number[] = track === 'school' ? SCHOOL_GRADES : SPO_YEARS
-  return allowed.includes(grade) ? { track, grade } : null
+  const allowed = track === 'school' ? (SCHOOL_GRADES as readonly number[]).includes(grade) : grade >= 1 && grade <= SPO_MAX_GRADE
+  return allowed ? { track, grade } : null
 }
 
 export function studyLabel({ track, grade }: Study): string {
-  return track === 'school' ? `${grade} класс` : `${grade} курс колледжа`
+  if (track === 'school') return `${grade} класс`
+  const stage = spoStage(grade)
+  if (stage === 'graduate') return 'Колледж окончен'
+  return stage === 'final' ? 'Выпускной курс колледжа' : 'Колледж, не выпускной курс'
 }
 
-/** A school student aims at a university, a college student at an internship: the goal screens support only these. */
-export function goalIntent(track: Track): Exclude<Intent, 'unknown'> {
+/**
+ * The goals offered for a study: a college after the 9th grade, a university after the 11th grade
+ * or after a college, an internship from the 10th grade on.
+ */
+export function availableIntents({ track, grade }: Study): Intent[] {
+  if (track === 'spo') return ['university', 'internship']
+  return grade <= 9 ? ['college', 'university'] : ['university', 'internship']
+}
+
+/** The goal the goal screen opens with when the person has not said which one they want. */
+export function goalIntent(track: Track): Exclude<Intent, 'college'> {
   return track === 'school' ? 'university' : 'internship'
+}
+
+export function intentOption(intent: Intent, track: Track): { label: string; hint: string } {
+  if (intent === 'college') return { label: 'Поступить в колледж после 9 класса', hint: 'Покажем, что поможет выбрать направление и подготовиться' }
+  if (intent === 'internship') return { label: 'Попасть на стажировку', hint: 'Покажем стажировки и сроки подачи заявок' }
+  return track === 'spo'
+    ? { label: 'Поступить в вуз после колледжа', hint: 'Покажем программы и что нужно для поступления' }
+    : { label: 'Поступить в вуз после 11 класса', hint: 'Покажем программы и олимпиады, которые дают льготы' }
 }
 
 export function intentLabel(intent: Intent): string {
   if (intent === 'university') return 'Поступление в вуз'
-  if (intent === 'internship') return 'Стажировка или первая работа'
-  return 'Цель пока не выбрана'
+  if (intent === 'internship') return 'Стажировка'
+  return 'Поступление в колледж'
 }
 
-/** What the preview searches for: deadlines that matter for the goal. Empty means any kind. */
+/** What the preview searches for: deadlines that matter for the goal. */
 export function previewKinds(intent: Intent): Opportunity['kind'][] {
   if (intent === 'university') return ['olympiad', 'course', 'exam', 'event']
   if (intent === 'internship') return ['internship']
-  return []
+  return ['olympiad', 'course', 'event']
 }
 
 export const PREVIEW_DEADLINES = 4

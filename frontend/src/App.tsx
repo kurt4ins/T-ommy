@@ -38,7 +38,8 @@ function Home() {
   if (!profile.data) return <Navigate to={readDraft() ? '/conditions' : '/start'} replace />
   if (accepted.data) return <Navigate to="/route" replace />
   if (goal.data) return <Navigate to="/strategies" replace />
-  return <Navigate to={readIntent() === 'unknown' ? '/feed' : '/goal'} replace />
+  // The catalog has no college programs yet, so this goal starts from the feed: reactions there lead to a route.
+  return <Navigate to={readIntent() === 'college' ? '/feed' : '/goal'} replace />
 }
 
 export function AppRoutes() {

@@ -1,4 +1,4 @@
-import { Compass, Gauge, Navigation, Route as RouteIcon, UserRound } from 'lucide-react'
+import { Compass, Gauge, Route as RouteIcon, UserRound } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
 
@@ -8,11 +8,11 @@ import { EmptyState, LoadError, SampleDataNotice, Spinner } from '../ui'
 
 export function Brand() {
   return (
-    <Link to="/" className="brand">
+    <Link to="/" className="brand" aria-label="Т-Навигатор">
       <span className="brand-mark" aria-hidden>
-        <Navigation size={18} />
+        Т
       </span>
-      Т-Навигатор
+      Навигатор
     </Link>
   )
 }
@@ -26,12 +26,24 @@ const links = [
 /** Scores against passing scores make sense only for a university goal. */
 const admissionLink = { to: '/admission', label: 'Баллы', icon: Gauge }
 
-function NavLinks() {
+/** Screens reached from other screens: the top bar still says where the person is. */
+const titles: Record<string, string> = {
+  '/goal': 'Цель',
+  '/strategies': 'Стратегии',
+  '/replan': 'Новый план',
+  '/achievements': 'Достижения',
+  '/staff': 'Каталог: проверка',
+}
+
+function useSections() {
   const goal = useGoal()
-  const shown = goal.data?.type === 'university' ? [links[0]!, admissionLink, ...links.slice(1)] : links
+  return goal.data?.type === 'university' ? [links[0]!, admissionLink, ...links.slice(1)] : links
+}
+
+function NavLinks() {
   return (
     <>
-      {shown.map(({ to, label, icon: Icon }) => (
+      {useSections().map(({ to, label, icon: Icon }) => (
         <NavLink key={to} to={to} className="nav-link">
           <Icon size={20} aria-hidden />
           {label}
@@ -41,7 +53,10 @@ function NavLinks() {
   )
 }
 
-/** Pages for a signed-in person: header, navigation (bottom bar on phones) and the page itself. */
+/**
+ * Pages for a signed-in person: a side menu and a top bar with the name of the section;
+ * on phones the menu becomes a bottom bar.
+ */
 export function Shell() {
   const me = useMe()
   const location = useLocation()
@@ -54,36 +69,55 @@ export function Shell() {
     )
   }
   if (!me.data) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  const section = [...links, admissionLink].find((link) => link.to === location.pathname)?.label ?? titles[location.pathname]
   return (
-    <>
-      <header className="shell-header">
-        <div className="shell-header-inner">
-          <Brand />
-          <nav className="nav-links" aria-label="Разделы">
-            <NavLinks />
-          </nav>
-        </div>
-      </header>
-      <main className="shell-main">
-        <Outlet />
-      </main>
+    <div className="shell">
+      <aside className="shell-side">
+        <Brand />
+        <nav className="side-nav" aria-label="Разделы">
+          <span className="side-nav-label" aria-hidden>
+            Разделы
+          </span>
+          <NavLinks />
+        </nav>
+        <Link to="/profile" className="side-profile">
+          <span className="avatar" aria-hidden>
+            {me.data.email.slice(0, 1).toUpperCase()}
+          </span>
+          <span className="side-profile-text">
+            <span className="side-profile-name">{me.data.email}</span>
+            <span className="caption">Профиль и настройки</span>
+          </span>
+        </Link>
+      </aside>
+      <div className="shell-body">
+        <header className="shell-top">
+          <span className="shell-top-brand">
+            <Brand />
+          </span>
+          {section && <span className="shell-crumb">{section}</span>}
+        </header>
+        <main className="shell-main">
+          <Outlet />
+        </main>
+      </div>
       <nav className="tabbar" aria-label="Разделы">
         <NavLinks />
       </nav>
-    </>
+    </div>
   )
 }
 
-/** Narrow centred page without navigation: onboarding, registration, sign-in. */
-export function Wizard({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+/** A page without navigation: onboarding, registration, sign-in. `wide` gives room to a two-column screen. */
+export function Wizard({ children, aside, size = 'form' }: { children: ReactNode; aside?: ReactNode; size?: 'form' | 'quiz' | 'wide' }) {
   return (
-    <main className="wizard">
-      <div className="wizard-top">
+    <div className={`wizard wizard-${size}`}>
+      <header className="wizard-top">
         <Brand />
-        {aside}
-      </div>
-      {children}
-    </main>
+        {aside && <div className="wizard-aside">{aside}</div>}
+      </header>
+      <main className="wizard-main">{children}</main>
+    </div>
   )
 }
 

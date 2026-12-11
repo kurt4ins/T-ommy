@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react'
 import type { FormEvent, ReactNode } from 'react'
 
 import { Button } from '../../ui'
@@ -55,8 +56,12 @@ export function QuizStep({
       >
         {children}
         <div className="quiz-actions">
-          {onBack && <Button onClick={onBack}>Назад</Button>}
-          <Button type="submit" variant="primary" disabled={!canSubmit} loading={loading}>
+          {onBack && (
+            <Button variant="ghost" className="quiz-back" onClick={onBack}>
+              <ArrowLeft size={18} aria-hidden /> Назад
+            </Button>
+          )}
+          <Button type="submit" variant="primary" size="lg" disabled={!canSubmit} loading={loading}>
             {submitLabel}
           </Button>
         </div>

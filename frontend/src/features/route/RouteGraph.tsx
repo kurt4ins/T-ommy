@@ -1,6 +1,6 @@
 import '@xyflow/react/dist/style.css'
 
-import { Background, Controls, Handle, MarkerType, type Node, type NodeProps, Position, ReactFlow, useNodesState } from '@xyflow/react'
+import { Background, BackgroundVariant, Controls, Handle, MiniMap, MarkerType, type Node, type NodeProps, Position, ReactFlow, useNodesState } from '@xyflow/react'
 import { useEffect, useMemo } from 'react'
 
 import type { RouteModel, RouteNode } from '../../domain/graph'
@@ -13,7 +13,7 @@ type StepFlowNode = Node<{ node: RouteNode }, 'step'>
 function StepNode({ data }: NodeProps<StepFlowNode>) {
   const { node } = data
   return (
-    <div className={`step-node${node.shared ? ' is-shared' : ''}${node.step.status === 'not_needed' ? ' is-muted' : ''}`}>
+    <div className={`step-node is-${node.step.status}${node.shared ? ' is-shared' : ''}${node.step.status === 'not_needed' ? ' is-muted' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       <StepSummary node={node} />
       <Handle type="source" position={Position.Right} isConnectable={false} />
@@ -91,8 +91,9 @@ export function RouteGraph({ model, onSelect, onLayoutError }: Props) {
         minZoom={0.25}
         aria-label="Граф маршрута"
       >
-        <Background />
+        <Background variant={BackgroundVariant.Dots} gap={18} size={1.5} />
         <Controls showInteractive={false} />
+        <MiniMap pannable zoomable ariaLabel="Карта маршрута" />
       </ReactFlow>
     </div>
   )

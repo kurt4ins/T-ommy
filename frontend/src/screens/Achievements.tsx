@@ -31,7 +31,7 @@ export function Achievements() {
   const achievements = useAchievements()
   const options = useAchievementOptions(text)
   const { add, remove } = useAchievementActions()
-  const next = () => navigate(readIntent() === 'unknown' ? '/feed' : '/')
+  const next = () => navigate(readIntent() === 'college' ? '/feed' : '/')
   const taken = new Set(achievements.data?.map((item) => item.opportunity_id))
 
   function addCustom(event: FormEvent) {

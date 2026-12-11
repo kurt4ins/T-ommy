@@ -50,3 +50,25 @@
   --nav-tabbar-h: 60px;
   --nav-panel-w: 380px;
 }
+
+/* Added with the redesign by the "T-Budushchee" prototype: the side menu, the questionnaire, the route cards. */
+:root {
+  --nav-side-w: 224px;
+  --nav-side-w-compact: 190px;
+  --nav-header-h: 72px;
+  --nav-radius-quiz: 32px;
+  --nav-radius-choice: 16px;
+  --nav-radius-node: 16px;
+  --nav-border-soft: #ECEEF0;
+  --nav-brand-tint: #FFFBEE;
+  --nav-brand-pale: #FFF7D1;
+  --nav-brand-paper: #FFFDF6;
+  --nav-brand-line: #EFDF9D;
+  --nav-brand-disabled: #FFEF9A;
+  --nav-success-border: #A9D8B8;
+  --nav-canvas: #F9FAFB;
+  --nav-canvas-dot: #D7DCE1;
+  --nav-shadow-card: 0 3px 9px rgb(32 42 53 / 6%);
+  --nav-shadow-card-hover: 0 6px 16px rgb(32 42 53 / 13%);
+  --nav-shadow-panel: 0 20px 48px rgb(32 37 43 / 2%);
+}
