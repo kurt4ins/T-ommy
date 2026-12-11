@@ -22,6 +22,7 @@ from tnavigator.modules.planning.domain.facts import (
     with_finished_steps,
 )
 from tnavigator.modules.planning.domain.ownprep import own_preparations, planning_opportunity_id
+from tnavigator.modules.planning.domain.seasons import with_next_season
 from tnavigator.modules.planning.domain.values import GoalType, StepStatus
 from tnavigator.modules.planning.infrastructure import repository
 from tnavigator.modules.planning.infrastructure.models import (
@@ -165,6 +166,11 @@ async def load_goal_context(
     opportunities = await _load_opportunities(session, needed, candidate_ids)
     # A subject without a course in the catalog is still prepared for, on one's own.
     opportunities |= {o.id: o for o in own_preparations(programs.values())}
+    today = clock.today()
+    # An olympiad the person has a step or a result in belongs to the season it happened in.
+    taken = {s.opportunity_id for s in steps if s.opportunity_id is not None and s.status != StepStatus.PLANNED}
+    taken |= {a.opportunity_id for a in person.achievements}
+    opportunities = with_next_season(opportunities, person, today, taken=taken)
     return PlanningContext(
         goal=goal,
         variants=tuple(variants),
@@ -176,7 +182,7 @@ async def load_goal_context(
         opportunities=opportunities,
         excluded=frozenset(i for i, r in reactions.items() if r is profile.Reaction.DISLIKE),
         preferred=frozenset(i for i, r in reactions.items() if r is profile.Reaction.LIKE),
-        today=clock.today(),
+        today=today,
     )
 
 

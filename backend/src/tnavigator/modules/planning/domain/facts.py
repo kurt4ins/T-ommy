@@ -147,6 +147,8 @@ class OpportunityFacts:
     ends_on: date | None = None
     requirements: tuple[RequirementFacts, ...] = ()
     outcomes: tuple[OutcomeFacts, ...] = ()
+    next_season: bool = False
+    """The dates are last season's plus a year: this season is missed, the next one is not announced yet."""
 
     @property
     def has_timetable(self) -> bool:

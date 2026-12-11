@@ -4,12 +4,13 @@ import uuid
 from datetime import UTC, date, datetime
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tests.planning.conftest import Client, accept, by_title, propose, register
 from tnavigator.modules.accompaniment.infrastructure.models import EventModel
 from tnavigator.modules.catalog import interface as catalog
+from tnavigator.modules.catalog.infrastructure.models import OpportunityModel
 from tnavigator.modules.planning import interface as planning
 from tnavigator.modules.planning.application import clock
 from tnavigator.modules.profile import interface as profile
@@ -181,12 +182,12 @@ async def test_internship_whose_skill_no_record_gives_still_gets_a_route_with_th
     assert (await client.get(f"/api/planning/plan/versions/{route['id']}/validation")).json() == []
 
 
-async def test_route_through_olympiads_is_skipped_with_a_reason_when_their_registration_is_over(
+async def test_route_through_olympiads_is_skipped_with_a_reason_in_the_last_grade_when_registration_is_over(
     client: Client, real_catalog: None, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(clock, "today", lambda: date(2026, 12, 11))  # registration closed on 22 September
     await register(client)
-    await client.put("/api/profile", json=ANSWERS)
+    await client.put("/api/profile", json={**ANSWERS, "grade": 11})  # no next season before the admission
     hse = await program_id(db_session, "ВШЭ", "Программная инженерия")
     itmo = await program_id(db_session, "ИТМО", "Компьютерные технологии")
     await client.post(
@@ -200,6 +201,86 @@ async def test_route_through_olympiads_is_skipped_with_a_reason_when_their_regis
         ("olympiads", "empty", "В каталоге сейчас нет подходящих и открытых шагов для этого пути"),
         ("combined", "duplicate", "Этот путь совпадает с другим маршрутом из списка"),
     ]
+
+
+OLYMPIAD = "Олимпиада «Высшая проба»: информатика"
+ESTIMATE = (
+    "Срок ориентировочный, по прошлому сезону: регистрация этого сезона закрыта, а даты следующего ещё не объявлены"
+)
+
+
+async def tenth_grader_after_the_registration(
+    client: Client, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> tuple[uuid.UUID, list[str]]:
+    """A tenth-grader with two HSE programs and one of ITMO, in December: this season's registration is over."""
+    monkeypatch.setattr(clock, "today", lambda: date(2026, 12, 11))
+    monkeypatch.setattr(clock, "now", lambda: datetime(2026, 12, 11, 9, 0, tzinfo=UTC))
+    user_id = await register(client)
+    await client.put("/api/profile", json=ANSWERS)
+    programs = [
+        await program_id(db_session, "ВШЭ", "Программная инженерия"),
+        await program_id(db_session, "ВШЭ", "Компьютерные науки и анализ данных"),
+        await program_id(db_session, "ИТМО", "Компьютерные технологии"),
+    ]
+    created = await client.post(
+        "/api/planning/goal",
+        json={"type": "university", "title": "Поступить", "program_ids": [str(p) for p in programs]},
+    )
+    assert created.status_code == 201, created.text
+    return user_id, [v["id"] for v in created.json()["variants"]]
+
+
+async def test_tenth_grader_gets_the_olympiad_of_the_next_season_as_a_shared_step_with_an_estimated_date(
+    client: Client, real_catalog: None, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, variants = await tenth_grader_after_the_registration(client, db_session, monkeypatch)
+
+    proposals = await propose(client)
+
+    assert [v["strategy"] for v in proposals["versions"]] == ["exams", "olympiads", "combined"]
+    assert proposals["skipped"] == []
+    through_olympiads = proposals["versions"][1]
+    assert set(by_title(through_olympiads)) == {OLYMPIAD}
+    step = by_title(through_olympiads)[OLYMPIAD]
+    # One olympiad gives admission without exams to both HSE programs: a shared node, ahead of the rest.
+    assert set(step["serves_variant_ids"]) == set(variants[:2])
+    assert step["deadline_on"] == "2027-09-22"  # last season's 22 September plus a year
+    assert through_olympiads["feasibility"] == "conditional"
+    notes = [f for f in through_olympiads["metrics"]["unconfirmed_fact_details"] if f["title"] == OLYMPIAD]
+    assert [(f["kind"], f["detail"]) for f in notes] == [("deadline", ESTIMATE)]
+    combined = by_title(proposals["versions"][2])
+    # Priority goes by the number of programs a step serves: two here, against one for a step of one program.
+    assert (combined[OLYMPIAD]["priority"], len(combined[OLYMPIAD]["serves_variant_ids"])) == (20, 2)
+
+
+async def test_real_date_from_the_sources_replaces_the_estimate_and_removes_the_note(
+    client: Client, real_catalog: None, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    user_id, _ = await tenth_grader_after_the_registration(client, db_session, monkeypatch)
+    route = (await propose(client))["versions"][1]
+    await accept(client, route)
+    olympiad = by_title(route)[OLYMPIAD]
+
+    # The collector finds the dates of the new season and the catalog's record changes.
+    await db_session.execute(
+        update(OpportunityModel)
+        .where(OpportunityModel.id == uuid.UUID(olympiad["opportunity_id"]))
+        .values(starts_on=date(2027, 10, 1), deadline_on=date(2027, 9, 28), ends_on=date(2028, 2, 20))
+    )
+    await db_session.commit()
+    outcome = await planning.replan(
+        db_session,
+        await plan_id_of(db_session, user_id),
+        planning.ReplanEvent("deadline_moved", opportunity_id=uuid.UUID(olympiad["opportunity_id"])),
+    )
+    await db_session.commit()
+
+    version = outcome.version
+    assert version is not None
+    assert outcome.resolution is planning.ReplanResolution.AUTO_APPLIED
+    assert {s.title: s.deadline_on for s in version.steps} == {OLYMPIAD: date(2027, 9, 28)}
+    assert version.metrics is not None
+    assert [f for f in version.metrics["unconfirmed_fact_details"] if f["title"] == OLYMPIAD] == []
 
 
 async def test_turned_down_application_keeps_the_goal_the_preparation_and_the_history(

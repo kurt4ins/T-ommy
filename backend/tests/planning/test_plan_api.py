@@ -152,7 +152,9 @@ async def test_new_proposals_replace_the_undecided_ones(client: Client, schoolgi
 async def test_strategy_that_repeats_another_or_is_empty_is_skipped(client: Client, schoolgirl: uuid.UUID) -> None:
     await create_university_goal(client, "mipt_ami")  # no olympiad gives 100 points there, only extra points
 
-    proposals = await propose(client, exclude_opportunity_ids=[str(uid("volunteer_points"))])
+    # The olympiad whose registration is over would come back as next season's: it is left out here too.
+    without = [str(uid("volunteer_points")), str(uid("olymp_past"))]
+    proposals = await propose(client, exclude_opportunity_ids=without)
 
     assert [v["strategy"] for v in proposals["versions"]] == ["exams"]
     assert [(s["strategy"], s["reason"]) for s in proposals["skipped"]] == [
