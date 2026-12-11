@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from tnavigator.config import Settings, get_settings
 from tnavigator.errors import AppError
 from tnavigator.modules.accompaniment import interface as accompaniment
-from tnavigator.modules.agent.application import clock
+from tnavigator.modules.agent.application import clock, reactions
 from tnavigator.modules.agent.application.graph import graph_for
 from tnavigator.modules.agent.application.loop import SYSTEM_PROMPT
 from tnavigator.modules.agent.application.ports import ChatModel
@@ -185,6 +185,10 @@ async def execute_run(run_id: uuid.UUID, model: ChatModel | None, *, scope: Sess
     if model is None:
         return await _fail(claimed, scope, FailureCode.MODEL_UNAVAILABLE, "the model is not configured")
     limits = limits_from(get_settings())
+    min_reactions = 0
+    if claimed.trigger is RunTrigger.SUGGEST_GOALS:
+        async with scope() as session:
+            min_reactions = await reactions.threshold(session, claimed.user_id)
     rt = Runtime(
         run_id=claimed.run_id,
         user_id=claimed.user_id,
@@ -194,7 +198,7 @@ async def execute_run(run_id: uuid.UUID, model: ChatModel | None, *, scope: Sess
         limits=limits,
         recorder=Recorder(claimed.run_id, scope),
         scope=scope,
-        inputs={**claimed.inputs, "min_reactions": get_settings().agent_suggest_min_reactions},
+        inputs={**claimed.inputs, "min_reactions": min_reactions},
     )
     rt.messages.append({"role": "system", "content": SYSTEM_PROMPT})
     # What the person wrote themselves may be repeated back to them.
