@@ -49,6 +49,9 @@ class BuildSummary:
     """Reasons the service gave for not showing a route: ``strategy:reason``."""
     feasible: Share
     """Metric 1. Steps of the shown routes that pass the independent check."""
+    conditional: Share
+    """Steps that lack only a skill the route itself names as a gap. Not counted in metric 1."""
+    infeasible: Share
     problems: dict[str, int]
     routes_failing_own_validator: int
     conditional_routes: int
@@ -75,6 +78,9 @@ class Summary:
     """Finished steps that are still in the plan and still serve a variant of the goal."""
     steps_after_events: Share
     """Open steps of the plans after events that pass the independent check."""
+    conditional_after_events: Share
+    overload_choices: int
+    """Rebuilds where the plan stopped fitting the week and the person got a lighter version with a choice."""
     event_problems: dict[str, int]
     by_source: dict[str, Share]
     by_event: tuple[EventSummary, ...]
@@ -102,6 +108,10 @@ def summarize_builds(builds: Sequence[BuildRecord]) -> BuildSummary:
             sorted(Counter(f"{strategy}:{reason}" for b in builds for strategy, reason in b.skipped).items())
         ),
         feasible=Share(sum(v.feasible_steps for v in shown), sum(v.open_steps for v in shown)),
+        conditional=Share(sum(v.conditional_steps for v in shown), sum(v.open_steps for v in shown)),
+        infeasible=Share(
+            sum(v.open_steps - v.feasible_steps - v.conditional_steps for v in shown), sum(v.open_steps for v in shown)
+        ),
         problems=_merge(v.problems for v in shown),
         routes_failing_own_validator=sum(1 for v in shown if v.validator_errors),
         conditional_routes=sum(1 for v in shown if v.feasibility == "conditional"),
@@ -146,6 +156,8 @@ def summarize(run: RunResult) -> Summary:
         preserved_progress=_preserved(played),
         useful_progress=Share(sum(r.done_useful for r in played), sum(r.done_before for r in played)),
         steps_after_events=Share(sum(r.feasible_steps for r in played), sum(r.open_steps for r in played)),
+        conditional_after_events=Share(sum(r.conditional_steps for r in played), sum(r.open_steps for r in played)),
+        overload_choices=sum(r.overload_choice for r in played),
         event_problems=_merge(r.problems for r in played),
         by_source={
             source: _success([r for r in played if r.source == source])

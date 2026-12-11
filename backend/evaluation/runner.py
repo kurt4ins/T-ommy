@@ -27,6 +27,7 @@ from evaluation.checks import (
     SkillGrant,
     StepVerdict,
     check_plan,
+    named_skill_gaps,
     step_from_api,
 )
 from evaluation.dataset import CatalogMode, EventSpec, PersonSpec, fits
@@ -61,6 +62,8 @@ class VersionRecord:
     shared_step_share: float
     hours_unknown: int
     uncovered: int
+    conditional_steps: int = 0
+    """Steps that lack only a skill the version itself names as a gap."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,6 +95,9 @@ class EventRecord:
     validator_errors: tuple[str, ...] = ()
     open_steps: int = 0
     feasible_steps: int = 0
+    conditional_steps: int = 0
+    overload_choice: bool = False
+    """The plan no longer fitted the week: the service proposed a lighter version and named the other ways out."""
     problems: dict[str, int] = field(default_factory=dict)
     done_before: int = 0
     done_kept: int = 0
@@ -187,6 +193,7 @@ async def judge(version: Mapping[str, Any], user_id: uuid.UUID, today: date) -> 
         opportunities=await read_opportunities(),
         person=await read_person(user_id),
         today=today,
+        named_gaps=named_skill_gaps(version.get("metrics")),
     )
 
 
@@ -208,6 +215,7 @@ async def _version_record(version: Mapping[str, Any], user_id: uuid.UUID, today:
         feasibility=version["feasibility"],
         open_steps=len(verdicts),
         feasible_steps=sum(v.feasible for v in verdicts),
+        conditional_steps=sum(v.conditional for v in verdicts),
         problems=problem_counts(verdicts),
         validator_errors=await validator_errors(version["id"]),
         shared_step_share=float(metrics.get("shared_step_share", 0.0)),
@@ -473,9 +481,11 @@ async def measure(
     outcome = next((o for o in OUTCOME_ORDER if o in outcomes), NOT_TOUCHED)
     plan = await person.plan()
     accept_status = None
+    overload_choice = False
     if outcome == "proposed":
         # The person agrees with the rebuild; the newest proposal is the one built on the latest state.
         newest = max(plan["proposed"], key=lambda v: v["number"])
+        overload_choice = bool((newest["metrics"] or {}).get("overload"))
         accept_status, _ = await person.accept(newest, plan["accepted"]["number"])
         plan = await person.plan()
     final = plan["accepted"]
@@ -495,6 +505,8 @@ async def measure(
         validator_errors=errors,
         open_steps=len(verdicts),
         feasible_steps=sum(v.feasible for v in verdicts),
+        conditional_steps=sum(v.conditional for v in verdicts),
+        overload_choice=overload_choice,
         problems=problem_counts(verdicts),
         done_before=len(done),
         done_kept=len(done_kept),
@@ -504,7 +516,7 @@ async def measure(
         outcome not in ("failed", NOT_TOUCHED)
         and accept_status in (None, 200)
         and not errors
-        and record.feasible_steps == record.open_steps
+        and record.feasible_steps + record.conditional_steps == record.open_steps
         and record.done_kept == record.done_before
     )
     return EventRecord(**{**_as_dict(record), "success": success})
