@@ -1,6 +1,7 @@
 import { type AccountsApi, BackendError, type DomainApi } from './backend'
 import { api, isApiError } from './client'
 import type { components } from './schema'
+import { nearestDeadlines, previewKinds, summarizePrograms } from '../domain/onboarding'
 import type { FeedState, PlanDiff, PlanMetrics, PlanVersion, Reaction, StaffEventState, StaffEventTarget } from './types'
 
 type Schema = components['schemas']
@@ -183,6 +184,22 @@ export const realDomain: DomainApi = {
   },
   async getInternships() {
     return body(await api.GET('/api/catalog/opportunities', { params: { query: { kind: ['internship'], limit: CATALOG_PAGE } } }))
+  },
+  async getPreview({ track, grade, intent, today }) {
+    const kinds = previewKinds(intent)
+    const query = {
+      track,
+      // Courses in the catalog are marked with school grades only.
+      grade: track === 'school' ? grade : undefined,
+      kind: kinds.length > 0 ? kinds : undefined,
+      deadline_from: today,
+      limit: 50,
+    }
+    const [opportunities, programs] = await Promise.all([
+      api.GET('/api/catalog/opportunities', { params: { query } }).then(body),
+      intent === 'university' ? api.GET('/api/catalog/programs', { params: { query: { limit: CATALOG_PAGE } } }).then(body) : null,
+    ])
+    return { deadlines: nearestDeadlines(opportunities, today), programs: programs && summarizePrograms(programs) }
   },
   async getOpportunity(id) {
     return body(await api.GET('/api/catalog/opportunities/{opportunity_id}', { params: { path: { opportunity_id: id } } }))

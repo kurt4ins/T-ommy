@@ -1,9 +1,8 @@
 import { type FormEvent, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
-import { backend } from '../api/index'
 import { useAuthActions } from '../api/hooks'
-import { clearDraft, readDraft } from '../features/onboarding/draft'
+import { readDraft } from '../features/onboarding/draft'
 import { Wizard } from '../layout/Shell'
 import { Alert, Button, Checkbox, Field } from '../ui'
 import { errorText } from '../ui/errors'
@@ -15,29 +14,17 @@ export function Register() {
   const [password, setPassword] = useState('')
   const [age, setAge] = useState(false)
   const [consent, setConsent] = useState(false)
-  const [profileError, setProfileError] = useState<string | null>(null)
   const draft = readDraft()
 
   async function submit(event: FormEvent) {
     event.preventDefault()
-    setProfileError(null)
     try {
       await register.mutateAsync({ email, password, age_confirmed: age, consent })
     } catch {
       return // shown from the mutation state
     }
-    if (!draft) {
-      navigate('/')
-      return
-    }
-    try {
-      await backend.domain.saveProfile(draft.profile)
-      clearDraft()
-      navigate('/achievements')
-    } catch (error) {
-      // The account exists; only the answers are not saved. Say exactly that.
-      setProfileError(errorText(error))
-    }
+    // The two answers wait in the browser; the conditions screen asks the rest and saves the profile.
+    navigate(draft ? '/conditions' : '/')
   }
 
   const passwordError = password.length > 0 && password.length < 8 ? 'Пароль должен быть не короче 8 символов' : null
@@ -46,7 +33,7 @@ export function Register() {
       <form className="stack-lg" onSubmit={(event) => void submit(event)}>
         <div>
           <h2>Регистрация</h2>
-          <p className="lead">{draft ? 'Ответы сохраним в профиле и сразу начнём строить маршрут.' : 'Нужны только почта и пароль.'}</p>
+          <p className="lead">{draft ? 'Нужны только почта и пароль. Ответы сохраним, а потом спросим регион, время и бюджет.' : 'Нужны только почта и пароль.'}</p>
         </div>
         <div className="stack">
           <Field label="Почта" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} />
@@ -68,11 +55,6 @@ export function Register() {
           </div>
         </div>
         {register.isError && <Alert tone="error">{errorText(register.error)}</Alert>}
-        {profileError && (
-          <Alert tone="warning" title="Аккаунт создан, но ответы не сохранились" action={<Link to="/start" className="btn btn-sm">Ответить заново</Link>}>
-            {profileError}
-          </Alert>
-        )}
         <Button type="submit" variant="primary" size="lg" block loading={register.isPending} disabled={!age || !consent || !email || password.length < 8}>
           Зарегистрироваться
         </Button>
