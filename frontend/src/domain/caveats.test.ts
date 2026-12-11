@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { PlanMetrics } from '../api/types'
-import { overloadView, skillGaps } from './caveats'
+import { overloadView, pendingFacts, skillGaps, targetNotes } from './caveats'
 
 const metrics = (patch: Partial<PlanMetrics>): PlanMetrics => ({ hours_per_week: 6, money: 0, ...patch })
 
@@ -29,5 +29,18 @@ describe('plan caveats', () => {
     const view = overloadView(metrics({ overload: { capacity: 4, dropped: [], enough_hours_per_week: null, options: ['add_hours'] } }))
     expect(view?.exits).toEqual([{ kind: 'add_hours', text: 'Добавить часы в неделю' }])
     expect(overloadView(metrics({}))).toBeNull()
+  })
+
+  it('shows where else to apply apart from the facts that wait for confirmation', () => {
+    const value = metrics({
+      unconfirmed_facts: ['Стажировка в Яндексе: Отклик не прошёл. Ещё можно откликнуться: Стажировка в Т-Банке', 'Курс: Срок неизвестен'],
+      unconfirmed_fact_details: [
+        { kind: 'target', ref_id: 'o1', title: 'Стажировка в Яндексе', detail: 'Отклик не прошёл. Ещё можно откликнуться: Стажировка в Т-Банке' },
+        { kind: 'deadline', ref_id: 'o2', title: 'Курс', detail: 'Срок неизвестен' },
+      ],
+    })
+    expect(targetNotes(value)).toEqual(['Отклик не прошёл. Ещё можно откликнуться: Стажировка в Т-Банке'])
+    expect(pendingFacts(value)).toEqual(['Курс: Срок неизвестен'])
+    expect(pendingFacts(metrics({ unconfirmed_facts: ['Факт'] }))).toEqual(['Факт'])
   })
 })

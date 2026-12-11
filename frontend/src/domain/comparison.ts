@@ -1,3 +1,4 @@
+import { pendingFacts } from './caveats'
 import type { GoalVariant, PlanVersion } from '../api/types'
 import { buildRouteModel, sharedShare } from './graph'
 
@@ -51,7 +52,7 @@ export function summarizeStrategy(
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'ru'))
     .slice(0, 3)
   const hoursPerWeek = metrics?.hours_per_week ?? null
-  const unconfirmedFacts = metrics?.unconfirmed_facts ?? []
+  const unconfirmedFacts = pendingFacts(metrics)
   return {
     version,
     hoursPerWeek,
@@ -65,7 +66,7 @@ export function summarizeStrategy(
     sharedSteps: model.nodes.filter((node) => node.shared).length,
     totalSteps: model.nodes.length,
     overloadHours: hoursPerWeek !== null && hoursAvailable !== null ? Math.max(0, hoursPerWeek - hoursAvailable) : 0,
-    conditional: version.feasibility === 'conditional' || unconfirmedFacts.length > 0,
+    conditional: version.feasibility === 'conditional' || (metrics?.unconfirmed_facts ?? []).length > 0,
     unconfirmedFacts,
   }
 }

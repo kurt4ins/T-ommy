@@ -343,6 +343,14 @@ export function createMockBackend(
     async getPrograms(organizationId) {
       return programs.filter((program) => program.organization_id === organizationId)
     },
+    async getOpportunity(id) {
+      const found = sampleOpportunities(now()).find((item) => item.id === id)
+      if (!found) throw new BackendError(404, 'opportunity_not_found', 'Такой записи в каталоге нет')
+      return found
+    },
+    async getProgramNames() {
+      return Object.fromEntries(programs.map((program) => [program.id, program.name]))
+    },
     async getInternships() {
       return sampleOpportunities(now()).filter((item) => item.kind === 'internship')
     },

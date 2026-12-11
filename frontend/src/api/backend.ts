@@ -82,6 +82,10 @@ export interface DomainApi {
   getOrganizations(): Promise<Organization[]>
   getPrograms(organizationId: string): Promise<Program[]>
   getInternships(): Promise<Opportunity[]>
+  /** One record of the catalog: what a step of the route is about. */
+  getOpportunity(id: string): Promise<Opportunity>
+  /** Names of all programs of the catalog by id, to say which programs a benefit works for. */
+  getProgramNames(): Promise<Record<string, string>>
   getGoal(): Promise<Goal | null>
   /** Replaces the active goal if there is one: finished steps stay in the achievements. */
   createGoal(body: NewGoal): Promise<Goal>
