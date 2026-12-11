@@ -8,6 +8,8 @@ OFF_TOPIC_REPLY = (
 
 _ROUTE_UNAVAILABLE = "Сейчас не удалось подготовить маршрут. Каталог и сохранённый план доступны"
 _ANSWER_UNAVAILABLE = "Сейчас не удалось подготовить ответ. Каталог и сохранённый план доступны"
+_GOALS_UNAVAILABLE = "Сейчас не удалось подобрать цели. Каталог и лента доступны, цель можно выбрать самому"
+_UNAVAILABLE = {RunTrigger.CHAT: _ANSWER_UNAVAILABLE, RunTrigger.SUGGEST_GOALS: _GOALS_UNAVAILABLE}
 
 _BY_CODE: dict[FailureCode, str] = {
     FailureCode.PLAN_INVALID: "Маршрут не прошёл проверку, поэтому я его не показываю. Прежний план остаётся в силе",
@@ -33,7 +35,7 @@ def failure_text(code: str | None, trigger: RunTrigger) -> str:
         known = None
     if known:
         return known
-    return _ANSWER_UNAVAILABLE if trigger is RunTrigger.CHAT else _ROUTE_UNAVAILABLE
+    return _UNAVAILABLE.get(trigger, _ROUTE_UNAVAILABLE)
 
 
 STRATEGY_NAMES = {
