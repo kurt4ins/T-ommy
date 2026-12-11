@@ -7,7 +7,7 @@ flowchart TB
         spa["<b>Веб-приложение</b><br/><span class='t'>[React 19, Vite, TanStack Query, React Flow]</span><br/>Анкета, лента, граф маршрута,<br/>диалог с агентом"]
         api["<b>API</b><br/><span class='t'>[Python 3.13, Litestar, JWT в cookie]</span><br/>REST и OpenAPI. Ставит запуски агента<br/>в очередь, отдаёт календарь plan.ics"]
         bot["<b>Telegram-бот</b><br/><span class='t'>[aiogram, long polling]</span><br/>Привязка аккаунта,<br/>ответы на кнопки"]
-        scheduler["<b>Планировщик задач</b><br/><span class='t'>[Taskiq scheduler, cron]</span><br/>Обход источников по их интервалу,<br/>напоминания"]
+        scheduler["<b>Планировщик задач</b><br/><span class='t'>[Taskiq scheduler, cron]</span><br/>Обход источников"]
 
         subgraph worker["Worker · Taskiq: фоновые задачи"]
             direction LR
