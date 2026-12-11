@@ -193,6 +193,7 @@ export function sampleOpportunities(now: Date): Opportunity[] {
       deadline_on: inWeeks(9),
       hours_per_week: 20,
       format: 'offline',
+      requirements: [{ type: 'region', skill_code: null, min_level: null, value: { regions: ['Санкт-Петербург', 'Ленинградская область'] } }],
       outcomes: [gives('portfolio')],
     }),
     opportunity('opp-event-hack', 'event', 'Сбер', 'Хакатон для студентов колледжей', {

@@ -185,6 +185,11 @@ export const realDomain: DomainApi = {
   async getInternships() {
     return body(await api.GET('/api/catalog/opportunities', { params: { query: { kind: ['internship'], limit: CATALOG_PAGE } } }))
   },
+  async getFit(opportunityIds) {
+    if (opportunityIds.length === 0) return {}
+    const items = body(await api.GET('/api/planning/fit', { params: { query: { opportunity_ids: opportunityIds } } }))
+    return Object.fromEntries(items.map((item) => [item.opportunity_id, item.problems]))
+  },
   async getPreview({ track, grade, intent, today }) {
     const kinds = previewKinds(intent)
     const query = {

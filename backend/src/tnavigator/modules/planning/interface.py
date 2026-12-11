@@ -537,6 +537,19 @@ async def unreachable_goal(session: AsyncSession, user_id: uuid.UUID) -> tuple[s
     return await goals.unreachable_goal(session, user_id)
 
 
+async def fit(
+    session: AsyncSession, user_id: uuid.UUID, opportunity_ids: Sequence[uuid.UUID]
+) -> dict[uuid.UUID, list[str]]:
+    """For each opportunity, what in the person's profile keeps them from it as a goal, in words for the person.
+
+    An empty list means nothing personal stands in the way. Shown where a goal is chosen, so that
+    the person changes the profile or picks another goal before a route is asked for.
+    """
+    from tnavigator.modules.planning.application import goals  # noqa: PLC0415
+
+    return await goals.fit(session, user_id, opportunity_ids)
+
+
 async def _goal_row(session: AsyncSession, goal_id: uuid.UUID) -> Any:
     from tnavigator.modules.planning.infrastructure import repository  # noqa: PLC0415
 

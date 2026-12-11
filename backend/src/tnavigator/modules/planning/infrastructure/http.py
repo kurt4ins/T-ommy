@@ -53,6 +53,12 @@ class GoalResponse(msgspec.Struct):
     variants: list[VariantResponse]
 
 
+class FitResponse(msgspec.Struct):
+    opportunity_id: uuid.UUID
+    problems: list[str]
+    """What in the profile keeps the person from this opportunity as a goal. Empty when it fits."""
+
+
 class CreateGoalRequest(msgspec.Struct):
     type: GoalType
     title: str
@@ -383,6 +389,13 @@ class PlanningController(Controller):
             variants=variants,
         )
         return await _goal_response(db_session, goal)
+
+    @get("/fit", summary="What in the profile keeps the person from these opportunities as goals")
+    async def read_fit(
+        self, opportunity_ids: FromQuery[list[uuid.UUID]], request: AuthRequest, db_session: DbSession
+    ) -> list[FitResponse]:
+        found = await planning.fit(db_session, request.user.id, opportunity_ids)
+        return [FitResponse(i, found[i]) for i in dict.fromkeys(opportunity_ids) if i in found]
 
     @post("/goal/close", status_code=HTTP_200_OK, summary="Mark the goal achieved or put it aside")
     async def close_goal(

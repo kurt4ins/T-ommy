@@ -2,21 +2,21 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 
 import { useMe, useProfile, useSaveProfile } from '../api/hooks'
-import { HOURS, hoursOption, parseStudy, REGIONS, regionValid, studyValue } from '../domain/onboarding'
+import { HOURS, hoursOption, parseStudy, studyValue } from '../domain/onboarding'
+import { knownRegion } from '../domain/regions'
 import { useAutoAdvance } from '../features/onboarding/autoAdvance'
 import { QuizStep } from '../features/onboarding/QuizStep'
+import { RegionPicker } from '../features/onboarding/RegionPicker'
 import { clearDraft, readDraft } from '../features/onboarding/draft'
 import { Wizard } from '../layout/Shell'
-import { Alert, Choice, Field, LoadError, Spinner } from '../ui'
+import { Alert, Choice, LoadError, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
 const STEPS = 3
-const OTHER = 'other'
 
 interface Answers {
-  region: string
-  /** One of REGIONS, or OTHER while the region is typed by hand. */
-  regionChoice: string | null
+  /** A region of the list. An old answer typed by hand that matches none is asked again. */
+  region: string | null
   hours: string | null
   paidPrep: 'yes' | 'no' | null
   paidTuition: 'yes' | 'no' | null
@@ -47,10 +47,8 @@ export function Conditions() {
   if (!study) return <Navigate to="/start" replace />
 
   if (answers === null) {
-    const known = profile && (REGIONS as readonly string[]).includes(profile.region)
     setAnswers({
-      region: profile?.region ?? '',
-      regionChoice: profile ? (known ? profile.region : OTHER) : null,
+      region: profile ? knownRegion(profile.region) : null,
       hours: profile ? hoursOption(profile.hours_per_week) : null,
       paidPrep: profile ? (profile.paid_prep ? 'yes' : 'no') : null,
       paidTuition: profile ? (profile.paid_tuition ? 'yes' : 'no') : null,
@@ -63,52 +61,45 @@ export function Conditions() {
   // Paid tuition is a question about a university.
   const tuitionAsked = intent ? intent === 'university' : study.track === 'school'
   const complete = [
-    regionValid(answers.region),
+    answers.region !== null,
     answers.hours !== null,
     answers.paidPrep !== null && (!tuitionAsked || answers.paidTuition !== null),
   ]
 
   async function finish() {
-    if (!answers || !study) return
+    if (!answers?.region || !study) return
     await save.mutateAsync({
       // Fields this screen does not ask about stay as they were.
       format: profile?.format,
       prep_budget_monthly: profile?.prep_budget_monthly,
       track: study.track,
       grade: study.grade,
-      region: answers.region.trim(),
+      region: answers.region,
       hours_per_week: Number(answers.hours),
       paid_prep: answers.paidPrep === 'yes',
       paid_tuition: tuitionAsked && answers.paidTuition === 'yes',
     })
     clearDraft()
-    navigate(profile ? '/profile' : '/achievements', { state: { onboarding: !profile } })
+    // A screen that sent the person here to change an answer gets them back.
+    const returnTo = (location.state as { returnTo?: unknown } | null)?.returnTo
+    if (profile && typeof returnTo === 'string') navigate(returnTo)
+    else navigate(profile ? '/profile' : '/achievements', { state: { onboarding: !profile } })
   }
 
   const screens = [
     {
       title: 'В каком ты регионе?',
-      why: 'От региона зависят региональные олимпиады и очные занятия рядом с домом.',
+      why: 'От региона зависят очные стажировки и занятия рядом с домом, региональные олимпиады.',
       body: (
-        <>
-          <div {...advance.wrapperProps}>
-            <Choice
-              legend="Регион"
-              columns={2}
-              marks
-              value={answers.regionChoice}
-              onChange={(choice) => {
-                set(choice === OTHER ? { regionChoice: OTHER, region: '' } : { regionChoice: choice, region: choice })
-                // A region from the list is the whole answer; another one still has to be typed.
-                if (choice !== OTHER) advance.chosen(null)
-              }}
-              options={[...REGIONS.map((region) => ({ value: region as string, label: region })), { value: OTHER, label: 'Другой регион' }]}
-            />
-          </div>
-          {answers.regionChoice === OTHER && (
-            <Field label="Название региона" value={answers.region} onChange={(event) => set({ region: event.target.value })} autoComplete="address-level1" autoFocus />
-          )}
-        </>
+        <div className="stack" {...advance.wrapperProps}>
+          <RegionPicker
+            value={answers.region}
+            onChange={(region) => {
+              set({ region })
+              advance.chosen(null)
+            }}
+          />
+        </div>
       ),
     },
     {

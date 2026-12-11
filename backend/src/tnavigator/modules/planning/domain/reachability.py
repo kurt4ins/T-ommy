@@ -46,7 +46,8 @@ def _format(detail: Mapping[str, Any]) -> str:
 
 _PHRASES: dict[str, Callable[[Mapping[str, Any], Person], str]] = {
     REQUIREMENT_REGION: lambda d, _: (
-        f"она только для региона {', '.join(d['regions'])}, а в профиле у тебя {d['actual']}"
+        f"она только для {'регионов' if len(d['regions']) > 1 else 'региона'} {', '.join(d['regions'])}, "
+        f"а в профиле у тебя {d['actual']}"
     ),
     "track": lambda d, _: f"она {_TRACKS.get(d['required'], d['required'])}",
     REQUIREMENT_GRADE: _grades,

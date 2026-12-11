@@ -153,20 +153,3 @@ export function hoursRangeLabel(hours: number): string | null {
 export function hoursOption(hours: number): string | null {
   return HOURS.find((option) => option.min <= hours && hours <= option.max)?.value ?? null
 }
-
-export const REGIONS = [
-  'Москва',
-  'Санкт-Петербург',
-  'Московская область',
-  'Республика Татарстан',
-  'Новосибирская область',
-  'Свердловская область',
-  'Краснодарский край',
-  'Нижегородская область',
-] as const
-
-export const MIN_REGION_LENGTH = 2
-
-export function regionValid(region: string): boolean {
-  return region.trim().length >= MIN_REGION_LENGTH
-}

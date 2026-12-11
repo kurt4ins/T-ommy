@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Opportunity } from '../api/types'
-import { availableIntents, daysUntil, goalIntent, hoursOption, hoursRangeLabel, nearestDeadlines, parseStudy, regionValid, spoStage, studyLabel, studyValue, summarizePrograms } from './onboarding'
+import { availableIntents, daysUntil, goalIntent, hoursOption, hoursRangeLabel, nearestDeadlines, parseStudy, spoStage, studyLabel, studyValue, summarizePrograms } from './onboarding'
 
 const opportunity = (id: string, deadline_on: string | null, extra: Partial<Opportunity> = {}) => ({ id, title: id, deadline_on, is_stale: false, ...extra }) as Opportunity
 
@@ -42,11 +42,6 @@ describe('onboarding answers', () => {
     expect(hoursOption(40)).toBe('16')
     expect(hoursOption(0)).toBeNull()
     expect(hoursRangeLabel(8)).toBe('7–10 часов')
-  })
-
-  it('needs a region of at least two letters', () => {
-    expect(regionValid(' М ')).toBe(false)
-    expect(regionValid('Москва')).toBe(true)
   })
 })
 

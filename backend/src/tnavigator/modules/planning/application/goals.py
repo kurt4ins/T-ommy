@@ -8,7 +8,9 @@ from datetime import date
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tnavigator.modules.catalog import interface as catalog
-from tnavigator.modules.planning.application.context import load_goal_context
+from tnavigator.modules.planning.application import clock
+from tnavigator.modules.planning.application.context import load_goal_context, load_person
+from tnavigator.modules.planning.application.facts import opportunity_facts
 from tnavigator.modules.planning.domain.errors import (
     GoalExistsError,
     GoalNotFoundError,
@@ -19,6 +21,7 @@ from tnavigator.modules.planning.domain.errors import (
 )
 from tnavigator.modules.planning.domain.goals import NewVariant
 from tnavigator.modules.planning.domain.reachability import target_problems
+from tnavigator.modules.planning.domain.seasons import with_next_season
 from tnavigator.modules.planning.domain.values import GoalStatus, GoalType, StepStatus, VariantStatus
 from tnavigator.modules.planning.infrastructure import repository
 from tnavigator.modules.planning.infrastructure.models import GoalModel, GoalVariantModel, PlanModel
@@ -188,3 +191,21 @@ async def unreachable_goal(session: AsyncSession, user_id: uuid.UUID) -> tuple[s
             return ()
         lines.append(f"«{target.title}»: " + "; ".join(problems))
     return tuple(lines)
+
+
+async def fit(
+    session: AsyncSession, user_id: uuid.UUID, opportunity_ids: Sequence[uuid.UUID]
+) -> dict[uuid.UUID, list[str]]:
+    """What in the person's profile keeps them from each of these opportunities as a goal, in phrases.
+
+    An opportunity the person fits has an empty list; one the catalog does not know is left out.
+    Without a profile there is nothing to tell by, and every list is empty.
+    """
+    found = await catalog.get_opportunities(session, list(dict.fromkeys(opportunity_ids)))
+    try:
+        person = await load_person(session, user_id)
+    except ProfileRequiredError:
+        return {o.id: [] for o in found}
+    today = clock.today()
+    facts = with_next_season({o.id: opportunity_facts(o) for o in found}, person, today)
+    return {i: target_problems(o, person, today=today) for i, o in facts.items()}

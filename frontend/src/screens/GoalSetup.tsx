@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
-import { useCreateGoal, useGoal, useInternships, useOrganizations, useProfile, usePrograms } from '../api/hooks'
+import { useCreateGoal, useFit, useGoal, useInternships, useOrganizations, useProfile, usePrograms } from '../api/hooks'
 import type { Program } from '../api/types'
 import { formatDate } from '../domain/format'
 import { MAX_PROGRAMS_PER_UNIVERSITY, MAX_UNIVERSITIES, type Selection, moveProgram, passingScoreText, toggleProgram } from '../domain/goal'
@@ -134,13 +134,18 @@ function UniversityGoal({ paid }: { paid: boolean }) {
 function InternshipGoal() {
   const navigate = useNavigate()
   const internships = useInternships()
+  const fit = useFit((internships.data ?? []).map((item) => item.id))
   const createGoal = useCreateGoal()
   const [chosen, setChosen] = useState<string | null>(null)
 
   if (internships.isPending) return <Spinner />
   if (internships.isError) return <LoadError error={internships.error} onRetry={() => void internships.refetch()} />
   if (internships.data.length === 0) return <EmptyState title="В каталоге пока нет стажировок">Загляни позже: каталог обновляется сам.</EmptyState>
+  const problems = (id: string) => fit.data?.[id] ?? []
+  // What the person can go for comes first; the rest stays in the list, each with what stands in the way.
+  const ordered = [...internships.data].sort((one, other) => Number(problems(one.id).length > 0) - Number(problems(other.id).length > 0))
   const selected = internships.data.find((item) => item.id === chosen)
+  const blocked = selected ? problems(selected.id) : []
 
   return (
     <Card className="stack">
@@ -148,15 +153,33 @@ function InternshipGoal() {
         legend="Стажировка"
         value={chosen}
         onChange={setChosen}
-        options={internships.data.map((item) => ({
+        options={ordered.map((item) => ({
           value: item.id,
           label: `${item.organization_name}: ${item.title}`,
-          hint: item.deadline_on ? `Заявки до ${formatDate(item.deadline_on)}` : 'Срок подачи заявок неизвестен',
+          hint:
+            problems(item.id).length > 0
+              ? `Пока не подходит: ${problems(item.id).join('; ')}`
+              : item.deadline_on
+                ? `Заявки до ${formatDate(item.deadline_on)}`
+                : 'Срок подачи заявок неизвестен',
         }))}
       />
+      {blocked.length > 0 && (
+        <Alert
+          tone="warning"
+          title="Маршрут к этой стажировке сейчас не построить"
+          action={
+            <Link to="/conditions" state={{ returnTo: '/goal' }} className="btn btn-sm">
+              Изменить ответы
+            </Link>
+          }
+        >
+          {blocked.map((problem) => problem.charAt(0).toUpperCase() + problem.slice(1)).join('. ')}. Если ответ в анкете устарел или ты готов к переезду, поменяй его, и маршрут построится. Или выбери стажировку выше.
+        </Alert>
+      )}
       {createGoal.isError && <Alert tone="error">{errorText(createGoal.error)}</Alert>}
       <Button
-        variant="primary"
+        variant={blocked.length > 0 ? 'secondary' : 'primary'}
         size="lg"
         disabled={!selected}
         loading={createGoal.isPending}
@@ -168,7 +191,7 @@ function InternshipGoal() {
           )
         }
       >
-        Построить маршруты
+        {blocked.length > 0 ? 'Всё равно выбрать цель' : 'Построить маршруты'}
       </Button>
     </Card>
   )
