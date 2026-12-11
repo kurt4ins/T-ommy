@@ -61,6 +61,9 @@ from tnavigator.modules.planning.domain.values import (
 PRIORITY_PER_VARIANT = 10
 """A step's priority is proportional to the number of goal variants it serves."""
 
+NEXT_SEASON_NOTE = (
+    "Срок ориентировочный, по прошлому сезону: регистрация этого сезона закрыта, а даты следующего ещё не объявлены"
+)
 ALTERNATIVES_SHOWN = 3
 EXPLORATION_STEPS = 3
 _UNKNOWN_HOURS = 10**6
@@ -771,6 +774,18 @@ class _Builder:
             hours_unknown=tuple(hours_unknown),
         )
 
+    @staticmethod
+    def _date_in_doubt(opportunity: OpportunityFacts) -> UnconfirmedFact | None:
+        if opportunity.is_stale:
+            gives_benefit = any(o.type in BENEFIT_OUTCOMES for o in opportunity.outcomes)
+            kind = FactKind.BENEFIT if gives_benefit else FactKind.DEADLINE
+            return UnconfirmedFact(kind, opportunity.id, opportunity.title, "Данные источника уточняются")
+        if opportunity.next_season:
+            return UnconfirmedFact(FactKind.DEADLINE, opportunity.id, opportunity.title, NEXT_SEASON_NOTE)
+        if opportunity.due_on is None and opportunity.kind != OWN_PREP_KIND:
+            return UnconfirmedFact(FactKind.DEADLINE, opportunity.id, opportunity.title, "Срок неизвестен")
+        return None
+
     def _unconfirmed(self, selected: list[uuid.UUID]) -> tuple[UnconfirmedFact, ...]:
         facts: list[UnconfirmedFact] = []
         year = self.request.admission_year
@@ -790,12 +805,9 @@ class _Builder:
             opportunity = self.usable[opportunity_id]
             if self._status(opportunity_id) in FINISHED_STEP_STATUSES:
                 continue
-            if opportunity.is_stale:
-                gives_benefit = any(o.type in BENEFIT_OUTCOMES for o in opportunity.outcomes)
-                kind = FactKind.BENEFIT if gives_benefit else FactKind.DEADLINE
-                facts.append(UnconfirmedFact(kind, opportunity.id, opportunity.title, "Данные источника уточняются"))
-            elif opportunity.due_on is None and opportunity.kind != OWN_PREP_KIND:
-                facts.append(UnconfirmedFact(FactKind.DEADLINE, opportunity.id, opportunity.title, "Срок неизвестен"))
+            doubt = self._date_in_doubt(opportunity)
+            if doubt is not None:
+                facts.append(doubt)
             for code, level in self._open_gaps.get(opportunity_id, ()):
                 name = self.request.skill_names.get(code, code)
                 detail = f"В каталоге сейчас нет открытого шага, который даёт навык «{name}» ({_level_name(level)})"
