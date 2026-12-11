@@ -5,8 +5,6 @@ import type { FeedState, PlanDiff, PlanMetrics, PlanVersion, Reaction } from './
 
 type Schema = components['schemas']
 
-/** How many reactions the feed needs before goals can be suggested (specification: 5 to 7). */
-export const REACTIONS_FOR_SUGGESTIONS = 5
 /** The catalog's page limit. The first version of the catalog is far smaller. */
 const CATALOG_PAGE = 200
 
@@ -105,29 +103,31 @@ function readPlan(): Promise<Plan> {
 }
 
 async function readFeed(): Promise<FeedState> {
-  const [items, given] = await Promise.all([
+  const [items, given, suggestions] = await Promise.all([
     api.GET('/api/catalog/feed').then(body),
     api.GET('/api/profile/reactions').then(body),
+    api.GET('/api/agent/goal-suggestions').then(body),
   ])
   const reactions: Record<string, Reaction> = {}
   for (const item of given) reactions[item.opportunity_id] = item.reaction
   return {
     items,
     reactions,
-    // Goals by reactions are the agent's work: its API is not merged yet.
-    suggested_goals: [],
-    reactions_needed: Math.max(0, REACTIONS_FOR_SUGGESTIONS - given.length),
+    suggested_goals: suggestions.suggested_goals,
+    reactions_needed: suggestions.reactions_needed,
+    suggestions_run: suggestions.run,
   }
 }
 
+function startRun(trigger: 'build' | 'suggest_goals') {
+  return api.POST('/api/agent/runs', { body: { trigger } }).then(body)
+}
+
 /**
- * The parts of `DomainApi` the backend already serves: profile, catalog, planning, accompaniment
- * and the staff's quarantine list. The agent's part and manual events are added in `index.ts`.
+ * `DomainApi` on the backend: profile, catalog, planning, the agent, accompaniment and the staff's
+ * quarantine list. Manual events are not served yet and are added in `index.ts`.
  */
-export const realDomain: Omit<
-  DomainApi,
-  'getBuildRun' | 'getChat' | 'sendChatMessage' | 'getStaffEventTargets' | 'createStaffEvent'
-> = {
+export const realDomain: Omit<DomainApi, 'getStaffEventTargets' | 'createStaffEvent'> = {
   async getProfile() {
     return bodyOrNull(await api.GET('/api/profile'), 'profile_not_found')
   },
@@ -197,6 +197,13 @@ export const realDomain: Omit<
     return body(answer)
   },
 
+  startBuild: () => startRun('build'),
+  async getBuildRun() {
+    return body(await api.GET('/api/agent/runs/latest', { params: { query: { trigger: 'build' } } }))
+  },
+  async startExploration() {
+    return body(await api.POST('/api/agent/exploration'))
+  },
   async proposeStrategies() {
     const result = body(await api.POST('/api/planning/plan/versions', { body: {} }))
     return result.skipped.map((item) => ({
@@ -240,6 +247,14 @@ export const realDomain: Omit<
   async react(opportunityId, reaction) {
     body(await api.PUT('/api/profile/reactions/{opportunity_id}', { params: { path: { opportunity_id: opportunityId } }, body: { reaction } }))
     return readFeed()
+  },
+  startGoalSuggestions: () => startRun('suggest_goals'),
+
+  async getChat() {
+    return body(await api.GET('/api/agent/chat'))
+  },
+  async sendChatMessage(content) {
+    return body(await api.POST('/api/agent/chat', { body: { content } }))
   },
 
   async getTelegramBot() {

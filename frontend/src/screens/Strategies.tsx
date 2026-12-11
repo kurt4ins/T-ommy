@@ -1,7 +1,8 @@
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
-import { useAcceptedVersion, useBuildRun, useGoal, usePlanActions, useProfile, useProposeStrategies, useSkippedStrategies, useStrategies } from '../api/hooks'
+import { useAcceptedVersion, useBuildRun, useBuildStartError, useGoal, usePlanActions, useProfile, useProposeStrategies, useSkippedStrategies, useStartBuild, useStrategies } from '../api/hooks'
 import type { SkippedStrategy } from '../api/types'
+import { isActive, isAgentNotNow, isRefused, refusalText } from '../domain/agent'
 import { compareStrategies } from '../domain/comparison'
 import { todayIso } from '../domain/format'
 import { strategyLabels } from '../domain/labels'
@@ -40,21 +41,25 @@ export function Strategies() {
   const goal = useGoal()
   const profile = useProfile()
   const run = useBuildRun()
-  const building = Boolean(run.data)
+  const building = isActive(run.data)
+  const last = run.data ?? null
   const strategies = useStrategies(run.isSuccess && !building)
   const accepted = useAcceptedVersion()
   const skipped = useSkippedStrategies()
+  const startError = useBuildStartError()
+  const start = useStartBuild()
   const propose = useProposeStrategies()
   const { accept } = usePlanActions()
 
   if (goal.isPending || run.isPending || accepted.isPending) return <Spinner />
   if (goal.isError) return <LoadError error={goal.error} onRetry={() => void goal.refetch()} />
+  if (run.isError) return <LoadError error={run.error} onRetry={() => void run.refetch()} />
   if (!goal.data) return <Navigate to="/goal" replace />
 
-  if (run.data) {
+  if (isActive(run.data)) {
     return (
       <div className="stack-lg">
-        <PageHeader title="Строим маршруты" lead="Обычно это занимает меньше минуты. Страницу можно не закрывать." />
+        <PageHeader title="Строим маршруты" lead="Обычно это занимает меньше минуты. Страницу можно закрыть: результат сохранится." />
         <DomainSampleNotice />
         <Card>
           <AgentStages run={run.data} />
@@ -62,34 +67,40 @@ export function Strategies() {
       </div>
     )
   }
-  if (strategies.isPending || propose.isPending) return <Spinner label="Строим маршруты" />
+  if (strategies.isPending || propose.isPending || start.isPending) return <Spinner label="Строим маршруты" />
   if (strategies.isError) return <LoadError error={strategies.error} onRetry={() => void strategies.refetch()} />
 
   if (strategies.data.length === 0) {
-    if (accepted.data && !propose.isError) return <Navigate to="/route" replace />
+    const asked = propose.isError || Boolean(startError.data)
+    if (accepted.data && !asked && !isRefused(last)) return <Navigate to="/route" replace />
+    // The agent's "no" is not a breakage: the reason in its own words, and what can be done next.
+    const refusal = isRefused(last) ? refusalText(last) : null
     return (
       <div className="stack">
         {propose.isError && <Alert tone="error">{errorText(propose.error)}</Alert>}
+        {Boolean(startError.data) && <Alert tone={isAgentNotNow(startError.data) ? 'info' : 'error'}>{errorText(startError.data)}</Alert>}
         <EmptyState
-          title="Сейчас не удалось подготовить маршрут"
+          title={refusal ? 'Маршрут пока не готов' : 'Маршрутов пока нет'}
           action={
             <div className="row">
-              <Button variant="primary" onClick={() => propose.mutate()}>
-                Построить ещё раз
+              <Button variant="primary" onClick={() => start.mutate()}>
+                {refusal ? 'Попросить ещё раз' : 'Построить маршруты'}
               </Button>
+              <Button onClick={() => propose.mutate()}>Собрать по каталогу без помощника</Button>
               <Link to="/goal" className="btn">
                 Изменить цель
               </Link>
             </div>
           }
         >
-          Каталог и профиль доступны. Попробуй ещё раз или измени цель.
+          {refusal ?? 'Цель сохранена.'} Можно попросить помощника ещё раз или собрать маршруты по каталогу без его пояснений.
         </EmptyState>
         <Skipped items={skipped.data ?? []} />
       </div>
     )
   }
 
+  const byAgent = last?.status === 'succeeded' && strategies.data.some((version) => last.proposal_version_ids.includes(version.id))
   const comparison = compareStrategies(strategies.data, goal.data.variants, profile.data?.hours_per_week ?? null, todayIso())
   const overloaded = comparison.strategies.filter((item) => item.overloadHours > 0)
   const single = comparison.strategies.length === 1
@@ -100,6 +111,13 @@ export function Strategies() {
         lead={`Цель: ${goal.data.title}. Выбранный маршрут потом можно перестроить, сделанное не пропадёт.`}
       />
       <DomainSampleNotice />
+      {byAgent && last.message && (
+        <Card as="section" aria-label="Пояснение помощника">
+          <h2>Почему такие маршруты</h2>
+          <p className="pre-line">{last.message}</p>
+        </Card>
+      )}
+      {!byAgent && <Alert>Маршруты собраны по каталогу без помощника, поэтому пояснения к выбору нет. Сроки и условия те же, что в каталоге.</Alert>}
       {(skipped.data ?? []).some((item) => skippedText(item) !== null) && (
         <Alert title={single ? 'Получился один маршрут' : 'Не все маршруты получились'}>
           <Skipped items={skipped.data ?? []} />

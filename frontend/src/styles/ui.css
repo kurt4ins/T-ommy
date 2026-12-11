@@ -1188,3 +1188,8 @@ textarea.input {
   gap: var(--nav-space-4);
   align-items: start;
 }
+
+/* Text that comes with its own line breaks (the agent's explanations). */
+.pre-line {
+  white-space: pre-line;
+}

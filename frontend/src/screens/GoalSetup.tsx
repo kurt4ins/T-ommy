@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, X } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import { useCreateGoal, useGoal, useInternships, useOrganizations, useProfile, usePrograms } from '../api/hooks'
 import type { Program } from '../api/types'
@@ -185,6 +185,11 @@ export function GoalSetup() {
         <Alert tone="warning" title={`Сейчас цель: ${goal.data.title}`}>
           Активная цель одна. Новая заменит её, а выполненные шаги останутся в достижениях.
         </Alert>
+      )}
+      {!goal.data && (
+        <p className="muted">
+          Пока не знаешь, чего хочешь? Отмечай интересное <Link to="/feed">в ленте возможностей</Link>: по отметкам подберём цели или соберём маршрут из лёгких шагов.
+        </p>
       )}
       {school ? <UniversityGoal paid={profile.data?.paid_tuition ?? false} /> : <InternshipGoal />}
     </div>

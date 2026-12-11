@@ -1,4 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef } from 'react'
+
+import { isActive } from '../domain/agent'
 
 import type { Registration } from './backend'
 import { backend } from './index'
@@ -25,6 +28,7 @@ export const keys = {
   examScores: ['exam-scores'] as const,
   admission: ['admission'] as const,
   skipped: ['skipped-strategies'] as const,
+  buildStart: ['build-start-error'] as const,
   telegramBot: ['telegram-bot'] as const,
   achievementOptions: (text: string) => ['achievement-options', text] as const,
   organizations: ['organizations'] as const,
@@ -106,18 +110,44 @@ export const usePrograms = (organizationId: string | null) =>
 export const useInternships = () => useQuery({ queryKey: keys.internships, queryFn: domain.getInternships })
 export const useGoal = (enabled = true) => useQuery({ queryKey: keys.goal, queryFn: domain.getGoal, enabled })
 
-/** Strategies that gave no route the last time routes were built here. Lives only in memory. */
+/** Strategies that gave no route the last time routes were built here by the planning code. Lives only in memory. */
 export const useSkippedStrategies = () =>
   useQuery<SkippedStrategy[]>({ queryKey: keys.skipped, queryFn: () => [], staleTime: Infinity, gcTime: Infinity })
 
-/** Creates the goal and at once asks for routes to compare, so the next screen has something to show. */
+/** Why the agent did not take the last request for routes (it is busy, the day's limit). Lives only in memory. */
+export const useBuildStartError = () =>
+  useQuery<unknown>({ queryKey: keys.buildStart, queryFn: () => null, staleTime: Infinity, gcTime: Infinity })
+
+/** How often a going run is asked about. */
+const RUN_POLL_MS = 1000
+
+/** Calls `onEnd` once when a run that was going on is no longer going on. */
+function useRunEnd(active: boolean, onEnd: () => void) {
+  const was = useRef(false)
+  const handler = useRef(onEnd)
+  useEffect(() => {
+    handler.current = onEnd
+  })
+  useEffect(() => {
+    if (was.current && !active) handler.current()
+    was.current = active
+  }, [active])
+}
+
+/** Creates the goal and at once asks the agent for routes to compare, so the next screen has something to show. */
 export function useCreateGoal() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: async (body: NewGoal) => {
       const goal = await domain.createGoal(body)
       client.setQueryData(keys.goal, goal)
-      client.setQueryData(keys.skipped, await domain.proposeStrategies())
+      client.setQueryData(keys.skipped, [])
+      // The goal is saved either way. If the agent does not take the request, the next screen says why
+      // and offers to ask again or to build the routes without it.
+      await domain.startBuild().then(
+        () => client.setQueryData(keys.buildStart, null),
+        (error: unknown) => client.setQueryData(keys.buildStart, error),
+      )
       return goal
     },
     // Also after a failure: the goal may exist while the routes do not.
@@ -130,23 +160,59 @@ export function useCreateGoal() {
   })
 }
 
-/** Builds the routes again: after a failure, or when the catalog or the profile has changed. */
+/** Asks the agent for routes again: after a refusal, or when the catalog or the profile has changed. */
+export function useStartBuild() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () => domain.startBuild(),
+    onMutate: () => client.setQueryData(keys.buildStart, null),
+    onSuccess: (run) => {
+      client.setQueryData(keys.skipped, [])
+      client.setQueryData(keys.buildRun, run)
+    },
+    onError: (error) => client.setQueryData(keys.buildStart, error),
+  })
+}
+
+/** Builds the routes by the planning code alone: the way out when the agent cannot answer. */
 export function useProposeStrategies() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: () => domain.proposeStrategies(),
-    onSuccess: (skipped) => client.setQueryData(keys.skipped, skipped),
+    onSuccess: (skipped) => {
+      client.setQueryData(keys.skipped, skipped)
+      client.setQueryData(keys.buildStart, null)
+    },
     onSettled: () => client.invalidateQueries({ queryKey: keys.plan }),
   })
 }
 
-/** Polled while the agent works, so the stages on the screen move. */
-export const useBuildRun = () =>
-  useQuery({
+/** No goal in mind: the goal "try different things" and a route of easy steps for it. */
+export function useStartExploration() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () => domain.startExploration(),
+    onSuccess: (run) => {
+      client.setQueryData(keys.buildStart, null)
+      client.setQueryData(keys.skipped, [])
+      client.setQueryData(keys.buildRun, run)
+    },
+    onSettled: () => Promise.all([client.invalidateQueries({ queryKey: keys.goal }), client.invalidateQueries({ queryKey: keys.plan })]),
+  })
+}
+
+/** The latest run that builds routes. Polled while it goes on, so the stages on the screen move. */
+export function useBuildRun() {
+  const client = useQueryClient()
+  const run = useQuery({
     queryKey: keys.buildRun,
     queryFn: domain.getBuildRun,
-    refetchInterval: (query) => (query.state.data ? 700 : false),
+    refetchInterval: (query) => (isActive(query.state.data) ? RUN_POLL_MS : false),
   })
+  // What the run has proposed is read only after it ends.
+  useRunEnd(isActive(run.data), () => void client.invalidateQueries({ queryKey: keys.plan }))
+  return run
+}
 export const useStrategies = (enabled: boolean) =>
   useQuery({ queryKey: keys.strategies, queryFn: domain.getStrategies, enabled })
 export const useAcceptedVersion = (enabled = true) => useQuery({ queryKey: keys.accepted, queryFn: domain.getAcceptedVersion, enabled })
@@ -186,7 +252,13 @@ export const useAdmission = () => useQuery({ queryKey: keys.admission, queryFn: 
 /** A scenario stores nothing, so it is a mutation without any cache to refresh. */
 export const useWhatIf = () => useMutation({ mutationFn: (body: WhatIfRequest) => domain.whatIf(body) })
 
-export const useFeed = () => useQuery({ queryKey: keys.feed, queryFn: domain.getFeed })
+/** Polled while the agent picks goals by the reactions. */
+export const useFeed = () =>
+  useQuery({
+    queryKey: keys.feed,
+    queryFn: domain.getFeed,
+    refetchInterval: (query) => (isActive(query.state.data?.suggestions_run) ? RUN_POLL_MS : false),
+  })
 
 export function useReact() {
   const client = useQueryClient()
@@ -196,19 +268,35 @@ export function useReact() {
   })
 }
 
-export const useChat = (enabled: boolean) =>
-  useQuery({
+export function useStartGoalSuggestions() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () => domain.startGoalSuggestions(),
+    onSettled: () => client.invalidateQueries({ queryKey: keys.feed }),
+  })
+}
+
+/** Polled while the agent prepares an answer. */
+export function useChat(enabled: boolean) {
+  const client = useQueryClient()
+  const chat = useQuery({
     queryKey: keys.chat,
     queryFn: domain.getChat,
     enabled,
-    refetchInterval: (query) => (query.state.data?.active_run ? 700 : false),
+    refetchInterval: (query) => (query.state.data?.active_run ? RUN_POLL_MS : false),
   })
+  // An answer may come with a proposal to change the plan, and news may start a replan.
+  useRunEnd(Boolean(chat.data?.active_run), () => void client.invalidateQueries({ queryKey: keys.plan }))
+  return chat
+}
 
 export function useSendChatMessage() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: (content: string) => domain.sendChatMessage(content),
     onSuccess: (chat) => client.setQueryData(keys.chat, chat),
+    // A refusal usually means the state has changed (another run goes on): show the fresh one.
+    onError: () => client.invalidateQueries({ queryKey: keys.chat }),
   })
 }
 

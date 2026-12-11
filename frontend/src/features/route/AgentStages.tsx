@@ -1,13 +1,14 @@
 import { Check, Circle, LoaderCircle } from 'lucide-react'
 
 import type { AgentRun } from '../../api/types'
-import { stageLabels, stageOrder } from '../../domain/labels'
+import { stagesOf } from '../../domain/agent'
+import { stageLabels } from '../../domain/labels'
 
 /** Stages of an agent run as the person sees them: what is done, what is going on. No percentages, no raw reasoning. */
 export function AgentStages({ run }: { run: AgentRun }) {
   return (
     <ol className="stage-list" aria-label="Этапы работы">
-      {stageOrder.map((stage) => {
+      {stagesOf(run.trigger).map((stage) => {
         const done = run.completed_stages.includes(stage)
         const current = run.current_stage === stage
         return (
