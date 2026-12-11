@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import StrEnum
 
-from tnavigator.modules.planning.domain.admission import calculate_admission, effective_scores
+from tnavigator.modules.planning.domain.admission import benefit_applies, calculate_admission, effective_scores
 from tnavigator.modules.planning.domain.facts import (
     BENEFIT_OUTCOMES,
     EXAM_EGE,
@@ -418,7 +418,7 @@ class _Builder:
                 continue
             ege = {r.subject for r in variant.program.current_rules()[1] if r.exam_kind == EXAM_EGE}
             for outcome in opportunity.outcomes:
-                if outcome.type not in BENEFIT_OUTCOMES or outcome.program_id not in (None, variant.program.id):
+                if outcome.type not in BENEFIT_OUTCOMES or not benefit_applies(outcome, variant.program.id):
                     continue
                 if strong_only and outcome.type not in _BENEFIT_STRENGTH:
                     continue

@@ -53,44 +53,55 @@ async def test_schoolgirl_goes_from_a_goal_to_a_result_on_the_real_catalog(
     assert created.status_code == 201, created.text
     variants = [v["id"] for v in created.json()["variants"]]
 
-    # Three routes to compare. The catalog has no exam courses, so the subjects are prepared for on one's own.
+    # The catalog has no exam courses, so every subject is prepared for on one's own. The olympiad of the
+    # data set is not tied to programs yet, so no route is built on a benefit nobody has verified.
     proposals = await propose(client)
-    assert [v["strategy"] for v in proposals["versions"]] == ["exams", "olympiads", "combined"]
-    exams, olympiads, combined = proposals["versions"]
+    assert [v["strategy"] for v in proposals["versions"]] == ["exams"]
+    assert [(s["strategy"], s["reason"]) for s in proposals["skipped"]] == [
+        ("olympiads", "empty"),
+        ("combined", "duplicate"),
+    ]
+    exams = proposals["versions"][0]
     assert set(by_title(exams)) == {
         "Подготовка к экзамену: информатика",
         "Подготовка к экзамену: математика",
         "Подготовка к экзамену: русский язык",
     }
-    assert set(by_title(olympiads)) == {"Олимпиада «Высшая проба»: информатика"}
     # Every step works for both universities: these are the shared nodes.
-    assert all(set(step["serves_variant_ids"]) == set(variants) for step in combined["steps"])
-    assert combined["metrics"]["shared_step_share"] == 1.0
+    assert all(set(step["serves_variant_ids"]) == set(variants) for step in exams["steps"])
+    assert exams["metrics"]["shared_step_share"] == 1.0
     # The rules of the admission year are not published yet, so the route is conditional and says why.
-    assert combined["feasibility"] == "conditional"
-    assert len(combined["metrics"]["unconfirmed_facts"]) == 2
+    assert exams["feasibility"] == "conditional"
+    assert len(exams["metrics"]["unconfirmed_facts"]) == 2
 
-    # Before any result the total is unknown, and nobody pretends otherwise.
+    # Before any score the total is unknown, and nobody pretends otherwise.
     before = (await client.get("/api/planning/admission")).json()["variants"]
     assert [v["result"]["total"] for v in before] == [None, None]
 
-    await accept(client, combined)
-    olympiad = by_title(combined)["Олимпиада «Высшая проба»: информатика"]
-    done = await client.post(
-        f"/api/planning/steps/{olympiad['id']}/status",
-        json={"status": "done", "result": "prize_winner", "feedback": "hard"},
-    )
+    await accept(client, exams)
+    math = by_title(exams)["Подготовка к экзамену: математика"]
+    done = await client.post(f"/api/planning/steps/{math['id']}/status", json={"status": "done", "feedback": "hard"})
     assert done.status_code == 200, done.text
 
-    # The result is in the profile and is told to accompaniment as one event.
+    # The finished step is in the profile and is told to accompaniment as one event.
     achievements = await profile.get_achievements(db_session, user_id)
-    assert [(a.title, a.result.value) for a in achievements] == [
-        ("Олимпиада «Высшая проба»: информатика", "prize_winner")
-    ]
+    assert [(a.title, a.result.value) for a in achievements] == [("Подготовка к экзамену: математика", "participant")]
     events = list(await db_session.scalars(select(EventModel).where(EventModel.type == "step_result")))
-    assert [(e.user_id, str(e.step_id)) for e in events] == [(user_id, olympiad["id"])]
+    assert [(e.user_id, str(e.step_id)) for e in events] == [(user_id, math["id"])]
 
-    # A prize gives admission without exams wherever the olympiad's benefit applies.
-    after = (await client.get("/api/planning/admission")).json()["variants"]
-    assert [v["result"]["without_exams"] for v in after] == [True, True]
-    assert {c["verdict"] for v in after for c in v["result"]["comparisons"]} == {"without_exams"}
+    # Scores from the profile turn into a total and a gap to last year's passing score, budget and paid apart.
+    for subject, score in (("math", 90), ("informatics", 85), ("russian", 80)):
+        saved = await client.post(
+            "/api/profile/exam-scores", json={"subject": subject, "score": score, "kind": "predicted"}
+        )
+        assert saved.status_code == 201, saved.text
+    hse_result = (await client.get("/api/planning/admission")).json()["variants"][0]["result"]
+    assert hse_result["total"] == 255
+    assert {c["funding"]: (c["verdict"], c["gap"]) for c in hse_result["comparisons"]} == {
+        "budget": ("fails", -42),
+        "paid": ("passes", 34),
+    }
+
+    # "What if informatics were 10 points higher": the gap moves, nothing is stored.
+    what_if = await client.post("/api/planning/what-if", json={"subject": "informatics", "delta": 10})
+    assert what_if.status_code == 200, what_if.text

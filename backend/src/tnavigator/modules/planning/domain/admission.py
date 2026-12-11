@@ -181,14 +181,26 @@ def _confirmed(outcome: OutcomeFacts, scores: Mapping[str, KnownScore]) -> Benef
     return BenefitState.APPLIED if known.score >= outcome.confirm_min_score else BenefitState.CONFIRMATION_SCORE_LOW
 
 
+def benefit_applies(outcome: OutcomeFacts, program_id: uuid.UUID) -> bool:
+    """Whether the catalog confirms the benefit for this program.
+
+    A diploma that replaces exams (admission without exams, 100 points) counts only where the
+    catalog names the program: without one it is not known which programs accept the diploma,
+    and an unverified benefit is never counted. Extra points for achievements without a program
+    are a general rule and hold everywhere.
+    """
+    if outcome.program_id is None:
+        return outcome.type == OUTCOME_EXTRA_POINTS
+    return outcome.program_id == program_id
+
+
 def _benefits(
     program: ProgramFacts, rules: Sequence[ExamRule], scores: Mapping[str, KnownScore], earned: Sequence[OutcomeFacts]
 ) -> tuple[BenefitLine, ...]:
     ege_subjects = {rule.subject for rule in rules if rule.exam_kind == EXAM_EGE}
     lines: list[BenefitLine] = []
     for outcome in sorted(earned, key=lambda o: str(o.id)):
-        # An outcome without a program is a general benefit and holds for every program.
-        if outcome.program_id not in (None, program.id):
+        if not benefit_applies(outcome, program.id):
             continue
         if outcome.type not in (OUTCOME_ADMISSION_WITHOUT_EXAMS, OUTCOME_EXAM_100, OUTCOME_EXTRA_POINTS):
             continue

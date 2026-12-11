@@ -255,6 +255,26 @@ def test_benefit_holds_only_in_its_own_program() -> None:
     assert result.benefits == ()
 
 
+def test_diploma_without_a_named_program_is_not_counted_anywhere() -> None:
+    """The catalog knows the olympiad gives benefits but not which programs accept it: nothing is assumed."""
+    unbound = (
+        OutcomeFacts(id=world.uid("unbound.bvi"), type="admission_without_exams", condition="prize_winner"),
+        OutcomeFacts(id=world.uid("unbound.100"), type="exam_100", condition="prize_winner", subject="informatics"),
+    )
+
+    result = calculate("hse_se", {"math": 80, "russian": 80, "informatics": 80}, earned=unbound)
+
+    assert (result.total, result.without_exams, result.benefits) == (240, False, ())
+
+
+def test_extra_points_without_a_program_hold_everywhere() -> None:
+    general = (OutcomeFacts(id=world.uid("general.points"), type="extra_points", points=4),)
+
+    result = calculate("hse_se", {"math": 80, "russian": 80, "informatics": 80}, earned=general)
+
+    assert (result.total, result.extra_points) == (244, 4)
+
+
 def test_benefit_in_a_choice_group_makes_that_subject_the_best() -> None:
     earned = earned_with("olymp_vp_final", "prize_winner")  # also gives 100 in informatics at itmo_se
 
