@@ -200,6 +200,16 @@ def test_opportunity_for_another_track_or_grade_is_never_chosen() -> None:
     assert "course_math" not in steps(build(Strategy.EXAMS, candidates=for_colleges))
 
 
+def test_opportunity_the_catalog_marks_as_open_to_anybody_suits_every_track() -> None:
+    """The catalog writes ``any`` for "school and college alike": it must not read as a third, separate track."""
+    course = next(o for o in world.OPPORTUNITIES if o.title == "course_math")
+    open_to_anybody = opportunity_facts(replace(course, audience_track="any"))
+    candidates = tuple(open_to_anybody if o.id == course.id else o for o in world.catalog_facts())
+
+    assert open_to_anybody.audience_track is None
+    assert "course_math" in steps(build(Strategy.EXAMS, candidates=candidates))
+
+
 def test_unpublished_opportunity_is_never_chosen() -> None:
     assert "course_math" not in steps(build(Strategy.EXAMS, candidates=changed("course_math", status="pending")))
 
