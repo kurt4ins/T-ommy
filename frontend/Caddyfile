@@ -1,0 +1,10 @@
+:80 {
+    root * /srv
+    encode zstd gzip
+
+    @backend path /api /api/* /schema /schema/*
+    reverse_proxy @backend api:8000
+
+    try_files {path} /index.html
+    file_server
+}

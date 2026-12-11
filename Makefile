@@ -6,7 +6,7 @@ COMPOSE_DEV := docker compose -f compose.yml -f compose.dev.yml
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
 
-up: ## Start everything (API on http://localhost:8000)
+up: ## Start production services (external PostgreSQL and proxy_net)
 	docker compose up --build -d --wait
 
 dev: ## Start everything with code reload
@@ -19,7 +19,7 @@ logs: ## Follow the logs
 	docker compose logs -f
 
 infra: ## Start only PostgreSQL and Redis (for running the backend and tests from the host)
-	docker compose up -d --wait postgres redis
+	$(COMPOSE_DEV) up -d --wait postgres redis
 
 migrate: ## Apply migrations to the local database
 	cd backend && uv run alembic upgrade head

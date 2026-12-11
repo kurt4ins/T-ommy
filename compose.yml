@@ -1,5 +1,5 @@
-# Start everything: docker compose up --build
-# Development with auto-reload: make dev (adds compose.dev.yml)
+# Production: configure .env and create the external proxy_net network first
+# Development uses compose.yml and compose.dev.yml
 
 x-backend: &backend
   build:
@@ -7,7 +7,7 @@ x-backend: &backend
   image: tnavigator-backend
   environment: &backend-env
     TNAV_ENVIRONMENT: ${TNAV_ENVIRONMENT:-dev}
-    TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
+    TNAV_DATABASE_URL: ${TNAV_DATABASE_URL:-}
     TNAV_REDIS_URL: redis://redis:6379/0
     TNAV_JWT_SECRET: ${TNAV_JWT_SECRET:-dev-insecure-secret-change-me}
     TNAV_COOKIE_SECURE: ${TNAV_COOKIE_SECURE:-false}
@@ -23,24 +23,22 @@ x-backend: &backend
     TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
     TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
   restart: unless-stopped
+  networks:
+    - default
+    - proxy_net
 
 services:
-  postgres:
-    image: postgres:17-alpine
-    environment:
-      POSTGRES_USER: tnav
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tnav}
-      POSTGRES_DB: tnavigator
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-    ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tnav -d tnavigator"]
-      interval: 3s
-      timeout: 3s
-      retries: 20
+  web:
+    build:
+      context: frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      default:
+      proxy_net:
+        aliases:
+          - tnavigator-web
     restart: unless-stopped
 
   redis:
@@ -61,9 +59,6 @@ services:
   migrate:
     <<: *backend
     command: ["alembic", "upgrade", "head"]
-    depends_on:
-      postgres:
-        condition: service_healthy
     restart: "no"
 
   api:
@@ -73,8 +68,6 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
-    ports:
-      - "${API_PORT:-8000}:8000"
     healthcheck:
       test:
         - CMD
@@ -113,5 +106,9 @@ services:
         condition: service_completed_successfully
 
 volumes:
-  postgres-data:
   redis-data:
+
+networks:
+  proxy_net:
+    external: true
+    name: proxy_net
