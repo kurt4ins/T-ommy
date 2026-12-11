@@ -1,0 +1,181 @@
+{
+ "about": "События для оценки перестройки, по всем четырём источникам из спецификации: сборщик, пользователь, система, служебная кнопка. Каждое событие проигрывается в заново собранном мире для всех людей, у кого есть принятый план. done_before: сколько шагов человек успевает сделать до события (по умолчанию 1).",
+ "events": [
+  {
+   "id": "crawler-course-ends-earlier",
+   "source": "crawler",
+   "catalog": "extended",
+   "action": "change_opportunity",
+   "about": "Сборщик увидел, что курс подготовки к математике заканчивается на шесть недель раньше",
+   "params": {
+    "type": "deadline_moved",
+    "opportunity": "Подготовка к ЕГЭ по профильной математике",
+    "set": {
+     "ends_on": "2027-04-12"
+    }
+   }
+  },
+  {
+   "id": "crawler-olympiad-registration-extended",
+   "source": "crawler",
+   "catalog": "extended",
+   "action": "change_opportunity",
+   "about": "Регистрацию на олимпиаду ИТМО продлили на две недели",
+   "params": {
+    "type": "deadline_moved",
+    "opportunity": "Олимпиада ИТМО по информатике",
+    "set": {
+     "deadline_on": "2026-12-15"
+    }
+   }
+  },
+  {
+   "id": "crawler-olympiad-cancelled",
+   "source": "crawler",
+   "catalog": "extended",
+   "action": "change_opportunity",
+   "about": "Отборочный этап олимпиады «Физтех» сняли с публикации: маршрут через неё больше не проходит",
+   "params": {
+    "type": "rule_changed",
+    "opportunity": "Олимпиада «Физтех» по информатике: отборочный этап",
+    "set": {
+     "status": "archived"
+    }
+   }
+  },
+  {
+   "id": "crawler-course-becomes-paid",
+   "source": "crawler",
+   "catalog": "extended",
+   "action": "change_opportunity",
+   "about": "Бесплатный курс по информатике стал платным: тем, кто не готов платить, он больше не подходит",
+   "params": {
+    "type": "rule_changed",
+    "opportunity": "Подготовка к ЕГЭ по информатике",
+    "set": {
+     "price": 12000
+    }
+   }
+  },
+  {
+   "id": "crawler-program-raises-minimum",
+   "source": "crawler",
+   "catalog": "verified",
+   "action": "change_program_rule",
+   "about": "ИТМО поднял минимальный балл по информатике на программе «Компьютерные технологии»",
+   "params": {
+    "program": [
+     "Университет ИТМО",
+     "Компьютерные технологии"
+    ],
+    "subject": "informatics",
+    "min_score": 80
+   }
+  },
+  {
+   "id": "crawler-internship-deadline-earlier",
+   "source": "crawler",
+   "catalog": "extended",
+   "action": "change_opportunity",
+   "about": "Т-Банк перенёс приём заявок на стажировку на шесть недель раньше",
+   "params": {
+    "type": "deadline_moved",
+    "opportunity": "Стажировка разработчиком в Т-Банке",
+    "set": {
+     "deadline_on": "2027-02-01"
+    }
+   }
+  },
+  {
+   "id": "user-step-failed",
+   "source": "user",
+   "catalog": "verified",
+   "action": "fail_step",
+   "about": "Человек сообщил, что не прошёл отбор (или не справился с ближайшим шагом)",
+   "params": {
+    "prefer_kinds": [
+     "exam",
+     "olympiad"
+    ]
+   }
+  },
+  {
+   "id": "user-hours-halved",
+   "source": "user",
+   "catalog": "verified",
+   "action": "change_hours",
+   "about": "У человека стало вдвое меньше времени в неделю",
+   "params": {
+    "factor": 0.5
+   }
+  },
+  {
+   "id": "user-hours-raised",
+   "source": "user",
+   "catalog": "verified",
+   "action": "change_hours",
+   "about": "У человека появилось ещё шесть часов в неделю",
+   "params": {
+    "factor": 1.0,
+    "add": 6
+   }
+  },
+  {
+   "id": "user-variant-removed",
+   "source": "user",
+   "catalog": "verified",
+   "action": "remove_variant",
+   "about": "Человек убрал из цели наименее желанный вариант",
+   "params": {}
+  },
+  {
+   "id": "user-variant-added",
+   "source": "user",
+   "catalog": "extended",
+   "action": "add_variant",
+   "about": "Человек добавил в цель программу Центрального университета",
+   "params": {
+    "program": [
+     "Центральный университет",
+     "Разработка программного обеспечения"
+    ]
+   }
+  },
+  {
+   "id": "user-scores-reported",
+   "source": "user",
+   "catalog": "verified",
+   "action": "report_scores",
+   "about": "Школьник внёс высокие прогнозные баллы по трём предметам",
+   "params": {
+    "kind": "predicted",
+    "scores": {
+     "math": 92,
+     "informatics": 94,
+     "russian": 88
+    }
+   }
+  },
+  {
+   "id": "system-deadline-missed",
+   "source": "system",
+   "catalog": "verified",
+   "action": "miss_deadline",
+   "about": "Прошёл дедлайн ближайшего шага, человек ничего не отметил",
+   "params": {
+    "days_after": 3
+   }
+  },
+  {
+   "id": "staff-rule-changed-by-hand",
+   "source": "staff",
+   "catalog": "verified",
+   "action": "staff_event",
+   "about": "Сотрудник служебной кнопкой создал событие «изменились условия» для человека",
+   "params": {
+    "type": "rule_changed",
+    "summary": "Вуз изменил правила приёма"
+   }
+  }
+ ]
+}

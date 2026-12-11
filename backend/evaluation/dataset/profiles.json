@@ -1,0 +1,862 @@
+{
+ "about": "Синтетические люди для оценки качества: школьники и студенты СПО с разными классами, регионами, временем и подготовкой. Настоящих людей за ними нет. catalog говорит, в каком каталоге можно поставить цель: verified это сверенный вручную набор, extended добавляет синтетическое дополнение.",
+ "people": [
+  {
+   "id": "school-10-moscow-two-universities",
+   "about": "10 класс, Москва, 8 часов в неделю, ничего не сдавала. ВШЭ и ИТМО",
+   "catalog": "verified",
+   "answers": {
+    "track": "school",
+    "grade": 10,
+    "region": "Москва",
+    "hours_per_week": 8,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить на программную инженерию",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ]
+    ],
+    "funding": "budget"
+   }
+  },
+  {
+   "id": "school-11-spb-itmo-with-trials",
+   "about": "11 класс, Санкт-Петербург, 12 часов, есть пробные баллы. Две программы ИТМО",
+   "catalog": "verified",
+   "answers": {
+    "track": "school",
+    "grade": 11,
+    "region": "Санкт-Петербург",
+    "hours_per_week": 12,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить в ИТМО",
+    "programs": [
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ],
+     [
+      "Университет ИТМО",
+      "Разработка программного обеспечения / Software Engineering"
+     ]
+    ],
+    "funding": "budget"
+   },
+   "exam_scores": [
+    {
+     "subject": "math",
+     "score": 78,
+     "kind": "trial"
+    },
+    {
+     "subject": "informatics",
+     "score": 82,
+     "kind": "trial"
+    },
+    {
+     "subject": "russian",
+     "score": 74,
+     "kind": "trial"
+    }
+   ],
+   "prefers": "exams"
+  },
+  {
+   "id": "school-11-kazan-four-hse-programs-paid",
+   "about": "11 класс, Казань, 15 часов, рассматривает платное. Четыре программы ВШЭ",
+   "catalog": "verified",
+   "answers": {
+    "track": "school",
+    "grade": 11,
+    "region": "Казань",
+    "hours_per_week": 15,
+    "paid_prep": false,
+    "paid_tuition": true,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить в Вышку",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Прикладная математика и информатика"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Компьютерные науки и анализ данных"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Информационная безопасность"
+     ]
+    ],
+    "funding": "paid"
+   },
+   "exam_scores": [
+    {
+     "subject": "math",
+     "score": 70,
+     "kind": "predicted"
+    },
+    {
+     "subject": "informatics",
+     "score": 66,
+     "kind": "predicted"
+    },
+    {
+     "subject": "russian",
+     "score": 81,
+     "kind": "predicted"
+    }
+   ]
+  },
+  {
+   "id": "school-9-novosibirsk-early-start",
+   "about": "9 класс, Новосибирск, 5 часов, начинает заранее. ВШЭ и ИТМО",
+   "catalog": "verified",
+   "answers": {
+    "track": "school",
+    "grade": 9,
+    "region": "Новосибирск",
+    "hours_per_week": 5,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить на разработку",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "Университет ИТМО",
+      "Разработка программного обеспечения / Software Engineering"
+     ]
+    ],
+    "funding": "budget"
+   }
+  },
+  {
+   "id": "school-10-ekaterinburg-olympiad-kid",
+   "about": "10 класс, Екатеринбург, 14 часов, пишет олимпиады, умеет программировать",
+   "catalog": "verified",
+   "answers": {
+    "track": "school",
+    "grade": 10,
+    "region": "Екатеринбург",
+    "hours_per_week": 14,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить на ПМИ",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Прикладная математика и информатика"
+     ],
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ]
+    ],
+    "funding": "budget"
+   },
+   "skills": {
+    "programming": 2,
+    "algorithms": 2
+   },
+   "achievements": [
+    {
+     "opportunity": "Олимпиада «Высшая проба»: информатика",
+     "result": "participant"
+    }
+   ],
+   "prefers": "olympiads"
+  },
+  {
+   "id": "school-11-samara-three-hours",
+   "about": "11 класс, Самара, всего 3 часа в неделю. ВШЭ и ИТМО",
+   "catalog": "verified",
+   "answers": {
+    "track": "school",
+    "grade": 11,
+    "region": "Самара",
+    "hours_per_week": 3,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить на программирование",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ]
+    ],
+    "funding": "budget"
+   }
+  },
+  {
+   "id": "school-10-moscow-four-universities",
+   "about": "10 класс, Москва, 10 часов. Четыре вуза, как в первом приёмочном сценарии",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 10,
+    "region": "Москва",
+    "hours_per_week": 10,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить на программную инженерию",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ],
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ],
+     [
+      "МФТИ",
+      "Прикладная математика и информатика"
+     ]
+    ],
+    "funding": "budget"
+   }
+  },
+  {
+   "id": "school-10-perm-four-universities-strong",
+   "about": "10 класс, Пермь, 16 часов, знает алгоритмы. Четыре вуза, упор на олимпиады",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 10,
+    "region": "Пермь",
+    "hours_per_week": 16,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить через олимпиады",
+    "programs": [
+     [
+      "МФТИ",
+      "Прикладная математика и информатика"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ],
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ]
+    ],
+    "funding": "budget"
+   },
+   "skills": {
+    "programming": 2,
+    "algorithms": 2
+   },
+   "prefers": "olympiads"
+  },
+  {
+   "id": "school-11-moscow-four-universities-paid-prep",
+   "about": "11 класс, Москва, 12 часов, готов платить за курсы и обучение",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 11,
+    "region": "Москва",
+    "hours_per_week": 12,
+    "paid_prep": true,
+    "paid_tuition": true,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить в сильный вуз",
+    "programs": [
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "МФТИ",
+      "Прикладная математика и информатика"
+     ],
+     [
+      "Университет ИТМО",
+      "Разработка программного обеспечения / Software Engineering"
+     ]
+    ],
+    "funding": "paid"
+   },
+   "exam_scores": [
+    {
+     "subject": "math",
+     "score": 84,
+     "kind": "trial"
+    },
+    {
+     "subject": "informatics",
+     "score": 88,
+     "kind": "trial"
+    },
+    {
+     "subject": "russian",
+     "score": 79,
+     "kind": "trial"
+    }
+   ]
+  },
+  {
+   "id": "school-11-rostov-online-only",
+   "about": "11 класс, Ростов-на-Дону, 10 часов, только онлайн. Три вуза",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 11,
+    "region": "Ростов-на-Дону",
+    "hours_per_week": 10,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "online"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить на разработку",
+    "programs": [
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ],
+     [
+      "МФТИ",
+      "Прикладная математика и информатика"
+     ],
+     [
+      "Университет ИТМО",
+      "Разработка программного обеспечения / Software Engineering"
+     ]
+    ],
+    "funding": "budget"
+   }
+  },
+  {
+   "id": "school-10-yakutsk-six-hours",
+   "about": "10 класс, Якутск, 6 часов. Два вуза",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 10,
+    "region": "Якутск",
+    "hours_per_week": 6,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить в Москву или Петербург",
+    "programs": [
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ],
+     [
+      "Университет ИТМО",
+      "Разработка программного обеспечения / Software Engineering"
+     ]
+    ],
+    "funding": "budget"
+   },
+   "prefers": "exams"
+  },
+  {
+   "id": "school-8-tula-very-early",
+   "about": "8 класс, Тула, 4 часа: олимпиады каталога ему ещё не по возрасту",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 8,
+    "region": "Тула",
+    "hours_per_week": 4,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить в Центральный университет",
+    "programs": [
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ]
+    ],
+    "funding": "budget"
+   }
+  },
+  {
+   "id": "school-11-moscow-eight-programs",
+   "about": "11 класс, Москва, 25 часов, восемь программ в четырёх вузах",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 11,
+    "region": "Москва",
+    "hours_per_week": 25,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить в топовый вуз",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Прикладная математика и информатика"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Компьютерные науки и анализ данных"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Информационная безопасность"
+     ],
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ],
+     [
+      "Университет ИТМО",
+      "Разработка программного обеспечения / Software Engineering"
+     ],
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ],
+     [
+      "МФТИ",
+      "Прикладная математика и информатика"
+     ]
+    ],
+    "funding": "budget"
+   },
+   "skills": {
+    "programming": 2,
+    "algorithms": 2
+   },
+   "exam_scores": [
+    {
+     "subject": "math",
+     "score": 90,
+     "kind": "trial"
+    },
+    {
+     "subject": "informatics",
+     "score": 92,
+     "kind": "trial"
+    },
+    {
+     "subject": "russian",
+     "score": 85,
+     "kind": "trial"
+    }
+   ]
+  },
+  {
+   "id": "school-10-dolgoprudny-physics",
+   "about": "10 класс, Долгопрудный, 12 часов, сильная физика. МФТИ и программа ВШЭ с выбором предмета",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 10,
+    "region": "Долгопрудный",
+    "hours_per_week": 12,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить на Физтех",
+    "programs": [
+     [
+      "МФТИ",
+      "Прикладная математика и информатика"
+     ],
+     [
+      "НИУ ВШЭ",
+      "Компьютерные науки и анализ данных"
+     ]
+    ],
+    "funding": "budget"
+   },
+   "exam_scores": [
+    {
+     "subject": "physics",
+     "score": 80,
+     "kind": "trial"
+    },
+    {
+     "subject": "math",
+     "score": 72,
+     "kind": "trial"
+    }
+   ]
+  },
+  {
+   "id": "school-11-omsk-two-hours",
+   "about": "11 класс, Омск, 2 часа в неделю и четыре вуза: в эти часы почти ничего не помещается",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 11,
+    "region": "Омск",
+    "hours_per_week": 2,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "university",
+    "title": "Поступить хоть куда-нибудь",
+    "programs": [
+     [
+      "НИУ ВШЭ",
+      "Программная инженерия"
+     ],
+     [
+      "Университет ИТМО",
+      "Компьютерные технологии"
+     ],
+     [
+      "Центральный университет",
+      "Разработка программного обеспечения"
+     ],
+     [
+      "МФТИ",
+      "Прикладная математика и информатика"
+     ]
+    ],
+    "funding": "budget"
+   }
+  },
+  {
+   "id": "spo-3-kazan-yandex",
+   "about": "3 курс колледжа, Казань, 10 часов, основы Python. Стажировка в Яндексе",
+   "catalog": "verified",
+   "answers": {
+    "track": "spo",
+    "grade": 3,
+    "region": "Казань",
+    "hours_per_week": 10,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Стажировка в Яндексе",
+    "opportunities": [
+     "Стажировка в Яндексе"
+    ]
+   },
+   "skills": {
+    "python": 1
+   }
+  },
+  {
+   "id": "spo-2-moscow-tbank-beginner",
+   "about": "2 курс, Москва, 8 часов, с нуля. Стажировка в Т-Банке, как во втором приёмочном сценарии",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 2,
+    "region": "Москва",
+    "hours_per_week": 8,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Стажировка разработчиком",
+    "opportunities": [
+     "Стажировка разработчиком в Т-Банке"
+    ]
+   }
+  },
+  {
+   "id": "spo-3-voronezh-tbank-knows-python",
+   "about": "3 курс, Воронеж, 10 часов, уверенный Python, без SQL",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 3,
+    "region": "Воронеж",
+    "hours_per_week": 10,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Стажировка разработчиком",
+    "opportunities": [
+     "Стажировка разработчиком в Т-Банке"
+    ]
+   },
+   "skills": {
+    "python": 2,
+    "programming": 2
+   }
+  },
+  {
+   "id": "spo-4-spb-three-internships",
+   "about": "4 курс, Санкт-Петербург, 12 часов. Три стажировки сразу",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 4,
+    "region": "Санкт-Петербург",
+    "hours_per_week": 12,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Первая работа в ИТ",
+    "opportunities": [
+     "Стажировка разработчиком в Т-Банке",
+     "Стажировка в VK для студентов колледжей",
+     "Стажировка в Яндексе"
+    ]
+   }
+  },
+  {
+   "id": "spo-1-ufa-too-early",
+   "about": "1 курс, Уфа, 8 часов: на стажировку Т-Банка берут со 2 курса",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 1,
+    "region": "Уфа",
+    "hours_per_week": 8,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Стажировка разработчиком",
+    "opportunities": [
+     "Стажировка разработчиком в Т-Банке"
+    ]
+   }
+  },
+  {
+   "id": "spo-3-nizhny-analyst",
+   "about": "3 курс, Нижний Новгород, 6 часов, знает SQL. Аналитика в Сбере и разработка в Т-Банке",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 3,
+    "region": "Нижний Новгород",
+    "hours_per_week": 6,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Стажировка аналитиком",
+    "opportunities": [
+     "Стажировка в Сбере: аналитик данных",
+     "Стажировка разработчиком в Т-Банке"
+    ]
+   },
+   "skills": {
+    "sql": 1
+   }
+  },
+  {
+   "id": "spo-2-krasnodar-evenings",
+   "about": "2 курс, Краснодар, 4 часа по вечерам, только онлайн. Стажировка в VK",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 2,
+    "region": "Краснодар",
+    "hours_per_week": 4,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "online"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Стажировка в VK",
+    "opportunities": [
+     "Стажировка в VK для студентов колледжей"
+    ]
+   }
+  },
+  {
+   "id": "spo-4-moscow-ready",
+   "about": "4 курс, Москва, 15 часов, уже всё умеет: остаётся только подать заявки",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 4,
+    "region": "Москва",
+    "hours_per_week": 15,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "internship",
+    "title": "Стажировка разработчиком",
+    "opportunities": [
+     "Стажировка в Яндексе",
+     "Стажировка в VK для студентов колледжей"
+    ]
+   },
+   "skills": {
+    "python": 2,
+    "sql": 2,
+    "programming": 2,
+    "git": 1,
+    "algorithms": 2
+   }
+  },
+  {
+   "id": "explorer-9-school-verified",
+   "about": "9 класс, Тверь, 4 часа, цели нет. Отметил в ленте, что интересно, а что нет",
+   "catalog": "verified",
+   "answers": {
+    "track": "school",
+    "grade": 9,
+    "region": "Тверь",
+    "hours_per_week": 4,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "exploration",
+    "title": "Понять, что мне интересно"
+   },
+   "likes": [
+    "Яндекс Лицей: самостоятельные онлайн-курсы"
+   ],
+   "dislikes": [
+    "Олимпиада «Высшая проба»: математика"
+   ]
+  },
+  {
+   "id": "explorer-2-spo",
+   "about": "2 курс колледжа, Челябинск, 6 часов, цели нет",
+   "catalog": "extended",
+   "answers": {
+    "track": "spo",
+    "grade": 2,
+    "region": "Челябинск",
+    "hours_per_week": 6,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "exploration",
+    "title": "Попробовать разное"
+   },
+   "likes": [
+    "Хакатон для начинающих",
+    "Git и командная работа"
+   ],
+   "dislikes": [
+    "Введение в анализ данных"
+   ]
+  },
+  {
+   "id": "explorer-10-school-no-reactions",
+   "about": "10 класс, Калининград, 5 часов, цели нет и в ленте ничего не отметил",
+   "catalog": "extended",
+   "answers": {
+    "track": "school",
+    "grade": 10,
+    "region": "Калининград",
+    "hours_per_week": 5,
+    "paid_prep": false,
+    "paid_tuition": false,
+    "format": "any"
+   },
+   "goal": {
+    "type": "exploration",
+    "title": "Пока не знаю"
+   }
+  }
+ ]
+}

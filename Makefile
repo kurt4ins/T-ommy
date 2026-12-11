@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 COMPOSE_DEV := docker compose -f compose.yml -f compose.dev.yml
 
-.PHONY: help up dev down logs infra migrate seed migration test lint format typecheck check schema-docs openapi frontend-install frontend-dev frontend-check frontend-mock
+.PHONY: help up dev down logs infra migrate seed migration test lint format typecheck check schema-docs openapi eval frontend-install frontend-dev frontend-check frontend-mock
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -50,6 +50,9 @@ schema-docs: ## Refresh docs/database.md from the models
 openapi: ## Refresh docs/api/openapi.json and the frontend API types
 	cd backend && uv run python scripts/export_openapi.py
 	cd frontend && npm run gen:api
+
+eval: ## Measure quality on the synthetic data set and write docs/evaluation/report.md (needs PostgreSQL)
+	cd backend && uv run python -m evaluation
 
 frontend-install: ## Install frontend dependencies
 	cd frontend && npm ci
