@@ -137,9 +137,7 @@ async def test_changed_plan_relevant_answers_are_reported_as_an_event(client: Cl
     await client.patch("/api/profile", json={"paid_tuition": False, "grade": 11})
 
     (event,) = await events_of(db_session, "profile_changed")
-    assert event.payload == {
-        "changed": {"grade": {"old": 10, "new": 11}, "paid_tuition": {"old": True, "new": False}}
-    }
+    assert event.payload == {"changed": {"grade": {"old": 10, "new": 11}, "paid_tuition": {"old": True, "new": False}}}
 
 
 async def test_saving_the_same_answers_again_reports_nothing(client: Client, db_session: AsyncSession) -> None:
@@ -387,9 +385,7 @@ async def test_exam_score_can_be_removed_only_by_its_owner(client: Client) -> No
     assert (await client.delete(f"/api/profile/exam-scores/{score_id}")).status_code == 404
 
     client.cookies.clear()
-    await client.post(
-        "/api/accounts/login", json={"email": "masha@example.com", "password": "correct horse battery"}
-    )
+    await client.post("/api/accounts/login", json={"email": "masha@example.com", "password": "correct horse battery"})
 
     assert (await client.delete(f"/api/profile/exam-scores/{score_id}")).status_code == 204
     assert (await client.get("/api/profile/exam-scores")).json() == []

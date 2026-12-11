@@ -174,9 +174,8 @@ class AccompanimentController(Controller):
             step_id=data.step_id,
             payload=data.payload,
         )
-        created = next(
-            event for event in await events.list_events(db_session, limit=MAX_EVENTS_PAGE) if event.id == event_id
-        )
+        created = await events.get_event(db_session, event_id)
+        assert created is not None  # noqa: S101 - written a moment ago in this transaction
         return _event_response(created)
 
     @get("/events", guards=[require_staff], summary="Recent events, newest first (staff only)")

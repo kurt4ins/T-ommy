@@ -6,7 +6,7 @@ behaviour planning agreed on: a repeated mark returns ``False``, a finished step
 """
 
 import uuid
-from collections.abc import Sequence
+from collections.abc import AsyncGenerator, Sequence
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -190,7 +190,10 @@ class FakeTelegramSession(BaseSession):
         pass
 
     async def make_request(
-        self, bot: Bot, method: TelegramMethod[TelegramType], timeout: int | None = None
+        self,
+        bot: Bot,
+        method: TelegramMethod[TelegramType],
+        timeout: int | None = None,  # noqa: ASYNC109 - the signature is aiogram's
     ) -> TelegramType:
         if self.offline:
             raise TelegramNetworkError(method=method, message="no network in tests")
@@ -207,11 +210,26 @@ class FakeTelegramSession(BaseSession):
             )
         return result  # type: ignore[no-any-return]
 
-    async def stream_content(self, *args: Any, **kwargs: Any) -> Any:
+    async def stream_content(
+        self,
+        url: str,
+        headers: dict[str, Any] | None = None,
+        timeout: int = 30,  # noqa: ASYNC109 - the signature is aiogram's
+        chunk_size: int = 65536,
+        raise_for_status: bool = True,
+    ) -> AsyncGenerator[bytes]:
         raise NotImplementedError
+        yield b""
 
     def of_type[T: TelegramMethod[Any]](self, kind: type[T]) -> list[T]:
         return [request for request in self.requests if isinstance(request, kind)]
 
 
-__all__ = ["AnswerCallbackQuery", "EditMessageText", "FakeGateway", "FakePlanning", "FakeTelegramSession", "SendMessage"]
+__all__ = [
+    "AnswerCallbackQuery",
+    "EditMessageText",
+    "FakeGateway",
+    "FakePlanning",
+    "FakeTelegramSession",
+    "SendMessage",
+]

@@ -99,5 +99,10 @@ async def process_event(session: AsyncSession, event_id: uuid.UUID, now: datetim
     return True
 
 
+async def get_event(session: AsyncSession, event_id: uuid.UUID) -> Event | None:
+    row = await repository.get_event_row(session, event_id)
+    return repository.to_event(row) if row else None
+
+
 async def list_events(session: AsyncSession, *, limit: int = 50) -> list[Event]:
     return [repository.to_event(row) for row in await repository.list_event_rows(session, limit=limit)]

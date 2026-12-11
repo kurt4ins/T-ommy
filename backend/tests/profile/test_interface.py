@@ -181,7 +181,12 @@ async def test_skill_missing_from_the_dictionary_is_skipped(client: Client, db_s
 
 async def give(session: AsyncSession, user_id: uuid.UUID, step_id: uuid.UUID, levels: dict[str, int]) -> None:
     await profile.record_step_result(
-        session, user_id, step_id=step_id, title="Шаг", result=profile.AchievementResult.PARTICIPANT, skill_levels=levels
+        session,
+        user_id,
+        step_id=step_id,
+        title="Шаг",
+        result=profile.AchievementResult.PARTICIPANT,
+        skill_levels=levels,
     )
     await session.commit()
 

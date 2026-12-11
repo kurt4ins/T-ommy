@@ -1,5 +1,6 @@
 """Quiet hours: a daily window in which the bot stays silent. Messages wait until it ends."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import time
 
@@ -52,7 +53,7 @@ def parse(start: object, end: object) -> QuietHours:
     return window
 
 
-def from_json(stored: dict[str, object] | None) -> QuietHours | None:
+def from_json(stored: Mapping[str, object] | None) -> QuietHours | None:
     """Reads the stored form. A value that does not parse means "no quiet hours" rather than a failed reminder."""
     if not stored:
         return None
