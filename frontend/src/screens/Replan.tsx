@@ -9,6 +9,7 @@ import { diffLabels } from '../domain/labels'
 import { viewReplan } from '../domain/replan'
 import { StepStatusBadge } from '../features/route/StepStatus'
 import { DomainSampleNotice } from '../layout/Shell'
+import { PlanCaveats } from '../features/route/PlanCaveats'
 import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
@@ -84,6 +85,16 @@ export function Replan() {
           </a>
         )}
       </Card>
+      <PlanCaveats metrics={version.metrics} />
+      {(version.metrics?.unconfirmed_facts ?? []).length > 0 && (
+        <Alert title="Новая версия условная: часть фактов ждёт подтверждения">
+          <ul>
+            {(version.metrics?.unconfirmed_facts ?? []).map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        </Alert>
+      )}
       <div className="two-cols">
         <Card className="stack">
           <h3>Что изменится</h3>

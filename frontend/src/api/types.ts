@@ -83,6 +83,30 @@ export interface PlanMetrics {
   unconfirmed_facts?: string[]
   /** Ids of the steps whose effort nobody knows: their hours are zero and must not be shown as a number. */
   hours_unknown?: string[]
+  /** What the goal needs and nothing open in the catalog gives. The plan is still built, as a conditional one. */
+  uncovered?: UncoveredNeed[]
+  /** Set when steps were taken out because the rebuilt plan did not fit the person's hours. */
+  overload?: PlanOverload
+}
+
+export interface UncoveredNeed {
+  kind: 'exam_subject' | 'benefit' | 'target' | 'exploration' | 'skill'
+  variant_id: string | null
+  /** For `skill`: the skill's code. */
+  subject: string | null
+  /** For `skill`: the level the goal asks for, 1..3. */
+  level: number | null
+}
+
+export interface PlanOverload {
+  /** Hours a week the lighter plan was fitted into. */
+  capacity: number
+  /** Titles of the steps that were taken out. */
+  dropped: string[]
+  /** The fewest hours a week with which nothing has to be taken out. Null when no number of hours helps. */
+  enough_hours_per_week: number | null
+  /** The ways out the specification gives the person. */
+  options: ('remove_variant' | 'replace_step' | 'add_hours')[]
 }
 
 export type DiffKind = 'added' | 'removed' | 'moved' | 'replaced' | 'not_needed'
@@ -118,6 +142,8 @@ export type SkipReason = Schema['SkipReason']
 export interface SkippedStrategy {
   strategy: Strategy
   reason: SkipReason
+  /** Why the route is not shown, in the server's words for the person. */
+  message: string
   messages: string[]
 }
 

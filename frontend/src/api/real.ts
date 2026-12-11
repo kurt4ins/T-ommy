@@ -210,6 +210,7 @@ export const realDomain: DomainApi = {
     return result.skipped.map((item) => ({
       strategy: item.strategy,
       reason: item.reason,
+      message: item.message,
       messages: item.errors.map((error) => error.message),
     }))
   },
