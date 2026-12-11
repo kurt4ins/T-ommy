@@ -126,6 +126,7 @@ def test_budget_stops_on_tokens_and_on_time() -> None:
 def test_failure_is_told_by_the_specs_table() -> None:
     route = "Сейчас не удалось подготовить маршрут. Каталог и сохранённый план доступны"
     reply = "Сейчас не удалось подготовить ответ. Каталог и сохранённый план доступны"
+    goals = "Сейчас не удалось подобрать цели. Каталог и лента доступны, цель можно выбрать самому"
 
     assert failure_text("plan_invalid", RunTrigger.BUILD) == (
         "Маршрут не прошёл проверку, поэтому я его не показываю. Прежний план остаётся в силе"
@@ -135,6 +136,7 @@ def test_failure_is_told_by_the_specs_table() -> None:
         assert failure_text(code, RunTrigger.BUILD) == route
         assert failure_text(code, RunTrigger.REPLAN) == route
         assert failure_text(code, RunTrigger.CHAT) == reply
+        assert failure_text(code, RunTrigger.SUGGEST_GOALS) == goals
     assert "маршрутом к цели" in OFF_TOPIC_REPLY
 
 
