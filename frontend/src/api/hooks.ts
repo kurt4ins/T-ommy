@@ -1,0 +1,182 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+
+import type { Registration } from './backend'
+import { backend } from './index'
+import type { NewAchievement, NewGoal, NotificationSettings, Profile, Reaction, StaffEvent, StepProgress, User } from './types'
+
+const { accounts, domain } = backend
+
+export const keys = {
+  me: ['me'] as const,
+  profile: ['profile'] as const,
+  achievements: ['achievements'] as const,
+  achievementOptions: (text: string) => ['achievement-options', text] as const,
+  organizations: ['organizations'] as const,
+  programs: (organizationId: string) => ['programs', organizationId] as const,
+  internships: ['internships'] as const,
+  goal: ['goal'] as const,
+  plan: ['plan'] as const,
+  buildRun: ['plan', 'build-run'] as const,
+  strategies: ['plan', 'strategies'] as const,
+  accepted: ['plan', 'accepted'] as const,
+  replan: ['plan', 'replan'] as const,
+  feed: ['feed'] as const,
+  chat: ['chat'] as const,
+  calendar: ['calendar'] as const,
+  settings: ['settings'] as const,
+  quarantine: ['staff', 'quarantine'] as const,
+  staffTargets: ['staff', 'targets'] as const,
+}
+
+export const useMe = () => useQuery({ queryKey: keys.me, queryFn: accounts.me, staleTime: 60_000 })
+
+export function useAuthActions() {
+  const client = useQueryClient()
+  // The answer is the signed-in user: put it in place at once, so a guarded page that opens next
+  // does not see the old "nobody" and bounce to the sign-in form. Everything else is refetched.
+  const signedIn = (user: User) => {
+    client.setQueryData(keys.me, user)
+    return client.invalidateQueries({ predicate: (query) => query.queryKey[0] !== keys.me[0] })
+  }
+  return {
+    register: useMutation({ mutationFn: (body: Registration) => accounts.register(body), onSuccess: signedIn }),
+    login: useMutation({ mutationFn: (body: { email: string; password: string }) => accounts.login(body), onSuccess: signedIn }),
+    logout: useMutation({
+      mutationFn: accounts.logout,
+      onSuccess: () => {
+        client.clear()
+        client.setQueryData(keys.me, null)
+      },
+    }),
+  }
+}
+
+export const useProfile = () => useQuery({ queryKey: keys.profile, queryFn: domain.getProfile })
+
+export function useSaveProfile() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (profile: Profile) => domain.saveProfile(profile),
+    onSuccess: (profile) => client.setQueryData(keys.profile, profile),
+  })
+}
+
+export const useAchievements = () => useQuery({ queryKey: keys.achievements, queryFn: domain.getAchievements })
+export const useAchievementOptions = (text: string) =>
+  useQuery({ queryKey: keys.achievementOptions(text), queryFn: () => domain.searchAchievementOptions(text) })
+
+export function useAchievementActions() {
+  const client = useQueryClient()
+  const refresh = () => client.invalidateQueries({ queryKey: keys.achievements })
+  return {
+    add: useMutation({ mutationFn: (body: NewAchievement) => domain.addAchievement(body), onSuccess: refresh }),
+    remove: useMutation({ mutationFn: (id: string) => domain.removeAchievement(id), onSuccess: refresh }),
+  }
+}
+
+export const useOrganizations = () => useQuery({ queryKey: keys.organizations, queryFn: domain.getOrganizations })
+export const usePrograms = (organizationId: string | null) =>
+  useQuery({
+    queryKey: keys.programs(organizationId ?? ''),
+    queryFn: () => domain.getPrograms(organizationId!),
+    enabled: organizationId !== null,
+  })
+export const useInternships = () => useQuery({ queryKey: keys.internships, queryFn: domain.getInternships })
+export const useGoal = () => useQuery({ queryKey: keys.goal, queryFn: domain.getGoal })
+
+export function useCreateGoal() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (body: NewGoal) => domain.createGoal(body),
+    onSuccess: async (goal) => {
+      client.setQueryData(keys.goal, goal)
+      await client.invalidateQueries({ queryKey: keys.plan })
+    },
+  })
+}
+
+/** Polled while the agent works, so the stages on the screen move. */
+export const useBuildRun = () =>
+  useQuery({
+    queryKey: keys.buildRun,
+    queryFn: domain.getBuildRun,
+    refetchInterval: (query) => (query.state.data ? 700 : false),
+  })
+export const useStrategies = (enabled: boolean) =>
+  useQuery({ queryKey: keys.strategies, queryFn: domain.getStrategies, enabled })
+export const useAcceptedVersion = () => useQuery({ queryKey: keys.accepted, queryFn: domain.getAcceptedVersion })
+export const useReplanProposal = () => useQuery({ queryKey: keys.replan, queryFn: domain.getReplanProposal })
+
+export function usePlanActions() {
+  const client = useQueryClient()
+  const refresh = () => client.invalidateQueries({ queryKey: keys.plan })
+  return {
+    // A refused accept (the plan has changed meanwhile) also refreshes: the person must see the fresh state.
+    accept: useMutation({
+      mutationFn: (input: { versionId: string; basedOnNumber: number | null }) =>
+        domain.acceptVersion(input.versionId, input.basedOnNumber),
+      onSettled: refresh,
+    }),
+    reject: useMutation({ mutationFn: (versionId: string) => domain.rejectVersion(versionId), onSettled: refresh }),
+    setProgress: useMutation({
+      mutationFn: (input: { stepId: string; body: StepProgress }) => domain.setStepProgress(input.stepId, input.body),
+      onSuccess: refresh,
+    }),
+  }
+}
+
+export const useFeed = () => useQuery({ queryKey: keys.feed, queryFn: domain.getFeed })
+
+export function useReact() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: { opportunityId: string; reaction: Reaction }) => domain.react(input.opportunityId, input.reaction),
+    onSuccess: (feed) => client.setQueryData(keys.feed, feed),
+  })
+}
+
+export const useChat = (enabled: boolean) =>
+  useQuery({
+    queryKey: keys.chat,
+    queryFn: domain.getChat,
+    enabled,
+    refetchInterval: (query) => (query.state.data?.active_run ? 700 : false),
+  })
+
+export function useSendChatMessage() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (content: string) => domain.sendChatMessage(content),
+    onSuccess: (chat) => client.setQueryData(keys.chat, chat),
+  })
+}
+
+export const useCalendarUrl = () => useQuery({ queryKey: keys.calendar, queryFn: domain.getCalendarUrl })
+export const useNotificationSettings = () => useQuery({ queryKey: keys.settings, queryFn: domain.getNotificationSettings })
+
+export function useSaveNotificationSettings() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (body: NotificationSettings) => domain.saveNotificationSettings(body),
+    onSuccess: (settings) => client.setQueryData(keys.settings, settings),
+  })
+}
+
+export function useTelegramActions() {
+  const client = useQueryClient()
+  return {
+    createCode: useMutation({ mutationFn: accounts.createTelegramLinkCode }),
+    unlink: useMutation({ mutationFn: accounts.unlinkTelegram, onSuccess: () => client.invalidateQueries({ queryKey: keys.me }) }),
+  }
+}
+
+export const useQuarantine = () => useQuery({ queryKey: keys.quarantine, queryFn: domain.getQuarantine })
+export const useStaffEventTargets = () => useQuery({ queryKey: keys.staffTargets, queryFn: domain.getStaffEventTargets })
+
+export function useCreateStaffEvent() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (body: StaffEvent) => domain.createStaffEvent(body),
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.plan }),
+  })
+}
