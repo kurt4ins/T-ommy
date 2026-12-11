@@ -1,0 +1,349 @@
+{
+  "checked_on": "2026-12-10",
+  "about": "Список источников первой версии. check.robots: allowed значит, что robots.txt прочитан и страница разрешена; unverified значит, что проверить не удалось. Сборщик в любом случае сам читает robots.txt перед каждой загрузкой.",
+  "organizations": [
+    {
+      "name": "Центральный университет",
+      "kind": "university",
+      "site_url": "https://centraluniversity.ru/",
+      "aliases": [
+        "цу",
+        "central university"
+      ]
+    },
+    {
+      "name": "Университет ИТМО",
+      "kind": "university",
+      "site_url": "https://itmo.ru/",
+      "aliases": [
+        "итмо",
+        "itmo"
+      ]
+    },
+    {
+      "name": "НТУ «Сириус»",
+      "kind": "university",
+      "site_url": "https://siriusuniversity.ru/",
+      "aliases": [
+        "сириус",
+        "университет сириус",
+        "нту сириус"
+      ]
+    },
+    {
+      "name": "НИУ ВШЭ",
+      "kind": "university",
+      "site_url": "https://www.hse.ru/",
+      "aliases": [
+        "вшэ",
+        "вышка",
+        "hse",
+        "высшая школа экономики"
+      ]
+    },
+    {
+      "name": "МФТИ",
+      "kind": "university",
+      "site_url": "https://mipt.ru/",
+      "aliases": [
+        "физтех",
+        "mipt",
+        "мфти (физтех)"
+      ]
+    },
+    {
+      "name": "Всероссийская олимпиада школьников",
+      "kind": "olympiad_org",
+      "site_url": "https://vserosolimp.edsoo.ru/",
+      "aliases": [
+        "всош",
+        "всерос",
+        "всероссийская олимпиада"
+      ]
+    },
+    {
+      "name": "Сириус.Курсы",
+      "kind": "platform",
+      "site_url": "https://edu.sirius.online/",
+      "aliases": [
+        "сириус курсы"
+      ]
+    },
+    {
+      "name": "Т-Образование",
+      "kind": "platform",
+      "site_url": "https://education.tbank.ru/",
+      "aliases": [
+        "т-образование",
+        "тинькофф образование"
+      ]
+    },
+    {
+      "name": "Яндекс Лицей",
+      "kind": "platform",
+      "site_url": "https://lyceum.yandex.ru/",
+      "aliases": [
+        "лицей яндекса",
+        "яндекс.лицей"
+      ]
+    },
+    {
+      "name": "Т-Банк",
+      "kind": "employer",
+      "site_url": "https://www.tbank.ru/",
+      "aliases": [
+        "тбанк",
+        "тинькофф",
+        "t-bank"
+      ]
+    },
+    {
+      "name": "Яндекс",
+      "kind": "employer",
+      "site_url": "https://yandex.ru/",
+      "aliases": [
+        "yandex"
+      ]
+    },
+    {
+      "name": "Сбер",
+      "kind": "employer",
+      "site_url": "https://www.sberbank.ru/",
+      "aliases": [
+        "сбербанк",
+        "sber"
+      ]
+    },
+    {
+      "name": "VK",
+      "kind": "employer",
+      "site_url": "https://vk.company/",
+      "aliases": [
+        "вк",
+        "вконтакте"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "organization": "Центральный университет",
+      "url": "https://centraluniversity.ru/",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "robots.txt не отдал страницу инструменту проверки; из среды разработки сайт недоступен"
+      }
+    },
+    {
+      "organization": "Университет ИТМО",
+      "url": "https://abit.itmo.ru/programs/bachelor",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Список программ с кодами и ссылками есть в HTML, вторая страница списка отдельным адресом. Раздел /statistics/ закрыт в robots.txt"
+      }
+    },
+    {
+      "organization": "Университет ИТМО",
+      "url": "https://abit.itmo.ru/program/bachelor/programming",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Стоимость, экзамены и минимальные баллы есть в HTML; проходного балла на странице нет"
+      }
+    },
+    {
+      "organization": "Университет ИТМО",
+      "url": "https://abit.itmo.ru/program/bachelor/software_engineering",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Стоимость, экзамены и минимальные баллы есть в HTML; проходного балла на странице нет"
+      }
+    },
+    {
+      "organization": "НТУ «Сириус»",
+      "url": "https://siriusuniversity.ru/",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "ИТ-бакалавриата после 11 класса на сайте нет: только экспериментальный ИТ-специалитет после 9 класса, он вне первой версии"
+      }
+    },
+    {
+      "organization": "НИУ ВШЭ",
+      "url": "https://ba.hse.ru/minkrit",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Экзамены и минимальные баллы по программам, год приёма указан. У сайтов ВШЭ Crawl-delay 3 секунды"
+      }
+    },
+    {
+      "organization": "НИУ ВШЭ",
+      "url": "https://ba.hse.ru/result2026",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Проходные баллы 2026 года на бюджет и платное"
+      }
+    },
+    {
+      "organization": "МФТИ",
+      "url": "https://pk.mipt.ru/",
+      "kind": "programs",
+      "crawl_interval_hours": 168,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "Из среды разработки сайт недоступен, robots.txt не прочитан"
+      }
+    },
+    {
+      "organization": "Всероссийская олимпиада школьников",
+      "url": "https://vserosolimp.edsoo.ru/informatic",
+      "kind": "olympiad",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Страница это перечень документов по информатике, дат этапов в тексте нет"
+      }
+    },
+    {
+      "organization": "Всероссийская олимпиада школьников",
+      "url": "https://vserosolimp.edsoo.ru/matematika",
+      "kind": "olympiad",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "allowed",
+        "parseable": null,
+        "note": "Адрес взят со страницы олимпиады; ожидается такой же перечень документов, как по информатике"
+      }
+    },
+    {
+      "organization": "НИУ ВШЭ",
+      "url": "https://olymp.hse.ru/mmo/",
+      "kind": "olympiad",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Даты регистрации и этапов, классы и профили есть в тексте. Crawl-delay 3 секунды"
+      }
+    },
+    {
+      "organization": "МФТИ",
+      "url": "https://olymp.mipt.ru/",
+      "kind": "olympiad",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "Из среды разработки сайт недоступен, robots.txt не прочитан"
+      }
+    },
+    {
+      "organization": "Университет ИТМО",
+      "url": "https://olymp.itmo.ru/",
+      "kind": "olympiad",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "allowed",
+        "parseable": false,
+        "note": "robots.txt разрешает, но содержимое страницы рисуется скриптами: в HTML только заголовок. Нужна другая страница или источник"
+      }
+    },
+    {
+      "organization": "Сириус.Курсы",
+      "url": "https://edu.sirius.online/",
+      "kind": "course",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "Из среды разработки сайт недоступен, robots.txt не прочитан"
+      }
+    },
+    {
+      "organization": "Т-Образование",
+      "url": "https://education.tbank.ru/",
+      "kind": "course",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "Из среды разработки сайт недоступен, robots.txt не прочитан"
+      }
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Форматы обучения, возраст и цена есть в тексте; дат набора на главной нет"
+      }
+    },
+    {
+      "organization": "Т-Банк",
+      "url": "https://education.tbank.ru/start/",
+      "kind": "internship",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "Адрес страницы стажировок не подтверждён: из среды разработки сайт недоступен"
+      }
+    },
+    {
+      "organization": "Яндекс",
+      "url": "https://yandex.ru/yaintern",
+      "kind": "internship",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "allowed",
+        "parseable": true,
+        "note": "Направления и условия есть в тексте; страница длинная (около 120 тысяч знаков), много карточек прошедших событий"
+      }
+    },
+    {
+      "organization": "Сбер",
+      "url": "https://sbergraduate.ru/",
+      "kind": "internship",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "Из среды разработки сайт недоступен, robots.txt не прочитан"
+      }
+    },
+    {
+      "organization": "VK",
+      "url": "https://internship.vk.company/",
+      "kind": "internship",
+      "crawl_interval_hours": 24,
+      "check": {
+        "robots": "unverified",
+        "parseable": null,
+        "note": "robots.txt ответил ошибкой инструменту проверки"
+      }
+    }
+  ]
+}

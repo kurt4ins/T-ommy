@@ -7,8 +7,9 @@ Importing this file must import every file that declares tasks.
 """
 
 from tnavigator.broker import broker, scheduler
+from tnavigator.modules.catalog.infrastructure import tasks as catalog_tasks
 
-__all__ = ["broker", "ping", "scheduler"]
+__all__ = ["broker", "catalog_tasks", "ping", "scheduler"]
 
 
 @broker.task(task_name="system.ping")

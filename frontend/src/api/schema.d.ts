@@ -106,6 +106,159 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/catalog/feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Feed of opportunities for the current person, without those already reacted to */
+        get: operations["ApiCatalogFeedFeed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/opportunities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search published opportunities */
+        get: operations["ApiCatalogOpportunitiesSearchOpportunities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/opportunities/{opportunity_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One opportunity */
+        get: operations["ApiCatalogOpportunitiesOpportunityIdGetOpportunity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/organizations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find organizations by name or colloquial name */
+        get: operations["ApiCatalogOrganizationsFindOrganizations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/programs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search university programs */
+        get: operations["ApiCatalogProgramsSearchPrograms"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/programs/{program_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A program with passing scores and exam requirements */
+        get: operations["ApiCatalogProgramsProgramIdGetProgram"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/staff/quarantine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Extractions waiting for a decision, newest first */
+        get: operations["ApiCatalogStaffQuarantineQuarantine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/staff/quarantine/{version_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish the extraction as it is */
+        post: operations["ApiCatalogStaffQuarantineVersionIdAcceptAccept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/staff/quarantine/{version_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Discard the extraction, keep what is published */
+        post: operations["ApiCatalogStaffQuarantineVersionIdRejectReject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -127,6 +280,37 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdmissionStat */
+        AdmissionStat: {
+            funding: components["schemas"]["Funding"];
+            passing_score: number | null;
+            places: number | null;
+            year: number;
+        };
+        /**
+         * AudienceTrack
+         * @description Who an opportunity is for. Stored in ``opportunities.audience_track``.
+         * @enum {string}
+         */
+        AudienceTrack: "school" | "spo" | "any";
+        /**
+         * ExamKind
+         * @enum {string}
+         */
+        ExamKind: "ege" | "internal";
+        /** ExamRequirement */
+        ExamRequirement: {
+            choice_group: number | null;
+            exam_kind: components["schemas"]["ExamKind"];
+            min_score: number | null;
+            subject: string;
+            year: number;
+        };
+        /**
+         * Funding
+         * @enum {string}
+         */
+        Funding: "budget" | "paid";
         /** HealthResponse */
         HealthResponse: {
             status: string;
@@ -136,6 +320,129 @@ export interface components {
             email: string;
             password: string;
         };
+        /** Opportunity */
+        Opportunity: {
+            audience_track: string | null;
+            deadline_on: string | null;
+            ends_on: string | null;
+            format: string | null;
+            grade_max: number | null;
+            grade_min: number | null;
+            hours_per_week: number | null;
+            hours_total: number | null;
+            /** Format: uuid */
+            id: string;
+            is_stale: boolean;
+            kind: components["schemas"]["OpportunityKind"];
+            /** Format: uuid */
+            organization_id: string;
+            organization_name: string;
+            outcomes: components["schemas"]["Outcome"][];
+            price: number | null;
+            requirements: components["schemas"]["Requirement"][];
+            starts_on: string | null;
+            status: components["schemas"]["OpportunityStatus"];
+            title: string;
+            url: string | null;
+            verified_at: string | null;
+        };
+        /**
+         * OpportunityFormat
+         * @enum {string}
+         */
+        OpportunityFormat: "online" | "offline" | "any";
+        /**
+         * OpportunityKind
+         * @enum {string}
+         */
+        OpportunityKind: "olympiad" | "course" | "internship" | "exam" | "event";
+        /**
+         * OpportunityStatus
+         * @enum {string}
+         */
+        OpportunityStatus: "published" | "pending" | "archived";
+        /** Organization */
+        Organization: {
+            aliases: string[];
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["OrganizationKind"];
+            name: string;
+            site_url: string | null;
+        };
+        /**
+         * OrganizationKind
+         * @enum {string}
+         */
+        OrganizationKind: "university" | "employer" | "platform" | "olympiad_org";
+        /** Outcome */
+        Outcome: {
+            condition: components["schemas"]["OutcomeCondition"] | null;
+            confirm_min_score: number | null;
+            /** Format: uuid */
+            id: string;
+            level: number | null;
+            next_opportunity_id: string | null;
+            points: number | null;
+            program_id: string | null;
+            skill_code: string | null;
+            subject: string | null;
+            type: components["schemas"]["OutcomeType"];
+        };
+        /**
+         * OutcomeCondition
+         * @enum {string}
+         */
+        OutcomeCondition: "participation" | "prize_winner" | "winner";
+        /**
+         * OutcomeType
+         * @enum {string}
+         */
+        OutcomeType: "admission_without_exams" | "exam_100" | "extra_points" | "skill" | "certificate" | "portfolio" | "next_stage";
+        /** Program */
+        Program: {
+            code: string | null;
+            /** Format: uuid */
+            id: string;
+            is_active: boolean;
+            level: string;
+            max_total_score: number | null;
+            name: string;
+            /** Format: uuid */
+            organization_id: string;
+            organization_name: string;
+            tuition_price: number | null;
+        };
+        /** ProgramDetails */
+        ProgramDetails: {
+            admission_stats: components["schemas"]["AdmissionStat"][];
+            exam_requirements: components["schemas"]["ExamRequirement"][];
+            program: components["schemas"]["Program"];
+        };
+        /** QuarantinedVersion */
+        QuarantinedVersion: {
+            checks: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            created_at: string;
+            diff: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: uuid */
+            id: string;
+            is_new_record: boolean;
+            /** Format: uuid */
+            opportunity_id: string;
+            organization_name: string;
+            snapshot: {
+                [key: string]: unknown;
+            };
+            source_excerpt: string | null;
+            source_url: string | null;
+            title: string;
+            version: number;
+        };
         /** RegisterRequest */
         RegisterRequest: {
             age_confirmed: boolean;
@@ -143,6 +450,20 @@ export interface components {
             email: string;
             password: string;
         };
+        /** Requirement */
+        Requirement: {
+            min_level: number | null;
+            skill_code: string | null;
+            type: components["schemas"]["RequirementType"];
+            value: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /**
+         * RequirementType
+         * @enum {string}
+         */
+        RequirementType: "grade" | "region" | "skill" | "result" | "time" | "money";
         /** TelegramLinkCodeResponse */
         TelegramLinkCodeResponse: {
             code: string;
@@ -320,6 +641,344 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TelegramLinkCodeResponse"];
+                };
+            };
+        };
+    };
+    ApiCatalogFeedFeed: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Opportunity"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogOpportunitiesSearchOpportunities: {
+        parameters: {
+            query?: {
+                kind?: components["schemas"]["OpportunityKind"][] | null;
+                track?: components["schemas"]["AudienceTrack"] | null;
+                grade?: number | null;
+                max_price?: number | null;
+                format?: components["schemas"]["OpportunityFormat"] | null;
+                deadline_from?: string | null;
+                text?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Opportunity"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogOpportunitiesOpportunityIdGetOpportunity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                opportunity_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Opportunity"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogOrganizationsFindOrganizations: {
+        parameters: {
+            query: {
+                name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Organization"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogProgramsSearchPrograms: {
+        parameters: {
+            query?: {
+                text?: string | null;
+                organization_id?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Program"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogProgramsProgramIdGetProgram: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                program_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramDetails"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogStaffQuarantineQuarantine: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuarantinedVersion"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogStaffQuarantineVersionIdAcceptAccept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, nothing follows */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiCatalogStaffQuarantineVersionIdRejectReject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, nothing follows */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
                 };
             };
         };

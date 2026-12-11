@@ -2,37 +2,50 @@
 
 Other modules import only from this file. Every function takes the caller's
 ``AsyncSession`` and takes part in the caller's transaction.
-
-Stub: the signatures are the agreed contract, the bodies arrive with the
-"catalog" work. Change a signature only together with its callers.
 """
 
 import uuid
-from collections.abc import Sequence
-from dataclasses import dataclass, field
-from datetime import date, datetime
-from typing import Any
+from collections.abc import Iterable, Sequence
+from datetime import date
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator.modules.catalog.domain.entities import (
+    AdmissionStat,
+    ExamRequirement,
+    Opportunity,
+    OpportunityFilter,
+    Organization,
+    Outcome,
+    Program,
+    Requirement,
+)
 from tnavigator.modules.catalog.domain.values import (
+    SKILL_VOCABULARY,
+    AudienceTrack,
     ExamKind,
     Funding,
+    OpportunityFormat,
     OpportunityKind,
     OpportunityStatus,
     OrganizationKind,
     OutcomeCondition,
     OutcomeType,
+    ProgramLevel,
     RequirementType,
+    Subject,
 )
 
 __all__ = [
+    "SKILL_VOCABULARY",
     "AdmissionStat",
+    "AudienceTrack",
     "ExamKind",
     "ExamRequirement",
     "Funding",
     "Opportunity",
     "OpportunityFilter",
+    "OpportunityFormat",
     "OpportunityKind",
     "OpportunityStatus",
     "Organization",
@@ -41,156 +54,117 @@ __all__ = [
     "OutcomeCondition",
     "OutcomeType",
     "Program",
+    "ProgramLevel",
     "Requirement",
     "RequirementType",
+    "Subject",
     "find_organizations",
     "get_admission_stats",
     "get_exam_requirements",
+    "get_feed",
     "get_opportunities",
     "get_programs",
+    "load_fixture_catalog",
     "search_opportunities",
     "search_programs",
 ]
 
 
-@dataclass(frozen=True, slots=True)
-class Organization:
-    id: uuid.UUID
-    name: str
-    kind: OrganizationKind
-    site_url: str | None
-    aliases: tuple[str, ...]
-
-
-@dataclass(frozen=True, slots=True)
-class Requirement:
-    """What an opportunity requires. ``value`` holds the type-specific part."""
-
-    type: RequirementType
-    skill_code: str | None
-    min_level: int | None
-    value: dict[str, Any] | None
-
-
-@dataclass(frozen=True, slots=True)
-class Outcome:
-    """What an opportunity gives, and under which condition."""
-
-    id: uuid.UUID
-    type: OutcomeType
-    condition: OutcomeCondition | None
-    confirm_min_score: int | None
-    skill_code: str | None
-    level: int | None
-    program_id: uuid.UUID | None
-    subject: str | None
-    points: int | None
-    next_opportunity_id: uuid.UUID | None
-
-
-@dataclass(frozen=True, slots=True)
-class Opportunity:
-    id: uuid.UUID
-    organization_id: uuid.UUID
-    organization_name: str
-    kind: OpportunityKind
-    title: str
-    url: str | None
-    audience_track: str | None
-    grade_min: int | None
-    grade_max: int | None
-    format: str | None
-    price: int | None
-    hours_total: int | None
-    hours_per_week: int | None
-    starts_on: date | None
-    deadline_on: date | None
-    ends_on: date | None
-    status: OpportunityStatus
-    is_stale: bool
-    """The last crawl failed its checks: the data is the last published one, "being clarified"."""
-    verified_at: datetime | None
-    requirements: tuple[Requirement, ...]
-    outcomes: tuple[Outcome, ...]
-
-
-@dataclass(frozen=True, slots=True)
-class Program:
-    id: uuid.UUID
-    organization_id: uuid.UUID
-    organization_name: str
-    name: str
-    code: str | None
-    level: str
-    tuition_price: int | None
-    max_total_score: int | None
-    """Scale of the program (300, 400 or 500). Totals of different scales are not comparable."""
-    is_active: bool
-
-
-@dataclass(frozen=True, slots=True)
-class AdmissionStat:
-    year: int
-    funding: Funding
-    passing_score: int | None
-    places: int | None
-
-
-@dataclass(frozen=True, slots=True)
-class ExamRequirement:
-    year: int
-    subject: str
-    exam_kind: ExamKind
-    min_score: int | None
-    choice_group: int | None
-    """Rows sharing a number are alternatives: one subject of the group is taken."""
-
-
-@dataclass(frozen=True, slots=True)
-class OpportunityFilter:
-    """All conditions are optional and combined with AND."""
-
-    kinds: Sequence[OpportunityKind] = ()
-    track: str | None = None
-    grade: int | None = None
-    max_price: int | None = None
-    format: str | None = None
-    deadline_from: date | None = None
-    text: str | None = None
-    statuses: Sequence[OpportunityStatus] = field(default=(OpportunityStatus.PUBLISHED,))
-
-
 async def get_opportunities(session: AsyncSession, ids: Sequence[uuid.UUID]) -> list[Opportunity]:
-    """Opportunities with their requirements and outcomes. Unknown ids are skipped."""
-    raise NotImplementedError
+    """Opportunities with their requirements and outcomes, in the order of ``ids``. Unknown ids are skipped."""
+    from tnavigator.modules.catalog.application import reading  # noqa: PLC0415 - keeps the interface light
+
+    return await reading.get_opportunities(session, ids)
 
 
 async def search_opportunities(
     session: AsyncSession, filter_: OpportunityFilter, *, limit: int = 50
 ) -> list[Opportunity]:
-    raise NotImplementedError
+    """Nearest deadline first, records without a deadline last."""
+    from tnavigator.modules.catalog.application import reading  # noqa: PLC0415
+
+    return await reading.search_opportunities(session, filter_, limit=limit)
+
+
+async def get_feed(
+    session: AsyncSession,
+    *,
+    track: str | None = None,
+    grade: int | None = None,
+    free_only: bool = False,
+    format: str | None = None,  # noqa: A002 - mirrors the column name
+    exclude_ids: Iterable[uuid.UUID] = (),
+    today: date | None = None,
+    limit: int = 20,
+) -> list[Opportunity]:
+    """The feed for a person without a goal: published opportunities that fit the profile and are still open.
+
+    Pass the answers of onboarding (``Profile.track``, ``grade``, ``not paid_prep``, ``format``) and the
+    opportunities the person has already reacted to. Kinds are mixed so that reactions tell directions apart.
+    """
+    from datetime import UTC, datetime  # noqa: PLC0415
+
+    from tnavigator.modules.catalog.application import reading  # noqa: PLC0415
+
+    return await reading.get_feed(
+        session,
+        track=track,
+        grade=grade,
+        free_only=free_only,
+        format=format,
+        exclude_ids=exclude_ids,
+        today=today or datetime.now(UTC).date(),
+        limit=limit,
+    )
 
 
 async def get_programs(session: AsyncSession, ids: Sequence[uuid.UUID]) -> list[Program]:
     """Unknown ids are skipped."""
-    raise NotImplementedError
+    from tnavigator.modules.catalog.infrastructure import repository  # noqa: PLC0415
+
+    return await repository.programs_by_ids(session, ids)
 
 
 async def search_programs(
     session: AsyncSession, *, text: str | None = None, organization_id: uuid.UUID | None = None, limit: int = 50
 ) -> list[Program]:
-    raise NotImplementedError
+    """Active programs. ``text`` matches the program name, its code and the university name."""
+    from tnavigator.modules.catalog.infrastructure import repository  # noqa: PLC0415
+
+    return await repository.search_programs(session, text=text, organization_id=organization_id, limit=limit)
 
 
 async def get_admission_stats(session: AsyncSession, program_id: uuid.UUID) -> list[AdmissionStat]:
-    """Passing scores of previous years, for budget and paid places separately."""
-    raise NotImplementedError
+    """Passing scores of previous years, newest first, for budget and paid places separately.
+
+    ``passing_score`` is empty when the university published none (for example, every budget place
+    went to applicants admitted without exams).
+    """
+    from tnavigator.modules.catalog.infrastructure import repository  # noqa: PLC0415
+
+    return await repository.admission_stats(session, program_id)
 
 
 async def get_exam_requirements(session: AsyncSession, program_id: uuid.UUID) -> list[ExamRequirement]:
-    raise NotImplementedError
+    """Newest year first. ``subject`` is a ``Subject`` code for EGE exams."""
+    from tnavigator.modules.catalog.infrastructure import repository  # noqa: PLC0415
+
+    return await repository.exam_requirements(session, program_id)
 
 
 async def find_organizations(session: AsyncSession, name: str) -> list[Organization]:
     """Matches the official name and the colloquial aliases. Several results mean the caller should ask."""
-    raise NotImplementedError
+    from tnavigator.modules.catalog.application import reading  # noqa: PLC0415
+
+    return await reading.find_organizations(session, name)
+
+
+async def load_fixture_catalog(session: AsyncSession) -> None:
+    """Fills the catalog with the sources list and the small hand-verified data set.
+
+    Real data without a language model key: for local runs and for other modules' tests.
+    Safe to repeat. The same thing as ``make seed``.
+    """
+    from tnavigator.modules.catalog.application import seed  # noqa: PLC0415
+
+    await seed.seed_catalog(session)
