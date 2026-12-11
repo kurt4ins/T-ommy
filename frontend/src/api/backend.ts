@@ -12,6 +12,8 @@ import type {
   Opportunity,
   Organization,
   PlanVersion,
+  Preview,
+  PreviewRequest,
   Profile,
   ProfileInput,
   Program,
@@ -82,6 +84,8 @@ export interface DomainApi {
   getOrganizations(): Promise<Organization[]>
   getPrograms(organizationId: string): Promise<Program[]>
   getInternships(): Promise<Opportunity[]>
+  /** Works without an account: onboarding shows it before registration. */
+  getPreview(request: PreviewRequest): Promise<Preview>
   /** One record of the catalog: what a step of the route is about. */
   getOpportunity(id: string): Promise<Opportunity>
   /** Names of all programs of the catalog by id, to say which programs a benefit works for. */

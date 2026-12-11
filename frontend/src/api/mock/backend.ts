@@ -23,6 +23,7 @@ import {
   sampleQuarantine,
   suggestGoals,
 } from './data'
+import { nearestDeadlines, previewKinds, summarizePrograms } from '../../domain/onboarding'
 
 const STORAGE_KEY = 'tnav-mock-v2'
 const STAGES: AgentStage[] = ['understand', 'search', 'check', 'assemble', 'compare', 'explain']
@@ -350,6 +351,16 @@ export function createMockBackend(
     },
     async getProgramNames() {
       return Object.fromEntries(programs.map((program) => [program.id, program.name]))
+    },
+    async getPreview({ track, grade, intent, today }) {
+      const kinds = previewKinds(intent)
+      const matching = sampleOpportunities(now()).filter(
+        (item) =>
+          (kinds.length === 0 || kinds.includes(item.kind)) &&
+          (item.audience_track === 'any' || item.audience_track === null || item.audience_track === track) &&
+          (track !== 'school' || ((item.grade_min ?? 0) <= grade && grade <= (item.grade_max ?? 11))),
+      )
+      return { deadlines: nearestDeadlines(matching, today), programs: intent === 'university' ? summarizePrograms(programs) : null }
     },
     async getInternships() {
       return sampleOpportunities(now()).filter((item) => item.kind === 'internship')

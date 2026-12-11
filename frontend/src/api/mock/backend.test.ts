@@ -110,4 +110,14 @@ describe('sample backend', () => {
     expect(latest?.status).toBe('succeeded')
     expect(latest?.proposal_version_ids).toEqual((await domain.getStrategies()).map((version) => version.id))
   })
+
+  it('previews the catalog for a goal without an account', async () => {
+    const preview = await domain.getPreview({ track: 'school', grade: 10, intent: 'university', today: '2026-12-11' })
+    expect(preview.deadlines.length).toBeGreaterThan(0)
+    expect(preview.deadlines.every((item) => item.kind !== 'internship' && !item.is_stale)).toBe(true)
+    expect(preview.programs?.universities).toBeGreaterThan(0)
+    const internships = await domain.getPreview({ track: 'spo', grade: 2, intent: 'internship', today: '2026-12-11' })
+    expect(internships.programs).toBeNull()
+    expect(internships.deadlines.some((item) => item.kind === 'internship')).toBe(true)
+  })
 })

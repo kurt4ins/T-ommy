@@ -262,6 +262,38 @@ describe('real backend', () => {
     ])
   })
 
+  it('previews a university goal by the nearest deadlines for the grade and a sample of programs, without an account', async () => {
+    routes.set('GET /api/catalog/opportunities', () => [
+      { id: 'later', title: 'Б', deadline_on: '2027-02-01', is_stale: false },
+      { id: 'none', title: 'В', deadline_on: null, is_stale: false },
+      { id: 'soon', title: 'А', deadline_on: '2026-12-20', is_stale: false },
+    ])
+    routes.set('GET /api/catalog/programs', () => [
+      { id: 'p1', organization_id: 'o1', organization_name: 'НИУ ВШЭ', is_active: true },
+      { id: 'p2', organization_id: 'o1', organization_name: 'НИУ ВШЭ', is_active: true },
+      { id: 'p3', organization_id: 'o2', organization_name: 'ИТМО', is_active: true },
+    ])
+    const preview = await realDomain.getPreview({ track: 'school', grade: 10, intent: 'university', today: '2026-12-11' })
+    expect(preview.deadlines.map((item) => item.id)).toEqual(['soon', 'later'])
+    expect(preview.programs).toMatchObject({ programs: 3, universities: 2 })
+    expect(preview.programs?.sample.map((program) => program.id)).toEqual(['p1', 'p3'])
+    const query = new URLSearchParams(calls.find((call) => call.startsWith('GET /api/catalog/opportunities'))!.split('?')[1])
+    expect(query.get('track')).toBe('school')
+    expect(query.get('grade')).toBe('10')
+    expect(query.get('deadline_from')).toBe('2026-12-11')
+    expect(query.getAll('kind')).toEqual(['olympiad', 'course', 'exam', 'event'])
+  })
+
+  it('previews an internship goal by internships alone and does not send a college year as a school grade', async () => {
+    routes.set('GET /api/catalog/opportunities', () => [])
+    const preview = await realDomain.getPreview({ track: 'spo', grade: 2, intent: 'internship', today: '2026-12-11' })
+    expect(preview).toEqual({ deadlines: [], programs: null })
+    expect(calls).toHaveLength(1)
+    const query = new URLSearchParams(calls[0]!.split('?')[1])
+    expect(query.get('grade')).toBeNull()
+    expect(query.getAll('kind')).toEqual(['internship'])
+  })
+
   it('searches achievements among olympiads and courses only', async () => {
     routes.set('GET /api/catalog/opportunities', () => [])
     await realDomain.searchAchievementOptions('  проба ')

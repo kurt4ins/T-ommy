@@ -410,6 +410,48 @@ textarea.input {
   outline-offset: 2px;
 }
 
+.choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Questionnaire rows: a visible radio circle, a thin border, compact height */
+.choice-option-marked {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--nav-space-3);
+  min-height: var(--nav-control-md);
+  padding: var(--nav-space-3) var(--nav-space-4);
+  border: 1px solid var(--nav-border);
+  background: var(--nav-surface);
+}
+
+.choice-option-marked:hover {
+  background: var(--nav-bg);
+}
+
+.choice-option-marked.is-selected {
+  background: var(--nav-brand-soft);
+  border-color: var(--nav-brand-border);
+}
+
+.choice-mark {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--nav-control-border);
+  border-radius: 50%;
+  background: var(--nav-surface);
+  transition: border-width var(--nav-motion-fast), border-color var(--nav-motion-fast);
+}
+
+.choice-option-marked.is-selected .choice-mark {
+  border: 6px solid var(--nav-text);
+}
+
 .choice-label {
   font-weight: 500;
 }
@@ -651,6 +693,58 @@ textarea.input {
 }
 
 /* Onboarding and auth */
+
+.quiz-panel {
+  padding: clamp(20px, 5vw, 40px);
+  border: 1px solid var(--nav-border);
+  border-radius: var(--nav-radius-panel);
+  background: var(--nav-surface);
+  box-shadow: 0 14px 40px rgb(39 35 65 / 4%);
+}
+
+.quiz-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--nav-neutral);
+  overflow: hidden;
+}
+
+.quiz-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--nav-brand);
+  transition: width var(--nav-motion-slow);
+}
+
+.quiz-title {
+  margin: var(--nav-space-6) 0 var(--nav-space-2);
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.quiz-why {
+  color: var(--nav-muted);
+}
+
+.quiz-body {
+  display: grid;
+  gap: var(--nav-space-6);
+  margin-top: var(--nav-space-6);
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nav-space-3);
+}
+
+.quiz-actions .btn-primary {
+  margin-left: auto;
+  min-width: 140px;
+}
 
 .wizard {
   max-width: 560px;
@@ -1192,4 +1286,14 @@ textarea.input {
 /* Text that comes with its own line breaks (the agent's explanations). */
 .pre-line {
   white-space: pre-line;
+}
+
+.quiz-panel .choice legend {
+  margin-bottom: var(--nav-space-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wizard:has(.quiz-panel) {
+  max-width: 690px;
 }
