@@ -1,4 +1,4 @@
-import { Award, BellRing, CalendarDays, Check, ChevronRight, Clock, ListChecks, LogOut, Moon, Pencil, Route as RouteIcon, Send, Target, Wallet } from 'lucide-react'
+import { Check, ChevronRight, Send } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -27,17 +27,18 @@ import { errorText } from '../ui/errors'
 const DEFAULT_QUIET_HOURS: QuietHours = { from: '22:00', to: '08:00' }
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
 
-/** One line of a settings list: an icon, what it is, its current value and where to change it. */
-function SettingRow({ icon, title, value, to, action, children }: { icon: ReactNode; title: string; value: ReactNode; to?: string; action?: ReactNode; children?: ReactNode }) {
+/**
+ * One line of a settings list, as settings screens usually draw it: the name on the left (a short note under it
+ * when needed), the current value in grey on the right, then a chevron for a link or a control.
+ */
+function SettingRow({ title, caption, value, to, action, children }: { title: string; caption?: ReactNode; value?: ReactNode; to?: string; action?: ReactNode; children?: ReactNode }) {
   const body = (
     <>
-      <span className="setting-icon" aria-hidden>
-        {icon}
-      </span>
       <span className="grow setting-text">
-        <b>{title}</b>
-        <small>{value}</small>
+        <span className="setting-title">{title}</span>
+        {caption && <small>{caption}</small>}
       </span>
+      {value && <span className="setting-value">{value}</span>}
       {to ? <ChevronRight size={18} aria-hidden className="setting-chevron" /> : action}
     </>
   )
@@ -66,21 +67,21 @@ function TelegramRow() {
   const link = code && bot.data?.link_template ? bot.data.link_template.replace('{code}', code) : null
   const username = bot.data?.username
   const action = linked ? (
-    <Button size="sm" variant="ghost" loading={unlink.isPending} onClick={() => unlink.mutate()}>
+    <button type="button" className="textbtn" disabled={unlink.isPending} onClick={() => unlink.mutate()}>
       Отключить
-    </Button>
+    </button>
   ) : code || bot.isPending || !configured ? null : (
-    <Button size="sm" variant="primary" loading={createCode.isPending} onClick={() => createCode.mutate()}>
+    <button type="button" className="textbtn" disabled={createCode.isPending} onClick={() => createCode.mutate()}>
       Подключить
-    </Button>
+    </button>
   )
   const value = linked ? (
     <span className="setting-on">
       <Check size={14} aria-hidden /> Подключён
     </span>
-  ) : (
-    'Бот напомнит о дедлайнах и пришлёт сводку за неделю'
-  )
+  ) : code ? (
+    'Ждём запуска бота'
+  ) : null
   const more =
     !linked && code ? (
       <div className="stack-sm">
@@ -114,8 +115,8 @@ function TelegramRow() {
       <Alert tone="error">{errorText(createCode.error ?? unlink.error)}</Alert>
     ) : null
   return (
-    <SettingRow icon={<Send size={20} />} title="Telegram" value={value} action={action}>
-      {backend.mocked.accounts && (more || !linked) ? <SampleDataNotice /> : null}
+    <SettingRow title="Telegram" caption={linked ? undefined : 'Напоминания и сводка приходят в бота'} value={value} action={action}>
+      {backend.mocked.accounts && more ? <SampleDataNotice /> : null}
       {more}
     </SettingRow>
   )
@@ -126,21 +127,19 @@ function CalendarRow({ userId }: { userId: string }) {
   const [open, setOpen] = useState(false)
   return (
     <SettingRow
-      icon={<CalendarDays size={20} />}
       title="Календарь"
+      caption={state === 'connected' ? undefined : 'Дедлайны маршрута в твоём календаре'}
       value={
         state === 'connected' ? (
           <span className="setting-on">
             <Check size={14} aria-hidden /> Подключён
           </span>
-        ) : (
-          'Дедлайны маршрута в твоём календаре'
-        )
+        ) : null
       }
       action={
-        <Button
-          size="sm"
-          variant={state === 'connected' ? 'ghost' : 'outline'}
+        <button
+          type="button"
+          className="textbtn"
           aria-expanded={open}
           onClick={() => {
             if (state === 'new') mark('seen')
@@ -148,7 +147,7 @@ function CalendarRow({ userId }: { userId: string }) {
           }}
         >
           {open ? 'Свернуть' : state === 'connected' ? 'Настроить' : 'Подключить'}
-        </Button>
+        </button>
       }
     >
       {open && <CalendarPanel inline state={state} onMark={mark} />}
@@ -197,24 +196,21 @@ function NotificationSettings() {
   const quiet = value.quiet_hours
   return (
     <>
-      <h3 className="settings-title">Что присылать</h3>
+      <div className="settings-label">Что присылать</div>
       <ul className="settings">
         <SettingRow
-          icon={<BellRing size={20} />}
           title="Дедлайны"
-          value="Напомним за 7 дней и за день"
+          caption="За 7 дней и за день"
           action={<Switch label="Напоминания о дедлайнах" checked={value.deadline_reminders} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, deadline_reminders: on })} />}
         />
         <SettingRow
-          icon={<ListChecks size={20} />}
           title="Сводка за неделю"
-          value="Шаги на неделю и ближайшие дедлайны"
+          caption="Шаги на неделю и ближайшие дедлайны"
           action={<Switch label="Сводка за неделю" checked={value.weekly_digest} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, weekly_digest: on })} />}
         />
         <SettingRow
-          icon={<Moon size={20} />}
           title="Тихие часы"
-          value={quiet ? 'Ночью бот молчит, а накопившееся пришлёт утром' : 'Бот пишет в любое время'}
+          caption={quiet ? 'В это время бот молчит, а накопившееся пришлёт после' : 'Бот пишет в любое время'}
           action={<Switch label="Тихие часы" checked={quiet !== null} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, quiet_hours: on ? DEFAULT_QUIET_HOURS : null })} />}
         >
           {quiet && <QuietHoursFields value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />}
@@ -225,9 +221,10 @@ function NotificationSettings() {
   )
 }
 
-function moneyText(paidPrep: boolean, paidTuition: boolean, school: boolean): string {
-  const prep = paidPrep ? 'Готов платить за курсы' : 'Только бесплатные возможности'
-  return school ? `${prep}, ${paidTuition ? 'платное обучение рассматриваю' : 'вуз только на бюджет'}` : prep
+/** Money in a few words, to fit on the right of a settings row. */
+function moneyShort(paidPrep: boolean, paidTuition: boolean, school: boolean): string {
+  const prep = paidPrep ? 'Курсы платно' : 'Только бесплатно'
+  return school ? `${prep}, ${paidTuition ? 'вуз и платно' : 'вуз на бюджет'}` : prep
 }
 
 /**
@@ -260,28 +257,23 @@ export function Profile() {
           <h2 className="profile-name">{email}</h2>
           <small className="muted">{value ? `${studyLabel(value)} · ${value.region}` : 'Анкета ещё не заполнена'}</small>
         </div>
-        <Link to="/start" className="btn btn-outline">
-          <Pencil size={18} aria-hidden /> {value ? 'Изменить анкету' : 'Заполнить анкету'}
-        </Link>
       </section>
       <div className="grid2 profile-grid">
         <section className="card">
-          <h2>Мой маршрут</h2>
+          <h2 className="settings-head">Маршрут</h2>
           <ul className="settings">
-            <SettingRow icon={<Target size={20} />} title="Цель" value={goal.data?.title ?? 'Пока не выбрана'} to="/goal" />
-            <SettingRow
-              icon={<Clock size={20} />}
-              title="Время на подготовку"
-              value={value ? `${hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)} в неделю` : 'Пока не задано'}
-              to="/conditions"
-            />
-            <SettingRow icon={<Wallet size={20} />} title="Деньги" value={value ? moneyText(value.paid_prep, value.paid_tuition, value.track === 'school') : 'Пока не задано'} to="/conditions" />
-            <SettingRow icon={<Award size={20} />} title="Достижения" value={achieved ? `Записано: ${achieved}` : 'Пока пусто'} to="/achievements" />
-            <SettingRow icon={<RouteIcon size={20} />} title="Начать новый маршрут" value="Другая цель, прогресс сохранится" to="/goal" />
+            <SettingRow title="Анкета" value={value ? studyLabel(value) : 'Не заполнена'} to="/start" />
+            <SettingRow title="Цель" value={goal.data?.title ?? 'Не выбрана'} to="/goal" />
+            <SettingRow title="Время в неделю" value={value ? (hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)) : 'Не задано'} to="/conditions" />
+            <SettingRow title="Деньги" value={value ? moneyShort(value.paid_prep, value.paid_tuition, value.track === 'school') : 'Не задано'} to="/conditions" />
+            <SettingRow title="Достижения" value={achieved ? String(achieved) : 'Пока нет'} to="/achievements" />
           </ul>
+          <Link to="/goal" className="textbtn settings-action">
+            Начать новый маршрут
+          </Link>
         </section>
         <section className="card">
-          <h2>Напоминания</h2>
+          <h2 className="settings-head">Уведомления</h2>
           <ul className="settings">
             <TelegramRow />
             {me.data && <CalendarRow userId={me.data.id} />}
@@ -291,7 +283,7 @@ export function Profile() {
       </div>
       <div className="profile-exit">
         <Button variant="ghost" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onSuccess: () => navigate('/login') })}>
-          <LogOut size={18} aria-hidden /> Выйти из аккаунта
+          Выйти из аккаунта
         </Button>
       </div>
     </>

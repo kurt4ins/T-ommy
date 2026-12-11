@@ -1449,8 +1449,30 @@ a.hero-route:focus-visible {
   height: 100%;
 }
 
-.profile-grid h2 {
-  margin-bottom: 8px;
+.settings-head {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nav-muted);
+}
+
+.settings-label {
+  margin: 22px 0 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nav-muted);
+}
+
+.settings-action {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 14px;
 }
 
 .settings {
@@ -1466,8 +1488,8 @@ a.hero-route:focus-visible {
 .setting-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 64px;
+  gap: 12px;
+  min-height: 56px;
   padding: 10px 0;
   color: inherit;
   text-decoration: none;
@@ -1484,17 +1506,6 @@ a.hero-route:focus-visible {
   background: var(--nav-neutral);
 }
 
-.setting-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--nav-brand);
-  color: var(--nav-text-strong);
-}
-
 .setting-text {
   display: flex;
   flex-direction: column;
@@ -1502,9 +1513,25 @@ a.hero-route:focus-visible {
   min-width: 0;
 }
 
+.setting-title {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--nav-text-strong);
+}
+
 .setting-text small {
+  font-size: 13px;
+  line-height: 18px;
   color: var(--nav-muted);
-  overflow-wrap: anywhere;
+}
+
+.setting-value {
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  color: var(--nav-muted);
 }
 
 .setting-on {
@@ -1524,15 +1551,11 @@ a.hero-route:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 0 0 14px 54px;
+  margin: 0 0 14px;
 }
 
 .setting-more:empty {
   display: none;
-}
-
-.settings-title {
-  margin: 20px 0 4px;
 }
 
 .quiet-hours {
@@ -1621,8 +1644,3 @@ a.hero-route:focus-visible {
   justify-content: center;
 }
 
-@media (max-width: 767px) {
-  .setting-more {
-    margin-left: 0;
-  }
-}
