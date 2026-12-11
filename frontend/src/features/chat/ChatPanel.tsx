@@ -4,15 +4,16 @@ import { Link } from 'react-router-dom'
 
 import { useChat, useSendChatMessage } from '../../api/hooks'
 import { backend } from '../../api/index'
+import { isAgentNotNow } from '../../domain/agent'
+import { stageLabels } from '../../domain/labels'
 import { Alert, Button, LoadError, SampleDataNotice, Sheet, Spinner } from '../../ui'
 import { errorText } from '../../ui/errors'
-import { AgentStages } from '../route/AgentStages'
 
 const prompts = ['Почему маршрут такой?', 'У меня новость', 'Хочу изменить план']
 
 /**
  * Side panel next to the route: ask "why", tell news, ask for a change.
- * While the agent works the panel shows its stages, not raw reasoning.
+ * While the agent works the panel names the stage it is at, not raw reasoning.
  * The panel never changes the plan itself: a change arrives as a proposal to confirm.
  */
 export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -37,7 +38,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   return (
     <Sheet open={open} onClose={onClose} title="Спросить о маршруте" side>
       <div className="chat">
-        {backend.mocked.chat && <SampleDataNotice />}
+        {backend.mocked.domain && <SampleDataNotice />}
         <div className="chat-log" aria-live="polite">
           {chat.isPending && <Spinner />}
           {chat.isError && <LoadError error={chat.error} onRetry={() => void chat.refetch()} />}
@@ -45,7 +46,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
           {chat.data?.messages.map((message) => (
             <div key={message.id} className={`chat-message${message.role === 'user' ? ' is-user' : ''}`}>
               <span className="sr-only">{message.role === 'user' ? 'Ты: ' : 'Помощник: '}</span>
-              {message.content}
+              <span className="pre-line">{message.content}</span>
               {message.proposal_version_id && (
                 <div>
                   <Link to="/replan" onClick={onClose}>
@@ -56,13 +57,14 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
             </div>
           ))}
           {chat.data?.active_run && (
-            <div className="card-flat">
-              <AgentStages run={chat.data.active_run} />
+            // Which stages a chat run takes depends on the message, so only the current one is named.
+            <div className="chat-message">
+              <Spinner label={chat.data.active_run.current_stage ? stageLabels[chat.data.active_run.current_stage] : 'Готовим ответ'} />
             </div>
           )}
           <div ref={logEnd} />
         </div>
-        {send.isError && <Alert tone="error">{errorText(send.error)}</Alert>}
+        {send.isError && <Alert tone={isAgentNotNow(send.error) ? 'info' : 'error'}>{errorText(send.error)}</Alert>}
         <div className="chips">
           {prompts.map((prompt) => (
             <button key={prompt} type="button" className="chip" onClick={() => setText(prompt)}>

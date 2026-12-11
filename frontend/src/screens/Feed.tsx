@@ -1,12 +1,13 @@
 import { ThumbsDown, ThumbsUp } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 
-import { useCreateGoal, useFeed, useGoal, useReact } from '../api/hooks'
-import { backend } from '../api/index'
-import type { Opportunity, Reaction, SuggestedGoal } from '../api/types'
+import { useCreateGoal, useFeed, useGoal, useReact, useStartExploration, useStartGoalSuggestions } from '../api/hooks'
+import type { FeedState, Opportunity, Reaction, SuggestedGoal } from '../api/types'
+import { isActive, isAgentNotNow, isRefused, refusalText } from '../domain/agent'
 import { formatDate, formatHours, formatMoney, plural } from '../domain/format'
 import { kindLabels } from '../domain/labels'
 import { outcomeLines } from '../domain/opportunity'
+import { AgentStages } from '../features/route/AgentStages'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
@@ -74,8 +75,10 @@ function SuggestedGoals({ goals }: { goals: SuggestedGoal[] }) {
           <Card key={goal.id} as="article" className="feed-card" aria-label={goal.title}>
             <h3>{goal.title}</h3>
             <p className="caption">
-              {goal.duration} · {formatHours(goal.hours_per_week)} в неделю
+              {goal.duration} · до {formatHours(goal.hours_per_week)} в неделю · всего {formatHours(goal.total_hours)}
+              {goal.steps_with_unknown_hours > 0 && ` · у ${goal.steps_with_unknown_hours} ${plural(goal.steps_with_unknown_hours, 'шага', 'шагов', 'шагов')} часы неизвестны`}
             </p>
+            {goal.why && <p>{goal.why}</p>}
             <ul className="plain-list stack-sm">
               {goal.key_steps.map((step) => (
                 <li key={step}>{step}</li>
@@ -103,6 +106,69 @@ function SuggestedGoals({ goals }: { goals: SuggestedGoal[] }) {
   )
 }
 
+/**
+ * The way from reactions to a goal: how many reactions are left, the button that asks the agent,
+ * its stages while it works, its "no" in its own words. Shown only to a person without a goal.
+ */
+function GoalSuggestions({ feed }: { feed: FeedState }) {
+  const navigate = useNavigate()
+  const start = useStartGoalSuggestions()
+  const explore = useStartExploration()
+  const { suggested_goals, reactions_needed, suggestions_run: run } = feed
+  const startExploring = () => explore.mutate(undefined, { onSuccess: () => navigate('/strategies') })
+
+  if (isActive(run)) {
+    return (
+      <Card as="section" aria-label="Подбираем цели">
+        <h2>Подбираем цели по твоим отметкам</h2>
+        <AgentStages run={run} />
+      </Card>
+    )
+  }
+  return (
+    <div className="stack">
+      {suggested_goals.length > 0 && <SuggestedGoals goals={suggested_goals} />}
+      {start.isError && <Alert tone={isAgentNotNow(start.error) ? 'info' : 'error'}>{errorText(start.error)}</Alert>}
+      {explore.isError && <Alert tone={isAgentNotNow(explore.error) ? 'info' : 'error'}>{errorText(explore.error)}</Alert>}
+      {reactions_needed > 0 ? (
+        <Alert>
+          Ещё {reactions_needed} {plural(reactions_needed, 'отметка', 'отметки', 'отметок')}, и можно будет подобрать цели.
+        </Alert>
+      ) : (
+        <Alert
+          title={suggested_goals.length > 0 ? 'Отметил что-то новое?' : isRefused(run) ? 'Цели пока не подобраны' : 'Отметок хватает, чтобы подобрать цели'}
+          action={
+            <Button size="sm" variant={suggested_goals.length > 0 ? 'secondary' : 'primary'} loading={start.isPending} onClick={() => start.mutate()}>
+              {suggested_goals.length > 0 || isRefused(run) ? 'Подобрать ещё раз' : 'Подобрать цели'}
+            </Button>
+          }
+        >
+          {suggested_goals.length > 0
+            ? 'Цели можно подобрать заново с учётом новых отметок.'
+            : isRefused(run)
+              ? `${refusalText(run)} Цель можно выбрать и самому.`
+              : 'Помощник предложит две-три цели и покажет цену пути к каждой.'}
+        </Alert>
+      )}
+      <Alert
+        title="Пока не знаешь, чего хочешь?"
+        action={
+          <div className="row">
+            <Button size="sm" loading={explore.isPending} onClick={startExploring}>
+              Попробовать разное
+            </Button>
+            <Link to="/goal" className="btn btn-sm">
+              Выбрать цель самому
+            </Link>
+          </div>
+        }
+      >
+        Соберём короткий маршрут из лёгких шагов в разных направлениях, чтобы понять, что нравится.
+      </Alert>
+    </div>
+  )
+}
+
 /** Real opportunities to react to. Without a goal, reactions turn into two or three suggested goals. */
 export function Feed() {
   const feed = useFeed()
@@ -110,25 +176,14 @@ export function Feed() {
   const react = useReact()
   if (feed.isPending) return <Spinner />
   if (feed.isError) return <LoadError error={feed.error} onRetry={() => void feed.refetch()} />
-  const { items, reactions, suggested_goals, reactions_needed } = feed.data
+  const { items, reactions } = feed.data
   const hasGoal = Boolean(goal.data)
-  const suggestionsPending = backend.pending.goalSuggestions
   const reacted = Object.keys(reactions).length
   return (
     <div className="stack-lg">
-      <PageHeader title="Возможности" lead={hasGoal ? 'Отмечай, что интересно: это учтём при следующей перестройке маршрута.' : suggestionsPending ? 'Отмечай, что интересно, а что нет.' : 'Отмечай, что интересно, а что нет. По реакциям предложим цели.'} />
+      <PageHeader title="Возможности" lead={hasGoal ? 'Отмечай, что интересно: это учтём при следующей перестройке маршрута.' : 'Отмечай, что интересно, а что нет. По отметкам подберём цели.'} />
       <DomainSampleNotice />
-      {!hasGoal && suggested_goals.length > 0 && <SuggestedGoals goals={suggested_goals} />}
-      {!hasGoal && suggestionsPending && (
-        <Alert title="Цели по реакциям пока не предлагаем" action={<Link to="/goal" className="btn btn-sm">Выбрать цель</Link>}>
-          Эта часть ещё не подключена. Реакции сохраняются и пригодятся позже, а цель можно выбрать самому.
-        </Alert>
-      )}
-      {!hasGoal && !suggestionsPending && suggested_goals.length === 0 && reactions_needed > 0 && (
-        <Alert>
-          Ещё {reactions_needed} {plural(reactions_needed, 'реакция', 'реакции', 'реакций')}, и предложим цели.
-        </Alert>
-      )}
+      {goal.isSuccess && !hasGoal && <GoalSuggestions feed={feed.data} />}
       {react.isError && <Alert tone="error">{errorText(react.error)}</Alert>}
       {reacted > 0 && items.length > 0 && (
         <p className="caption">

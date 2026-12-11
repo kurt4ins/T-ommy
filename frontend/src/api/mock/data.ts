@@ -356,7 +356,9 @@ function variantIdsFor(goal: Goal, serves: StepSeed['serves']): string[] {
 
 /** Builds the proposed strategies for a goal. Stands in for the agent until its module is merged. */
 export function buildStrategies(goal: Goal, now: Date): PlanVersion[] {
-  const seeds = goal.type === 'internship' ? internshipStrategies : universityStrategies
+  // "Try different things" has no variants to serve: one route of the first light steps.
+  const exploring = goal.type === 'exploration'
+  const seeds = exploring ? universityStrategies.slice(0, 1) : goal.type === 'internship' ? internshipStrategies : universityStrategies
   return seeds.map((seed, index) => {
     const steps: PlanStep[] = seed.steps
       .map((step) => {
@@ -383,7 +385,7 @@ export function buildStrategies(goal: Goal, now: Date): PlanVersion[] {
         }
       })
       // A step that serves none of the chosen universities has no place in the plan.
-      .filter((step) => step.serves_variant_ids.length > 0)
+      .filter((step) => (exploring ? step.kind !== 'exam_prep' : step.serves_variant_ids.length > 0))
     const ids = new Set(steps.map((step) => step.id))
     const edges = seed.edges
       .filter(([from, to]) => ids.has(from) && ids.has(to))
@@ -394,7 +396,7 @@ export function buildStrategies(goal: Goal, now: Date): PlanVersion[] {
       id: `version-${index + 1}`,
       goal_id: goal.id,
       number: index + 1,
-      strategy: seed.strategy,
+      strategy: exploring ? 'custom' : seed.strategy,
       status: 'proposed',
       feasibility: seed.conditional ? 'conditional' : 'confirmed',
       summary: seed.summary,
@@ -487,6 +489,9 @@ export function suggestGoals(liked: Opportunity[]): SuggestedGoal[] {
       key_steps: ['Python и алгоритмы', 'Одна олимпиада с льготой', 'ЕГЭ по математике и информатике'],
       program_ids: ['prog-itmo-4', 'prog-hse-4', 'prog-cu-4'],
       opportunity_id: null,
+      total_hours: 620,
+      steps_with_unknown_hours: 2,
+      why: 'Ты отмечал курсы по Python и анализу данных',
     },
     {
       id: 'suggest-olymp',
@@ -497,6 +502,9 @@ export function suggestGoals(liked: Opportunity[]): SuggestedGoal[] {
       key_steps: ['Алгоритмы и структуры данных', '«Высшая проба» и олимпиада ИТМО', 'ЕГЭ для подтверждения льготы'],
       program_ids: ['prog-hse-2', 'prog-itmo-2'],
       opportunity_id: null,
+      total_hours: 780,
+      steps_with_unknown_hours: 2,
+      why: 'Тебе интересны олимпиады по программированию',
     },
     {
       id: 'suggest-internship',
@@ -507,6 +515,9 @@ export function suggestGoals(liked: Opportunity[]): SuggestedGoal[] {
       key_steps: ['Python', 'Проект в портфолио', 'Заявка и тестовое задание'],
       program_ids: [],
       opportunity_id: 'opp-intern-tbank',
+      total_hours: 110,
+      steps_with_unknown_hours: 0,
+      why: null,
     },
   ]
   return likesInternships ? [goals[2]!, goals[0]!, goals[1]!] : goals

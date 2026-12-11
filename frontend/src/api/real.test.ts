@@ -148,18 +148,73 @@ describe('real backend', () => {
     expect(calls[0]).toContain('organization_id=o1')
   })
 
-  it('builds the feed from the catalog and the reactions, and suggests no goals of its own', async () => {
+  const run = (extra: Record<string, unknown> = {}) => ({
+    id: 'run1',
+    trigger: 'build',
+    status: 'queued',
+    current_stage: null,
+    completed_stages: [],
+    message: null,
+    error: null,
+    proposal_version_ids: [],
+    created_at: '2026-12-11T05:00:00Z',
+    finished_at: null,
+    ...extra,
+  })
+
+  it('builds the feed from the catalog, the reactions and what the agent has suggested', async () => {
     routes.set('GET /api/catalog/feed', () => [{ id: 'opp1', title: 'Курс' }])
     routes.set('GET /api/profile/reactions', () => [
       { opportunity_id: 'opp7', reaction: 'like' },
       { opportunity_id: 'opp8', reaction: 'dislike' },
     ])
-    expect(await realDomain.getFeed()).toMatchObject({
-      items: [{ id: 'opp1' }],
+    routes.set('GET /api/agent/goal-suggestions', () => ({ suggested_goals: [], reactions_needed: 3, run: null }))
+    expect(await realDomain.getFeed()).toEqual({
+      items: [{ id: 'opp1', title: 'Курс' }],
       reactions: { opp7: 'like', opp8: 'dislike' },
       suggested_goals: [],
       reactions_needed: 3,
+      suggestions_run: null,
     })
+    const failed = run({ trigger: 'suggest_goals', status: 'failed', error: 'model_unavailable', message: 'Сейчас не удалось' })
+    routes.set('GET /api/agent/goal-suggestions', () => ({ suggested_goals: [], reactions_needed: 0, run: failed }))
+    expect((await realDomain.getFeed()).suggestions_run).toMatchObject({ status: 'failed', message: 'Сейчас не удалось' })
+  })
+
+  it('asks the agent for routes and for goals with the right kind of run', async () => {
+    const sent: unknown[] = []
+    routes.set('POST /api/agent/runs', async (request) => {
+      sent.push(await request.json())
+      return reply(run(), 201)
+    })
+    expect(await realDomain.startBuild()).toMatchObject({ id: 'run1', status: 'queued' })
+    await realDomain.startGoalSuggestions()
+    expect(sent).toEqual([{ trigger: 'build' }, { trigger: 'suggest_goals' }])
+  })
+
+  it('reads the latest run that builds routes, and nothing when there was none', async () => {
+    routes.set('GET /api/agent/runs/latest', () => reply(null))
+    expect(await realDomain.getBuildRun()).toBeNull()
+    expect(calls[0]).toContain('trigger=build')
+    routes.set('GET /api/agent/runs/latest', () => run({ status: 'failed', error: 'model_unavailable' }))
+    expect(await realDomain.getBuildRun()).toMatchObject({ status: 'failed', error: 'model_unavailable' })
+  })
+
+  it("passes the agent's \"not now\" with its code, so the screen can show it calmly", async () => {
+    routes.set('POST /api/agent/runs', () => failure(409, 'agent_busy', 'Я ещё работаю над прошлым запросом'))
+    routes.set('POST /api/agent/chat', () => failure(409, 'agent_run_limit', 'На сегодня запросы закончились'))
+    await expect(realDomain.startBuild()).rejects.toMatchObject({ code: 'agent_busy', message: 'Я ещё работаю над прошлым запросом' })
+    await expect(realDomain.sendChatMessage('Почему так?')).rejects.toMatchObject({ code: 'agent_run_limit' })
+  })
+
+  it('sends a chat message and returns the dialog with the run that answers it', async () => {
+    routes.set('POST /api/agent/chat', async (request) => {
+      const { content } = (await request.json()) as { content: string }
+      return reply({ messages: [{ id: 'm1', role: 'user', content, run_id: 'run1', created_at: '2026-12-11T05:00:00Z', proposal_version_id: null }], active_run: run({ trigger: 'chat' }) }, 201)
+    })
+    const chat = await realDomain.sendChatMessage('Почему так?')
+    expect(chat.messages).toMatchObject([{ role: 'user', content: 'Почему так?' }])
+    expect(chat.active_run).toMatchObject({ trigger: 'chat', status: 'queued' })
   })
 
   it('searches achievements among olympiads and courses only', async () => {

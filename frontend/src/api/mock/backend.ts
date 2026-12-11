@@ -132,6 +132,11 @@ export function createMockBackend(
       status: done ? 'succeeded' : 'running',
       current_stage: done ? null : (STAGES[index] ?? null),
       completed_stages: done ? STAGES : STAGES.slice(0, index),
+      message: null,
+      error: null,
+      proposal_version_ids: [],
+      created_at: new Date(run.started_at).toISOString(),
+      finished_at: done ? new Date(run.started_at + STAGES.length * stageMs).toISOString() : null,
     }
   }
 
@@ -145,7 +150,7 @@ export function createMockBackend(
           id: nextId(state, 'msg'),
           role: 'assistant',
           content:
-            'Это пример ответа: агент подключится, когда его модуль будет готов. Твой вопрос сохранён, маршрут не менялся.',
+            'Это пример ответа: в режиме примеров помощник не подключён. Твой вопрос сохранён, маршрут не менялся.',
           run_id: run.id,
           created_at: now().toISOString(),
           proposal_version_id: null,
@@ -154,11 +159,32 @@ export function createMockBackend(
     }
   }
 
-  function activeRun(state: State, trigger: AgentRun['trigger']): AgentRun | null {
+  function latestRun(state: State, trigger: AgentRun['trigger']): AgentRun | null {
     const run = state.runs.findLast((item) => item.trigger === trigger)
-    if (!run) return null
-    const view = runView(run)
-    return view.status === 'running' ? view : null
+    return run ? runView(run) : null
+  }
+
+  function activeRun(state: State, trigger: AgentRun['trigger']): AgentRun | null {
+    const view = latestRun(state, trigger)
+    return view?.status === 'running' ? view : null
+  }
+
+  /** As on the server: one run of the person at a time. */
+  function startRun(state: State, trigger: AgentRun['trigger'], question: string | null = null): StoredRun {
+    if (state.runs.some((item) => runView(item).status === 'running')) {
+      throw new BackendError(409, 'agent_busy', 'Я ещё работаю над прошлым запросом. Дождись ответа и напиши снова')
+    }
+    const run: StoredRun = { id: nextId(state, 'run'), trigger, started_at: now().getTime(), question, finished: false }
+    state.runs.push(run)
+    return run
+  }
+
+  function rebuildStrategies(state: State): void {
+    if (!state.goal) throw new BackendError(404, 'goal_not_found', 'У тебя пока нет цели. Выбери её, и мы построим маршрут')
+    const kept = state.versions.filter((version) => version.status !== 'proposed' || version.diff !== null)
+    const first = Math.max(0, ...kept.map((version) => version.number))
+    const fresh = buildStrategies(state.goal, now()).map((version, index) => ({ ...version, id: `version-${first + index + 1}`, number: first + index + 1 }))
+    state.versions = [...kept, ...fresh]
   }
 
   function accepted(state: State): PlanVersion | null {
@@ -372,23 +398,33 @@ export function createMockBackend(
         }
         state.goal = goal
         state.versions = buildStrategies(goal, now())
-        state.runs.push({ id: nextId(state, 'run'), trigger: 'build', started_at: now().getTime(), question: null, finished: false })
         return goal
       })
     },
 
-    async proposeStrategies() {
-      update((state) => {
-        if (!state.goal) throw new BackendError(404, 'goal_not_found', 'У тебя пока нет цели. Выбери её, и мы построим маршрут')
-        const kept = state.versions.filter((version) => version.status !== 'proposed' || version.diff !== null)
-        const first = Math.max(0, ...kept.map((version) => version.number))
-        const fresh = buildStrategies(state.goal, now()).map((version, index) => ({ ...version, id: `version-${first + index + 1}`, number: first + index + 1 }))
-        state.versions = [...kept, ...fresh]
+    async startBuild() {
+      return update((state) => {
+        rebuildStrategies(state)
+        return runView(startRun(state, 'build'))
       })
-      return []
     },
     async getBuildRun() {
-      return activeRun(load(), 'build')
+      const state = load()
+      const run = latestRun(state, 'build')
+      if (run?.status !== 'succeeded') return run
+      return { ...run, proposal_version_ids: state.versions.filter((version) => version.status === 'proposed' && version.diff === null).map((version) => version.id) }
+    },
+    async proposeStrategies() {
+      update(rebuildStrategies)
+      return []
+    },
+    async startExploration() {
+      return update((state) => {
+        if (state.goal) throw new BackendError(409, 'goal_exists', 'У тебя уже есть цель')
+        state.goal = { id: nextId(state, 'goal'), type: 'exploration', title: 'Попробовать разные направления', status: 'active', target_date: null, variants: [] }
+        state.versions = buildStrategies(state.goal, now())
+        return runView(startRun(state, 'build'))
+      })
     },
     async getStrategies() {
       const state = load()
@@ -500,13 +536,23 @@ export function createMockBackend(
       const all = sampleOpportunities(now())
       const count = Object.keys(state.reactions).length
       const liked = all.filter((item) => state.reactions[item.id] === 'like')
+      const suggestions = latestRun(state, 'suggest_goals')
       return {
         // As on the real backend: what the person has reacted to leaves the feed.
         items: all.filter((item) => !(item.id in state.reactions)),
         reactions: state.reactions,
-        suggested_goals: count >= REACTIONS_FOR_SUGGESTIONS ? suggestGoals(liked) : [],
+        // Shown once the person has asked for them and the run has finished.
+        suggested_goals: suggestions?.status === 'succeeded' ? suggestGoals(liked) : [],
         reactions_needed: Math.max(0, REACTIONS_FOR_SUGGESTIONS - count),
+        suggestions_run: suggestions,
       }
+    },
+    async startGoalSuggestions() {
+      return update((state) => {
+        const left = REACTIONS_FOR_SUGGESTIONS - Object.keys(state.reactions).length
+        if (left > 0) throw new BackendError(422, 'not_enough_reactions', `Отметь ещё ${left} в ленте, и я предложу цели`)
+        return runView(startRun(state, 'suggest_goals'))
+      })
     },
     async react(opportunityId, reaction) {
       update((state) => {
@@ -523,8 +569,7 @@ export function createMockBackend(
     },
     async sendChatMessage(content) {
       update((state) => {
-        const run: StoredRun = { id: nextId(state, 'run'), trigger: 'chat', started_at: now().getTime(), question: content, finished: false }
-        state.runs.push(run)
+        const run = startRun(state, 'chat', content)
         state.messages.push({
           id: nextId(state, 'msg'),
           role: 'user',

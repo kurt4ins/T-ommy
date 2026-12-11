@@ -4,7 +4,7 @@
  * Everything the backend already serves comes from the generated `schema.d.ts` (docs/api/openapi.json).
  * Two kinds of types are written by hand here:
  * - the free-form JSON of a plan version (`metrics`, `diff`), which the schema leaves as an open object;
- * - the draft contract of the agent and of manual events, whose endpoints are not merged yet.
+ * - the draft contract of manual events, whose endpoints are not merged yet.
  */
 
 import type { components } from './schema'
@@ -136,49 +136,29 @@ export type QuietHours = Schema['QuietHoursBody']
 
 export type QuarantineItem = Schema['QuarantinedVersion']
 
-// --- Draft contract: the agent (its HTTP API is not merged yet) -----------------------------------
+// --- The agent ------------------------------------------------------------------------------------
 
-export interface SuggestedGoal {
-  id: string
-  type: GoalType
-  title: string
-  /** Price of the path: duration and load, phrased by the backend. */
-  duration: string
-  hours_per_week: number
-  key_steps: string[]
-  program_ids: string[]
-  opportunity_id: string | null
-}
+export type SuggestedGoal = Schema['SuggestedGoalResponse']
+
+export type AgentStage = Schema['Stage']
+export type AgentRunStatus = Schema['RunStatus']
+/**
+ * A run of the agent. `message` is what the person reads when it ends: the explanation of the result
+ * or the reason there is none. `error` is a short code for the screens, not for the person.
+ */
+export type AgentRun = Schema['RunResponse']
 
 export interface FeedState {
   items: Opportunity[]
   reactions: Record<string, Reaction>
-  /** Empty until there are enough reactions. */
+  /** Empty until there are enough reactions and the agent has picked goals. */
   suggested_goals: SuggestedGoal[]
   reactions_needed: number
+  /** The latest run that picks goals by the reactions, or null if there was none. */
+  suggestions_run: AgentRun | null
 }
 
-export type AgentStage = 'understand' | 'search' | 'check' | 'assemble' | 'compare' | 'explain'
-export type AgentRunStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'limit_exceeded'
-
-export interface AgentRun {
-  id: string
-  trigger: 'build' | 'replan' | 'chat' | 'suggest_goals'
-  status: AgentRunStatus
-  /** Stage in progress; null before the start and after the end. */
-  current_stage: AgentStage | null
-  completed_stages: AgentStage[]
-}
-
-export interface ChatMessage {
-  id: string
-  role: 'user' | 'assistant'
-  content: string
-  run_id: string | null
-  created_at: string
-  /** Set when the answer comes with a plan proposal to confirm. */
-  proposal_version_id: string | null
-}
+export type ChatMessage = Schema['ChatMessageResponse']
 
 export interface ChatState {
   messages: ChatMessage[]

@@ -87,13 +87,27 @@ describe('sample backend', () => {
     expect((await domain.getExamScores()).map((score) => score.score)).toEqual([80, 80, 80])
   })
 
-  it('suggests goals only after enough reactions in the feed', async () => {
+  it('suggests goals only after enough reactions and only when asked', async () => {
     const feed = await domain.getFeed()
     expect(feed.suggested_goals).toEqual([])
+    await expect(domain.startGoalSuggestions()).rejects.toMatchObject({ code: 'not_enough_reactions' })
     let latest = feed
     for (const item of feed.items.slice(0, feed.reactions_needed)) latest = await domain.react(item.id, 'like')
     expect(latest.reactions_needed).toBe(0)
+    expect(latest.suggested_goals).toEqual([])
+    await domain.startGoalSuggestions()
+    latest = await domain.getFeed()
+    expect(latest.suggestions_run).toMatchObject({ trigger: 'suggest_goals', status: 'succeeded' })
     expect(latest.suggested_goals.length).toBeGreaterThanOrEqual(2)
     expect(latest.suggested_goals.length).toBeLessThanOrEqual(3)
+  })
+
+  it('names the routes a finished build run has proposed', async () => {
+    expect(await domain.getBuildRun()).toBeNull()
+    const run = await domain.startBuild()
+    expect(run.trigger).toBe('build')
+    const latest = await domain.getBuildRun()
+    expect(latest?.status).toBe('succeeded')
+    expect(latest?.proposal_version_ids).toEqual((await domain.getStrategies()).map((version) => version.id))
   })
 })
