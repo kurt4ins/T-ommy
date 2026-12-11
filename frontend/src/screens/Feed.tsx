@@ -1,18 +1,19 @@
 import { ThumbsDown, ThumbsUp } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 
-import { useCreateGoal, useFeed, useGoal, useReact, useStartExploration, useStartGoalSuggestions } from '../api/hooks'
+import { useCreateGoal, useFeed, useGoal, useProgramNames, useReact, useStartExploration, useStartGoalSuggestions } from '../api/hooks'
 import type { FeedState, Opportunity, Reaction, SuggestedGoal } from '../api/types'
 import { isActive, isAgentNotNow, isRefused, refusalText } from '../domain/agent'
 import { formatDate, formatHours, formatMoney, plural } from '../domain/format'
 import { kindLabels } from '../domain/labels'
-import { outcomeLines } from '../domain/opportunity'
+import { outcomeLines, type ProgramContext } from '../domain/opportunity'
 import { AgentStages } from '../features/route/AgentStages'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
-function OpportunityCard({ item, reaction, onReact }: { item: Opportunity; reaction: Reaction | undefined; onReact: (reaction: Reaction) => void }) {
+function OpportunityCard({ item, programs, reaction, onReact }: { item: Opportunity; programs: ProgramContext | undefined; reaction: Reaction | undefined; onReact: (reaction: Reaction) => void }) {
+  const gives = outcomeLines(item, programs)
   return (
     <Card as="article" className="feed-card" aria-label={item.title}>
       <div className="row-between">
@@ -23,9 +24,9 @@ function OpportunityCard({ item, reaction, onReact }: { item: Opportunity; react
         <h3>{item.title}</h3>
         <p className="caption">{item.organization_name}</p>
       </div>
-      {outcomeLines(item).length > 0 && (
+      {gives.length > 0 && (
         <ul className="plain-list stack-sm">
-          {outcomeLines(item).map((line) => (
+          {gives.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
@@ -174,10 +175,12 @@ export function Feed() {
   const feed = useFeed()
   const goal = useGoal()
   const react = useReact()
+  const names = useProgramNames()
   if (feed.isPending) return <Spinner />
   if (feed.isError) return <LoadError error={feed.error} onRetry={() => void feed.refetch()} />
   const { items, reactions } = feed.data
   const hasGoal = Boolean(goal.data)
+  const programs: ProgramContext | undefined = names.data ? { names: new Map(Object.entries(names.data)) } : undefined
   const reacted = Object.keys(reactions).length
   return (
     <div className="stack-lg">
@@ -195,7 +198,7 @@ export function Feed() {
       ) : (
         <div className="grid-cards">
           {items.map((item) => (
-            <OpportunityCard key={item.id} item={item} reaction={reactions[item.id]} onReact={(reaction) => react.mutate({ opportunityId: item.id, reaction })} />
+            <OpportunityCard key={item.id} item={item} programs={programs} reaction={reactions[item.id]} onReact={(reaction) => react.mutate({ opportunityId: item.id, reaction })} />
           ))}
         </div>
       )}

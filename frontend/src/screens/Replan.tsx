@@ -9,6 +9,7 @@ import { diffLabels } from '../domain/labels'
 import { viewReplan } from '../domain/replan'
 import { StepStatusBadge } from '../features/route/StepStatus'
 import { DomainSampleNotice } from '../layout/Shell'
+import { pendingFacts } from '../domain/caveats'
 import { PlanCaveats } from '../features/route/PlanCaveats'
 import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
@@ -72,7 +73,7 @@ export function Replan() {
   const busy = accept.isPending || reject.isPending
   return (
     <div className="stack-lg">
-      <PageHeader title="Изменились условия" lead="Подготовили другой маршрут. Текущий действует, пока ты не примешь новый." />
+      <PageHeader title="Есть новая версия маршрута" lead="Текущий маршрут действует, пока ты не примешь новый." />
       <DomainSampleNotice />
       <Card className="stack-sm">
         <h3>Что произошло</h3>
@@ -86,10 +87,10 @@ export function Replan() {
         )}
       </Card>
       <PlanCaveats metrics={version.metrics} />
-      {(version.metrics?.unconfirmed_facts ?? []).length > 0 && (
+      {pendingFacts(version.metrics).length > 0 && (
         <Alert title="Новая версия условная: часть фактов ждёт подтверждения">
           <ul>
-            {(version.metrics?.unconfirmed_facts ?? []).map((fact) => (
+            {pendingFacts(version.metrics).map((fact) => (
               <li key={fact}>{fact}</li>
             ))}
           </ul>
@@ -146,6 +147,21 @@ export function Replan() {
               </ul>
             </div>
           )}
+          {view.keptFailed.length > 0 && (
+            <div className="stack-sm">
+              <p className="caption">Не получилось, остаётся в истории</p>
+              <ul className="diff-list">
+                {view.keptFailed.map((item) => (
+                  <li key={item.step_id} className="diff-item">
+                    <div className="row-between">
+                      <span>{item.title}</span>
+                      <StepStatusBadge status="failed" />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {view.keptOpen.length > 0 && (
             <div className="stack-sm">
               <p className="caption">Без изменений</p>
@@ -161,7 +177,7 @@ export function Replan() {
               </ul>
             </div>
           )}
-          {view.keptDone.length === 0 && view.keptOpen.length === 0 && <p className="muted">Все шаги затронуты изменением.</p>}
+          {view.keptDone.length === 0 && view.keptOpen.length === 0 && view.keptFailed.length === 0 && <p className="muted">Все шаги затронуты изменением.</p>}
         </Card>
       </div>
       {failure && <Alert tone="error">{errorText(failure)}</Alert>}

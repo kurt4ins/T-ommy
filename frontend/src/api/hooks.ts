@@ -109,6 +109,10 @@ export const usePrograms = (organizationId: string | null) =>
     queryFn: () => domain.getPrograms(organizationId!),
     enabled: organizationId !== null,
   })
+/** A record of the catalog changes rarely: one read serves the whole visit of the screen. */
+export const useOpportunity = (id: string | null) =>
+  useQuery({ queryKey: ['opportunity', id ?? ''], queryFn: () => domain.getOpportunity(id!), enabled: id !== null, staleTime: 5 * 60_000 })
+export const useProgramNames = () => useQuery({ queryKey: ['program-names'], queryFn: domain.getProgramNames, staleTime: 5 * 60_000 })
 export const useInternships = () => useQuery({ queryKey: keys.internships, queryFn: domain.getInternships })
 export const useGoal = (enabled = true) => useQuery({ queryKey: keys.goal, queryFn: domain.getGoal, enabled })
 
