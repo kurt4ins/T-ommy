@@ -1,5 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { useMe, useProfile } from '../api/hooks'
@@ -14,33 +13,12 @@ import {
   studyValue,
 } from '../domain/onboarding'
 import { useAutoAdvance } from '../features/onboarding/autoAdvance'
+import { QuizStep } from '../features/onboarding/QuizStep'
 import { readDraft, saveDraft } from '../features/onboarding/draft'
 import { Wizard } from '../layout/Shell'
 import { Button, Choice } from '../ui'
 
 const STEPS = 2
-function Dots({ step }: { step: number }) {
-  return (
-    <div className="steps-dots" role="img" aria-label={`Шаг ${step + 1} из ${STEPS}`}>
-      {Array.from({ length: STEPS }, (_, index) => (
-        <span key={index} className={index <= step ? 'is-done' : undefined} />
-      ))}
-    </div>
-  )
-}
-
-function Question({ title, why, children }: { title: string; why: string; children: ReactNode }) {
-  return (
-    <>
-      <div>
-        <h2>{title}</h2>
-        <p className="muted">{why}</p>
-      </div>
-      {children}
-    </>
-  )
-}
-
 /**
  * Two taps before anything else: who the person is and what they want.
  * Then the preview of the catalog for these answers; region, time and money are asked after registration.
@@ -104,65 +82,66 @@ export function Onboarding() {
   const intentValue = intent === 'unknown' || intent === goal ? intent : null
 
   return (
-    <Wizard aside={<Dots step={step} />}>
-      <form
-        className="stack-lg"
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (step === 0 && study) setStep(1)
-          else if (step === 1) finish(intentValue)
-        }}
-      >
-        {step === 0 && (
-          <Question title="Где ты сейчас учишься" why="От класса или курса зависят олимпиады, курсы и сроки, которые тебе подходят.">
-            <div className="stack" {...studyAdvance.wrapperProps}>
-              {studyGroups.map((group) => (
-                <Choice
-                  key={group.legend}
-                  legend={group.legend}
-                  columns={4}
-                  value={study ? studyValue(study) : null}
-                  onChange={(value) => {
-                    setStudy(parseStudy(value))
-                    studyAdvance.chosen(null)
-                  }}
-                  options={group.options}
-                />
-              ))}
-            </div>
-          </Question>
-        )}
-        {step === 1 && study && (
-          <Question title="Чего хочешь добиться" why="Под цель подберём программы и сроки. Если пока не знаешь, это нормально: начнём с ленты возможностей.">
-            <div {...intentAdvance.wrapperProps}>
+    <Wizard aside={!signedIn && <Link to="/login">Войти</Link>}>
+      {step === 0 && (
+        <QuizStep
+          step={0}
+          total={STEPS}
+          title="Где ты сейчас учишься?"
+          why="От класса или курса зависят олимпиады, курсы и сроки, которые тебе подходят."
+          onBack={null}
+          submitLabel="Дальше"
+          canSubmit={study !== null}
+          onSubmit={() => setStep(1)}
+        >
+          <div className="stack-lg" {...studyAdvance.wrapperProps}>
+            {studyGroups.map((group) => (
               <Choice
-                legend="Цель"
-                value={intentValue}
+                key={group.legend}
+                legend={group.legend}
+                columns={2}
+                marks
+                value={study ? studyValue(study) : null}
                 onChange={(value) => {
-                  setIntent(value)
-                  intentAdvance.chosen(value)
+                  setStudy(parseStudy(value))
+                  studyAdvance.chosen(null)
                 }}
-                options={[
-                  goal === 'university'
-                    ? { value: 'university' as const, label: 'Поступить в вуз на ИТ-направление', hint: 'Покажем программы и олимпиады, которые дают льготы' }
-                    : { value: 'internship' as const, label: 'Попасть на стажировку или первую работу', hint: 'Покажем стажировки и сроки подачи заявок' },
-                  { value: 'unknown' as const, label: 'Пока не знаю', hint: 'Покажем, что есть для твоего класса, и поможем выбрать' },
-                ]}
+                options={group.options}
               />
-            </div>
-          </Question>
-        )}
-        <div className="wizard-actions">
-          {step > 0 && (
-            <Button onClick={() => setStep(step - 1)} aria-label="Назад">
-              <ArrowLeft size={20} aria-hidden />
-            </Button>
-          )}
-          <Button type="submit" variant="primary" disabled={step === 0 ? !study : !intentValue}>
-            {step === 0 ? 'Дальше' : signedIn ? 'Дальше' : 'Показать, что есть'}
-          </Button>
-        </div>
-      </form>
+            ))}
+          </div>
+        </QuizStep>
+      )}
+      {step === 1 && study && (
+        <QuizStep
+          step={1}
+          total={STEPS}
+          title="Чего хочешь добиться?"
+          why="Под цель подберём программы и сроки. Если пока не знаешь, это нормально: начнём с ленты возможностей."
+          onBack={() => setStep(0)}
+          submitLabel={signedIn ? 'Дальше' : 'Показать, что есть'}
+          canSubmit={intentValue !== null}
+          onSubmit={() => finish(intentValue)}
+        >
+          <div {...intentAdvance.wrapperProps}>
+            <Choice
+              legend="Цель"
+              marks
+              value={intentValue}
+              onChange={(value) => {
+                setIntent(value)
+                intentAdvance.chosen(value)
+              }}
+              options={[
+                goal === 'university'
+                  ? { value: 'university' as const, label: 'Поступить в вуз на ИТ-направление', hint: 'Покажем программы и олимпиады, которые дают льготы' }
+                  : { value: 'internship' as const, label: 'Попасть на стажировку или первую работу', hint: 'Покажем стажировки и сроки подачи заявок' },
+                { value: 'unknown' as const, label: 'Пока не знаю', hint: 'Покажем, что есть для твоего класса, и поможем выбрать' },
+              ]}
+            />
+          </div>
+        </QuizStep>
+      )}
     </Wizard>
   )
 }

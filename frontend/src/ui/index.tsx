@@ -136,17 +136,35 @@ interface ChoiceOption<T extends string> {
 }
 
 /** A group of large tappable options: one choice, shown as radio buttons to assistive technology. */
-export function Choice<T extends string>({ legend, options, value, onChange, columns = 1 }: { legend: string; options: ChoiceOption<T>[]; value: T | null; onChange: (value: T) => void; columns?: 1 | 2 | 3 | 4 }) {
+export function Choice<T extends string>({
+  legend,
+  options,
+  value,
+  onChange,
+  columns = 1,
+  marks = false,
+}: {
+  legend: string
+  options: ChoiceOption<T>[]
+  value: T | null
+  onChange: (value: T) => void
+  columns?: 1 | 2 | 3 | 4
+  /** Shows a radio circle in every option: rows of a questionnaire rather than tiles. */
+  marks?: boolean
+}) {
   const name = useId()
   return (
     <fieldset className="choice">
       <legend>{legend}</legend>
       <div className={cx('choice-grid', `choice-cols-${columns}`)}>
         {options.map((option) => (
-          <label key={option.value} className={cx('choice-option', value === option.value && 'is-selected')}>
+          <label key={option.value} className={cx('choice-option', marks && 'choice-option-marked', value === option.value && 'is-selected')}>
             <input type="radio" name={name} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} />
-            <span className="choice-label">{option.label}</span>
-            {option.hint && <span className="choice-hint">{option.hint}</span>}
+            {marks && <span className="choice-mark" aria-hidden />}
+            <span className="choice-text">
+              <span className="choice-label">{option.label}</span>
+              {option.hint && <span className="choice-hint">{option.hint}</span>}
+            </span>
           </label>
         ))}
       </div>
