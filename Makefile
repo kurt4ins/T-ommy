@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 COMPOSE_DEV := docker compose -f compose.yml -f compose.dev.yml
 
-.PHONY: help up dev down logs infra migrate seed migration test lint format typecheck check schema-docs openapi frontend-install frontend-dev frontend-check
+.PHONY: help up dev down logs infra migrate seed migration test lint format typecheck check schema-docs openapi frontend-install frontend-dev frontend-check frontend-mock
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -57,5 +57,8 @@ frontend-install: ## Install frontend dependencies
 frontend-dev: ## Start the frontend on http://localhost:5173
 	cd frontend && npm run dev
 
-frontend-check: ## Lint, type-check and build the frontend
-	cd frontend && npm run lint && npm run typecheck && npm run build
+frontend-check: ## Lint, test, type-check and build the frontend
+	cd frontend && npm run lint && npm test && npm run build
+
+frontend-mock: ## Start the frontend on sample data, without the backend
+	cd frontend && npm run dev:mock

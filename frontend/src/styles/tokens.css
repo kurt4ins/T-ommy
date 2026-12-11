@@ -32,3 +32,21 @@
 }
 @media (max-width: 767px) { :root { --nav-display: 36px; --nav-h1: 28px; } }
 @media (prefers-reduced-motion: reduce) { :root { --nav-motion-fast: 0ms; --nav-motion-normal: 0ms; --nav-motion-slow: 0ms; } }
+
+/* Added with the frontend work: surfaces and accents the screens need on top of the base set. */
+:root {
+  --nav-brand-soft: #FFF5BF;
+  --nav-brand-border: #E0B400;
+  --nav-field: #F0F1F3;
+  --nav-field-hover: #E7E8EB;
+  --nav-neutral: #ECEDEF;
+  --nav-neutral-hover: #E1E3E6;
+  --nav-success-soft: #E3F4EB;
+  --nav-error-soft: #FBE6E8;
+  --nav-warning-soft: #FFF1CC;
+  --nav-info-soft: #E6EEFD;
+  --nav-font: 'Inter Variable', Inter, system-ui, sans-serif;
+  --nav-header-h: 64px;
+  --nav-tabbar-h: 60px;
+  --nav-panel-w: 380px;
+}
