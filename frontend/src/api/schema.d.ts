@@ -210,6 +210,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/agent/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The dialog panel: messages and the run in progress */
+        get: operations["ApiAgentChatReadChat"];
+        put?: never;
+        /** Send a message. The answer comes with a run */
+        post: operations["ApiAgentChatSend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/exploration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** No goal chosen: create an exploration goal and build a route of easy steps */
+        post: operations["ApiAgentExplorationExplore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/goal-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Goals suggested from reactions in the feed */
+        get: operations["ApiAgentGoalSuggestionsReadSuggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a run: build routes or suggest goals */
+        post: operations["ApiAgentRunsStart"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/runs/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The latest run of a kind, or null */
+        get: operations["ApiAgentRunsLatestLatest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A run: its state, the stage in progress and the stages passed */
+        get: operations["ApiAgentRunsRunIdRead"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/catalog/feed": {
         parameters: {
             query?: never;
@@ -910,6 +1013,27 @@ export interface components {
         CalendarResponse: {
             url: string;
         };
+        /** ChatMessageResponse */
+        ChatMessageResponse: {
+            content: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            proposal_version_id: string | null;
+            role: components["schemas"]["ChatRole"];
+            run_id: string | null;
+        };
+        /**
+         * ChatRole
+         * @enum {string}
+         */
+        ChatRole: "user" | "assistant";
+        /** ChatStateResponse */
+        ChatStateResponse: {
+            active_run: components["schemas"]["RunResponse"] | null;
+            messages: components["schemas"]["ChatMessageResponse"][];
+        };
         /** CloseGoalRequest */
         CloseGoalRequest: {
             status?: components["schemas"]["GoalStatus"];
@@ -1342,6 +1466,36 @@ export interface components {
          * @enum {string}
          */
         RequirementType: "grade" | "region" | "skill" | "result" | "time" | "money";
+        /** RunResponse */
+        RunResponse: {
+            completed_stages: components["schemas"]["Stage"][];
+            /** Format: date-time */
+            created_at: string;
+            current_stage: components["schemas"]["Stage"] | null;
+            error: string | null;
+            finished_at: string | null;
+            /** Format: uuid */
+            id: string;
+            message: string | null;
+            proposal_version_ids: string[];
+            status: components["schemas"]["RunStatus"];
+            trigger: components["schemas"]["RunTrigger"];
+        };
+        /**
+         * RunStatus
+         * @description ``agent_runs.status``. The column is plain text without a CHECK.
+         * @enum {string}
+         */
+        RunStatus: "queued" | "running" | "succeeded" | "failed" | "limit_exceeded";
+        /**
+         * RunTrigger
+         * @enum {string}
+         */
+        RunTrigger: "build" | "replan" | "chat" | "suggest_goals";
+        /** SendMessageRequest */
+        SendMessageRequest: {
+            content: string;
+        };
         /** SkillAnswerRequest */
         SkillAnswerRequest: {
             answer: boolean;
@@ -1372,6 +1526,16 @@ export interface components {
             errors: components["schemas"]["PlanErrorResponse"][];
             reason: components["schemas"]["SkipReason"];
             strategy: components["schemas"]["Strategy"];
+        };
+        /**
+         * Stage
+         * @description The fixed stages of the graph, in the order the dialog panel shows them.
+         * @enum {string}
+         */
+        Stage: "understand" | "search" | "check" | "assemble" | "compare" | "explain";
+        /** StartRunRequest */
+        StartRunRequest: {
+            trigger: components["schemas"]["RunTrigger"];
         };
         /**
          * StepFeedback
@@ -1435,6 +1599,26 @@ export interface components {
             passes_minimum: boolean | null;
             score: number | null;
             subject: string;
+        };
+        /** SuggestedGoalResponse */
+        SuggestedGoalResponse: {
+            duration: string;
+            hours_per_week: number;
+            id: string;
+            key_steps: string[];
+            opportunity_id: string | null;
+            program_ids: string[];
+            steps_with_unknown_hours: number;
+            title: string;
+            total_hours: number;
+            type: components["schemas"]["GoalType"];
+            why: string | null;
+        };
+        /** SuggestionsResponse */
+        SuggestionsResponse: {
+            reactions_needed: number;
+            run: components["schemas"]["RunResponse"] | null;
+            suggested_goals: components["schemas"]["SuggestedGoalResponse"][];
         };
         /** TelegramBotResponse */
         TelegramBotResponse: {
@@ -1928,6 +2112,218 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TelegramLinkCodeResponse"];
+                };
+            };
+        };
+    };
+    ApiAgentChatReadChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatStateResponse"];
+                };
+            };
+        };
+    };
+    ApiAgentChatSend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatStateResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAgentExplorationExplore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunResponse"];
+                };
+            };
+        };
+    };
+    ApiAgentGoalSuggestionsReadSuggestions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestionsResponse"];
+                };
+            };
+        };
+    };
+    ApiAgentRunsStart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartRunRequest"];
+            };
+        };
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAgentRunsLatestLatest: {
+        parameters: {
+            query: {
+                trigger: components["schemas"]["RunTrigger"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunResponse"] | null;
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAgentRunsRunIdRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
                 };
             };
         };

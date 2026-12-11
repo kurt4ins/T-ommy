@@ -130,6 +130,7 @@ __all__ = [
     "build_draft",
     "close_goal",
     "create_goal",
+    "describe_version",
     "find_plan_ids_affected_by",
     "get_accepted_version",
     "get_active_goal",
@@ -145,6 +146,7 @@ __all__ = [
     "reorder_variants",
     "replan",
     "set_step_status",
+    "supersede_proposals",
     "validate_version",
     "what_if",
 ]
@@ -678,6 +680,35 @@ async def validate_version(session: AsyncSession, plan_version_id: uuid.UUID) ->
     from tnavigator.modules.planning.application import plans  # noqa: PLC0415
 
     return await plans.validate_version(session, plan_version_id)
+
+
+async def supersede_proposals(session: AsyncSession, user_id: uuid.UUID) -> int:
+    """Withdraws the undecided proposals of the active goal's plan, the way ``propose_strategies`` does.
+
+    For a caller that stores its routes one by one with ``propose_version``. Returns how many were withdrawn.
+    """
+    from tnavigator.modules.planning.application import plans  # noqa: PLC0415
+
+    return await plans.supersede_proposals(session, user_id)
+
+
+async def describe_version(
+    session: AsyncSession,
+    plan_version_id: uuid.UUID,
+    *,
+    summary: str | None = None,
+    risk: str | None = None,
+    agent_run_id: uuid.UUID | None = None,
+) -> PlanVersion:
+    """Writes the agent's words into a stored version: the summary, the risk (``metrics["risk"]``) and its run.
+
+    Steps, schedule and status stay as they are. An argument left ``None`` keeps the stored value.
+    ``PlanVersionNotFoundError`` when there is no such version.
+    """
+    from tnavigator.modules.planning.application import plans  # noqa: PLC0415
+
+    row = await plans.describe_version(session, plan_version_id, summary=summary, risk=risk, agent_run_id=agent_run_id)
+    return await _version(session, row)
 
 
 async def replan(
