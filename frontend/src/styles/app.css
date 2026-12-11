@@ -1644,3 +1644,17 @@ a.hero-route:focus-visible {
   justify-content: center;
 }
 
+
+.tg-open {
+  align-self: flex-start;
+}
+
+.tg-fallback summary {
+  font-size: 13px;
+  color: var(--nav-link);
+  cursor: pointer;
+}
+
+.tg-fallback p {
+  margin: 6px 0 0;
+}

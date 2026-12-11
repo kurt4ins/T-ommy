@@ -1,5 +1,5 @@
 import { Check, ChevronRight, Send } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import {
@@ -24,6 +24,8 @@ import { Alert, Button, LoadError, PageHeader, SampleDataNotice, Spinner, Switch
 import { errorText } from '../ui/errors'
 
 /** What the server uses until the person saves their own. */
+/** How often the page asks whether the bot has linked the account. */
+const LINK_CHECK_MS = 3000
 const DEFAULT_QUIET_HOURS: QuietHours = { from: '22:00', to: '08:00' }
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
 
@@ -66,6 +68,19 @@ function TelegramRow() {
   const configured = bot.data?.configured ?? false
   const link = code && bot.data?.link_template ? bot.data.link_template.replace('{code}', code) : null
   const username = bot.data?.username
+  const expiresAt = createCode.data?.expires_at
+  const { refetch } = me
+
+  // The bot links the account when the person presses "Start"; the page notices by itself while the code is valid.
+  useEffect(() => {
+    if (!code || linked || !expiresAt) return
+    const until = Date.parse(expiresAt)
+    const timer = window.setInterval(() => {
+      if (Date.now() > until) window.clearInterval(timer)
+      else void refetch()
+    }, LINK_CHECK_MS)
+    return () => window.clearInterval(timer)
+  }, [code, linked, expiresAt, refetch])
   const action = linked ? (
     <button type="button" className="textbtn" disabled={unlink.isPending} onClick={() => unlink.mutate()}>
       Отключить
@@ -80,32 +95,29 @@ function TelegramRow() {
       <Check size={14} aria-hidden /> Подключён
     </span>
   ) : code ? (
-    'Ждём запуска бота'
+    'Ждём нажатия «Запустить»'
   ) : null
   const more =
     !linked && code ? (
       <div className="stack-sm">
-        <p>
-          {link ? (
-            <>
-              Открой <a href={link} target="_blank" rel="noreferrer">бота{username ? ` @${username}` : ''}</a> и нажми «Запустить». Или отправь ему команду:
-            </>
-          ) : (
-            'Отправь боту команду:'
-          )}
-        </p>
-        <span className="code">/start {code}</span>
-        <div className="row">
-          {link && (
-            <a className="btn btn-primary btn-sm" href={link} target="_blank" rel="noreferrer">
-              <Send size={16} aria-hidden /> Открыть бота
+        {link ? (
+          <>
+            <a className="btn btn-primary btn-sm tg-open" href={link} target="_blank" rel="noreferrer">
+              <Send size={16} aria-hidden /> Открыть Telegram
             </a>
-          )}
-          <Button size="sm" variant="outline" loading={me.isFetching} onClick={() => void me.refetch()}>
-            Я нажал «Запустить»
-          </Button>
-        </div>
-        <p className="caption">Код одноразовый и действует недолго.</p>
+            <p className="caption">В Telegram нажми «Запустить» внизу экрана. Здесь всё подтвердится само.</p>
+            <details className="tg-fallback">
+              <summary>Не открывается?</summary>
+              <p className="caption">
+                Найди в Telegram бота{username ? ` @${username}` : ''} и отправь ему: <span className="code">/start {code}</span>. Код действует недолго.
+              </p>
+            </details>
+          </>
+        ) : (
+          <p className="caption">
+            Отправь боту команду <span className="code">/start {code}</span>. Код действует недолго, привязка подтвердится сама.
+          </p>
+        )}
       </div>
     ) : bot.isError ? (
       <LoadError error={bot.error} onRetry={() => void bot.refetch()} />
