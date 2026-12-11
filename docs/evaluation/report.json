@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T07:52:36.678230+00:00",
+ "generated_at": "2026-12-11T08:40:26.088290+00:00",
  "today": "2026-09-01",
  "summaries": [
   {
@@ -9,52 +9,52 @@
     "people_with_route": 8,
     "people_without_route": [],
     "build_errors": [],
-    "routes_shown": 8,
+    "routes_shown": 18,
     "routes_not_shown": {
-     "combined:duplicate": 6,
-     "olympiads:empty": 6
+     "combined:duplicate": 1,
+     "olympiads:empty": 1
     },
     "feasible": {
-     "hit": 22,
-     "total": 23
+     "hit": 50,
+     "total": 50
     },
     "conditional": {
-     "hit": 1,
-     "total": 23
+     "hit": 0,
+     "total": 50
     },
     "infeasible": {
      "hit": 0,
-     "total": 23
+     "total": 50
     },
     "problems": {},
     "routes_failing_own_validator": 0,
-    "conditional_routes": 8,
-    "routes_with_unknown_hours": 8,
-    "reuse_mean": 1.0,
-    "reuse_routes": 6,
-    "seconds_median": 0.224,
-    "seconds_max": 0.26,
+    "conditional_routes": 18,
+    "routes_with_unknown_hours": 18,
+    "reuse_mean": 0.688,
+    "reuse_routes": 16,
+    "seconds_median": 0.285,
+    "seconds_max": 0.338,
     "requests_median": 5.5
    },
    "replan_success": {
-    "hit": 49,
-    "total": 49
+    "hit": 55,
+    "total": 55
    },
    "preserved_progress": {
-    "hit": 49,
-    "total": 49
+    "hit": 55,
+    "total": 55
    },
    "useful_progress": {
     "hit": 40,
-    "total": 49
+    "total": 55
    },
    "steps_after_events": {
-    "hit": 84,
-    "total": 87
+    "hit": 127,
+    "total": 128
    },
    "conditional_after_events": {
-    "hit": 3,
-    "total": 87
+    "hit": 1,
+    "total": 128
    },
    "overload_choices": 0,
    "event_problems": {},
@@ -64,12 +64,12 @@
      "total": 4
     },
     "user": {
-     "hit": 36,
-     "total": 36
+     "hit": 37,
+     "total": 37
     },
     "system": {
-     "hit": 1,
-     "total": 1
+     "hit": 6,
+     "total": 6
     },
     "staff": {
      "hit": 8,
@@ -96,17 +96,17 @@
     {
      "event_id": "user-step-failed",
      "source": "user",
-     "affected": 7,
+     "affected": 8,
      "outcomes": {
-      "proposed": 7
+      "proposed": 8
      },
      "success": {
-      "hit": 7,
-      "total": 7
+      "hit": 8,
+      "total": 8
      },
      "preserved": {
-      "hit": 7,
-      "total": 7
+      "hit": 8,
+      "total": 8
      }
     },
     {
@@ -146,7 +146,8 @@
      "source": "user",
      "affected": 6,
      "outcomes": {
-      "no_change": 6
+      "no_change": 2,
+      "proposed": 4
      },
      "success": {
       "hit": 6,
@@ -176,17 +177,17 @@
     {
      "event_id": "system-deadline-missed",
      "source": "system",
-     "affected": 1,
+     "affected": 6,
      "outcomes": {
-      "proposed": 1
+      "proposed": 6
      },
      "success": {
-      "hit": 1,
-      "total": 1
+      "hit": 6,
+      "total": 6
      },
      "preserved": {
-      "hit": 1,
-      "total": 1
+      "hit": 6,
+      "total": 6
      }
     },
     {
@@ -206,177 +207,176 @@
      }
     }
    ],
-   "not_applicable": 15,
+   "not_applicable": 9,
    "outcomes": {
-    "no_change": 41,
-    "proposed": 8
+    "no_change": 37,
+    "proposed": 18
    }
   },
   {
    "mode": "extended",
    "people": 26,
    "build": {
-    "people_with_route": 23,
+    "people_with_route": 24,
     "people_without_route": [
-     "school-11-samara-three-hours",
      "school-11-omsk-two-hours",
      "spo-1-ufa-too-early"
     ],
     "build_errors": [],
-    "routes_shown": 41,
+    "routes_shown": 44,
     "routes_not_shown": {
      "combined:empty": 1,
-     "combined:invalid": 9,
+     "combined:invalid": 7,
      "exams:invalid": 3,
-     "olympiads:invalid": 2
+     "olympiads:invalid": 1
     },
     "feasible": {
-     "hit": 151,
-     "total": 151
+     "hit": 155,
+     "total": 155
     },
     "conditional": {
      "hit": 0,
-     "total": 151
+     "total": 155
     },
     "infeasible": {
      "hit": 0,
-     "total": 151
+     "total": 155
     },
     "problems": {},
     "routes_failing_own_validator": 0,
-    "conditional_routes": 37,
-    "routes_with_unknown_hours": 13,
-    "reuse_mean": 0.601,
-    "reuse_routes": 33,
-    "seconds_median": 0.239,
-    "seconds_max": 0.333,
-    "requests_median": 5
+    "conditional_routes": 40,
+    "routes_with_unknown_hours": 23,
+    "reuse_mean": 0.631,
+    "reuse_routes": 36,
+    "seconds_median": 0.314,
+    "seconds_max": 0.443,
+    "requests_median": 5.0
    },
    "replan_success": {
-    "hit": 180,
-    "total": 181
+    "hit": 193,
+    "total": 194
    },
    "preserved_progress": {
-    "hit": 177,
-    "total": 177
+    "hit": 190,
+    "total": 190
    },
    "useful_progress": {
-    "hit": 123,
-    "total": 177
+    "hit": 132,
+    "total": 190
    },
    "steps_after_events": {
-    "hit": 481,
-    "total": 489
+    "hit": 573,
+    "total": 577
    },
    "conditional_after_events": {
-    "hit": 6,
-    "total": 489
+    "hit": 2,
+    "total": 577
    },
-   "overload_choices": 6,
+   "overload_choices": 12,
    "event_problems": {
     "week_overload": 2
    },
    "by_source": {
     "crawler": {
-     "hit": 36,
-     "total": 36
+     "hit": 39,
+     "total": 39
     },
     "user": {
-     "hit": 101,
-     "total": 102
+     "hit": 108,
+     "total": 109
     },
     "system": {
-     "hit": 20,
-     "total": 20
+     "hit": 22,
+     "total": 22
     },
     "staff": {
-     "hit": 23,
-     "total": 23
+     "hit": 24,
+     "total": 24
     }
    },
    "by_event": [
     {
      "event_id": "crawler-course-ends-earlier",
      "source": "crawler",
-     "affected": 5,
+     "affected": 7,
      "outcomes": {
-      "auto_applied": 5
+      "auto_applied": 7
      },
      "success": {
-      "hit": 5,
-      "total": 5
+      "hit": 7,
+      "total": 7
      },
      "preserved": {
-      "hit": 5,
-      "total": 5
+      "hit": 7,
+      "total": 7
      }
     },
     {
      "event_id": "crawler-olympiad-registration-extended",
      "source": "crawler",
-     "affected": 6,
+     "affected": 7,
      "outcomes": {
       "auto_applied": 4,
-      "no_change": 2
+      "no_change": 3
      },
      "success": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      },
      "preserved": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      }
     },
     {
      "event_id": "crawler-olympiad-cancelled",
      "source": "crawler",
-     "affected": 10,
+     "affected": 7,
      "outcomes": {
       "no_change": 1,
-      "proposed": 9
+      "proposed": 6
      },
      "success": {
-      "hit": 10,
-      "total": 10
+      "hit": 7,
+      "total": 7
      },
      "preserved": {
-      "hit": 10,
-      "total": 10
+      "hit": 7,
+      "total": 7
      }
     },
     {
      "event_id": "crawler-course-becomes-paid",
      "source": "crawler",
-     "affected": 5,
+     "affected": 7,
      "outcomes": {
-      "no_change": 2,
-      "proposed": 3
+      "no_change": 5,
+      "proposed": 2
      },
      "success": {
-      "hit": 5,
-      "total": 5
+      "hit": 7,
+      "total": 7
      },
      "preserved": {
-      "hit": 5,
-      "total": 5
+      "hit": 7,
+      "total": 7
      }
     },
     {
      "event_id": "crawler-program-raises-minimum",
      "source": "crawler",
-     "affected": 6,
+     "affected": 7,
      "outcomes": {
-      "auto_applied": 1,
+      "auto_applied": 2,
       "no_change": 5
      },
      "success": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      },
      "preserved": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      }
     },
     {
@@ -398,146 +398,146 @@
     {
      "event_id": "user-step-failed",
      "source": "user",
-     "affected": 20,
+     "affected": 22,
      "outcomes": {
-      "proposed": 20
+      "proposed": 22
      },
      "success": {
-      "hit": 20,
-      "total": 20
+      "hit": 22,
+      "total": 22
      },
      "preserved": {
-      "hit": 20,
-      "total": 20
+      "hit": 22,
+      "total": 22
      }
     },
     {
      "event_id": "user-hours-halved",
      "source": "user",
-     "affected": 23,
+     "affected": 24,
      "outcomes": {
-      "auto_applied": 14,
+      "auto_applied": 16,
       "failed": 1,
-      "no_change": 4,
-      "proposed": 4
+      "no_change": 5,
+      "proposed": 2
      },
      "success": {
-      "hit": 22,
-      "total": 23
+      "hit": 23,
+      "total": 24
      },
      "preserved": {
-      "hit": 22,
-      "total": 22
+      "hit": 23,
+      "total": 23
      }
     },
     {
      "event_id": "user-hours-raised",
      "source": "user",
-     "affected": 23,
+     "affected": 24,
      "outcomes": {
       "auto_applied": 19,
-      "no_change": 4
+      "no_change": 5
      },
      "success": {
-      "hit": 23,
-      "total": 23
+      "hit": 24,
+      "total": 24
      },
      "preserved": {
-      "hit": 22,
-      "total": 22
+      "hit": 23,
+      "total": 23
      }
     },
     {
      "event_id": "user-variant-removed",
      "source": "user",
-     "affected": 15,
+     "affected": 16,
      "outcomes": {
       "auto_applied": 3,
-      "no_change": 7,
-      "proposed": 5
+      "no_change": 2,
+      "proposed": 11
      },
      "success": {
-      "hit": 15,
-      "total": 15
+      "hit": 16,
+      "total": 16
      },
      "preserved": {
-      "hit": 14,
-      "total": 14
+      "hit": 15,
+      "total": 15
      }
     },
     {
      "event_id": "user-variant-added",
      "source": "user",
-     "affected": 6,
+     "affected": 7,
      "outcomes": {
-      "no_change": 5,
-      "proposed": 1
+      "no_change": 2,
+      "proposed": 5
      },
      "success": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      },
      "preserved": {
-      "hit": 6,
-      "total": 6
+      "hit": 7,
+      "total": 7
      }
     },
     {
      "event_id": "user-scores-reported",
      "source": "user",
-     "affected": 15,
+     "affected": 16,
      "outcomes": {
-      "no_change": 15
+      "no_change": 16
      },
      "success": {
-      "hit": 15,
-      "total": 15
+      "hit": 16,
+      "total": 16
      },
      "preserved": {
-      "hit": 15,
-      "total": 15
+      "hit": 16,
+      "total": 16
      }
     },
     {
      "event_id": "system-deadline-missed",
      "source": "system",
-     "affected": 20,
+     "affected": 22,
      "outcomes": {
-      "proposed": 20
+      "proposed": 22
      },
      "success": {
-      "hit": 20,
-      "total": 20
-     },
-     "preserved": {
-      "hit": 20,
-      "total": 20
-     }
-    },
-    {
-     "event_id": "staff-rule-changed-by-hand",
-     "source": "staff",
-     "affected": 23,
-     "outcomes": {
-      "auto_applied": 7,
-      "no_change": 16
-     },
-     "success": {
-      "hit": 23,
-      "total": 23
+      "hit": 22,
+      "total": 22
      },
      "preserved": {
       "hit": 22,
       "total": 22
      }
+    },
+    {
+     "event_id": "staff-rule-changed-by-hand",
+     "source": "staff",
+     "affected": 24,
+     "outcomes": {
+      "auto_applied": 7,
+      "no_change": 17
+     },
+     "success": {
+      "hit": 24,
+      "total": 24
+     },
+     "preserved": {
+      "hit": 23,
+      "total": 23
+     }
     }
    ],
-   "not_applicable": 141,
+   "not_applicable": 142,
    "outcomes": {
-    "auto_applied": 57,
+    "auto_applied": 62,
     "failed": 1,
     "no_change": 61,
-    "proposed": 62
+    "proposed": 70
    }
   }
  ],
@@ -570,7 +570,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.214,
+     "seconds_to_first_plan": 0.288,
      "requests": 4,
      "versions": [
       {
@@ -584,18 +584,33 @@
        "hours_unknown": 3,
        "uncovered": 0,
        "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 1,
+       "feasible_steps": 1,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
+       "uncovered": 1,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 4,
+       "feasible_steps": 4,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.75,
+       "hours_unknown": 4,
+       "uncovered": 1,
+       "conditional_steps": 0
       }
      ],
-     "skipped": [
-      [
-       "olympiads",
-       "empty"
-      ],
-      [
-       "combined",
-       "duplicate"
-      ]
-     ],
+     "skipped": [],
      "error": null
     },
     {
@@ -603,7 +618,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.238,
+     "seconds_to_first_plan": 0.307,
      "requests": 7,
      "versions": [
       {
@@ -636,7 +651,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.235,
+     "seconds_to_first_plan": 0.338,
      "requests": 7,
      "versions": [
       {
@@ -650,18 +665,33 @@
        "hours_unknown": 3,
        "uncovered": 0,
        "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 1,
+       "feasible_steps": 1,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 1.0,
+       "hours_unknown": 1,
+       "uncovered": 0,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 4,
+       "feasible_steps": 4,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 1.0,
+       "hours_unknown": 4,
+       "uncovered": 0,
+       "conditional_steps": 0
       }
      ],
-     "skipped": [
-      [
-       "olympiads",
-       "empty"
-      ],
-      [
-       "combined",
-       "duplicate"
-      ]
-     ],
+     "skipped": [],
      "error": null
     },
     {
@@ -669,7 +699,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.168,
+     "seconds_to_first_plan": 0.245,
      "requests": 4,
      "versions": [
       {
@@ -683,18 +713,33 @@
        "hours_unknown": 3,
        "uncovered": 0,
        "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 1,
+       "feasible_steps": 1,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
+       "uncovered": 1,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 4,
+       "feasible_steps": 4,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.75,
+       "hours_unknown": 4,
+       "uncovered": 1,
+       "conditional_steps": 0
       }
      ],
-     "skipped": [
-      [
-       "olympiads",
-       "empty"
-      ],
-      [
-       "combined",
-       "duplicate"
-      ]
-     ],
+     "skipped": [],
      "error": null
     },
     {
@@ -702,7 +747,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.26,
+     "seconds_to_first_plan": 0.316,
      "requests": 7,
      "versions": [
       {
@@ -716,18 +761,33 @@
        "hours_unknown": 3,
        "uncovered": 0,
        "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 1,
+       "feasible_steps": 1,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
+       "uncovered": 1,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 4,
+       "feasible_steps": 4,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.75,
+       "hours_unknown": 4,
+       "uncovered": 1,
+       "conditional_steps": 0
       }
      ],
-     "skipped": [
-      [
-       "olympiads",
-       "empty"
-      ],
-      [
-       "combined",
-       "duplicate"
-      ]
-     ],
+     "skipped": [],
      "error": null
     },
     {
@@ -735,7 +795,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.188,
+     "seconds_to_first_plan": 0.263,
      "requests": 4,
      "versions": [
       {
@@ -749,18 +809,33 @@
        "hours_unknown": 3,
        "uncovered": 0,
        "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 1,
+       "feasible_steps": 1,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
+       "uncovered": 1,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 4,
+       "feasible_steps": 4,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.75,
+       "hours_unknown": 4,
+       "uncovered": 1,
+       "conditional_steps": 0
       }
      ],
-     "skipped": [
-      [
-       "olympiads",
-       "empty"
-      ],
-      [
-       "combined",
-       "duplicate"
-      ]
-     ],
+     "skipped": [],
      "error": null
     },
     {
@@ -768,20 +843,20 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.214,
+     "seconds_to_first_plan": 0.243,
      "requests": 5,
      "versions": [
       {
        "strategy": "combined",
        "feasibility": "conditional",
-       "open_steps": 2,
-       "feasible_steps": 1,
+       "open_steps": 4,
+       "feasible_steps": 4,
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.0,
-       "hours_unknown": 1,
-       "uncovered": 2,
-       "conditional_steps": 1
+       "hours_unknown": 4,
+       "uncovered": 0,
+       "conditional_steps": 0
       }
      ],
      "skipped": [],
@@ -792,7 +867,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.247,
+     "seconds_to_first_plan": 0.283,
      "requests": 6,
      "versions": [
       {
@@ -825,8 +900,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -909,14 +984,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -931,8 +1006,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -986,15 +1061,15 @@
      "source": "user",
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
-     "note": "Подготовка к экзамену: математика",
+     "note": "Олимпиада «Высшая проба»: информатика",
      "outcome": "proposed",
      "event_types": [
       "step_result"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1030,15 +1105,15 @@
      "source": "user",
      "person_id": "school-11-kazan-four-hse-programs-paid",
      "applicable": true,
-     "note": "Подготовка к экзамену: математика",
+     "note": "Олимпиада «Высшая проба»: информатика",
      "outcome": "proposed",
      "event_types": [
       "step_result"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1052,15 +1127,15 @@
      "source": "user",
      "person_id": "school-9-novosibirsk-early-start",
      "applicable": true,
-     "note": "Подготовка к экзамену: математика",
+     "note": "Олимпиада «Высшая проба»: информатика",
      "outcome": "proposed",
      "event_types": [
       "step_result"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1074,21 +1149,21 @@
      "source": "user",
      "person_id": "school-10-ekaterinburg-olympiad-kid",
      "applicable": true,
-     "note": "Подготовка к экзамену: математика",
+     "note": "Олимпиада «Высшая проба»: математика",
      "outcome": "proposed",
      "event_types": [
       "step_result"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 0,
+     "feasible_steps": 0,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -1096,15 +1171,15 @@
      "source": "user",
      "person_id": "school-11-samara-three-hours",
      "applicable": true,
-     "note": "Подготовка к экзамену: математика",
+     "note": "Олимпиада «Высшая проба»: информатика",
      "outcome": "proposed",
      "event_types": [
       "step_result"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1117,21 +1192,23 @@
      "event_id": "user-step-failed",
      "source": "user",
      "person_id": "spo-3-kazan-yandex",
-     "applicable": false,
-     "note": "no open step to fail",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "Яндекс Лицей: Алгоритмы и структуры данных",
+     "outcome": "proposed",
+     "event_types": [
+      "step_result"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 1,
+     "conditional_steps": 1,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
+     "done_before": 1,
+     "done_kept": 1,
      "done_useful": 0,
-     "success": false
+     "success": true
     },
     {
      "event_id": "user-step-failed",
@@ -1145,8 +1222,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1167,8 +1244,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1211,8 +1288,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1233,8 +1310,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1255,14 +1332,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -1277,8 +1354,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1299,14 +1376,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 0,
-     "conditional_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -1343,8 +1420,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1387,8 +1464,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1409,8 +1486,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1431,14 +1508,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -1453,8 +1530,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1475,14 +1552,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 0,
-     "conditional_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -1513,14 +1590,14 @@
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
      "note": "Университет ИТМО · Компьютерные технологии",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1563,8 +1640,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1579,14 +1656,14 @@
      "person_id": "school-9-novosibirsk-early-start",
      "applicable": true,
      "note": "Университет ИТМО · Разработка программного обеспечения / Software Engineering",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1601,20 +1678,20 @@
      "person_id": "school-10-ekaterinburg-olympiad-kid",
      "applicable": true,
      "note": "Университет ИТМО · Компьютерные технологии",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -1623,14 +1700,14 @@
      "person_id": "school-11-samara-three-hours",
      "applicable": true,
      "note": "Университет ИТМО · Компьютерные технологии",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1693,8 +1770,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1741,8 +1818,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1765,8 +1842,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1789,14 +1866,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -1813,8 +1890,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -1871,21 +1948,23 @@
      "event_id": "system-deadline-missed",
      "source": "system",
      "person_id": "school-10-moscow-two-universities",
-     "applicable": false,
-     "note": "no open step with a deadline",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
     },
     {
      "event_id": "system-deadline-missed",
@@ -1911,81 +1990,89 @@
      "event_id": "system-deadline-missed",
      "source": "system",
      "person_id": "school-11-kazan-four-hse-programs-paid",
-     "applicable": false,
-     "note": "no open step with a deadline",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
     },
     {
      "event_id": "system-deadline-missed",
      "source": "system",
      "person_id": "school-9-novosibirsk-early-start",
-     "applicable": false,
-     "note": "no open step with a deadline",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
     },
     {
      "event_id": "system-deadline-missed",
      "source": "system",
      "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "applicable": false,
-     "note": "no open step with a deadline",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: математика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
      "open_steps": 0,
      "feasible_steps": 0,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
+     "done_before": 1,
+     "done_kept": 1,
      "done_useful": 0,
-     "success": false
+     "success": true
     },
     {
      "event_id": "system-deadline-missed",
      "source": "system",
      "person_id": "school-11-samara-three-hours",
-     "applicable": false,
-     "note": "no open step with a deadline",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
     },
     {
      "event_id": "system-deadline-missed",
@@ -2019,8 +2106,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -2041,8 +2128,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -2085,8 +2172,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -2107,8 +2194,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -2129,14 +2216,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -2151,8 +2238,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -2173,14 +2260,14 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 0,
-     "conditional_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -2216,7 +2303,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.233,
+     "seconds_to_first_plan": 0.31,
      "requests": 4,
      "versions": [
       {
@@ -2234,22 +2321,29 @@
       {
        "strategy": "olympiads",
        "feasibility": "conditional",
-       "open_steps": 5,
-       "feasible_steps": 5,
+       "open_steps": 2,
+       "feasible_steps": 2,
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.0,
        "hours_unknown": 1,
        "uncovered": 0,
        "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 5,
+       "feasible_steps": 5,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.6,
+       "hours_unknown": 1,
+       "uncovered": 0,
+       "conditional_steps": 0
       }
      ],
-     "skipped": [
-      [
-       "combined",
-       "invalid"
-      ]
-     ],
+     "skipped": [],
      "error": null
     },
     {
@@ -2257,7 +2351,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.279,
+     "seconds_to_first_plan": 0.369,
      "requests": 7,
      "versions": [
       {
@@ -2305,96 +2399,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.314,
-     "requests": 7,
-     "versions": [
-      {
-       "strategy": "exams",
-       "feasibility": "conditional",
-       "open_steps": 3,
-       "feasible_steps": 3,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 1.0,
-       "hours_unknown": 0,
-       "uncovered": 0,
-       "conditional_steps": 0
-      },
-      {
-       "strategy": "olympiads",
-       "feasibility": "conditional",
-       "open_steps": 4,
-       "feasible_steps": 4,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 0.0,
-       "hours_unknown": 1,
-       "uncovered": 3,
-       "conditional_steps": 0
-      },
-      {
-       "strategy": "combined",
-       "feasibility": "conditional",
-       "open_steps": 7,
-       "feasible_steps": 7,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 0.43,
-       "hours_unknown": 1,
-       "uncovered": 3,
-       "conditional_steps": 0
-      }
-     ],
-     "skipped": [],
-     "error": null
-    },
-    {
-     "person_id": "school-9-novosibirsk-early-start",
-     "track": "school",
-     "goal_type": "university",
-     "variants": 2,
-     "seconds_to_first_plan": 0.217,
-     "requests": 4,
-     "versions": [
-      {
-       "strategy": "exams",
-       "feasibility": "conditional",
-       "open_steps": 3,
-       "feasible_steps": 3,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 1.0,
-       "hours_unknown": 0,
-       "uncovered": 0,
-       "conditional_steps": 0
-      },
-      {
-       "strategy": "olympiads",
-       "feasibility": "conditional",
-       "open_steps": 4,
-       "feasible_steps": 4,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 0.0,
-       "hours_unknown": 1,
-       "uncovered": 1,
-       "conditional_steps": 0
-      }
-     ],
-     "skipped": [
-      [
-       "combined",
-       "invalid"
-      ]
-     ],
-     "error": null
-    },
-    {
-     "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "track": "school",
-     "goal_type": "university",
-     "variants": 2,
-     "seconds_to_first_plan": 0.295,
+     "seconds_to_first_plan": 0.386,
      "requests": 7,
      "versions": [
       {
@@ -2416,8 +2421,56 @@
        "feasible_steps": 1,
        "problems": {},
        "validator_errors": [],
-       "shared_step_share": 0.0,
+       "shared_step_share": 1.0,
+       "hours_unknown": 1,
+       "uncovered": 0,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 4,
+       "feasible_steps": 4,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 1.0,
+       "hours_unknown": 1,
+       "uncovered": 0,
+       "conditional_steps": 0
+      }
+     ],
+     "skipped": [],
+     "error": null
+    },
+    {
+     "person_id": "school-9-novosibirsk-early-start",
+     "track": "school",
+     "goal_type": "university",
+     "variants": 2,
+     "seconds_to_first_plan": 0.271,
+     "requests": 4,
+     "versions": [
+      {
+       "strategy": "exams",
+       "feasibility": "conditional",
+       "open_steps": 3,
+       "feasible_steps": 3,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 1.0,
        "hours_unknown": 0,
+       "uncovered": 0,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 1,
+       "feasible_steps": 1,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
        "uncovered": 1,
        "conditional_steps": 0
       },
@@ -2429,8 +2482,56 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.75,
-       "hours_unknown": 0,
+       "hours_unknown": 1,
        "uncovered": 1,
+       "conditional_steps": 0
+      }
+     ],
+     "skipped": [],
+     "error": null
+    },
+    {
+     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "track": "school",
+     "goal_type": "university",
+     "variants": 2,
+     "seconds_to_first_plan": 0.39,
+     "requests": 7,
+     "versions": [
+      {
+       "strategy": "exams",
+       "feasibility": "conditional",
+       "open_steps": 3,
+       "feasible_steps": 3,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 1.0,
+       "hours_unknown": 0,
+       "uncovered": 0,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 2,
+       "feasible_steps": 2,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
+       "uncovered": 0,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 5,
+       "feasible_steps": 5,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.6,
+       "hours_unknown": 1,
+       "uncovered": 0,
        "conditional_steps": 0
       }
      ],
@@ -2442,16 +2543,25 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.188,
+     "seconds_to_first_plan": 0.25,
      "requests": 4,
-     "versions": [],
+     "versions": [
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 2,
+       "feasible_steps": 2,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 1,
+       "uncovered": 0,
+       "conditional_steps": 0
+      }
+     ],
      "skipped": [
       [
        "exams",
-       "invalid"
-      ],
-      [
-       "olympiads",
        "invalid"
       ],
       [
@@ -2466,7 +2576,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.212,
+     "seconds_to_first_plan": 0.305,
      "requests": 4,
      "versions": [
       {
@@ -2507,7 +2617,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.275,
+     "seconds_to_first_plan": 0.327,
      "requests": 6,
      "versions": [
       {
@@ -2555,7 +2665,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.279,
+     "seconds_to_first_plan": 0.371,
      "requests": 7,
      "versions": [
       {
@@ -2596,7 +2706,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 3,
-     "seconds_to_first_plan": 0.202,
+     "seconds_to_first_plan": 0.269,
      "requests": 4,
      "versions": [
       {
@@ -2644,7 +2754,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.219,
+     "seconds_to_first_plan": 0.3,
      "requests": 4,
      "versions": [
       {
@@ -2685,7 +2795,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 1,
-     "seconds_to_first_plan": 0.186,
+     "seconds_to_first_plan": 0.248,
      "requests": 4,
      "versions": [
       {
@@ -2718,56 +2828,8 @@
      "track": "school",
      "goal_type": "university",
      "variants": 8,
-     "seconds_to_first_plan": 0.327,
+     "seconds_to_first_plan": 0.443,
      "requests": 9,
-     "versions": [
-      {
-       "strategy": "exams",
-       "feasibility": "conditional",
-       "open_steps": 3,
-       "feasible_steps": 3,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 1.0,
-       "hours_unknown": 0,
-       "uncovered": 0,
-       "conditional_steps": 0
-      },
-      {
-       "strategy": "olympiads",
-       "feasibility": "conditional",
-       "open_steps": 3,
-       "feasible_steps": 3,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 0.67,
-       "hours_unknown": 0,
-       "uncovered": 4,
-       "conditional_steps": 0
-      },
-      {
-       "strategy": "combined",
-       "feasibility": "conditional",
-       "open_steps": 6,
-       "feasible_steps": 6,
-       "problems": {},
-       "validator_errors": [],
-       "shared_step_share": 0.83,
-       "hours_unknown": 0,
-       "uncovered": 4,
-       "conditional_steps": 0
-      }
-     ],
-     "skipped": [],
-     "error": null
-    },
-    {
-     "person_id": "school-10-dolgoprudny-physics",
-     "track": "school",
-     "goal_type": "university",
-     "variants": 2,
-     "seconds_to_first_plan": 0.252,
-     "requests": 6,
      "versions": [
       {
        "strategy": "exams",
@@ -2788,9 +2850,57 @@
        "feasible_steps": 4,
        "problems": {},
        "validator_errors": [],
-       "shared_step_share": 0.0,
+       "shared_step_share": 0.75,
        "hours_unknown": 1,
        "uncovered": 1,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "combined",
+       "feasibility": "conditional",
+       "open_steps": 7,
+       "feasible_steps": 7,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.86,
+       "hours_unknown": 1,
+       "uncovered": 1,
+       "conditional_steps": 0
+      }
+     ],
+     "skipped": [],
+     "error": null
+    },
+    {
+     "person_id": "school-10-dolgoprudny-physics",
+     "track": "school",
+     "goal_type": "university",
+     "variants": 2,
+     "seconds_to_first_plan": 0.369,
+     "requests": 6,
+     "versions": [
+      {
+       "strategy": "exams",
+       "feasibility": "conditional",
+       "open_steps": 3,
+       "feasible_steps": 3,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 1.0,
+       "hours_unknown": 0,
+       "uncovered": 0,
+       "conditional_steps": 0
+      },
+      {
+       "strategy": "olympiads",
+       "feasibility": "conditional",
+       "open_steps": 5,
+       "feasible_steps": 5,
+       "problems": {},
+       "validator_errors": [],
+       "shared_step_share": 0.0,
+       "hours_unknown": 2,
+       "uncovered": 0,
        "conditional_steps": 0
       }
      ],
@@ -2807,7 +2917,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.177,
+     "seconds_to_first_plan": 0.265,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2831,7 +2941,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.232,
+     "seconds_to_first_plan": 0.318,
      "requests": 5,
      "versions": [
       {
@@ -2842,7 +2952,7 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.0,
-       "hours_unknown": 1,
+       "hours_unknown": 2,
        "uncovered": 0,
        "conditional_steps": 0
       }
@@ -2855,7 +2965,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.211,
+     "seconds_to_first_plan": 0.302,
      "requests": 4,
      "versions": [
       {
@@ -2866,7 +2976,7 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.0,
-       "hours_unknown": 1,
+       "hours_unknown": 2,
        "uncovered": 0,
        "conditional_steps": 0
       }
@@ -2879,7 +2989,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.239,
+     "seconds_to_first_plan": 0.325,
      "requests": 6,
      "versions": [
       {
@@ -2890,7 +3000,7 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.0,
-       "hours_unknown": 0,
+       "hours_unknown": 1,
        "uncovered": 0,
        "conditional_steps": 0
       }
@@ -2903,7 +3013,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 3,
-     "seconds_to_first_plan": 0.24,
+     "seconds_to_first_plan": 0.301,
      "requests": 4,
      "versions": [
       {
@@ -2914,7 +3024,7 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.18,
-       "hours_unknown": 2,
+       "hours_unknown": 5,
        "uncovered": 0,
        "conditional_steps": 0
       }
@@ -2927,7 +3037,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.193,
+     "seconds_to_first_plan": 0.236,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2943,7 +3053,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 2,
-     "seconds_to_first_plan": 0.228,
+     "seconds_to_first_plan": 0.299,
      "requests": 5,
      "versions": [
       {
@@ -2954,7 +3064,7 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.17,
-       "hours_unknown": 1,
+       "hours_unknown": 3,
        "uncovered": 0,
        "conditional_steps": 0
       }
@@ -2967,7 +3077,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.195,
+     "seconds_to_first_plan": 0.273,
      "requests": 4,
      "versions": [
       {
@@ -2978,7 +3088,7 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.0,
-       "hours_unknown": 0,
+       "hours_unknown": 1,
        "uncovered": 0,
        "conditional_steps": 0
       }
@@ -2991,7 +3101,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 2,
-     "seconds_to_first_plan": 0.299,
+     "seconds_to_first_plan": 0.412,
      "requests": 9,
      "versions": [
       {
@@ -3002,7 +3112,7 @@
        "problems": {},
        "validator_errors": [],
        "shared_step_share": 0.0,
-       "hours_unknown": 0,
+       "hours_unknown": 2,
        "uncovered": 0,
        "conditional_steps": 0
       }
@@ -3015,7 +3125,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.255,
+     "seconds_to_first_plan": 0.381,
      "requests": 6,
      "versions": [
       {
@@ -3039,7 +3149,7 @@
      "track": "spo",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.333,
+     "seconds_to_first_plan": 0.416,
      "requests": 7,
      "versions": [
       {
@@ -3063,7 +3173,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.184,
+     "seconds_to_first_plan": 0.225,
      "requests": 4,
      "versions": [
       {
@@ -3088,21 +3198,23 @@
      "event_id": "crawler-course-ends-earlier",
      "source": "crawler",
      "person_id": "school-10-moscow-two-universities",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
+     "applicable": true,
+     "note": "",
+     "outcome": "auto_applied",
+     "event_types": [
+      "deadline_moved"
+     ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
     },
     {
      "event_id": "crawler-course-ends-earlier",
@@ -3130,6 +3242,214 @@
      "event_id": "crawler-course-ends-earlier",
      "source": "crawler",
      "person_id": "school-11-kazan-four-hse-programs-paid",
+     "applicable": true,
+     "note": "",
+     "outcome": "auto_applied",
+     "event_types": [
+      "deadline_moved"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-9-novosibirsk-early-start",
+     "applicable": true,
+     "note": "",
+     "outcome": "auto_applied",
+     "event_types": [
+      "deadline_moved"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-10-moscow-four-universities",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-10-perm-four-universities-strong",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-11-moscow-four-universities-paid-prep",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-11-rostov-online-only",
+     "applicable": true,
+     "note": "",
+     "outcome": "auto_applied",
+     "event_types": [
+      "deadline_moved"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-10-yakutsk-six-hours",
+     "applicable": true,
+     "note": "",
+     "outcome": "auto_applied",
+     "event_types": [
+      "deadline_moved"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 2,
+     "feasible_steps": 2,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-8-tula-very-early",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "school-11-moscow-eight-programs",
      "applicable": true,
      "note": "",
      "outcome": "auto_applied",
@@ -3151,6 +3471,290 @@
     {
      "event_id": "crawler-course-ends-earlier",
      "source": "crawler",
+     "person_id": "school-10-dolgoprudny-physics",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "spo-3-kazan-yandex",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "spo-2-moscow-tbank-beginner",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "spo-3-voronezh-tbank-knows-python",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "spo-4-spb-three-internships",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "spo-3-nizhny-analyst",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "spo-2-krasnodar-evenings",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "spo-4-moscow-ready",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "explorer-9-school-verified",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "explorer-2-spo",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-ends-earlier",
+     "source": "crawler",
+     "person_id": "explorer-10-school-no-reactions",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-olympiad-registration-extended",
+     "source": "crawler",
+     "person_id": "school-10-moscow-two-universities",
+     "applicable": true,
+     "note": "",
+     "outcome": "auto_applied",
+     "event_types": [
+      "deadline_moved"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 4,
+     "feasible_steps": 4,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-olympiad-registration-extended",
+     "source": "crawler",
+     "person_id": "school-11-spb-itmo-with-trials",
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "deadline_moved"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 2,
+     "feasible_steps": 2,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-olympiad-registration-extended",
+     "source": "crawler",
+     "person_id": "school-11-kazan-four-hse-programs-paid",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-olympiad-registration-extended",
+     "source": "crawler",
      "person_id": "school-9-novosibirsk-early-start",
      "applicable": false,
      "note": "not affected",
@@ -3169,89 +3773,75 @@
      "success": false
     },
     {
-     "event_id": "crawler-course-ends-earlier",
+     "event_id": "crawler-olympiad-registration-extended",
      "source": "crawler",
      "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "deadline_moved"
+     ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
+     "done_before": 1,
+     "done_kept": 1,
      "done_useful": 0,
-     "success": false
+     "success": true
     },
     {
-     "event_id": "crawler-course-ends-earlier",
+     "event_id": "crawler-olympiad-registration-extended",
+     "source": "crawler",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "deadline_moved"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "crawler-olympiad-registration-extended",
      "source": "crawler",
      "person_id": "school-10-moscow-four-universities",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
+     "applicable": true,
+     "note": "",
+     "outcome": "auto_applied",
+     "event_types": [
+      "deadline_moved"
+     ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
     },
     {
-     "event_id": "crawler-course-ends-earlier",
+     "event_id": "crawler-olympiad-registration-extended",
      "source": "crawler",
      "person_id": "school-10-perm-four-universities-strong",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "school-11-moscow-four-universities-paid-prep",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "school-11-rostov-online-only",
      "applicable": true,
      "note": "",
      "outcome": "auto_applied",
@@ -3267,440 +3857,6 @@
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "school-10-yakutsk-six-hours",
-     "applicable": true,
-     "note": "",
-     "outcome": "auto_applied",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "school-8-tula-very-early",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "school-11-moscow-eight-programs",
-     "applicable": true,
-     "note": "",
-     "outcome": "auto_applied",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "school-10-dolgoprudny-physics",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "spo-3-kazan-yandex",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "spo-2-moscow-tbank-beginner",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "spo-3-voronezh-tbank-knows-python",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "spo-4-spb-three-internships",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "spo-3-nizhny-analyst",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "spo-2-krasnodar-evenings",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "spo-4-moscow-ready",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "explorer-9-school-verified",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "explorer-2-spo",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-ends-earlier",
-     "source": "crawler",
-     "person_id": "explorer-10-school-no-reactions",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-olympiad-registration-extended",
-     "source": "crawler",
-     "person_id": "school-10-moscow-two-universities",
-     "applicable": true,
-     "note": "",
-     "outcome": "auto_applied",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 4,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-olympiad-registration-extended",
-     "source": "crawler",
-     "person_id": "school-11-spb-itmo-with-trials",
-     "applicable": true,
-     "note": "",
-     "outcome": "no_change",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-olympiad-registration-extended",
-     "source": "crawler",
-     "person_id": "school-11-kazan-four-hse-programs-paid",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-olympiad-registration-extended",
-     "source": "crawler",
-     "person_id": "school-9-novosibirsk-early-start",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-olympiad-registration-extended",
-     "source": "crawler",
-     "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "applicable": true,
-     "note": "",
-     "outcome": "no_change",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-olympiad-registration-extended",
-     "source": "crawler",
-     "person_id": "school-10-moscow-four-universities",
-     "applicable": true,
-     "note": "",
-     "outcome": "auto_applied",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 4,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-olympiad-registration-extended",
-     "source": "crawler",
-     "person_id": "school-10-perm-four-universities-strong",
-     "applicable": true,
-     "note": "",
-     "outcome": "auto_applied",
-     "event_types": [
-      "deadline_moved"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
      "done_useful": 0,
      "success": true
     },
@@ -3796,8 +3952,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -4030,23 +4186,21 @@
      "event_id": "crawler-olympiad-cancelled",
      "source": "crawler",
      "person_id": "school-10-moscow-two-universities",
-     "applicable": true,
-     "note": "",
-     "outcome": "proposed",
-     "event_types": [
-      "rule_changed"
-     ],
-     "accept_status": 200,
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 0,
+     "feasible_steps": 0,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
+     "done_before": 0,
+     "done_kept": 0,
      "done_useful": 0,
-     "success": true
+     "success": false
     },
     {
      "event_id": "crawler-olympiad-cancelled",
@@ -4072,6 +4226,86 @@
      "event_id": "crawler-olympiad-cancelled",
      "source": "crawler",
      "person_id": "school-11-kazan-four-hse-programs-paid",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-olympiad-cancelled",
+     "source": "crawler",
+     "person_id": "school-9-novosibirsk-early-start",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-olympiad-cancelled",
+     "source": "crawler",
+     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-olympiad-cancelled",
+     "source": "crawler",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-olympiad-cancelled",
+     "source": "crawler",
+     "person_id": "school-10-moscow-four-universities",
      "applicable": true,
      "note": "",
      "outcome": "proposed",
@@ -4093,70 +4327,6 @@
     {
      "event_id": "crawler-olympiad-cancelled",
      "source": "crawler",
-     "person_id": "school-9-novosibirsk-early-start",
-     "applicable": true,
-     "note": "",
-     "outcome": "proposed",
-     "event_types": [
-      "rule_changed"
-     ],
-     "accept_status": 200,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 0,
-     "success": true
-    },
-    {
-     "event_id": "crawler-olympiad-cancelled",
-     "source": "crawler",
-     "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-olympiad-cancelled",
-     "source": "crawler",
-     "person_id": "school-10-moscow-four-universities",
-     "applicable": true,
-     "note": "",
-     "outcome": "proposed",
-     "event_types": [
-      "rule_changed"
-     ],
-     "accept_status": 200,
-     "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 0,
-     "success": true
-    },
-    {
-     "event_id": "crawler-olympiad-cancelled",
-     "source": "crawler",
      "person_id": "school-10-perm-four-universities-strong",
      "applicable": true,
      "note": "",
@@ -4166,8 +4336,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -4188,8 +4358,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -4270,8 +4440,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 4,
+     "open_steps": 5,
+     "feasible_steps": 5,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -4292,8 +4462,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -4510,21 +4680,23 @@
      "event_id": "crawler-course-becomes-paid",
      "source": "crawler",
      "person_id": "school-10-moscow-two-universities",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "rule_changed"
+     ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
     },
     {
      "event_id": "crawler-course-becomes-paid",
@@ -4552,6 +4724,214 @@
      "event_id": "crawler-course-becomes-paid",
      "source": "crawler",
      "person_id": "school-11-kazan-four-hse-programs-paid",
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-9-novosibirsk-early-start",
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-10-moscow-four-universities",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-10-perm-four-universities-strong",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-11-moscow-four-universities-paid-prep",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-11-rostov-online-only",
+     "applicable": true,
+     "note": "",
+     "outcome": "proposed",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-10-yakutsk-six-hours",
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 2,
+     "feasible_steps": 2,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-8-tula-very-early",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-course-becomes-paid",
+     "source": "crawler",
+     "person_id": "school-11-moscow-eight-programs",
      "applicable": true,
      "note": "",
      "outcome": "proposed",
@@ -4573,192 +4953,6 @@
     {
      "event_id": "crawler-course-becomes-paid",
      "source": "crawler",
-     "person_id": "school-9-novosibirsk-early-start",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-10-moscow-four-universities",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-10-perm-four-universities-strong",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-11-moscow-four-universities-paid-prep",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-11-rostov-online-only",
-     "applicable": true,
-     "note": "",
-     "outcome": "proposed",
-     "event_types": [
-      "rule_changed"
-     ],
-     "accept_status": 200,
-     "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-10-yakutsk-six-hours",
-     "applicable": true,
-     "note": "",
-     "outcome": "no_change",
-     "event_types": [
-      "rule_changed"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-8-tula-very-early",
-     "applicable": false,
-     "note": "not affected",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
-     "person_id": "school-11-moscow-eight-programs",
-     "applicable": true,
-     "note": "",
-     "outcome": "proposed",
-     "event_types": [
-      "rule_changed"
-     ],
-     "accept_status": 200,
-     "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "crawler-course-becomes-paid",
-     "source": "crawler",
      "person_id": "school-10-dolgoprudny-physics",
      "applicable": false,
      "note": "not affected",
@@ -4982,7 +5176,7 @@
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
      "note": "",
-     "outcome": "no_change",
+     "outcome": "auto_applied",
      "event_types": [
       "rule_changed"
      ],
@@ -5072,14 +5266,36 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "crawler-program-raises-minimum",
+     "source": "crawler",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "",
+     "outcome": "no_change",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -5116,8 +5332,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -5218,8 +5434,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -5532,6 +5748,26 @@
      "event_id": "crawler-internship-deadline-earlier",
      "source": "crawler",
      "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "applicable": false,
+     "note": "not affected",
+     "outcome": "not_touched",
+     "event_types": [],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 0,
+     "feasible_steps": 0,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 0,
+     "done_kept": 0,
+     "done_useful": 0,
+     "success": false
+    },
+    {
+     "event_id": "crawler-internship-deadline-earlier",
+     "source": "crawler",
+     "person_id": "school-11-samara-three-hours",
      "applicable": false,
      "note": "not affected",
      "outcome": "not_touched",
@@ -5921,21 +6157,21 @@
      "source": "user",
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
-     "note": "Олимпиада «Физтех» по информатике: отборочный этап",
+     "note": "Олимпиада ИТМО по информатике",
      "outcome": "proposed",
      "event_types": [
       "step_result"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -5965,6 +6201,94 @@
      "source": "user",
      "person_id": "school-11-kazan-four-hse-programs-paid",
      "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика",
+     "outcome": "proposed",
+     "event_types": [
+      "step_result"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "user-step-failed",
+     "source": "user",
+     "person_id": "school-9-novosibirsk-early-start",
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика",
+     "outcome": "proposed",
+     "event_types": [
+      "step_result"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "user-step-failed",
+     "source": "user",
+     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика",
+     "outcome": "proposed",
+     "event_types": [
+      "step_result"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "user-step-failed",
+     "source": "user",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика",
+     "outcome": "proposed",
+     "event_types": [
+      "step_result"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "user-step-failed",
+     "source": "user",
+     "person_id": "school-10-moscow-four-universities",
+     "applicable": true,
      "note": "Олимпиада «Физтех» по информатике: отборочный этап",
      "outcome": "proposed",
      "event_types": [
@@ -5985,70 +6309,6 @@
     {
      "event_id": "user-step-failed",
      "source": "user",
-     "person_id": "school-9-novosibirsk-early-start",
-     "applicable": true,
-     "note": "Олимпиада «Физтех» по информатике: отборочный этап",
-     "outcome": "proposed",
-     "event_types": [
-      "step_result"
-     ],
-     "accept_status": 200,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 0,
-     "success": true
-    },
-    {
-     "event_id": "user-step-failed",
-     "source": "user",
-     "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "applicable": false,
-     "note": "no open step to fail",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
-     "done_useful": 0,
-     "success": false
-    },
-    {
-     "event_id": "user-step-failed",
-     "source": "user",
-     "person_id": "school-10-moscow-four-universities",
-     "applicable": true,
-     "note": "Олимпиада «Физтех» по информатике: отборочный этап",
-     "outcome": "proposed",
-     "event_types": [
-      "step_result"
-     ],
-     "accept_status": 200,
-     "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 0,
-     "success": true
-    },
-    {
-     "event_id": "user-step-failed",
-     "source": "user",
      "person_id": "school-10-perm-four-universities-strong",
      "applicable": true,
      "note": "Олимпиада ИТМО по информатике",
@@ -6058,8 +6318,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -6080,8 +6340,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -6166,8 +6426,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 4,
+     "open_steps": 5,
+     "feasible_steps": 5,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -6188,8 +6448,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -6210,9 +6470,9 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 0,
-     "conditional_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
@@ -6422,20 +6682,20 @@
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
      "note": "8 → 4 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
-     "overload_choice": true,
+     "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -6466,20 +6726,20 @@
      "person_id": "school-11-kazan-four-hse-programs-paid",
      "applicable": true,
      "note": "15 → 8 ч",
-     "outcome": "proposed",
+     "outcome": "auto_applied",
      "event_types": [
       "time_changed"
      ],
-     "accept_status": 200,
+     "accept_status": null,
      "validator_errors": [],
      "open_steps": 3,
      "feasible_steps": 3,
      "conditional_steps": 0,
-     "overload_choice": true,
+     "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -6494,14 +6754,14 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": true,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -6516,14 +6776,36 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "user-hours-halved",
+     "source": "user",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "3 → 2 ч",
+     "outcome": "no_change",
+     "event_types": [
+      "time_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -6560,8 +6842,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -6670,8 +6952,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -6692,8 +6974,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -6980,8 +7262,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 6,
-     "feasible_steps": 6,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -7024,14 +7306,36 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "user-hours-raised",
+     "source": "user",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "3 → 9 ч",
+     "outcome": "no_change",
+     "event_types": [
+      "time_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -7068,8 +7372,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -7178,8 +7482,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -7200,8 +7504,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -7480,29 +7784,7 @@
      "person_id": "school-11-kazan-four-hse-programs-paid",
      "applicable": true,
      "note": "НИУ ВШЭ · Информационная безопасность",
-     "outcome": "no_change",
-     "event_types": [
-      "goal_changed"
-     ],
-     "accept_status": null,
-     "validator_errors": [],
-     "open_steps": 6,
-     "feasible_steps": 6,
-     "conditional_steps": 0,
-     "overload_choice": false,
-     "problems": {},
-     "done_before": 1,
-     "done_kept": 1,
-     "done_useful": 1,
-     "success": true
-    },
-    {
-     "event_id": "user-variant-removed",
-     "source": "user",
-     "person_id": "school-9-novosibirsk-early-start",
-     "applicable": true,
-     "note": "Университет ИТМО · Разработка программного обеспечения / Software Engineering",
-     "outcome": "no_change",
+     "outcome": "auto_applied",
      "event_types": [
       "goal_changed"
      ],
@@ -7521,23 +7803,67 @@
     {
      "event_id": "user-variant-removed",
      "source": "user",
-     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "person_id": "school-9-novosibirsk-early-start",
      "applicable": true,
-     "note": "Университет ИТМО · Компьютерные технологии",
-     "outcome": "no_change",
+     "note": "Университет ИТМО · Разработка программного обеспечения / Software Engineering",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
      "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "user-variant-removed",
+     "source": "user",
+     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "applicable": true,
+     "note": "Университет ИТМО · Компьютерные технологии",
+     "outcome": "proposed",
+     "event_types": [
+      "goal_changed"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "user-variant-removed",
+     "source": "user",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "Университет ИТМО · Компьютерные технологии",
+     "outcome": "proposed",
+     "event_types": [
+      "goal_changed"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -7574,8 +7900,8 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -7590,11 +7916,11 @@
      "person_id": "school-11-moscow-four-universities-paid-prep",
      "applicable": true,
      "note": "Университет ИТМО · Разработка программного обеспечения / Software Engineering",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
      "open_steps": 3,
      "feasible_steps": 3,
@@ -7612,11 +7938,11 @@
      "person_id": "school-11-rostov-online-only",
      "applicable": true,
      "note": "Университет ИТМО · Разработка программного обеспечения / Software Engineering",
-     "outcome": "auto_applied",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
      "open_steps": 3,
      "feasible_steps": 3,
@@ -7682,8 +8008,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -7698,11 +8024,11 @@
      "person_id": "school-10-dolgoprudny-physics",
      "applicable": true,
      "note": "НИУ ВШЭ · Компьютерные науки и анализ данных",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
      "open_steps": 3,
      "feasible_steps": 3,
@@ -7926,16 +8252,16 @@
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
      "note": "Центральный университет · Разработка программного обеспечения",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 4,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
-     "overload_choice": false,
+     "overload_choice": true,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -7970,16 +8296,16 @@
      "person_id": "school-11-kazan-four-hse-programs-paid",
      "applicable": true,
      "note": "Центральный университет · Разработка программного обеспечения",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 6,
-     "feasible_steps": 6,
+     "open_steps": 7,
+     "feasible_steps": 7,
      "conditional_steps": 0,
-     "overload_choice": false,
+     "overload_choice": true,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -7992,16 +8318,16 @@
      "person_id": "school-9-novosibirsk-early-start",
      "applicable": true,
      "note": "Центральный университет · Разработка программного обеспечения",
-     "outcome": "no_change",
+     "outcome": "proposed",
      "event_types": [
       "goal_changed"
      ],
-     "accept_status": null,
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
-     "overload_choice": false,
+     "overload_choice": true,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -8020,10 +8346,32 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "user-variant-added",
+     "source": "user",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "Центральный университет · Разработка программного обеспечения",
+     "outcome": "proposed",
+     "event_types": [
+      "goal_changed"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 4,
+     "feasible_steps": 4,
+     "conditional_steps": 0,
+     "overload_choice": true,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
@@ -8182,8 +8530,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -8454,8 +8802,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 6,
-     "feasible_steps": 6,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -8502,14 +8850,38 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "user-scores-reported",
+     "source": "user",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "math 92, informatics 94, russian 88",
+     "outcome": "no_change",
+     "event_types": [
+      "exam_score_changed",
+      "exam_score_changed",
+      "exam_score_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -8550,8 +8922,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -8670,8 +9042,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -8694,8 +9066,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -8917,21 +9289,21 @@
      "source": "system",
      "person_id": "school-10-moscow-two-universities",
      "applicable": true,
-     "note": "Алгоритмы и структуры данных: базовый курс (2026-10-05)",
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 7,
+     "feasible_steps": 7,
      "conditional_steps": 0,
-     "overload_choice": false,
+     "overload_choice": true,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -8962,21 +9334,21 @@
      "source": "system",
      "person_id": "school-11-kazan-four-hse-programs-paid",
      "applicable": true,
-     "note": "Алгоритмы и структуры данных: базовый курс (2026-10-05)",
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
-     "overload_choice": false,
+     "overload_choice": true,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -8984,7 +9356,29 @@
      "source": "system",
      "person_id": "school-9-novosibirsk-early-start",
      "applicable": true,
-     "note": "Алгоритмы и структуры данных: базовый курс (2026-10-05)",
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
+     "validator_errors": [],
+     "open_steps": 2,
+     "feasible_steps": 2,
+     "conditional_steps": 0,
+     "overload_choice": true,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 1,
+     "success": true
+    },
+    {
+     "event_id": "system-deadline-missed",
+     "source": "system",
+     "person_id": "school-10-ekaterinburg-olympiad-kid",
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
@@ -9004,22 +9398,24 @@
     {
      "event_id": "system-deadline-missed",
      "source": "system",
-     "person_id": "school-10-ekaterinburg-olympiad-kid",
-     "applicable": false,
-     "note": "no open step with a deadline",
-     "outcome": "not_touched",
-     "event_types": [],
-     "accept_status": null,
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
+     "outcome": "proposed",
+     "event_types": [
+      "deadline_missed"
+     ],
+     "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
-     "overload_choice": false,
+     "overload_choice": true,
      "problems": {},
-     "done_before": 0,
-     "done_kept": 0,
+     "done_before": 1,
+     "done_kept": 1,
      "done_useful": 0,
-     "success": false
+     "success": true
     },
     {
      "event_id": "system-deadline-missed",
@@ -9033,14 +9429,14 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -9048,15 +9444,15 @@
      "source": "system",
      "person_id": "school-10-perm-four-universities-strong",
      "applicable": true,
-     "note": "Олимпиада ИТМО по информатике (2026-12-01)",
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 2,
+     "feasible_steps": 2,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -9077,14 +9473,14 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -9159,15 +9555,15 @@
      "source": "system",
      "person_id": "school-11-moscow-eight-programs",
      "applicable": true,
-     "note": "Олимпиада «Физтех» по информатике: отборочный этап (2026-11-15)",
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 4,
-     "feasible_steps": 4,
+     "open_steps": 5,
+     "feasible_steps": 5,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -9181,21 +9577,21 @@
      "source": "system",
      "person_id": "school-10-dolgoprudny-physics",
      "applicable": true,
-     "note": "Алгоритмы и структуры данных: базовый курс (2026-10-05)",
+     "note": "Олимпиада «Высшая проба»: информатика (2026-09-22)",
      "outcome": "proposed",
      "event_types": [
       "deadline_missed"
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 0,
+     "done_useful": 1,
      "success": true
     },
     {
@@ -9210,9 +9606,9 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 1,
-     "feasible_steps": 0,
-     "conditional_steps": 1,
+     "open_steps": 3,
+     "feasible_steps": 3,
+     "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
@@ -9232,9 +9628,9 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 2,
-     "conditional_steps": 1,
+     "open_steps": 4,
+     "feasible_steps": 4,
+     "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
@@ -9276,9 +9672,9 @@
      ],
      "accept_status": 200,
      "validator_errors": [],
-     "open_steps": 8,
-     "feasible_steps": 7,
-     "conditional_steps": 1,
+     "open_steps": 10,
+     "feasible_steps": 10,
+     "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
@@ -9472,8 +9868,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 6,
-     "feasible_steps": 6,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -9516,14 +9912,36 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 0,
-     "feasible_steps": 0,
+     "open_steps": 1,
+     "feasible_steps": 1,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
      "done_before": 1,
      "done_kept": 1,
-     "done_useful": 1,
+     "done_useful": 0,
+     "success": true
+    },
+    {
+     "event_id": "staff-rule-changed-by-hand",
+     "source": "staff",
+     "person_id": "school-11-samara-three-hours",
+     "applicable": true,
+     "note": "Вуз изменил правила приёма",
+     "outcome": "no_change",
+     "event_types": [
+      "rule_changed"
+     ],
+     "accept_status": null,
+     "validator_errors": [],
+     "open_steps": 1,
+     "feasible_steps": 1,
+     "conditional_steps": 0,
+     "overload_choice": false,
+     "problems": {},
+     "done_before": 1,
+     "done_kept": 1,
+     "done_useful": 0,
      "success": true
     },
     {
@@ -9560,8 +9978,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 2,
-     "feasible_steps": 2,
+     "open_steps": 3,
+     "feasible_steps": 3,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -9670,8 +10088,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 5,
-     "feasible_steps": 5,
+     "open_steps": 6,
+     "feasible_steps": 6,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
@@ -9692,8 +10110,8 @@
      ],
      "accept_status": null,
      "validator_errors": [],
-     "open_steps": 3,
-     "feasible_steps": 3,
+     "open_steps": 4,
+     "feasible_steps": 4,
      "conditional_steps": 0,
      "overload_choice": false,
      "problems": {},
