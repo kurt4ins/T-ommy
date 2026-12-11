@@ -722,6 +722,739 @@
         "Языки программирования: C++, Python, Java, Kotlin или Go."
       ],
       "note": "Набор идёт круглый год, срока подачи нет. Уровни навыков это наша оценка: страница называет языки программирования и техническое собеседование, но не уровни"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: Python: основы",
+      "url": "https://lyceum.yandex.ru/selfpaced_python",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "python",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Python: основы",
+        "Познакомишься с языком, научишься писать программы и решать задачи с помощью условий, циклов и коллекций",
+        "Можно приступить прямо сейчас",
+        "Студенты колледжей и техникумов и школьники, которым на момент регистрации от 13 до 20 лет.",
+        "Учёба в Лицее бесплатная.",
+        "Несколько недель при регулярных занятиях — зависит от твоего темпа."
+      ],
+      "note": "Курс без дедлайнов, начать можно в любой день. Возраст участников 13–20 лет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: C++: основы",
+      "url": "https://lyceum.yandex.ru/selfpaced_cpp",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "cpp",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "C++: основы",
+        "Можно приступить прямо сейчас",
+        "Студенты колледжей и техникумов и школьники, которым на момент регистрации от 13 до 20 лет.",
+        "Учёба в Лицее бесплатная.",
+        "Несколько недель при регулярных занятиях — зависит от твоего темпа."
+      ],
+      "note": "Курс без дедлайнов, начать можно в любой день. Возраст участников 13–20 лет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: Алгоритмы и структуры данных",
+      "url": "https://lyceum.yandex.ru/selfpaced_algorithm",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "cpp",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "algorithms",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Алгоритмы и структуры данных",
+        "Уже знаешь основы C++ и хочешь перейти к более сложным задачам",
+        "Освоишь сортировку, поиск, обход графов, методы работы со строками и другие алгоритмы",
+        "Доступ к курсу будет у всех, кто пройдёт регистрацию и входное тестирование по C++.",
+        "Можно приступить прямо сейчас",
+        "Студенты колледжей и техникумов и школьники, которым на момент регистрации от 13 до 20 лет.",
+        "Учёба в Лицее бесплатная."
+      ],
+      "note": "Курс без дедлайнов, начать можно в любой день. Возраст участников 13–20 лет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет. Для доступа нужно пройти входное тестирование по C++",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: SQL и базы данных",
+      "url": "https://lyceum.yandex.ru/selfpaced_sql",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "sql",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "SQL и поймёшь, как получать данные из баз",
+        "Можно приступить прямо сейчас",
+        "Студенты колледжей и техникумов и школьники, которым на момент регистрации от 13 до 20 лет.",
+        "Учёба в Лицее бесплатная."
+      ],
+      "note": "Название записи составлено нами по заголовку страницы. Курс без дедлайнов, начать можно в любой день. Возраст участников 13–20 лет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: Промышленное программирование на Python",
+      "url": "https://lyceum.yandex.ru/industrial",
+      "audience_track": "any",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": 8,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "python",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Научишься создавать веб-приложения и чат-ботов и поработаешь над полноценными проектами, уже зная основы Python",
+        "Откроем регистрацию в августе 2027 года",
+        "2 очных занятия в неделю",
+        "Для «Промышленного программирования на Python» и «ИИ в робототехнике» нужно уверенно владеть Python",
+        "Тебя ждёт два занятия в неделю и домашка после каждого урока, это займёт от 8 часов в неделю."
+      ],
+      "note": "Очный курс на один учебный год, от 8 часов в неделю. Набор на 2026/27 год закрыт, следующую регистрацию страница обещает в августе 2027 года, точных дат нет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: Машинное обучение",
+      "url": "https://lyceum.yandex.ru/ml",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "math",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "ml",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Узнаешь, как создавать ML-модели для обработки данных, изучишь популярные фреймворки и библиотеки",
+        "Откроем регистрацию в январе 2027 года",
+        "уверенно владеть Python — функциями, объектным программированием и работой с файлами",
+        "знать на базовом уровне математический анализ, комбинаторику и основы теории вероятности",
+        "3 месяца: первые два — лекции и практика, с третьего — командный проект.",
+        "Студенты колледжей и техникумов и школьники, которым на момент поступления от 13 до 20 лет."
+      ],
+      "note": "Онлайн-специализация на 3 месяца с отбором. Регистрацию страница обещает в январе 2027 года, точных дат нет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: Анализ данных",
+      "url": "https://lyceum.yandex.ru/data-analysis",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "data_analysis",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "python",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "На реальных задачах отточишь навык командной работы и программирования на Python, освоишь Pandas, sklearn и визуализацию данных",
+        "Откроем регистрацию в январе 2027 года",
+        "знать основы Python: функции, классы, работу с файлами",
+        "Студенты колледжей и техникумов и школьники, которым на момент поступления от 13 до 20 лет."
+      ],
+      "note": "Онлайн-специализация на 3 месяца с отбором. Регистрацию страница обещает в январе 2027 года, точных дат нет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс Лицей",
+      "source_url": "https://lyceum.yandex.ru/",
+      "kind": "course",
+      "title": "Яндекс Лицей: Веб-разработка на Django",
+      "url": "https://lyceum.yandex.ru/django",
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": null,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "sql",
+          "min_level": 1,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "git",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "web",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Научишься создавать полноценные веб-приложения с базами данных, API и деплоем — как в реальных IT‑компаниях",
+        "Откроем регистрацию в январе 2027 года",
+        "уверенно владеть Python — знать функции, классы, уметь работать с файлами",
+        "понимать основы баз данных и HTTP-запросов",
+        "иметь базовые навыки работы с Git"
+      ],
+      "note": "Онлайн-специализация на 3 месяца с отбором. Регистрацию страница обещает в январе 2027 года, точных дат нет. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс",
+      "source_url": "https://yandex.ru/yaintern",
+      "kind": "internship",
+      "title": "Стажировка в Яндексе: бэкенд-разработка",
+      "url": "https://yandex.ru/yaintern/backend",
+      "audience_track": "any",
+      "format": null,
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "algorithms",
+          "min_level": 2,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Разбираться в алгоритмах и базовых структурах данных",
+        "Писать код на одном из языков программирования",
+        "Вам предстоит решить 5 задач за 5 часов.",
+        "20, 30 или 40 часов в неделю",
+        "От трёх до шести месяцев — мы в самом начале согласуем с вами её продолжительность и график работы (от 20 до 40 часов в неделю)."
+      ],
+      "note": "Название записи составлено нами по направлению стажировки. Набор идёт круглый год, срока подачи нет; занятость 20, 30 или 40 часов в неделю, записан минимум. Оплата есть, размер на странице не назван. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс",
+      "source_url": "https://yandex.ru/yaintern",
+      "kind": "internship",
+      "title": "Стажировка в Яндексе: тестирование",
+      "url": "https://yandex.ru/yaintern/qa",
+      "audience_track": "any",
+      "format": null,
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "testing",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "testing",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Стажировка для начинающих инженеров по тестированию",
+        "Владеть теорией тестирования и уметь применять её на практике",
+        "Знать основные практики тест-дизайна и уметь их использовать",
+        "Базовое знание любого языка программирования",
+        "20, 30 или 40 часов в неделю",
+        "Стажировка проходит круглый год, поэтому вы можете подать заявку в любое время."
+      ],
+      "note": "Название записи составлено нами по направлению стажировки. Набор идёт круглый год, срока подачи нет; занятость 20, 30 или 40 часов в неделю, записан минимум. Оплата есть, размер на странице не назван. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
+    },
+    {
+      "organization": "Яндекс",
+      "source_url": "https://yandex.ru/yaintern",
+      "kind": "internship",
+      "title": "Стажировка в Яндексе: аналитика данных",
+      "url": "https://yandex.ru/yaintern/analytics",
+      "audience_track": "any",
+      "format": null,
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 1,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "sql",
+          "min_level": 1,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "math",
+          "min_level": 2,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "data_analysis",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [
+        "Python — знать синтаксис и понимать алгоритмы, уметь писать скрипты",
+        "SQL — знать синтаксис и уметь писать запросы, применение оконных функций даёт преимущество",
+        "Знать математическую статистику и теорию вероятностей, понимать «математическую культуру»",
+        "20, 30 или 40 часов в неделю",
+        "Стажировка проходит круглый год, поэтому вы можете подать заявку в любое время."
+      ],
+      "note": "Название записи составлено нами по направлению стажировки. Набор идёт круглый год, срока подачи нет; занятость 20, 30 или 40 часов в неделю, записан минимум. Оплата есть, размер на странице не назван. Навыки и их уровни это наша оценка по описанию на странице, самих уровней на странице нет",
+      "verified_on": "2026-12-11"
     }
   ]
 }
