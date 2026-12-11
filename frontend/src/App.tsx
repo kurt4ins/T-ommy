@@ -6,6 +6,7 @@ import { useAcceptedVersion, useGoal, useMe, useProfile } from './api/hooks'
 import { readIntent } from './features/onboarding/draft'
 import { NotFound, Shell } from './layout/Shell'
 import { Achievements } from './screens/Achievements'
+import { Admission } from './screens/Admission'
 import { Login, Register } from './screens/Auth'
 import { Feed } from './screens/Feed'
 import { GoalSetup } from './screens/GoalSetup'
@@ -21,9 +22,9 @@ import { LoadError, Spinner } from './ui'
 function Home() {
   const me = useMe()
   const signedIn = Boolean(me.data)
-  const profile = useProfile()
-  const goal = useGoal()
-  const accepted = useAcceptedVersion()
+  const profile = useProfile(signedIn)
+  const goal = useGoal(signedIn)
+  const accepted = useAcceptedVersion(signedIn)
 
   if (me.isPending) return <Spinner />
   if (me.isError) return <LoadError error={me.error} onRetry={() => void me.refetch()} />
@@ -50,6 +51,7 @@ export function AppRoutes() {
         <Route path="/strategies" element={<Strategies />} />
         <Route path="/route" element={<RouteScreen />} />
         <Route path="/replan" element={<Replan />} />
+        <Route path="/admission" element={<Admission />} />
         <Route path="/feed" element={<Feed />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/staff" element={<Staff />} />

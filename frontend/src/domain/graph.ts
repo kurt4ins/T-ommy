@@ -7,6 +7,8 @@ export interface RouteNode {
   serves: string[]
   /** Works for more than one variant: drawn once and highlighted. */
   shared: boolean
+  /** Nobody knows how long the step takes: its zero hours are not a number to show. */
+  hoursUnknown: boolean
 }
 
 export interface RouteModel {
@@ -20,8 +22,12 @@ export interface RouteModel {
  * The meaning comes from the server as is. The client only protects itself from data it cannot draw:
  * a step repeated in the list is drawn once, an edge that points to a missing step or to itself is dropped.
  */
-export function buildRouteModel(version: Pick<PlanVersion, 'steps' | 'edges'>, variants: GoalVariant[]): RouteModel {
+export function buildRouteModel(
+  version: Pick<PlanVersion, 'steps' | 'edges'> & Partial<Pick<PlanVersion, 'metrics'>>,
+  variants: GoalVariant[],
+): RouteModel {
   const labels = new Map(variants.map((variant) => [variant.id, variant]))
+  const hoursUnknown = new Set(version.metrics?.hours_unknown ?? [])
   const seen = new Set<string>()
   const nodes: RouteNode[] = []
   for (const step of version.steps) {
@@ -31,7 +37,7 @@ export function buildRouteModel(version: Pick<PlanVersion, 'steps' | 'edges'>, v
       .map((id) => labels.get(id))
       .filter((variant): variant is GoalVariant => variant !== undefined)
       .sort((a, b) => a.priority - b.priority)
-    nodes.push({ id: step.id, step, serves: served.map((variant) => variant.label), shared: served.length > 1 })
+    nodes.push({ id: step.id, step, serves: served.map((variant) => variant.label), shared: served.length > 1, hoursUnknown: hoursUnknown.has(step.id) })
   }
   const edgeKeys = new Set<string>()
   const edges = version.edges.filter((edge) => {
@@ -105,4 +111,15 @@ export function servesText(serves: string[]): string | null {
   // A variant label starts with the university; several programs of one university collapse into it.
   const places = [...new Set(serves.map((label) => label.split(' · ')[0]!))]
   return `Общий шаг для ${serves.length} вариантов: ${places.join(', ')}`
+}
+
+/**
+ * When the step ends and how long it takes, in words.
+ * A step without a deadline runs until the end of its last week. Own preparation has no dates of its own
+ * and unknown hours are never shown as zero.
+ */
+export function stepTimingText(node: Pick<RouteNode, 'step' | 'hoursUnknown'>, formatDate: (iso: string) => string, formatHours: (hours: number) => string, lastDay: (week: string) => string): string {
+  const { step } = node
+  const when = step.deadline_on ? `Дедлайн ${formatDate(step.deadline_on)}` : step.kind === 'exam_prep' ? 'Без срока' : `До ${formatDate(lastDay(step.week_end))}`
+  return `${when} · ${node.hoursUnknown ? 'время не оценено' : formatHours(step.hours_planned)}`
 }

@@ -1137,3 +1137,54 @@ textarea.input {
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+/* Step kind: an icon next to the words */
+
+.step-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nav-space-1);
+}
+
+/* Scores and scenarios */
+
+.score-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--nav-space-3);
+}
+
+.score-form > * {
+  flex: 1 1 8rem;
+}
+
+.score-form > .btn {
+  flex: 0 0 auto;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-space-2);
+  flex: 0 0 auto;
+}
+
+.stepper-value {
+  min-width: 3.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiet-hours > .field {
+  flex: 0 1 8rem;
+}
+
+/* A program's count holds a table: wider columns than ordinary cards. */
+.admission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr));
+  gap: var(--nav-space-4);
+  align-items: start;
+}

@@ -32,7 +32,7 @@ describe('StrategyComparison', () => {
   it('shows hours, money, deadlines, risk and shared steps of every strategy', () => {
     renderComparison()
     const card = within(screen.getByRole('article', { name: 'Через ЕГЭ' }))
-    expect(card.getByText('11 часов в неделю')).toBeInTheDocument()
+    expect(card.getByText('до 11 часов в неделю')).toBeInTheDocument()
     expect(card.getByText('4 900 ₽')).toBeInTheDocument()
     expect(card.getByText('1 июня')).toBeInTheDocument()
     expect(card.getByText('Всё решает один экзамен')).toBeInTheDocument()
@@ -60,6 +60,25 @@ describe('StrategyComparison', () => {
     const card = within(screen.getByRole('article', { name: 'Через олимпиады' }))
     expect(card.getByText('Оценки риска нет')).toBeInTheDocument()
     expect(card.getByText('Шагов с жёстким сроком нет')).toBeInTheDocument()
+  })
+
+  it('shows the busiest week with the average beside it', () => {
+    const peak = version({ id: 'peak', strategy: 'combined', metrics: { hours_per_week: 7.5, hours_per_week_average: 4, money: 0 }, steps: [step('a')] })
+    render(<StrategyComparison comparison={compareStrategies([peak], variants, 8, '2027-01-10')} onChoose={() => {}} busyId={null} />)
+    expect(screen.getByText('до 7,5 часа в неделю')).toBeInTheDocument()
+    expect(screen.getByText('В самую загруженную неделю, в среднем 4 часа')).toBeInTheDocument()
+  })
+
+  it('does not show zero hours for a route whose effort nobody has counted', () => {
+    const own = version({
+      id: 'own',
+      metrics: { hours_per_week: 0, money: 0, hours_unknown: ['prep'] },
+      steps: [step('prep', { kind: 'exam_prep', hours_planned: 0 })],
+    })
+    render(<StrategyComparison comparison={compareStrategies([own], variants, 8, '2027-01-10')} onChoose={() => {}} busyId={null} />)
+    expect(screen.getByText('Не оценена')).toBeInTheDocument()
+    expect(screen.getByText('Без 1 шага, время которых не оценено')).toBeInTheDocument()
+    expect(screen.queryByText(/0 часов/)).toBeNull()
   })
 
   it('hands the chosen strategy to the caller', async () => {

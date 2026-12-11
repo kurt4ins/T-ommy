@@ -62,6 +62,11 @@ export function RouteScreen() {
           Текущий маршрут действует, пока ты не примешь новый.
         </Alert>
       )}
+      {goal.data.type === 'university' && (
+        <p className="caption">
+          Как твои баллы соотносятся с проходными прошлого года, смотри в разделе <Link to="/admission">«Баллы»</Link>.
+        </p>
+      )}
       {(version.feasibility === 'conditional' || facts.length > 0) && (
         <Alert tone="info" title="Маршрут условный: часть фактов ждёт подтверждения">
           {facts.length > 0 && (

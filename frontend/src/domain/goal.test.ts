@@ -10,6 +10,8 @@ function program(university: number, index: number, patch: Partial<Program> = {}
     organization_name: `Вуз ${university}`,
     name: `Программа ${index}`,
     code: null,
+    level: 'bachelor',
+    is_active: true,
     tuition_price: null,
     max_total_score: 300,
     admission_stats: [],
@@ -63,9 +65,9 @@ describe('passingScoreText', () => {
     const item = program(1, 1, {
       max_total_score: 400,
       admission_stats: [
-        { year: 2025, funding: 'budget', passing_score: 360 },
-        { year: 2026, funding: 'budget', passing_score: 372 },
-        { year: 2026, funding: 'paid', passing_score: 310 },
+        { year: 2025, funding: 'budget', passing_score: 360, places: null },
+        { year: 2026, funding: 'budget', passing_score: 372, places: null },
+        { year: 2026, funding: 'paid', passing_score: 310, places: null },
       ],
     })
     expect(passingScoreText(item, 'budget')).toBe('Проходной балл на бюджет в 2026 году: 372 из 400')
@@ -73,7 +75,7 @@ describe('passingScoreText', () => {
   })
 
   it('says "unknown" instead of zero when there is no confirmed number', () => {
-    const item = program(1, 1, { admission_stats: [{ year: 2026, funding: 'budget', passing_score: null }] })
+    const item = program(1, 1, { admission_stats: [{ year: 2026, funding: 'budget', passing_score: null, places: null }] })
     expect(passingScoreText(item, 'budget')).toBe('Проходной балл на бюджет неизвестен')
     expect(passingScoreText(item, 'paid')).toBe('Проходной балл на платное неизвестен')
   })

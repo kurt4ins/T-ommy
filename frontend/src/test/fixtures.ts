@@ -20,8 +20,11 @@ export function step(id: string, patch: Partial<PlanStep> = {}): PlanStep {
     priority: 1,
     serves_variant_ids: ['v1'],
     result: null,
+    result_score: null,
+    result_comment: null,
     actual_hours: null,
     feedback: null,
+    completed_at: null,
     ...patch,
   }
 }

@@ -45,6 +45,29 @@ describe('StepList', () => {
     expect(screen.getByRole('button', { name: /Лишний курс/ })).toHaveTextContent('Больше не нужен для цели')
   })
 
+  it('shows own exam preparation with its own name, no invented hours and as a shared step', () => {
+    const own = buildRouteModel(
+      version({
+        metrics: { hours_per_week: 0, money: 0, hours_unknown: ['prep'] },
+        steps: [step('prep', { kind: 'exam_prep', title: 'Подготовка к экзамену: математика', hours_planned: 0, serves_variant_ids: ['v1', 'v2', 'v3'] })],
+      }),
+      variants,
+    )
+    render(<StepList model={own} onSelect={() => {}} />)
+    const row = screen.getByRole('button', { name: /Подготовка к экзамену/ })
+    expect(row).toHaveTextContent('Самоподготовка')
+    expect(row).toHaveTextContent('Без срока · время не оценено')
+    expect(row).not.toHaveTextContent('0 часов')
+    expect(row).toHaveTextContent('Общий шаг для 3 вариантов: ВШЭ, ИТМО')
+    expect(row).toHaveClass('is-shared')
+  })
+
+  it('ends a step without a deadline on the last day of its last week', () => {
+    const course = buildRouteModel(version({ steps: [step('course', { week_start: '2027-01-04', week_end: '2027-01-11' })] }), variants)
+    render(<StepList model={course} onSelect={() => {}} />)
+    expect(screen.getByRole('button', { name: /Шаг course/ })).toHaveTextContent('До 17 января 2027 · 10 часов')
+  })
+
   it('opens a step on tap', async () => {
     const onSelect = vi.fn()
     render(<StepList model={model} onSelect={onSelect} />)

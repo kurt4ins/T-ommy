@@ -1,8 +1,8 @@
-import { Compass, Navigation, Route as RouteIcon, UserRound } from 'lucide-react'
+import { Compass, Gauge, Navigation, Route as RouteIcon, UserRound } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
 
-import { useMe } from '../api/hooks'
+import { useGoal, useMe } from '../api/hooks'
 import { backend } from '../api/index'
 import { EmptyState, LoadError, SampleDataNotice, Spinner } from '../ui'
 
@@ -23,10 +23,15 @@ const links = [
   { to: '/profile', label: 'Профиль', icon: UserRound },
 ]
 
+/** Scores against passing scores make sense only for a university goal. */
+const admissionLink = { to: '/admission', label: 'Баллы', icon: Gauge }
+
 function NavLinks() {
+  const goal = useGoal()
+  const shown = goal.data?.type === 'university' ? [links[0]!, admissionLink, ...links.slice(1)] : links
   return (
     <>
-      {links.map(({ to, label, icon: Icon }) => (
+      {shown.map(({ to, label, icon: Icon }) => (
         <NavLink key={to} to={to} className="nav-link">
           <Icon size={20} aria-hidden />
           {label}

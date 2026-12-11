@@ -49,7 +49,7 @@ describe('sample backend', () => {
     await acceptFirst()
     await domain.createStaffEvent({ type: 'rule_changed', target_id: 'prog-hse-1', note: '' })
     const proposal = (await domain.getReplanProposal())!
-    await expect(domain.acceptVersion(proposal.id, proposal.based_on_number! - 1)).rejects.toMatchObject({ code: 'version_conflict', status: 409 })
+    await expect(domain.acceptVersion(proposal.id, proposal.based_on_number! - 1)).rejects.toMatchObject({ code: 'plan_version_stale', status: 409 })
     expect((await domain.getAcceptedVersion())?.number).toBe(proposal.based_on_number)
   })
 
@@ -65,6 +65,26 @@ describe('sample backend', () => {
   it('refuses a goal with more than 4 programs in one university', async () => {
     const tooMany = { type: 'university' as const, title: 'Вуз', opportunity_id: null, program_ids: ['prog-hse-1', 'prog-hse-2', 'prog-hse-3', 'prog-hse-4', 'prog-hse-1'] }
     await expect(domain.createGoal(tooMany)).rejects.toMatchObject({ code: 'too_many_variants' })
+  })
+
+  it('does not let a finished step go back to work', async () => {
+    const accepted = await acceptFirst()
+    const step = accepted.steps[0]!
+    await domain.setStepProgress(step.id, { status: 'done', result: 'prize_winner', score: 78 })
+    await expect(domain.setStepProgress(step.id, { status: 'in_progress' })).rejects.toMatchObject({ code: 'step_already_done' })
+    expect((await domain.getAcceptedVersion())!.steps[0]).toMatchObject({ status: 'done', result: 'prize_winner', result_score: 78 })
+  })
+
+  it('counts the gap only when every score is known and a scenario stores nothing', async () => {
+    expect((await domain.getAdmission())[0]!.result.total).toBeNull()
+    for (const subject of ['math', 'informatics', 'russian']) await domain.addExamScore({ subject, kind: 'trial', score: 80 })
+    const before = await domain.getAdmission()
+    expect(before[0]!.result.total).toBe(240)
+    const scenario = await domain.whatIf({ subject: 'math', delta: -15 })
+    expect(scenario).toMatchObject({ score_before: 80, score_after: 65 })
+    expect(scenario.variants[0]!.after.total).toBe(225)
+    expect(await domain.getAdmission()).toEqual(before)
+    expect((await domain.getExamScores()).map((score) => score.score)).toEqual([80, 80, 80])
   })
 
   it('suggests goals only after enough reactions in the feed', async () => {

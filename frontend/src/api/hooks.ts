@@ -2,7 +2,19 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import type { Registration } from './backend'
 import { backend } from './index'
-import type { NewAchievement, NewGoal, NotificationSettings, Profile, Reaction, StaffEvent, StepProgress, User } from './types'
+import type {
+  NewAchievement,
+  NewExamScore,
+  NewGoal,
+  NotificationSettings,
+  ProfileInput,
+  Reaction,
+  SkippedStrategy,
+  StaffEvent,
+  StepProgress,
+  User,
+  WhatIfRequest,
+} from './types'
 
 const { accounts, domain } = backend
 
@@ -10,6 +22,10 @@ export const keys = {
   me: ['me'] as const,
   profile: ['profile'] as const,
   achievements: ['achievements'] as const,
+  examScores: ['exam-scores'] as const,
+  admission: ['admission'] as const,
+  skipped: ['skipped-strategies'] as const,
+  telegramBot: ['telegram-bot'] as const,
   achievementOptions: (text: string) => ['achievement-options', text] as const,
   organizations: ['organizations'] as const,
   programs: (organizationId: string) => ['programs', organizationId] as const,
@@ -51,13 +67,18 @@ export function useAuthActions() {
   }
 }
 
-export const useProfile = () => useQuery({ queryKey: keys.profile, queryFn: domain.getProfile })
+/** `enabled` is false on the pages a person sees before signing in: there is nobody to ask about yet. */
+export const useProfile = (enabled = true) => useQuery({ queryKey: keys.profile, queryFn: domain.getProfile, enabled })
 
 export function useSaveProfile() {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: (profile: Profile) => domain.saveProfile(profile),
-    onSuccess: (profile) => client.setQueryData(keys.profile, profile),
+    mutationFn: (profile: ProfileInput) => domain.saveProfile(profile),
+    onSuccess: (profile) => {
+      client.setQueryData(keys.profile, profile)
+      // Paid tuition decides which gaps the admission screen shows.
+      return client.invalidateQueries({ queryKey: keys.admission })
+    },
   })
 }
 
@@ -67,7 +88,8 @@ export const useAchievementOptions = (text: string) =>
 
 export function useAchievementActions() {
   const client = useQueryClient()
-  const refresh = () => client.invalidateQueries({ queryKey: keys.achievements })
+  // An olympiad diploma can replace an exam score, so the admission numbers follow the achievements.
+  const refresh = () => Promise.all([client.invalidateQueries({ queryKey: keys.achievements }), client.invalidateQueries({ queryKey: keys.admission })])
   return {
     add: useMutation({ mutationFn: (body: NewAchievement) => domain.addAchievement(body), onSuccess: refresh }),
     remove: useMutation({ mutationFn: (id: string) => domain.removeAchievement(id), onSuccess: refresh }),
@@ -82,16 +104,39 @@ export const usePrograms = (organizationId: string | null) =>
     enabled: organizationId !== null,
   })
 export const useInternships = () => useQuery({ queryKey: keys.internships, queryFn: domain.getInternships })
-export const useGoal = () => useQuery({ queryKey: keys.goal, queryFn: domain.getGoal })
+export const useGoal = (enabled = true) => useQuery({ queryKey: keys.goal, queryFn: domain.getGoal, enabled })
 
+/** Strategies that gave no route the last time routes were built here. Lives only in memory. */
+export const useSkippedStrategies = () =>
+  useQuery<SkippedStrategy[]>({ queryKey: keys.skipped, queryFn: () => [], staleTime: Infinity, gcTime: Infinity })
+
+/** Creates the goal and at once asks for routes to compare, so the next screen has something to show. */
 export function useCreateGoal() {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: (body: NewGoal) => domain.createGoal(body),
-    onSuccess: async (goal) => {
+    mutationFn: async (body: NewGoal) => {
+      const goal = await domain.createGoal(body)
       client.setQueryData(keys.goal, goal)
-      await client.invalidateQueries({ queryKey: keys.plan })
+      client.setQueryData(keys.skipped, await domain.proposeStrategies())
+      return goal
     },
+    // Also after a failure: the goal may exist while the routes do not.
+    onSettled: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: keys.goal }),
+        client.invalidateQueries({ queryKey: keys.plan }),
+        client.invalidateQueries({ queryKey: keys.admission }),
+      ]),
+  })
+}
+
+/** Builds the routes again: after a failure, or when the catalog or the profile has changed. */
+export function useProposeStrategies() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () => domain.proposeStrategies(),
+    onSuccess: (skipped) => client.setQueryData(keys.skipped, skipped),
+    onSettled: () => client.invalidateQueries({ queryKey: keys.plan }),
   })
 }
 
@@ -104,7 +149,7 @@ export const useBuildRun = () =>
   })
 export const useStrategies = (enabled: boolean) =>
   useQuery({ queryKey: keys.strategies, queryFn: domain.getStrategies, enabled })
-export const useAcceptedVersion = () => useQuery({ queryKey: keys.accepted, queryFn: domain.getAcceptedVersion })
+export const useAcceptedVersion = (enabled = true) => useQuery({ queryKey: keys.accepted, queryFn: domain.getAcceptedVersion, enabled })
 export const useReplanProposal = () => useQuery({ queryKey: keys.replan, queryFn: domain.getReplanProposal })
 
 export function usePlanActions() {
@@ -120,10 +165,26 @@ export function usePlanActions() {
     reject: useMutation({ mutationFn: (versionId: string) => domain.rejectVersion(versionId), onSettled: refresh }),
     setProgress: useMutation({
       mutationFn: (input: { stepId: string; body: StepProgress }) => domain.setStepProgress(input.stepId, input.body),
-      onSuccess: refresh,
+      // A finished step adds its result to the achievements.
+      onSuccess: () => Promise.all([refresh(), client.invalidateQueries({ queryKey: keys.achievements })]),
     }),
   }
 }
+
+export const useExamScores = () => useQuery({ queryKey: keys.examScores, queryFn: domain.getExamScores })
+
+export function useExamScoreActions() {
+  const client = useQueryClient()
+  const refresh = () => Promise.all([client.invalidateQueries({ queryKey: keys.examScores }), client.invalidateQueries({ queryKey: keys.admission })])
+  return {
+    add: useMutation({ mutationFn: (body: NewExamScore) => domain.addExamScore(body), onSuccess: refresh }),
+    remove: useMutation({ mutationFn: (id: string) => domain.removeExamScore(id), onSuccess: refresh }),
+  }
+}
+
+export const useAdmission = () => useQuery({ queryKey: keys.admission, queryFn: domain.getAdmission })
+/** A scenario stores nothing, so it is a mutation without any cache to refresh. */
+export const useWhatIf = () => useMutation({ mutationFn: (body: WhatIfRequest) => domain.whatIf(body) })
 
 export const useFeed = () => useQuery({ queryKey: keys.feed, queryFn: domain.getFeed })
 
@@ -152,6 +213,13 @@ export function useSendChatMessage() {
 }
 
 export const useCalendarUrl = () => useQuery({ queryKey: keys.calendar, queryFn: domain.getCalendarUrl })
+
+export function useRotateCalendarUrl() {
+  const client = useQueryClient()
+  return useMutation({ mutationFn: domain.rotateCalendarUrl, onSuccess: (url) => client.setQueryData(keys.calendar, url) })
+}
+
+export const useTelegramBot = () => useQuery({ queryKey: keys.telegramBot, queryFn: domain.getTelegramBot, staleTime: 5 * 60_000 })
 export const useNotificationSettings = () => useQuery({ queryKey: keys.settings, queryFn: domain.getNotificationSettings })
 
 export function useSaveNotificationSettings() {
@@ -171,6 +239,15 @@ export function useTelegramActions() {
 }
 
 export const useQuarantine = () => useQuery({ queryKey: keys.quarantine, queryFn: domain.getQuarantine })
+export function useQuarantineActions() {
+  const client = useQueryClient()
+  const refresh = () => client.invalidateQueries({ queryKey: keys.quarantine })
+  return {
+    accept: useMutation({ mutationFn: (id: string) => domain.acceptQuarantined(id), onSettled: refresh }),
+    reject: useMutation({ mutationFn: (id: string) => domain.rejectQuarantined(id), onSettled: refresh }),
+  }
+}
+
 export const useStaffEventTargets = () => useQuery({ queryKey: keys.staffTargets, queryFn: domain.getStaffEventTargets })
 
 export function useCreateStaffEvent() {
