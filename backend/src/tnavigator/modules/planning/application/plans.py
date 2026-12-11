@@ -401,6 +401,42 @@ async def reject_version(session: AsyncSession, user_id: uuid.UUID, version_id: 
     return version
 
 
+async def supersede_proposals(session: AsyncSession, user_id: uuid.UUID) -> int:
+    """Withdraws the proposals of the active goal's plan that were not decided on. Returns how many."""
+    goal = await repository.get_active_goal(session, user_id)
+    plan = await repository.get_plan_of_goal(session, goal.id) if goal else None
+    if plan is None:
+        return 0
+    proposed = await repository.list_versions(session, plan.id, status=PlanVersionStatus.PROPOSED)
+    for version in proposed:
+        version.status = PlanVersionStatus.SUPERSEDED
+    await session.flush()
+    return len(proposed)
+
+
+async def describe_version(
+    session: AsyncSession,
+    version_id: uuid.UUID,
+    *,
+    summary: str | None = None,
+    risk: str | None = None,
+    agent_run_id: uuid.UUID | None = None,
+) -> PlanVersionModel:
+    """Writes the agent's words into a stored version. The plan itself is not touched; ``None`` keeps a value."""
+    version = await repository.get_version(session, version_id)
+    if version is None:
+        raise PlanVersionNotFoundError
+    if summary is not None:
+        version.summary = summary
+    if risk is not None:
+        # A new dict: an in-place change of a JSON column is not noticed.
+        version.metrics = {**(version.metrics or {}), "risk": risk}
+    if agent_run_id is not None:
+        version.agent_run_id = agent_run_id
+    await session.flush()
+    return version
+
+
 async def validate_version(session: AsyncSession, version_id: uuid.UUID) -> tuple[PlanError, ...]:
     """Checks a stored version against the catalog and the profile as they are now."""
     version = await repository.get_version(session, version_id)

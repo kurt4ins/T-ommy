@@ -54,6 +54,19 @@ class Settings(BaseSettings):
     llm_model: str | None = None
     llm_timeout_seconds: float = Field(default=120, gt=0)
 
+    # The ceiling of one agent run. When it is hit, the run ends as "limit exceeded" and gives out nothing.
+    agent_max_model_calls: int = Field(default=40, gt=0)
+    agent_max_tokens: int = Field(default=200_000, gt=0)
+    agent_max_seconds: float = Field(default=180, gt=0)
+    # Model calls inside one stage before the stage is closed.
+    agent_stage_max_steps: int = Field(default=6, gt=0)
+    # How many times a route that did not pass the check may be fixed before the run refuses.
+    agent_repair_attempts: int = Field(default=1, ge=0)
+    # Runs a person may start in 24 hours: builds, chat messages and goal suggestions together.
+    agent_runs_per_day: int = Field(default=40, gt=0)
+    # Reactions in the feed before goals are suggested.
+    agent_suggest_min_reactions: int = Field(default=5, gt=0)
+
     # The crawler introduces itself with this name and pauses between requests to one site.
     crawler_user_agent: str = "TNavigatorBot/0.1 (educational project; reads public pages)"
     crawler_delay_seconds: float = Field(default=3, ge=0)

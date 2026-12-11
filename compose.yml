@@ -17,7 +17,8 @@ x-backend: &backend
     TNAV_TELEGRAM_BOT_TOKEN: ${TNAV_TELEGRAM_BOT_TOKEN:-}
     TNAV_TELEGRAM_BOT_USERNAME: ${TNAV_TELEGRAM_BOT_USERNAME:-}
     TNAV_NOTIFICATIONS_TIMEZONE: ${TNAV_NOTIFICATIONS_TIMEZONE:-Europe/Moscow}
-    # Language model (OpenAI-compatible API). Empty means "not configured": the crawler extracts nothing.
+    # Language model (OpenAI-compatible API). Empty means "not configured": the crawler extracts nothing,
+    # the agent answers that the result is unavailable.
     TNAV_LLM_BASE_URL: ${TNAV_LLM_BASE_URL:-}
     TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
     TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
