@@ -27,6 +27,9 @@ migrate: ## Apply migrations to the local database
 seed: ## Fill the catalog with the sources list and the hand-verified data set (safe to repeat)
 	cd backend && uv run python -m tnavigator.modules.catalog.infrastructure.seed_cli
 
+sync-parsers: ## Import MSU, SPbU, and IT internship snapshots into the catalog
+	cd backend && uv run python -m tnavigator.modules.catalog.infrastructure.parsers.sync_cli
+
 migration: ## Create a migration from model changes: make migration m="add something"
 	cd backend && uv run alembic revision --autogenerate -m "$(m)"
 

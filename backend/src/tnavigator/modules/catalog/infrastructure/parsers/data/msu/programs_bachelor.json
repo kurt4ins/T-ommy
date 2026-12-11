@@ -1,0 +1,6548 @@
+[
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": "01.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальные математика и механика\" (образовательная программа \"Математика\") (очная форма, бюджет и договор)",
+    "budget_seats": 250,
+    "paid_seats": 50,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) (3)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 25,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 25,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 1",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальные математика и механика\" (образовательная программа \"Механика\") (очная форма, бюджет и договор)",
+    "budget_seats": 100,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) (3)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 10,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 10,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальные математика и механика\" (образовательная программа \"Фундаментальная математика и математическая физика\") (очная форма, бюджет и договор)",
+    "budget_seats": 40,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) (3)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Механико-математический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": "01.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Прикладная математика и информатика\" (очная форма, бюджет и договор)",
+    "budget_seats": 312,
+    "paid_seats": 120,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) (3)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "информатика (ЕГЭ) (4)",
+        "subject": "информатика",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 32,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 32,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 2",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 3",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 4",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 5",
+    "budget_seats": 5,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": "02.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Фундаментальная информатика и информационные технологии\" (очная форма, бюджет и договор)",
+    "budget_seats": 19,
+    "paid_seats": 3,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) (3)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "информатика (ЕГЭ) (4)",
+        "subject": "информатика",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 2",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет вычислительной математики и кибернетики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 6",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": "03.05.02",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная физика\" (очная форма, бюджет и договор)",
+    "budget_seats": 347,
+    "paid_seats": 75,
+    "exams": [
+      {
+        "raw": "физика (ДВИ, письменно) (1)",
+        "subject": "физика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "физика (ЕГЭ) (2)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или информатика (ЕГЭ)",
+        "subject": "математика (ЕГЭ) или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 35,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 35,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная физика\" (программа \"Теоретическая и математическая физика\") (очная форма, бюджет и договор)",
+    "budget_seats": 25,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "физика (ДВИ, письменно) (1)",
+        "subject": "физика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "физика (ЕГЭ) (2)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или информатика (ЕГЭ)",
+        "subject": "математика (ЕГЭ) или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная физика\" (программа \"Физика частиц и экстремальных состояний материи\") (очная форма, бюджет и договор)",
+    "budget_seats": 24,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "физика (ДВИ, письменно) (1)",
+        "subject": "физика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "физика (ЕГЭ) (2)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или информатика (ЕГЭ)",
+        "subject": "математика (ЕГЭ) или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": "03.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Астрономия\" (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "физика (ДВИ, письменно) (1)",
+        "subject": "физика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "физика (ЕГЭ) (2)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) (3)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Физический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Химический факультет",
+    "code": "04.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная химия\" (очная форма, бюджет и договор)",
+    "budget_seats": 215,
+    "paid_seats": 60,
+    "exams": [
+      {
+        "raw": "химия (ДВИ, письменно) (1)",
+        "subject": "химия",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "химия (ЕГЭ) (2)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) (3)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "физика (ЕГЭ) или биология (ЕГЭ)",
+        "subject": "физика (ЕГЭ) или биология",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (4)",
+        "subject": "(один по выбору поступающего)",
+        "format": "4",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Химический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 22,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Химический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 22,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Химический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 7",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Химический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 8",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Химический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 9",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": "06.05.02",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная биология\" (образовательная программа \"Физико-химическая биология. Общая биология\") (очная форма, бюджет и договор)",
+    "budget_seats": 155,
+    "paid_seats": 60,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) (3)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "химия (ЕГЭ) (4)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 16,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 16,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 10",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная биология\" (образовательные программы \"Биоинженерия и биотехнология\", \"Биофизика\") (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) (3)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "химия (ЕГЭ) (4)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": "05.03.06",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Экология и природопользование\" (очная форма, бюджет и договор)",
+    "budget_seats": 16,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) (3)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "химия (ЕГЭ) (4)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 11",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": "06.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Почвоведение\" (очная форма, бюджет и договор)",
+    "budget_seats": 60,
+    "paid_seats": 8,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или химия (ЕГЭ), или география",
+        "subject": "математика (ЕГЭ) или химия (ЕГЭ), или география",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или физика (ЕГЭ), или информатика (ЕГЭ)",
+        "subject": "(ЕГЭ), или физика (ЕГЭ), или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 12",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 13",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 14",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 15",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": "05.03.06",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Экология и природопользование\" (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "география (ДВИ, письменно) (1)",
+        "subject": "география",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "география (ЕГЭ) (2)",
+        "subject": "география",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или химия (ЕГЭ), или биология",
+        "subject": "математика (ЕГЭ) или химия (ЕГЭ), или биология",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или информатика (ЕГЭ), или физика (ЕГЭ)",
+        "subject": "(ЕГЭ), или информатика (ЕГЭ), или физика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет почвоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 11",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Геологический факультет",
+    "code": "05.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Геология\" (очная форма, бюджет и договор)",
+    "budget_seats": 200,
+    "paid_seats": 40,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) или география (ЕГЭ), или химия",
+        "subject": "физика (ЕГЭ) или география (ЕГЭ), или химия",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или информатика (ЕГЭ)",
+        "subject": "(ЕГЭ), или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Геологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 20,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Геологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 20,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Геологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 16",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Географический факультет",
+    "code": "05.03.00",
+    "level": "Укрупненная группа",
+    "description": "Укрупненная группа направлений подготовки \"Науки о Земле\" (многопрофильный конкурс: направления подготовки \"География\", \"Картография и геоинформатика\", \"Гидрометеорология\", \"Экология и природопользование\") (очная форма, бюджет и договор)",
+    "budget_seats": 147,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "география (ДВИ, письменно) (1)",
+        "subject": "география",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "география (ЕГЭ) (2)",
+        "subject": "география",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или информатика (ЕГЭ), или",
+        "subject": "математика (ЕГЭ) или информатика (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "биология (ЕГЭ), или физика (ЕГЭ)",
+        "subject": "биология (ЕГЭ), или физика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Географический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 15,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Географический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 15,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Географический факультет",
+    "code": "43.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Туризм\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или география (ЕГЭ),",
+        "subject": "история (ЕГЭ) или география (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или иностранный язык (ЕГЭ)",
+        "subject": "или иностранный язык",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Географический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Географический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет наук о материалах",
+    "code": "04.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Химия, физика и механика материалов\" (очная форма, бюджет и договор)",
+    "budget_seats": 28,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "химия (ЕГЭ) (3)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "физика (ЕГЭ) или информатика (ЕГЭ)",
+        "subject": "физика (ЕГЭ) или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (4)",
+        "subject": "(один по выбору поступающего)",
+        "format": "4",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет наук о материалах",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет наук о материалах",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной медицины",
+    "code": "31.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Лечебное дело\" (очная форма, бюджет и договор)",
+    "budget_seats": 58,
+    "paid_seats": 72,
+    "exams": [
+      {
+        "raw": "химия (ДВИ, письменно) (1)",
+        "subject": "химия",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "химия (ЕГЭ) (2)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "биология (ЕГЭ) (3)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной медицины",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной медицины",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной медицины",
+    "code": "33.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Фармация\" (очная форма, бюджет и договор)",
+    "budget_seats": 18,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "химия (ДВИ, письменно) (1)",
+        "subject": "химия",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "химия (ЕГЭ) (2)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "биология (ЕГЭ) (3)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной медицины",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной медицины",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной медицины",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 9",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": "46.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"История\" (группа образовательных программ \"История\") (очная форма, бюджет и договор)",
+    "budget_seats": 110,
+    "paid_seats": 50,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 11,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 11,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"История\" (образовательная программа \"История международных отношений\") (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 25,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": "50.03.03",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"История искусств\" (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно, устно) (1)",
+        "subject": "(письменно, устно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или литература (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ) или литература",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Исторический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": "45.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Филология\" (образовательная программа \"Русский язык и литература\") (очная форма, бюджет и договор)",
+    "budget_seats": 75,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "литература (ДВИ, письменно) (1)",
+        "subject": "литература",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или иностранный язык (ЕГЭ)",
+        "subject": "история (ЕГЭ) или иностранный язык",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 8,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 8,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Филология\" (образовательная программа \"Зарубежная филология\") (очная форма, бюджет и договор)",
+    "budget_seats": 80,
+    "paid_seats": 45,
+    "exams": [
+      {
+        "raw": "литература (ДВИ, письменно) (1)",
+        "subject": "литература",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (3)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 8,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 8,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Филология\" (образовательная программа \"Славянская, греческая и классическая филология\") (очная форма, бюджет и договор)",
+    "budget_seats": 24,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "литература (ДВИ, письменно) (1)",
+        "subject": "литература",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (3)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": "45.03.03",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Фундаментальная и прикладная лингвистика\"(очная форма, бюджет и договор)",
+    "budget_seats": 27,
+    "paid_seats": 14,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (2)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) (3)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": "47.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Философия\" (очная форма, бюджет и договор)",
+    "budget_seats": 70,
+    "paid_seats": 30,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "subject": "история (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или литература (ЕГЭ)",
+        "subject": "или литература",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 7,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 7,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": "47.03.03",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Религиоведение\" (очная форма, бюджет и договор)",
+    "budget_seats": 18,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или география (ЕГЭ), или",
+        "subject": "обществознание (ЕГЭ) или география (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ), или иностранный язык (ЕГЭ)",
+        "subject": "литература (ЕГЭ), или иностранный язык",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": "42.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Реклама и связи с общественностью\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 85,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "subject": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ), или литература (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ), или литература",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": "51.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Культурология\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 40,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "subject": "история (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или литература (ЕГЭ)",
+        "subject": "или литература",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Философский факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": "38.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Экономика\" (очная форма, бюджет и договор)",
+    "budget_seats": 170,
+    "paid_seats": 195,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или информатика (ЕГЭ),",
+        "subject": "иностранный язык (ЕГЭ) или информатика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или география (ЕГЭ), или история (ЕГЭ),",
+        "subject": "или география (ЕГЭ), или история (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или обществознание (ЕГЭ)",
+        "subject": "или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 17,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 17,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 17",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 18",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 19",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 20",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 21",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 22",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 23",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": "38.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (очная форма, бюджет и договор)",
+    "budget_seats": 26,
+    "paid_seats": 220,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или информатика (ЕГЭ),",
+        "subject": "иностранный язык (ЕГЭ) или информатика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или история (ЕГЭ), или обществознание (ЕГЭ)",
+        "subject": "или история (ЕГЭ), или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 24",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Экономический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 25",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": "40.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Юриспруденция\" (образовательная программа \"Юриспруденция\" (государственно-правовой, гражданско-правовой, уголовно-правовой профили)) (очная форма, бюджет и договор)",
+    "budget_seats": 305,
+    "paid_seats": 280,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "subject": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "математика (ЕГЭ)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 31,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 31,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 26",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 20",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 27",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 28",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 29",
+    "budget_seats": 5,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Юридический факультет",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Юриспруденция\" (образовательная программа \"Международно-правовая\" (международно-правовой профиль)) (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 125,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (3)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": "42.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Журналистика\" (образовательная программа \"Журналистика\") (очная форма, бюджет и договор)",
+    "budget_seats": 107,
+    "paid_seats": 120,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно) (1)",
+        "subject": "(письменно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ),",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или география (ЕГЭ)",
+        "subject": "или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 11,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 11,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 29",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Журналистика\" (образовательная программа \"Международная журналистика\") (очная форма, бюджет и договор)",
+    "budget_seats": 25,
+    "paid_seats": 35,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно) (1)",
+        "subject": "(письменно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (3)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": "42.03.05",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Медиакоммуникации\" (образовательная программа \"Медиакоммуникации\") (очная форма, бюджет и договор)",
+    "budget_seats": 65,
+    "paid_seats": 110,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно) (1)",
+        "subject": "(письменно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или история (ЕГЭ),",
+        "subject": "обществознание (ЕГЭ) или история (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или география (ЕГЭ)",
+        "subject": "или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 7,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет журналистики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 7,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": "37.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Клиническая психология\" (очная форма, бюджет и договор)",
+    "budget_seats": 55,
+    "paid_seats": 95,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или обществознание (ЕГЭ),",
+        "subject": "математика (ЕГЭ) или обществознание (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или химия (ЕГЭ)",
+        "subject": "или химия",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": "37.05.02",
+    "level": "Специалитет",
+    "description": "Специальность \"Психология служебной деятельности\" (очная форма, бюджет и договор)",
+    "budget_seats": 49,
+    "paid_seats": 55,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "математика (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 5,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 5,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": "44.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Педагогика и психология девиантного поведения\" (очная форма, бюджет и договор)",
+    "budget_seats": 18,
+    "paid_seats": 25,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или биология (ЕГЭ),",
+        "subject": "математика (ЕГЭ) или биология (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или история (ЕГЭ)",
+        "subject": "или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет психологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Институт стран Азии и Африки",
+    "code": "58.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Востоковедение и африканистика\" (очная форма, бюджет и договор)",
+    "budget_seats": 100,
+    "paid_seats": 100,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (3)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Институт стран Азии и Африки",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 10,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Институт стран Азии и Африки",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 10,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Социологический факультет",
+    "code": "39.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Социология\" (очная форма, бюджет и договор)",
+    "budget_seats": 99,
+    "paid_seats": 40,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или история (ЕГЭ)",
+        "subject": "математика (ЕГЭ) или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Социологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 10,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Социологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 10,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Социологический факультет",
+    "code": "41.03.06",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Публичная политика и социальные науки\" (профиль \"Экспертная деятельность в управлении социально- политическими проектами\") (очная форма, бюджет и договор)",
+    "budget_seats": 26,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "география (ЕГЭ) (один по выбору поступающего)",
+        "subject": "география (ЕГЭ)",
+        "format": "один по выбору поступающего",
+        "priority": null
+      },
+      {
+        "raw": "(3)",
+        "subject": "(3)",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Социологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Социологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Социологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 29",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": "45.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Перевод и переводоведение\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 17,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (2)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "история (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": "45.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Лингвистика\" (образовательные программы \"Межкультурная коммуникация\", \"Теория и методика преподавания иностранных языков\") (очная форма, бюджет и договор)",
+    "budget_seats": 39,
+    "paid_seats": 55,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (2)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "история (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": "41.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Зарубежное регионоведение\" (образовательные программы \"Европейские исследования\", \"Американские исследования\") (очная форма, бюджет и договор)",
+    "budget_seats": 9,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или география (ЕГЭ)",
+        "subject": "(ЕГЭ), или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (2)",
+        "subject": "(один по выбору поступающего)",
+        "format": "2",
+        "priority": null
+      },
+      {
+        "raw": "история (ЕГЭ) (3)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": "41.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Регионоведение России\" (очная форма, бюджет и договор)",
+    "budget_seats": 8,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или география (ЕГЭ)",
+        "subject": "обществознание (ЕГЭ) или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": "51.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Культурология\" (очная форма, бюджет и договор)",
+    "budget_seats": 7,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ),",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или литература (ЕГЭ)",
+        "subject": "или литература",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (2)",
+        "subject": "(один по выбору поступающего)",
+        "format": "2",
+        "priority": null
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (3)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет иностранных языков и регионоведения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет биоинженерии и биоинформатики",
+    "code": "06.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Биоинженерия и биоинформатика\" (очная форма, бюджет и договор)",
+    "budget_seats": 35,
+    "paid_seats": 40,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "химия (ЕГЭ) (3)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "биология (ЕГЭ) (4)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет биоинженерии и биоинформатики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет биоинженерии и биоинформатики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет биоинженерии и биоинформатики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 10",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной физико-химической инженерии",
+    "code": "03.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Прикладные математика и физика\" (очная форма, бюджет и договор)",
+    "budget_seats": 19,
+    "paid_seats": 7,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) или химия (ЕГЭ)",
+        "subject": "физика (ЕГЭ) или химия",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной физико-химической инженерии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной физико-химической инженерии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной физико-химической инженерии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 4",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной физико-химической инженерии",
+    "code": "04.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная химия\" (образовательная программа \"Фундаментальная физико-химическая инженерия\") (очная форма, бюджет и договор)",
+    "budget_seats": 22,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "химия (ДВИ, письменно) (1)",
+        "subject": "химия",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "химия (ЕГЭ) (2)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) (3)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "физика (ЕГЭ) (4)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной физико-химической инженерии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет фундаментальной физико-химической инженерии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа государственного администрирования",
+    "code": "38.03.05",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Бизнес-информатика\" (образовательная программа \"Цифровая трансформация бизнес-информатики\") (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 50,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или информатика (ЕГЭ),",
+        "subject": "обществознание (ЕГЭ) или информатика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или история (ЕГЭ)",
+        "subject": "или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа государственного аудита",
+    "code": "38.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Экономика\" (профиль \"Государственный и муниципальный аудит\") (очная форма, бюджет и договор)",
+    "budget_seats": 5,
+    "paid_seats": 43,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или история (ЕГЭ), или",
+        "subject": "обществознание (ЕГЭ) или история (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "информатика (ЕГЭ), или география (ЕГЭ),",
+        "subject": "информатика (ЕГЭ), или география (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или иностранный язык (ЕГЭ)",
+        "subject": "или иностранный язык",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа государственного аудита",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа государственного аудита",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа государственного аудита",
+    "code": "40.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Юриспруденция\" (финансово-правовой профиль, профиль \"Расследование экономических преступлений\") (очная форма, бюджет и договор)",
+    "budget_seats": 25,
+    "paid_seats": 82,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "subject": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ), или математика (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ), или математика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа государственного аудита",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа государственного аудита",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа телевидения",
+    "code": "42.03.04",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Телевидение\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 40,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно, устно) (1)",
+        "subject": "(письменно, устно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "история (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа телевидения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа телевидения",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа современных социальных наук",
+    "code": "39.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Социология\" (очная форма, бюджет и договор)",
+    "budget_seats": 21,
+    "paid_seats": 14,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или иностранный язык (ЕГЭ), или",
+        "subject": "математика (ЕГЭ) или иностранный язык (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "история (ЕГЭ) (один по выбору поступающего) (3)",
+        "subject": "история (ЕГЭ)",
+        "format": "один по выбору поступающего",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа современных социальных наук",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа современных социальных наук",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа современных социальных наук",
+    "code": "38.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 40,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или иностранный язык",
+        "subject": "обществознание (ЕГЭ) или иностранный язык",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или история (ЕГЭ), или информатика (ЕГЭ)",
+        "subject": "(ЕГЭ), или история (ЕГЭ), или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа современных социальных наук",
+    "code": "38.03.03",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Управление персоналом\" (очная форма, бюджет и договор)",
+    "budget_seats": 5,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или иностранный язык",
+        "subject": "обществознание (ЕГЭ) или иностранный язык",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или история (ЕГЭ), или информатика (ЕГЭ)",
+        "subject": "(ЕГЭ), или история (ЕГЭ), или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа современных социальных наук",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа современных социальных наук",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": "41.03.04",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Политология\" (образовательная программа \"Общая политология\") (очная форма, бюджет и договор)",
+    "budget_seats": 38,
+    "paid_seats": 28,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или география (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или география (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "обществознание (ЕГЭ), или математика (ЕГЭ),",
+        "subject": "обществознание (ЕГЭ), или математика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или информатика (ЕГЭ)",
+        "subject": "или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Политология\" (образовательная программа \"Политический менеджмент и связи с общественностью\") (очная форма, бюджет и договор)",
+    "budget_seats": 7,
+    "paid_seats": 12,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или география (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или география (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "обществознание (ЕГЭ), или математика (ЕГЭ),",
+        "subject": "обществознание (ЕГЭ), или математика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или информатика (ЕГЭ)",
+        "subject": "или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": "37.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Конфликтология\" (очная форма, бюджет и договор)",
+    "budget_seats": 12,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "биология (ЕГЭ) или математика (ЕГЭ),",
+        "subject": "биология (ЕГЭ) или математика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или история (ЕГЭ)",
+        "subject": "или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет политологии",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа культурной политики и управления в гуманитарной сфере",
+    "code": "55.05.04",
+    "level": "Специалитет",
+    "description": "Специальность \"Продюсерство\" (очная форма, бюджет и договор)",
+    "budget_seats": 12,
+    "paid_seats": 50,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно, устно) (1)",
+        "subject": "(письменно, устно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или информатика (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ) или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа культурной политики и управления в гуманитарной сфере",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа культурной политики и управления в гуманитарной сфере",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа культурной политики и управления в гуманитарной сфере",
+    "code": "38.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (образовательная программа \"Менеджмент в культуре\") (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ) (письменно) (1)",
+        "subject": "иностранный язык (ДВИ)",
+        "format": "письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "информатика (ЕГЭ), или обществознание (ЕГЭ)",
+        "subject": "информатика (ЕГЭ), или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа культурной политики и управления в гуманитарной сфере",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (образовательная программа \"Менеджмент в спорте\") (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 18,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ) (письменно) (1)",
+        "subject": "обществознание (ДВИ)",
+        "format": "письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "информатика (ЕГЭ), или обществознание (ЕГЭ)",
+        "subject": "информатика (ЕГЭ), или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа культурной политики и управления в гуманитарной сфере",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (образовательная программа \"Менеджмент и маркетинг в сфере культуры и культурный туризм\") (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 18,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ) (письменно) (1)",
+        "subject": "обществознание (ДВИ)",
+        "format": "письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "информатика (ЕГЭ), или обществознание (ЕГЭ)",
+        "subject": "информатика (ЕГЭ), или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа культурной политики и управления в гуманитарной сфере",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (образовательная программа \"Музейный и галерейный менеджмент\") (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ) (письменно) (1)",
+        "subject": "иностранный язык (ДВИ)",
+        "format": "письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "информатика (ЕГЭ), или обществознание (ЕГЭ)",
+        "subject": "информатика (ЕГЭ), или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет искусств",
+    "code": "50.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Изящные искусства\" (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 25,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно) (1)",
+        "subject": "(письменно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или обществознание (ЕГЭ),",
+        "subject": "история (ЕГЭ) или обществознание (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или иностранный язык (ЕГЭ)",
+        "subject": "или иностранный язык",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": "38.03.03",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Управление персоналом\" (очная форма, бюджет и договор)",
+    "budget_seats": 5,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": "38.03.04",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Государственное и муниципальное управление\" (очная форма, бюджет и договор)",
+    "budget_seats": 33,
+    "paid_seats": 83,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (3)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 4,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": "41.03.04",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Политология\" (очная форма, бюджет и договор)",
+    "budget_seats": 5,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или география (ЕГЭ),",
+        "subject": "обществознание (ЕГЭ) или география (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или иностранный язык (ЕГЭ)",
+        "subject": "или иностранный язык",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет государственного управления",
+    "code": "38.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 75,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа бизнеса",
+    "code": "38.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (образовательная программа \"Управление бизнесом и предпринимательство\") (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 85,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет мировой политики",
+    "code": "41.03.05",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Международные отношения\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 180,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или география (ЕГЭ),",
+        "subject": "иностранный язык (ЕГЭ) или география (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или обществознание (ЕГЭ)",
+        "subject": "или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет мировой политики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет мировой политики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет мировой политики",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 30",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Московская школа экономики",
+    "code": "38.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Экономика\" (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 100,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или иностранный язык",
+        "subject": "обществознание (ЕГЭ) или иностранный язык",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или география (ЕГЭ), или информатика",
+        "subject": "(ЕГЭ), или география (ЕГЭ), или информатика",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ),",
+        "subject": "(ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или история (ЕГЭ)",
+        "subject": "или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет глобальных процессов",
+    "code": "41.03.05",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Международные отношения\" (образовательная программа \"Глобальные политические процессы и дипломатия\") (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 40,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или география (ЕГЭ)",
+        "subject": "(ЕГЭ), или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет глобальных процессов",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет глобальных процессов",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет глобальных процессов",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Международные отношения\" (образовательные программы \"Глобальная экономика и управление\", \"Глобальная энергетика и международный бизнес\") (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 55,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или математика (ЕГЭ), или география (ЕГЭ),",
+        "subject": "(ЕГЭ), или математика (ЕГЭ), или география (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или информатика (ЕГЭ)",
+        "subject": "или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет глобальных процессов",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет глобальных процессов",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет глобальных процессов",
+    "code": null,
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Международные отношения\" (образовательная программа \"Международное гуманитарное сотрудничество\") (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или обществознание",
+        "subject": "иностранный язык (ЕГЭ) или обществознание",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(ЕГЭ), или география (ЕГЭ)",
+        "subject": "(ЕГЭ), или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа перевода",
+    "code": "45.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Перевод и переводоведение\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (2)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или история (ЕГЭ)",
+        "subject": "обществознание (ЕГЭ) или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа перевода",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа перевода",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа перевода",
+    "code": "45.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Лингвистика\" (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 30,
+    "exams": [
+      {
+        "raw": "иностранный язык (ДВИ, письменно) (1)",
+        "subject": "иностранный язык",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) (2)",
+        "subject": "иностранный язык",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или история (ЕГЭ)",
+        "subject": "обществознание (ЕГЭ) или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Высшая школа управления и инноваций",
+    "code": "27.03.05",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Инноватика\" (очная форма, договор)",
+    "budget_seats": null,
+    "paid_seats": 35,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) или химия (ЕГЭ),",
+        "subject": "физика (ЕГЭ) или химия (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или информатика (ЕГЭ)",
+        "subject": "или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биотехнологический факультет",
+    "code": "19.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Биотехнология\" (очная форма, бюджет и договор)",
+    "budget_seats": 25,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "биология (ЕГЭ) (3)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "химия (ЕГЭ) (4)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 4
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (5)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 5
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биотехнологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Биотехнологический факультет",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 3,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет космических исследований",
+    "code": "01.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальные математика и механика\" (образовательная программа \"Космические исследования и космонавтика\") (очная форма, бюджет и договор)",
+    "budget_seats": 55,
+    "paid_seats": 20,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) или информатика (ЕГЭ)",
+        "subject": "физика (ЕГЭ) или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет космических исследований",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет космических исследований",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 6,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет космических исследований",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по детализированной целевой квоте 2",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет искусственного интеллекта",
+    "code": "01.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Прикладная математика и информатика\" (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 16,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "информатика (ЕГЭ) или физика (ЕГЭ)",
+        "subject": "информатика (ЕГЭ) или физика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет искусственного интеллекта",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Факультет искусственного интеллекта",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": "01.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Прикладная математика и информатика\" (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "информатика (ЕГЭ) или физика (ЕГЭ)",
+        "subject": "информатика (ЕГЭ) или физика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": "38.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Менеджмент\" (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или история (ЕГЭ), или",
+        "subject": "обществознание (ЕГЭ) или история (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "информатика (ЕГЭ), или иностранный язык (ЕГЭ)",
+        "subject": "информатика (ЕГЭ), или иностранный язык",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": "40.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Юриспруденция\" (очная форма, бюджет и договор)",
+    "budget_seats": 20,
+    "paid_seats": 7,
+    "exams": [
+      {
+        "raw": "обществознание (ДВИ, письменно) (1)",
+        "subject": "обществознание",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "subject": "история (ЕГЭ) или информатика (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ), или математика (ЕГЭ)",
+        "subject": "иностранный язык (ЕГЭ), или математика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": "42.03.05",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Медиакоммуникации\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно) (1)",
+        "subject": "(письменно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или история (ЕГЭ),",
+        "subject": "обществознание (ЕГЭ) или история (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или география (ЕГЭ)",
+        "subject": "или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": "06.05.02",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная биология\" (образовательная программа \"Биотехнология\") (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "химия (ЕГЭ) или математика (ЕГЭ),",
+        "subject": "химия (ЕГЭ) или математика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или физика (ЕГЭ), или информатика (ЕГЭ)",
+        "subject": "или физика (ЕГЭ), или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": "33.05.01",
+    "level": "Специалитет",
+    "description": "Специальность \"Фармация\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 15,
+    "exams": [
+      {
+        "raw": "химия (ДВИ, письменно) (1)",
+        "subject": "химия",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "химия (ЕГЭ) (2)",
+        "subject": "химия",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "биология (ЕГЭ) (3)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 3
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Грозном",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "01.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Прикладная математика и информатика\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "физика (ЕГЭ) или информатика (ЕГЭ)",
+        "subject": "физика (ЕГЭ) или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "03.05.02",
+    "level": "Специалитет",
+    "description": "Специальность \"Фундаментальная и прикладная физика\" (очная форма, бюджет и договор)",
+    "budget_seats": 8,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "физика (ДВИ, письменно) (1)",
+        "subject": "физика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "физика (ЕГЭ) (2)",
+        "subject": "физика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или информатика (ЕГЭ),",
+        "subject": "математика (ЕГЭ) или информатика (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или химия (ЕГЭ)",
+        "subject": "или химия",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "05.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"География\" (очная форма, бюджет и договор)",
+    "budget_seats": 8,
+    "paid_seats": 5,
+    "exams": [
+      {
+        "raw": "география (ДВИ, письменно) (1)",
+        "subject": "география",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "география (ЕГЭ) (2)",
+        "subject": "география",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или биология (ЕГЭ), или",
+        "subject": "математика (ЕГЭ) или биология (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "информатика (ЕГЭ), или физика (ЕГЭ)",
+        "subject": "информатика (ЕГЭ), или физика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "37.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Психология\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 2,
+    "exams": [
+      {
+        "raw": "биология (ДВИ, письменно) (1)",
+        "subject": "биология",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "биология (ЕГЭ) (2)",
+        "subject": "биология",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или обществознание (ЕГЭ)",
+        "subject": "математика (ЕГЭ) или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "38.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Экономика\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 2,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "математика (ЕГЭ) (2)",
+        "subject": "математика",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "обществознание (ЕГЭ) или география (ЕГЭ), или",
+        "subject": "обществознание (ЕГЭ) или география (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "история (ЕГЭ), или иностранный язык (ЕГЭ),",
+        "subject": "история (ЕГЭ), или иностранный язык (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или информатика (ЕГЭ)",
+        "subject": "или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "38.03.04",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Государственное и муниципальное управление\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 6,
+    "exams": [
+      {
+        "raw": "математика (ДВИ, письменно) (1)",
+        "subject": "математика",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "обществознание (ЕГЭ) (2)",
+        "subject": "обществознание",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "математика (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "subject": "математика (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или история (ЕГЭ)",
+        "subject": "или история",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "42.03.02",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Журналистика\" (очная форма, бюджет и договор)",
+    "budget_seats": 15,
+    "paid_seats": 6,
+    "exams": [
+      {
+        "raw": "ДВИ творческой направленности",
+        "subject": "ДВИ творческой направленности",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "(письменно) (1)",
+        "subject": "(письменно)",
+        "format": "1",
+        "priority": null
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или история (ЕГЭ),",
+        "subject": "иностранный язык (ЕГЭ) или история (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или обществознание (ЕГЭ), или география (ЕГЭ)",
+        "subject": "или обществознание (ЕГЭ), или география",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 2,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "45.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"Филология\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 4,
+    "exams": [
+      {
+        "raw": "литература (ДВИ, письменно) (1)",
+        "subject": "литература",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "литература (ЕГЭ) (2)",
+        "subject": "литература",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "история (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "subject": "история (ЕГЭ) или иностранный язык (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или обществознание (ЕГЭ)",
+        "subject": "или обществознание",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": "46.03.01",
+    "level": "Бакалавриат",
+    "description": "Направление подготовки \"История\" (очная форма, бюджет и договор)",
+    "budget_seats": 10,
+    "paid_seats": 10,
+    "exams": [
+      {
+        "raw": "история (ДВИ, письменно) (1)",
+        "subject": "история",
+        "format": "ДВИ, письменно",
+        "priority": 1
+      },
+      {
+        "raw": "история (ЕГЭ) (2)",
+        "subject": "история",
+        "format": "ЕГЭ",
+        "priority": 2
+      },
+      {
+        "raw": "иностранный язык (ЕГЭ) или география (ЕГЭ), или",
+        "subject": "иностранный язык (ЕГЭ) или география (ЕГЭ), или",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "обществознание (ЕГЭ), или литература (ЕГЭ),",
+        "subject": "обществознание (ЕГЭ), или литература (ЕГЭ),",
+        "format": null,
+        "priority": null
+      },
+      {
+        "raw": "или информатика (ЕГЭ)",
+        "subject": "или информатика",
+        "format": "ЕГЭ",
+        "priority": null
+      },
+      {
+        "raw": "(один по выбору поступающего) (3)",
+        "subject": "(один по выбору поступающего)",
+        "format": "3",
+        "priority": null
+      },
+      {
+        "raw": "русский язык (ЕГЭ) (4)",
+        "subject": "русский язык",
+        "format": "ЕГЭ",
+        "priority": 4
+      }
+    ]
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по особой квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  },
+  {
+    "university": "МГУ имени М.В. Ломоносова",
+    "faculty": "Филиал МГУ в г. Севастополе",
+    "code": null,
+    "level": "bachelor_specialist",
+    "description": "в том числе для поступающих по отдельной квоте",
+    "budget_seats": 1,
+    "paid_seats": null,
+    "exams": []
+  }
+]

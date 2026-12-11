@@ -22,6 +22,11 @@ x-backend: &backend
     TNAV_LLM_BASE_URL: ${TNAV_LLM_BASE_URL:-}
     TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
     TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
+    TNAV_CRAWLER_LLM_BASE_URL: ${TNAV_CRAWLER_LLM_BASE_URL:-}
+    TNAV_CRAWLER_LLM_API_KEY: ${TNAV_CRAWLER_LLM_API_KEY:-}
+    TNAV_CRAWLER_LLM_MODEL: ${TNAV_CRAWLER_LLM_MODEL:-}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
   restart: unless-stopped
 
 services:

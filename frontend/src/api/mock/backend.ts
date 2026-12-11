@@ -581,6 +581,32 @@ export function createMockBackend(
       })
       return domain.getChat()
     },
+    async describeRoute() {
+      const version = accepted(load())
+      if (!version) throw new BackendError(404, 'accepted_route_not_found', 'Сначала выбери маршрут, потом я распишу, как по нему идти')
+      const open = (status: string) => status === 'planned' || status === 'in_progress'
+      const steps = [...version.steps].sort((a, b) => a.week_start.localeCompare(b.week_start) || b.priority - a.priority)
+      const first = steps.find((step) => open(step.status))
+      return {
+        plan_version_id: version.id,
+        by_model: true,
+        summary: first
+          ? `Маршрут идёт от базы к отбору. Сначала шаг «${first.title}», потом остальные по порядку. Отмечай сделанное, и план подстроится.`
+          : 'Все шаги закрыты. Можно ставить новую цель.',
+        this_week: first ? [`Начать шаг «${first.title}»`, 'Выделить в календаре время под занятия'] : [],
+        steps: steps.map((step) => ({
+          step_id: step.id,
+          title: step.title,
+          kind: step.kind,
+          status: step.status,
+          week_start: step.week_start,
+          week_end: step.week_end,
+          deadline_on: step.deadline_on,
+          hours_planned: step.hours_planned,
+          how: open(step.status) ? 'Разбей шаг на небольшие занятия и начни с самого простого. Если застрял, спроси в чате.' : null,
+        })),
+      }
+    },
 
     async getTelegramBot() {
       return { configured: true, username: 'tnavigator_sample_bot', link_template: 'https://t.me/tnavigator_sample_bot?start={code}' }

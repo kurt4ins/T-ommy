@@ -159,6 +159,14 @@ export interface FeedState {
 
 export type ChatMessage = Schema['ChatMessageResponse']
 
+/**
+ * The accepted route told as a plan of action. Steps, dates and hours are the planner's; `summary`,
+ * `this_week` and every `how` are the model's words that passed the check of facts.
+ * `by_model` is false when the model gave nothing usable and the words are written by code.
+ */
+export type RoutePlan = Schema['RoutePlanResponse']
+export type RoutePlanStep = Schema['RoutePlanStepResponse']
+
 export interface ChatState {
   messages: ChatMessage[]
   active_run: AgentRun | null

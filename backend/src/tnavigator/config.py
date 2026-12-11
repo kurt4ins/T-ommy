@@ -54,6 +54,11 @@ class Settings(BaseSettings):
     llm_model: str | None = None
     llm_timeout_seconds: float = Field(default=120, gt=0)
 
+    # Optional separate model for catalog crawling (defaults to llm_* when unset, e.g. Hades-5.1.0).
+    crawler_llm_base_url: str | None = None
+    crawler_llm_api_key: str | None = None
+    crawler_llm_model: str | None = None
+
     # The ceiling of one agent run. When it is hit, the run ends as "limit exceeded" and gives out nothing.
     agent_max_model_calls: int = Field(default=40, gt=0)
     agent_max_tokens: int = Field(default=200_000, gt=0)

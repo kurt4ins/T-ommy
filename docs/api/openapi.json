@@ -1309,6 +1309,252 @@
         "title": "ImpactResponse",
         "type": "object"
       },
+      "InterviewCompleteResponse": {
+        "properties": {
+          "internships": {
+            "items": {
+              "$ref": "#/components/schemas/InterviewOpportunityResponse"
+            },
+            "type": "array"
+          },
+          "next_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "roadmaps": {
+            "items": {
+              "$ref": "#/components/schemas/InterviewRoadmapResponse"
+            },
+            "type": "array"
+          },
+          "strengths_summary": {
+            "type": "string"
+          },
+          "universities": {
+            "items": {
+              "$ref": "#/components/schemas/InterviewProgramResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "internships",
+          "next_steps",
+          "roadmaps",
+          "strengths_summary",
+          "universities"
+        ],
+        "title": "InterviewCompleteResponse",
+        "type": "object"
+      },
+      "InterviewOpportunityResponse": {
+        "properties": {
+          "format": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "format",
+          "id",
+          "kind",
+          "organization",
+          "title",
+          "url"
+        ],
+        "title": "InterviewOpportunityResponse",
+        "type": "object"
+      },
+      "InterviewProgramResponse": {
+        "properties": {
+          "code": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "url": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "id",
+          "name",
+          "organization",
+          "url"
+        ],
+        "title": "InterviewProgramResponse",
+        "type": "object"
+      },
+      "InterviewQuestionRequest": {
+        "properties": {
+          "focus": {
+            "type": "string"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/InterviewTurnBody"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "strengths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "focus",
+          "kind"
+        ],
+        "title": "InterviewQuestionRequest",
+        "type": "object"
+      },
+      "InterviewQuestionResponse": {
+        "properties": {
+          "done": {
+            "type": "boolean"
+          },
+          "question": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "done",
+          "question"
+        ],
+        "title": "InterviewQuestionResponse",
+        "type": "object"
+      },
+      "InterviewRoadmapResponse": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/InterviewRoadmapStepResponse"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tradeoff": {
+            "type": "string"
+          },
+          "workload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "steps",
+          "summary",
+          "title",
+          "tradeoff",
+          "workload"
+        ],
+        "title": "InterviewRoadmapResponse",
+        "type": "object"
+      },
+      "InterviewRoadmapStepResponse": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "title"
+        ],
+        "title": "InterviewRoadmapStepResponse",
+        "type": "object"
+      },
+      "InterviewTurnBody": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "question"
+        ],
+        "title": "InterviewTurnBody",
+        "type": "object"
+      },
       "LoginRequest": {
         "properties": {
           "email": {
@@ -2529,6 +2775,103 @@
         ],
         "title": "RequirementType",
         "type": "string"
+      },
+      "RoutePlanResponse": {
+        "properties": {
+          "by_model": {
+            "type": "boolean"
+          },
+          "plan_version_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/RoutePlanStepResponse"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "this_week": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "by_model",
+          "plan_version_id",
+          "steps",
+          "summary",
+          "this_week"
+        ],
+        "title": "RoutePlanResponse",
+        "type": "object"
+      },
+      "RoutePlanStepResponse": {
+        "properties": {
+          "deadline_on": {
+            "oneOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hours_planned": {
+            "type": "integer"
+          },
+          "how": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StepStatus"
+          },
+          "step_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "week_end": {
+            "format": "date",
+            "type": "string"
+          },
+          "week_start": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deadline_on",
+          "hours_planned",
+          "how",
+          "kind",
+          "status",
+          "step_id",
+          "title",
+          "week_end",
+          "week_start"
+        ],
+        "title": "RoutePlanStepResponse",
+        "type": "object"
       },
       "RunResponse": {
         "properties": {
@@ -4483,6 +4826,171 @@
           }
         },
         "summary": "Goals suggested from reactions in the feed",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/interview/complete": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAgentInterviewCompleteInterviewComplete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewQuestionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewCompleteResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Analyze AI interview and return comparison roadmaps + catalog items",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/interview/question": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAgentInterviewQuestionInterviewQuestion",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewQuestionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewQuestionResponse"
+                }
+              }
+            },
+            "description": "Document created, URL follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "Generate next live AI interview question",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent/route-plan": {
+      "post": {
+        "deprecated": false,
+        "operationId": "ApiAgentRoutePlanDescribeRoute",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutePlanResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "The accepted route as a plan of action, told by the model",
         "tags": [
           "agent"
         ]

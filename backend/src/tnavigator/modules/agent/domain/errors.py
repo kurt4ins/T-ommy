@@ -33,6 +33,11 @@ class TriggerNotAllowedError(InvalidInputError):
     detail = "Такой запуск нельзя начать отсюда"
 
 
+class NoAcceptedRouteError(NotFoundError):
+    code = "accepted_route_not_found"
+    detail = "Сначала выбери маршрут, потом я распишу, как по нему идти"
+
+
 class NotEnoughReactionsError(InvalidInputError):
     code = "not_enough_reactions"
     detail = "Отметь ещё несколько возможностей в ленте, и я предложу цели"

@@ -7,6 +7,7 @@ import { plural } from '../domain/format'
 import { buildRouteModel, progressOf } from '../domain/graph'
 import { strategyLabels } from '../domain/labels'
 import { ChatPanel } from '../features/chat/ChatPanel'
+import { AiPlan } from '../features/route/AiPlan'
 import { StepCard } from '../features/route/StepCard'
 import { StepList } from '../features/route/StepList'
 import { DomainSampleNotice } from '../layout/Shell'
@@ -97,6 +98,7 @@ export function RouteScreen() {
           <span style={{ width: `${progress.total ? (progress.done / progress.total) * 100 : 0}%` }} />
         </div>
       </Card>
+      <AiPlan versionId={version.id} />
       <div className="route-toolbar">
         <Segmented
           label="Вид маршрута"

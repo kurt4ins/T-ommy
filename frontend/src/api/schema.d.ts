@@ -296,6 +296,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/agent/interview/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze AI interview and return comparison roadmaps + catalog items */
+        post: operations["ApiAgentInterviewCompleteInterviewComplete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/interview/question": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate next live AI interview question */
+        post: operations["ApiAgentInterviewQuestionInterviewQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/route-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The accepted route as a plan of action, told by the model */
+        post: operations["ApiAgentRoutePlanDescribeRoute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/agent/runs": {
         parameters: {
             query?: never;
@@ -1260,6 +1311,62 @@ export interface components {
             plan_version_id: string | null;
             resolution: components["schemas"]["ImpactResolution"];
         };
+        /** InterviewCompleteResponse */
+        InterviewCompleteResponse: {
+            internships: components["schemas"]["InterviewOpportunityResponse"][];
+            next_steps: string[];
+            roadmaps: components["schemas"]["InterviewRoadmapResponse"][];
+            strengths_summary: string;
+            universities: components["schemas"]["InterviewProgramResponse"][];
+        };
+        /** InterviewOpportunityResponse */
+        InterviewOpportunityResponse: {
+            format: string | null;
+            id: string;
+            kind: string;
+            organization: string;
+            title: string;
+            url: string | null;
+        };
+        /** InterviewProgramResponse */
+        InterviewProgramResponse: {
+            code: string | null;
+            id: string;
+            name: string;
+            organization: string;
+            url: string | null;
+        };
+        /** InterviewQuestionRequest */
+        InterviewQuestionRequest: {
+            focus: string;
+            history?: components["schemas"]["InterviewTurnBody"][];
+            kind: string;
+            strengths?: string[];
+        };
+        /** InterviewQuestionResponse */
+        InterviewQuestionResponse: {
+            done: boolean;
+            question: string | null;
+        };
+        /** InterviewRoadmapResponse */
+        InterviewRoadmapResponse: {
+            id: string;
+            steps: components["schemas"]["InterviewRoadmapStepResponse"][];
+            summary: string;
+            title: string;
+            tradeoff: string;
+            workload: string;
+        };
+        /** InterviewRoadmapStepResponse */
+        InterviewRoadmapStepResponse: {
+            description: string;
+            title: string;
+        };
+        /** InterviewTurnBody */
+        InterviewTurnBody: {
+            answer: string;
+            question: string;
+        };
         /** LoginRequest */
         LoginRequest: {
             email: string;
@@ -1536,6 +1643,30 @@ export interface components {
          * @enum {string}
          */
         RequirementType: "grade" | "region" | "skill" | "result" | "time" | "money";
+        /** RoutePlanResponse */
+        RoutePlanResponse: {
+            by_model: boolean;
+            /** Format: uuid */
+            plan_version_id: string;
+            steps: components["schemas"]["RoutePlanStepResponse"][];
+            summary: string;
+            this_week: string[];
+        };
+        /** RoutePlanStepResponse */
+        RoutePlanStepResponse: {
+            deadline_on: string | null;
+            hours_planned: number;
+            how: string | null;
+            kind: string;
+            status: components["schemas"]["StepStatus"];
+            /** Format: uuid */
+            step_id: string;
+            title: string;
+            /** Format: date */
+            week_end: string;
+            /** Format: date */
+            week_start: string;
+        };
         /** RunResponse */
         RunResponse: {
             completed_stages: components["schemas"]["Stage"][];
@@ -2355,6 +2486,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SuggestionsResponse"];
+                };
+            };
+        };
+    };
+    ApiAgentInterviewCompleteInterviewComplete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterviewQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InterviewCompleteResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAgentInterviewQuestionInterviewQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterviewQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InterviewQuestionResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAgentRoutePlanDescribeRoute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoutePlanResponse"];
                 };
             };
         };

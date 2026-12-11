@@ -17,6 +17,7 @@ import type {
   Program,
   QuarantineItem,
   Reaction,
+  RoutePlan,
   SkippedStrategy,
   PlanChange,
   StaffEvent,
@@ -124,6 +125,11 @@ export interface DomainApi {
 
   getChat(): Promise<ChatState>
   sendChatMessage(content: string): Promise<ChatState>
+  /**
+   * Asks the model to tell the accepted route as a plan of action: how to go through each step and
+   * what to start with this week. Can take a while. Fails with `accepted_route_not_found` without a route.
+   */
+  describeRoute(): Promise<RoutePlan>
 
   getTelegramBot(): Promise<TelegramBot>
   getCalendarUrl(): Promise<string>

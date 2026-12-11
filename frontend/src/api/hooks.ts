@@ -48,6 +48,7 @@ export const keys = {
   staffTargets: ['staff', 'targets'] as const,
   staffEvent: (id: string) => ['staff', 'event', id] as const,
   changes: ['plan-changes'] as const,
+  routePlan: (versionId: string) => ['route-plan', versionId] as const,
 }
 
 export const useMe = () => useQuery({ queryKey: keys.me, queryFn: accounts.me, staleTime: 60_000 })
@@ -363,3 +364,17 @@ export function useStaffEvent(id: string | null) {
 }
 
 export const usePlanChanges = () => useQuery({ queryKey: keys.changes, queryFn: domain.getPlanChanges })
+
+/**
+ * The model's plan of action for the accepted version. Asked only when the person presses the button
+ * (`enabled`): the answer of a local model can take a minute. Kept per version: a new version needs a new plan.
+ */
+export const useRoutePlan = (versionId: string, enabled: boolean) =>
+  useQuery({
+    queryKey: keys.routePlan(versionId),
+    queryFn: domain.describeRoute,
+    enabled,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  })

@@ -260,6 +260,9 @@ export const realDomain: DomainApi = {
   async sendChatMessage(content) {
     return body(await api.POST('/api/agent/chat', { body: { content } }))
   },
+  async describeRoute() {
+    return body(await api.POST('/api/agent/route-plan'))
+  },
 
   async getTelegramBot() {
     return body(await api.GET('/api/accompaniment/telegram'))

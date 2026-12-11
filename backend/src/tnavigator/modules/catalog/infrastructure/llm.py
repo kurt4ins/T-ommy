@@ -100,12 +100,15 @@ class OpenAIExtractor:
     @classmethod
     def from_settings(cls, settings: Settings) -> "OpenAIExtractor | None":
         """``None`` when the model is not configured: the crawler then has nothing to extract with."""
-        if not settings.llm_api_key or not settings.llm_model:
+        api_key = settings.crawler_llm_api_key or settings.llm_api_key
+        model = settings.crawler_llm_model or settings.llm_model
+        base_url = settings.crawler_llm_base_url or settings.llm_base_url
+        if not api_key or not model:
             return None
         return cls(
-            base_url=settings.llm_base_url or None,
-            api_key=settings.llm_api_key,
-            model=settings.llm_model,
+            base_url=base_url or None,
+            api_key=api_key,
+            model=model,
             timeout_seconds=settings.llm_timeout_seconds,
         )
 
@@ -129,7 +132,11 @@ class OpenAIExtractor:
         content = completion.choices[0].message.content if completion.choices else None
         if not content:
             raise ExtractionError("the model returned an empty answer")
+        cleaned = content.strip()
+        if cleaned.startswith("```"):
+            lines = cleaned.splitlines()
+            cleaned = "\n".join(lines[1:-1] if lines and lines[-1].strip() == "```" else lines[1:]).strip()
         try:
-            return json.loads(content)
+            return json.loads(cleaned)
         except json.JSONDecodeError as error:
             raise ExtractionError("the model returned something that is not JSON") from error
