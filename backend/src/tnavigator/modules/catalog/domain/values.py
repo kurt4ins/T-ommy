@@ -91,9 +91,10 @@ class SourceKind(StrEnum):
     OLYMPIAD = "olympiad"
     COURSE = "course"
     INTERNSHIP = "internship"
+    BENEFITS = "benefits"  # a university's document on what olympiad diplomas give at admission
 
 
-CRAWLED_SOURCE_KINDS = (SourceKind.OLYMPIAD, SourceKind.COURSE, SourceKind.INTERNSHIP)
+CRAWLED_SOURCE_KINDS = (SourceKind.OLYMPIAD, SourceKind.COURSE, SourceKind.INTERNSHIP, SourceKind.BENEFITS)
 
 
 class CrawlStatus(StrEnum):
