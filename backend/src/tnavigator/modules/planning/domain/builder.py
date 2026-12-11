@@ -575,7 +575,7 @@ class _Builder:
         if found is None:
             return False
         self._prerequisites_memo[opportunity_id] = found
-        self._open_gaps[opportunity_id] = gaps
+        self._open_gaps[opportunity_id] = sorted(gaps)  # the order must not depend on the catalog's
         return True
 
     def _select_exploration(self) -> None:
