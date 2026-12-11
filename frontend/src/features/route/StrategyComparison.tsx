@@ -1,3 +1,4 @@
+import { PlanCaveats } from './PlanCaveats'
 import { TriangleAlert } from 'lucide-react'
 import type { ReactNode } from 'react'
 
@@ -103,6 +104,7 @@ function StrategyCard({ item, comparison, onChoose, busy }: { item: StrategySumm
           </Metric>
         )}
       </dl>
+      <PlanCaveats metrics={version.metrics} />
       <Button variant="primary" loading={busy} onClick={() => onChoose(item)}>
         Выбрать этот маршрут
       </Button>

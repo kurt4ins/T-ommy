@@ -10,6 +10,7 @@ import { ChatPanel } from '../features/chat/ChatPanel'
 import { StepCard } from '../features/route/StepCard'
 import { StepList } from '../features/route/StepList'
 import { DomainSampleNotice } from '../layout/Shell'
+import { PlanCaveats } from '../features/route/PlanCaveats'
 import { Alert, Button, Card, LoadError, PageHeader, Segmented, Spinner } from '../ui'
 
 // The graph library is heavy and a phone may never open the graph: load it on demand.
@@ -67,6 +68,7 @@ export function RouteScreen() {
           Что менялось в маршруте и почему, смотри в разделе <Link to="/replan">«Изменения»</Link>.
         </p>
       )}
+      <PlanCaveats metrics={version.metrics} />
       {goal.data.type === 'university' && (
         <p className="caption">
           Как твои баллы соотносятся с проходными прошлого года, смотри в разделе <Link to="/admission">«Баллы»</Link>.
@@ -81,6 +83,11 @@ export function RouteScreen() {
               ))}
             </ul>
           )}
+        </Alert>
+      )}
+      {version.steps.length === 0 && (
+        <Alert tone="warning" title="В маршруте не осталось шагов" action={<Link to="/goal" className="btn btn-sm">Изменить цель</Link>}>
+          После последних изменений в каталоге нет открытых шагов к этой цели. Можно выбрать другую цель или спросить помощника, что делать дальше.
         </Alert>
       )}
       <Card className="stack-sm">
