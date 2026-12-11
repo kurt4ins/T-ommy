@@ -100,9 +100,9 @@ async def test_schoolgirl_gets_a_route_and_talks_to_the_agent_on_the_real_catalo
         calls("get_admission"),
         say("Баллов пока нет, разрыв неизвестен."),
         calls("propose_strategies"),
-        say("Собран один маршрут."),
+        say("Собрано три маршрута."),
         calls("compare_strategies"),
-        say("Сравнивать не с чем: маршрут один."),
+        say("Сравнил три маршрута."),
         explain_routes,
     )
     run_id = await start(client)
@@ -117,12 +117,12 @@ async def test_schoolgirl_gets_a_route_and_talks_to_the_agent_on_the_real_catalo
     assert {v["program_id"] for v in by_tool["get_goal"]["goal"]["variants"]} == {str(hse), str(itmo)}
     assert by_tool["get_program_details"]["program"]["name"] == "Программная инженерия"
     assert by_tool["search_opportunities"]["opportunities"]
-    # The real catalog has no exam courses and no verified olympiad benefits for these programs, so the
-    # planner gives one route, and the agent proposes exactly what the planner checked.
+    # The real catalog has no exam courses, and «Высшая проба» is tied to the HSE program by the university's
+    # document, so the planner gives three routes, and the agent proposes exactly what the planner checked.
     proposed = (await client.get("/api/planning/plan")).json()["proposed"]
-    assert [v["strategy"] for v in proposed] == ["exams"]
-    (route,) = proposed
-    assert run["proposal_version_ids"] == [route["id"]]
+    assert [v["strategy"] for v in proposed] == ["exams", "olympiads", "combined"]
+    route = proposed[0]
+    assert run["proposal_version_ids"] == [v["id"] for v in proposed]
     assert {s["title"] for s in route["steps"]} == {
         "Подготовка к экзамену: информатика",
         "Подготовка к экзамену: математика",

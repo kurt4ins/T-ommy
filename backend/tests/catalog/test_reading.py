@@ -49,6 +49,27 @@ async def test_seed_fills_the_catalog_and_can_be_repeated(db_session: AsyncSessi
     assert len(list(await db_session.scalars(select(OpportunityModel)))) == 6
 
 
+async def test_vysshaya_proba_admits_without_exams_to_named_hse_programs(db_session: AsyncSession) -> None:
+    await seeded(db_session)
+    [olympiad] = await catalog.search_opportunities(
+        db_session, catalog.OpportunityFilter(text="высшая проба»: информатика")
+    )
+    names = {p.id: p.name for p in await catalog.search_programs(db_session)}
+
+    linked = {
+        names[o.program_id]: (o.condition, o.confirm_min_score, o.subject)
+        for o in olympiad.outcomes
+        if o.type == "admission_without_exams" and o.program_id is not None
+    }
+
+    assert linked == {
+        "Прикладная математика и информатика": ("winner", 90, "informatics"),
+        "Программная инженерия": ("prize_winner", 85, "informatics"),
+        "Компьютерные науки и анализ данных": ("prize_winner", 75, "informatics"),
+        "Информационная безопасность": ("prize_winner", 75, "informatics"),
+    }
+
+
 async def test_seed_does_not_overwrite_what_changed_since(db_session: AsyncSession) -> None:
     await seeded(db_session)
     await db_session.execute(update(ProgramModel).values(tuition_price=1))
@@ -69,11 +90,12 @@ async def test_seeded_records_are_published_with_a_source_and_a_verification_dat
         assert opportunity.url is not None
         assert opportunity.url.startswith("https://")
         assert opportunity.verified_at is not None
-        assert opportunity.verified_at.date() == date(2026, 12, 10)
+        linked_to_programs = any(o.program_id for o in opportunity.outcomes)  # re-checked with the HSE document
+        assert opportunity.verified_at.date() == date(2026, 12, 11 if linked_to_programs else 10)
         assert not opportunity.is_stale
     versions = list(await db_session.scalars(select(OpportunityVersionModel)))
     assert {(v.version, v.status) for v in versions} == {(1, "auto_published")}
-    assert all(v.source_excerpt and v.checks["manual"]["verified_on"] == "2026-12-10" for v in versions)
+    assert all(v.source_excerpt and v.checks["manual"]["verified_on"] in ("2026-12-10", "2026-12-11") for v in versions)
 
 
 def test_seed_files_are_consistent() -> None:
@@ -235,7 +257,10 @@ async def test_opportunities_by_ids_come_with_requirements_and_outcomes(db_sessi
     ]
     assert (olympiad.grade_min, olympiad.grade_max, olympiad.audience_track) == (7, 11, "school")
     assert sorted((o.type, o.condition, o.subject, o.skill_code, o.level) for o in olympiad.outcomes) == [
-        ("admission_without_exams", "prize_winner", None, None, None),
+        ("admission_without_exams", "prize_winner", "informatics", None, None),
+        ("admission_without_exams", "prize_winner", "informatics", None, None),
+        ("admission_without_exams", "prize_winner", "informatics", None, None),
+        ("admission_without_exams", "winner", "informatics", None, None),
         ("exam_100", "prize_winner", "informatics", None, None),
         ("skill", "participation", None, "olymp_informatics", 2),
     ]
@@ -279,7 +304,7 @@ async def test_catalog_is_readable_without_signing_in(client: Client, db_session
     assert len(olympiads.json()) == 2
     one = await client.get(f"/api/catalog/opportunities/{olympiads.json()[0]['id']}")
     assert one.json()["deadline_on"] == "2026-09-22"
-    assert len(one.json()["outcomes"]) == 3
+    assert len(one.json()["outcomes"]) == 6
 
     organizations = (await client.get("/api/catalog/organizations", params={"name": "вышка"})).json()
     assert [o["name"] for o in organizations] == ["НИУ ВШЭ"]
