@@ -1,10 +1,11 @@
-import { Award, Bell, CalendarDays, ChevronRight, GraduationCap, House, LayoutGrid, type LucideIcon, Menu, MessageCircle, Route as RouteIcon, UserRound } from 'lucide-react'
+import { Award, Bell, ChevronRight, GraduationCap, House, LayoutGrid, type LucideIcon, Menu, MessageCircle, Route as RouteIcon, UserRound } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
 
 import { useGoal, useMe, useProfile, useReplanProposal } from '../api/hooks'
 import { backend } from '../api/index'
 import { studyLabel } from '../domain/onboarding'
+import { CalendarButton } from '../features/calendar/CalendarButton'
 import { ChatPanel } from '../features/chat/ChatPanel'
 import { Button, EmptyState, LoadError, SampleDataNotice, Sheet, Spinner } from '../ui'
 
@@ -33,7 +34,6 @@ const sections: Section[] = [
   { to: '/route', label: 'Мой маршрут', icon: RouteIcon, mobile: true },
   { to: '/feed', label: 'Возможности', icon: LayoutGrid, mobile: true },
   { to: '/admission', label: 'Поступление', icon: GraduationCap, mobile: true },
-  { to: '/calendar', label: 'Календарь', icon: CalendarDays, mobile: false },
   { to: '/achievements', label: 'Достижения', icon: Award, mobile: false },
   { to: '/profile', label: 'Профиль', icon: UserRound, mobile: true },
 ]
@@ -92,7 +92,7 @@ function SideBottom({ email, onGo }: { email: string; onGo?: () => void }) {
 
 /**
  * Pages for a signed-in person, laid out as the prototype: a side menu with seven sections, a note and the profile;
- * a top bar with the section, the assistant and the bell. On phones a bottom bar with five sections and a menu.
+ * a top bar with the section, the assistant, the calendar subscription and the bell. On phones a bottom bar with five sections and a menu.
  */
 export function Shell() {
   const me = useMe()
@@ -137,6 +137,7 @@ export function Shell() {
               <MessageCircle size={20} aria-hidden />
               <span className="top-label">Помощник</span>
             </Button>
+            <CalendarButton key={me.data.id} userId={me.data.id} />
             <Link to="/replan" className="icon-btn" aria-label={proposal.data ? 'Изменения: есть новая версия маршрута' : 'Изменения'}>
               <Bell size={20} aria-hidden />
               {proposal.data && <i className="dot" aria-hidden />}

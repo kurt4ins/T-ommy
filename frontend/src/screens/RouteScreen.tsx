@@ -4,7 +4,7 @@ import { Link, Navigate } from 'react-router-dom'
 
 import { useProfile, useReplanProposal } from '../api/hooks'
 import { pendingFacts } from '../domain/caveats'
-import { isBlocked } from '../domain/calendar'
+import { isBlocked } from '../domain/availability'
 import { formatHours } from '../domain/format'
 import { orderForList, progressOf } from '../domain/graph'
 import { stepKindLabel, strategyLabels } from '../domain/labels'

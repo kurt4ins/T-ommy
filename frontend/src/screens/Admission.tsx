@@ -1,4 +1,4 @@
-import { Info, Layers, Minus, Plus, X } from 'lucide-react'
+import { Layers, Minus, Plus, X } from 'lucide-react'
 import { type CSSProperties, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -21,7 +21,7 @@ import {
 import { formatDate, formatSigned, plural } from '../domain/format'
 import { examScoreKindLabels, subjectCodes, subjectLabel } from '../domain/labels'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Segmented, Select, Spinner } from '../ui'
+import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, InfoTip, Segmented, Select, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
 const SHIFT_STEP = 5
@@ -139,7 +139,10 @@ function Scores({ required }: { required: string[] }) {
     <Card className="stack">
       <div className="row-between">
         <div>
-          <h2>Твой прогноз по экзаменам</h2>
+          <h2 className="row heading-tip">
+            Твой прогноз по экзаменам
+            <InfoTip label="Про проходные баллы">Проходной балл каждый год меняется, а правила приёма нового года публикуются позже.</InfoTip>
+          </h2>
           <p className="muted">Введи число или подвинь ползунок. В расчёт идёт итоговый балл, если его нет, то прогноз, а потом самый свежий пробный.</p>
         </div>
         <Segmented
@@ -181,13 +184,6 @@ function Scores({ required }: { required: string[] }) {
         </Select>
       )}
       {(add.isError || remove.isError) && <Alert tone="error">{errorText(add.error ?? remove.error)}</Alert>}
-      <div className="notice">
-        <Info size={20} aria-hidden />
-        <div>
-          <b>Проходные прошлых лет, не прогноз зачисления</b>
-          <p>Проходной балл каждый год меняется, а правила приёма нового года публикуются позже. Неизвестные минимумы не дают оснований обещать поступление.</p>
-        </div>
-      </div>
       {records.length > 0 && (
         <details className="score-records">
           <summary>Все сохранённые баллы: {records.length}</summary>
@@ -279,10 +275,7 @@ function ProgramCard({ item, main, paidTuition }: { item: VariantAdmission; main
   const [university, ...rest] = item.label.split(' · ')
   return (
     <Card as="article" className="program-card" aria-label={item.label}>
-      <div className="row-between">
-        <span className="brandicon" aria-hidden>
-          {(university ?? item.label).slice(0, 2)}
-        </span>
+      <div className="row">
         <Badge tone={main ? 'brand' : 'neutral'}>{main ? 'Основная цель' : 'Альтернатива'}</Badge>
       </div>
       <div>

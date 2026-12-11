@@ -9,7 +9,6 @@ import { Achievements } from './screens/Achievements'
 import { Admission } from './screens/Admission'
 import { Conditions } from './screens/Conditions'
 import { Login, Register } from './screens/Auth'
-import { CalendarScreen } from './screens/CalendarScreen'
 import { Feed } from './screens/Feed'
 import { GoalSetup } from './screens/GoalSetup'
 import { Home as HomeScreen } from './screens/Home'
@@ -55,7 +54,6 @@ export function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route element={<Shell />}>
         <Route path="/home" element={<HomeScreen />} />
-        <Route path="/calendar" element={<CalendarScreen />} />
         <Route path="/achievements" element={<Achievements />} />
         <Route path="/goal" element={<GoalSetup />} />
         <Route path="/strategies" element={<Strategies />} />

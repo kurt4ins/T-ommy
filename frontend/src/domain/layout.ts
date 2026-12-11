@@ -5,6 +5,9 @@ export const NODE_HEIGHT = 176
 /** Cards of the directions and stages views: the same box for every card. */
 export const SUMMARY_WIDTH = 260
 export const SUMMARY_HEIGHT = 132
+/** A stage card in the small copy of the route on the home page. */
+export const MINI_WIDTH = 170
+export const MINI_HEIGHT = 78
 
 export type Positions = Record<string, { x: number; y: number }>
 

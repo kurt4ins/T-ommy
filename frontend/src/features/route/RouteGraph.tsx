@@ -6,14 +6,15 @@ import { useEffect, useMemo } from 'react'
 
 import { formatHours, plural } from '../../domain/format'
 import type { RouteModel, RouteNode } from '../../domain/graph'
-import { layoutGraph, layoutRoute, SUMMARY_HEIGHT, SUMMARY_WIDTH } from '../../domain/layout'
+import { layoutGraph, layoutRoute, MINI_HEIGHT, MINI_WIDTH, SUMMARY_HEIGHT, SUMMARY_WIDTH } from '../../domain/layout'
 import type { SummaryGraph, SummaryNode } from '../../domain/levels'
 import { Spinner } from '../../ui'
 import { StepSummary } from './StepSummary'
 
 type StepFlowNode = Node<{ node: RouteNode }, 'step'>
 type SummaryFlowNode = Node<{ node: SummaryNode }, 'summary'>
-type FlowNode = StepFlowNode | SummaryFlowNode
+type MiniFlowNode = Node<{ node: SummaryNode }, 'mini'>
+type FlowNode = StepFlowNode | SummaryFlowNode | MiniFlowNode
 
 function StepNode({ data, selected }: NodeProps<StepFlowNode>) {
   const { node } = data
@@ -59,7 +60,29 @@ function SummaryCard({ data, selected }: NodeProps<SummaryFlowNode>) {
   )
 }
 
-const nodeTypes = { step: StepNode, summary: SummaryCard }
+/** A stage on the home page: what it is, the title and progress, nothing else. */
+function MiniCard({ data }: NodeProps<MiniFlowNode>) {
+  const { node } = data
+  const percent = node.total ? Math.round((node.done / node.total) * 100) : 0
+  return (
+    <div className={`rf-mini${node.total > 0 && node.done === node.total ? ' rf-done' : ''}`} style={{ width: MINI_WIDTH, height: MINI_HEIGHT }}>
+      <Handle type="target" position={Position.Left} isConnectable={false} />
+      <div className="rf-card-head">
+        <span>{node.head}</span>
+        <span>
+          {node.done} из {node.total}
+        </span>
+      </div>
+      <div className="rf-card-title">{node.title}</div>
+      <div className="rf-progress" aria-hidden>
+        <i style={{ width: `${percent}%` }} />
+      </div>
+      <Handle type="source" position={Position.Right} isConnectable={false} />
+    </div>
+  )
+}
+
+const nodeTypes = { step: StepNode, summary: SummaryCard, mini: MiniCard }
 
 interface Props {
   /** The steps view draws `model`; the other two draw `summary`. */
@@ -68,6 +91,8 @@ interface Props {
   onSelect: (id: string) => void
   /** Called when positions cannot be computed: the screen switches to the list. */
   onLayoutError: () => void
+  /** A still picture for the home page: no dragging, zoom, controls or clicks on cards. */
+  preview?: boolean
 }
 
 const required = { stroke: 'var(--nav-control-border)', strokeWidth: 1.5 }
@@ -78,7 +103,7 @@ const membership = { stroke: 'var(--nav-control-border)', strokeWidth: 1.5, stro
  * Dragging moves a card on the screen and nothing else: connections cannot be drawn or removed,
  * the plan changes only through a proposal the person confirms.
  */
-export function RouteGraph({ model, summary = null, onSelect, onLayoutError }: Props) {
+export function RouteGraph({ model, summary = null, onSelect, onLayoutError, preview = false }: Props) {
   const [nodes, setNodes, onNodesChange] = useNodesState<FlowNode>([])
   // Layout depends on the shape only: a status change must not throw dragged cards back.
   const shape = summary
@@ -89,7 +114,7 @@ export function RouteGraph({ model, summary = null, onSelect, onLayoutError }: P
     let cancelled = false
     const positions = summary
       ? layoutGraph(
-          summary.nodes.map((node) => ({ id: node.id, width: SUMMARY_WIDTH, height: SUMMARY_HEIGHT })),
+          summary.nodes.map((node) => ({ id: node.id, width: preview ? MINI_WIDTH : SUMMARY_WIDTH, height: preview ? MINI_HEIGHT : SUMMARY_HEIGHT })),
           summary.edges,
         )
       : layoutRoute(model)
@@ -98,7 +123,7 @@ export function RouteGraph({ model, summary = null, onSelect, onLayoutError }: P
         if (cancelled) return
         setNodes(
           summary
-            ? summary.nodes.map((node) => ({ id: node.id, type: 'summary' as const, position: at[node.id]!, data: { node } }))
+            ? summary.nodes.map((node) => ({ id: node.id, type: preview ? ('mini' as const) : ('summary' as const), position: at[node.id]!, data: { node } }))
             : model.nodes.map((node) => ({ id: node.id, type: 'step' as const, position: at[node.id]!, data: { node } })),
         )
       })
@@ -114,7 +139,7 @@ export function RouteGraph({ model, summary = null, onSelect, onLayoutError }: P
   useEffect(() => {
     if (summary) {
       const byId = new Map(summary.nodes.map((node) => [node.id, node]))
-      setNodes((current) => current.map((node) => (node.type === 'summary' && byId.has(node.id) ? { ...node, data: { node: byId.get(node.id)! } } : node)))
+      setNodes((current) => current.map((node) => (node.type !== 'step' && byId.has(node.id) ? { ...node, data: { node: byId.get(node.id)! } } : node)))
     } else {
       const byId = new Map(model.nodes.map((node) => [node.id, node]))
       setNodes((current) => current.map((node) => (node.type === 'step' && byId.has(node.id) ? { ...node, data: { node: byId.get(node.id)! } } : node)))
@@ -149,6 +174,33 @@ export function RouteGraph({ model, summary = null, onSelect, onLayoutError }: P
 
   const expected = summary ? summary.nodes.length : model.nodes.length
   if (nodes.length === 0 && expected > 0) return <Spinner label="Раскладываем граф" />
+  if (preview) {
+    return (
+      <div className="rf-host rf-preview" data-testid="route-preview">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          nodesFocusable={false}
+          edgesFocusable={false}
+          elementsSelectable={false}
+          panOnDrag={false}
+          zoomOnScroll={false}
+          zoomOnPinch={false}
+          zoomOnDoubleClick={false}
+          preventScrolling={false}
+          deleteKeyCode={null}
+          fitView
+          fitViewOptions={{ padding: 0.2 }}
+          minZoom={0.1}
+          proOptions={{ hideAttribution: true }}
+          aria-hidden
+        />
+      </div>
+    )
+  }
   return (
     <div className="rf-host" data-testid="route-graph">
       <ReactFlow

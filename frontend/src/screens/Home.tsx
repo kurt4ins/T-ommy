@@ -1,30 +1,23 @@
-import { ArrowRight, BookOpen, ChevronRight, Clock, GraduationCap, Pencil, Route as RouteIcon, SlidersHorizontal, Target } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, ChevronRight, Clock, GraduationCap, Pencil, Route as RouteIcon, SlidersHorizontal, Target } from 'lucide-react'
+import { Suspense, lazy, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAdmission, useFeed, useProfile } from '../api/hooks'
-import { availableSteps, isBlocked } from '../domain/calendar'
+import { availableSteps, isBlocked } from '../domain/availability'
 import { plural } from '../domain/format'
-import { progressOf, type RouteModel } from '../domain/graph'
-import { stepKindLabel, strategyLabels } from '../domain/labels'
+import { progressOf } from '../domain/graph'
+import { strategyLabels } from '../domain/labels'
+import { stagesGraph } from '../domain/levels'
 import { studyLabel } from '../domain/onboarding'
 import { OpportunityCard } from '../features/feed/OpportunityCard'
-import { RoutePreview } from '../features/route/RoutePreview'
 import { StepCard } from '../features/route/StepCard'
 import { TaskRow } from '../features/route/TaskRow'
 import { usePlan } from '../features/route/usePlan'
 import { DomainSampleNotice } from '../layout/Shell'
 import { LoadError, PageHeader, Spinner } from '../ui'
 
-/** The kinds of work in the route, the most common first: the branches of the drawn preview. */
-function branchesOf(model: RouteModel) {
-  const counts = new Map<string, number>()
-  for (const node of model.nodes) counts.set(node.step.kind, (counts.get(node.step.kind) ?? 0) + 1)
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
-    .map(([kind, count]) => ({ icon: <BookOpen size={18} />, title: stepKindLabel(kind), note: `${count} ${plural(count, 'шаг', 'шага', 'шагов')}` }))
-}
+// The graph library is heavy: the home page loads it only when there is a route to draw.
+const RouteGraph = lazy(() => import('../features/route/RouteGraph').then((module) => ({ default: module.RouteGraph })))
 
 function Progress({ value }: { value: number }) {
   return (
@@ -52,9 +45,6 @@ function AdmissionCard() {
         const [university, ...rest] = item.label.split(' · ')
         return (
           <div key={item.variant_id} className="taskrow">
-            <span className="brandicon" aria-hidden>
-              {(university ?? item.label).slice(0, 2)}
-            </span>
             <div className="grow">
               <b>{rest.join(' · ') || item.label}</b>
               <small>{university}</small>
@@ -91,6 +81,8 @@ export function Home() {
   const profile = useProfile()
   const feed = useFeed()
   const [selected, setSelected] = useState<string | null>(null)
+  const [previewFailed, setPreviewFailed] = useState(false)
+  const stages = useMemo(() => (model ? stagesGraph(model) : null), [model])
 
   if (pending || profile.isPending) return <Spinner />
   if (failed) return <LoadError error={failed.error} onRetry={() => void failed.refetch()} />
@@ -128,14 +120,21 @@ export function Home() {
             </Link>
           </div>
         </div>
-        <div className="hero-art">
-          <RoutePreview
-            label={`Твой маршрут: ${title}`}
-            start={{ title: study ?? 'Ты', note: 'Где ты сейчас' }}
-            goal={{ title, note: version ? `Версия ${version.number}` : 'Цель' }}
-            branches={model ? branchesOf(model).slice(0, 2) : []}
-          />
-        </div>
+        {model && stages && stages.nodes.length > 0 && !previewFailed ? (
+          <Link to="/route" className="mini-route" aria-label="Открыть «Мой маршрут»">
+            <span className="mini-route-head">
+              <span>Твой маршрут по этапам</span>
+              <ArrowRight size={16} aria-hidden />
+            </span>
+            <span className="mini-route-body">
+              <Suspense fallback={<Spinner label="Рисуем маршрут" />}>
+                <RouteGraph model={model} summary={stages} preview onSelect={() => undefined} onLayoutError={() => setPreviewFailed(true)} />
+              </Suspense>
+            </span>
+          </Link>
+        ) : (
+          <div className="mini-route mini-route-empty">{version ? 'Открой маршрут, чтобы увидеть шаги.' : 'Здесь появится твой маршрут, когда выберешь его.'}</div>
+        )}
       </section>
       <div className="stats">
         <div className="stat">
@@ -168,8 +167,8 @@ export function Home() {
         <section className="card">
           <div className="row-between">
             <h2>На этой неделе</h2>
-            <Link to="/calendar" className="textbtn">
-              Календарь <ChevronRight size={18} aria-hidden />
+            <Link to="/route" className="textbtn">
+              Весь маршрут <ChevronRight size={18} aria-hidden />
             </Link>
           </div>
           <p className="muted section-lead">Начни с доступных шагов</p>

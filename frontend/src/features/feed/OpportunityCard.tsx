@@ -14,7 +14,7 @@ const kindIcons: Record<OpportunityKind, typeof Award> = {
   event: CalendarCheck,
 }
 
-/** An opportunity as a card of the prototype's catalog: icon and kind, title, price and time, the source and the reactions. */
+/** An opportunity as a card of the prototype's catalog: kind with a small icon, title, price and time, the source and the reactions. */
 export function OpportunityCard({ item, programs, reaction, onReact }: { item: Opportunity; programs?: ProgramContext; reaction?: Reaction; onReact?: (reaction: Reaction) => void }) {
   const Icon = kindIcons[item.kind] ?? BookOpen
   const gives = outcomeLines(item, programs)
@@ -24,14 +24,12 @@ export function OpportunityCard({ item, programs, reaction, onReact }: { item: O
   ]
   return (
     <Card as="article" className="op-card" aria-label={item.title}>
-      <div className="row-between">
-        <span className={`brandicon brandicon-${item.kind}`} aria-hidden>
-          <Icon size={22} />
+      <div className="row op-badges">
+        <span className="kind-tag">
+          <Icon size={14} aria-hidden />
+          {kindLabels[item.kind]}
         </span>
-        <span className="row">
-          {item.is_stale && <Badge tone="warning">Уточняется</Badge>}
-          <Badge>{kindLabels[item.kind]}</Badge>
-        </span>
+        {item.is_stale && <Badge tone="warning">Уточняется</Badge>}
       </div>
       <h3>{item.title}</h3>
       <div className="opmeta">

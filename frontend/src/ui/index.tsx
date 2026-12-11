@@ -275,3 +275,18 @@ export function SampleDataNotice() {
     </p>
   )
 }
+
+/** A small "i" next to a heading: the hint shows on hover and on keyboard focus, and screen readers read it with the button. */
+export function InfoTip({ label, children }: { label: string; children: ReactNode }) {
+  const id = useId()
+  return (
+    <span className="infotip">
+      <button type="button" className="infotip-btn" aria-label={label} aria-describedby={id}>
+        <Info size={16} aria-hidden />
+      </button>
+      <span role="tooltip" id={id} className="infotip-text">
+        {children}
+      </span>
+    </span>
+  )
+}
