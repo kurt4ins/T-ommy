@@ -47,22 +47,43 @@ async def save_answers(session: AsyncSession, user_id: uuid.UUID, answers: Onboa
     return await _apply(session, row, answers)
 
 
-async def edit_answers(session: AsyncSession, user_id: uuid.UUID, changes: dict[str, Any]) -> Profile:
-    """Changes only the given answers. ``changes`` maps field names of ``OnboardingAnswers`` to new values."""
+async def edit_answers(
+    session: AsyncSession, user_id: uuid.UUID, changes: dict[str, Any], *, report: bool = True
+) -> Profile:
+    """Changes only the given answers. ``changes`` maps field names of ``OnboardingAnswers`` to new values.
+
+    ``report=False`` is for a caller that is itself reacting to an event carrying this news:
+    a second event about the same change would only rebuild the plan once more.
+    """
     row = await repository.get_profile_row(session, user_id)
     if row is None:
         raise ProfileNotFoundError
     answers = validated(replace(_answers_of(row), **changes))
-    return await _apply(session, row, answers)
+    return await _apply(session, row, answers, report=report)
 
 
-async def _apply(session: AsyncSession, row: ProfileModel, answers: OnboardingAnswers) -> Profile:
+async def set_hours_per_week(session: AsyncSession, user_id: uuid.UUID, hours: int) -> bool:
+    """Stores the hours a person reported outside the profile form. ``False`` when they are already stored."""
+    row = await repository.get_profile_row(session, user_id)
+    if row is None:
+        raise ProfileNotFoundError
+    if row.hours_per_week == hours:
+        return False
+    await edit_answers(session, user_id, {"hours_per_week": hours}, report=False)
+    return True
+
+
+async def _apply(
+    session: AsyncSession, row: ProfileModel, answers: OnboardingAnswers, *, report: bool = True
+) -> Profile:
     before = asdict(_answers_of(row))
     after = asdict(answers)
     changed = {name for name in after if after[name] != before[name]}
     for name in changed:
         setattr(row, name, after[name])
     await session.flush()
+    if not report:
+        return repository.to_profile(row)
 
     if "hours_per_week" in changed:
         await events.report(

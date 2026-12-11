@@ -3,11 +3,15 @@
 import uuid
 from datetime import date
 
+import pytest
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tests.accompaniment.fakes import FakePlanning
 from tests.profile.fakes import Client, register
+from tnavigator.modules.accompaniment.infrastructure.models import EventModel
 from tnavigator.modules.profile import interface as profile
+from tnavigator.modules.profile.domain.onboarding import InvalidHoursError, ProfileNotFoundError
 from tnavigator.modules.profile.infrastructure import repository
 
 ANSWERS = {
@@ -262,3 +266,40 @@ async def test_feedback_on_another_step_changes_nothing(client: Client, db_sessi
     await db_session.commit()
 
     assert await profile.get_skill_levels(db_session, user_id) == {"python": 2}
+
+
+# Hours reported outside the profile form
+
+
+async def test_reported_hours_are_stored_once_and_write_no_event(client: Client, db_session: AsyncSession) -> None:
+    user_id = await register(client)
+    await client.put("/api/profile", json=ANSWERS)
+
+    assert await profile.set_hours_per_week(db_session, user_id, 4) is True
+    assert await profile.set_hours_per_week(db_session, user_id, 4) is False
+    await db_session.commit()
+
+    stored = await profile.get_profile(db_session, user_id)
+    assert stored is not None
+    assert (stored.hours_per_week, stored.region) == (4, "Казань")
+    # The caller is already handling the event that carried the number: a second one would loop.
+    assert (await db_session.scalars(select(EventModel))).all() == []
+
+
+async def test_unrealistic_reported_hours_are_rejected(client: Client, db_session: AsyncSession) -> None:
+    user_id = await register(client)
+    await client.put("/api/profile", json=ANSWERS)
+
+    with pytest.raises(InvalidHoursError):
+        await profile.set_hours_per_week(db_session, user_id, 500)
+
+    stored = await profile.get_profile(db_session, user_id)
+    assert stored is not None
+    assert stored.hours_per_week == 10
+
+
+async def test_reported_hours_need_a_profile(client: Client, db_session: AsyncSession) -> None:
+    user_id = await register(client)
+
+    with pytest.raises(ProfileNotFoundError):
+        await profile.set_hours_per_week(db_session, user_id, 4)
