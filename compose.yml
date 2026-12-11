@@ -12,6 +12,10 @@ x-backend: &backend
     TNAV_JWT_SECRET: ${TNAV_JWT_SECRET:-dev-insecure-secret-change-me}
     TNAV_COOKIE_SECURE: ${TNAV_COOKIE_SECURE:-false}
     TNAV_CORS_ORIGINS: ${TNAV_CORS_ORIGINS:-["http://localhost:5173"]}
+    # Language model (OpenAI-compatible API). Empty means "not configured": the crawler extracts nothing.
+    TNAV_LLM_BASE_URL: ${TNAV_LLM_BASE_URL:-}
+    TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
+    TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
   restart: unless-stopped
 
 services:
