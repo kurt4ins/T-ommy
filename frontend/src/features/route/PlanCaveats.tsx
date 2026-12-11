@@ -1,20 +1,31 @@
 import { Link } from 'react-router-dom'
 
 import type { PlanMetrics } from '../../api/types'
-import { overloadView, skillGaps } from '../../domain/caveats'
+import { overloadView, skillGaps, targetNotes } from '../../domain/caveats'
 import { formatHours } from '../../domain/format'
 import { Alert } from '../../ui'
 
 /**
  * What the person must know about a version before trusting it: steps taken out because the plan did not
- * fit the hours (with the three ways out), and skills the goal asks for that the catalog cannot give yet.
+ * fit the hours (with the three ways out), skills the goal asks for that the catalog cannot give yet,
+ * and, after a failed application, where else the person can apply.
  */
 export function PlanCaveats({ metrics }: { metrics: PlanMetrics | null }) {
   const overload = overloadView(metrics)
   const gaps = skillGaps(metrics)
-  if (!overload && gaps.length === 0) return null
+  const targets = targetNotes(metrics)
+  if (!overload && gaps.length === 0 && targets.length === 0) return null
   return (
     <>
+      {targets.length > 0 && (
+        <Alert tone="warning" title="Отклик не прошёл, цель остаётся" action={<Link to="/goal" className="btn btn-sm">Изменить цель</Link>}>
+          <ul className="plain-list stack-sm">
+            {targets.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </Alert>
+      )}
       {overload && (
         <Alert tone="warning" title={`Весь план не помещается в ${formatHours(overload.capacity)} в неделю`}>
           {overload.dropped.length > 0 && <p>Чтобы поместиться, убрано: {overload.dropped.join(', ')}.</p>}

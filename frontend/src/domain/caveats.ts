@@ -37,3 +37,16 @@ export function overloadView(metrics: PlanMetrics | null): OverloadView | null {
     exits: EXIT_ORDER.filter((kind) => offered.includes(kind)).map((kind) => ({ kind, text: texts[kind] })),
   }
 }
+
+const factLine = (fact: { title: string; detail: string }) => `${fact.title}: ${fact.detail}`
+
+/** The goal's own step did not work out: what the plan says about where else to apply. */
+export function targetNotes(metrics: PlanMetrics | null): string[] {
+  return (metrics?.unconfirmed_fact_details ?? []).filter((fact) => fact.kind === 'target').map((fact) => fact.detail.trim() || fact.title)
+}
+
+/** Facts that wait for confirmation, without the notes about a failed target: those are shown on their own. */
+export function pendingFacts(metrics: PlanMetrics | null): string[] {
+  const targets = new Set((metrics?.unconfirmed_fact_details ?? []).filter((fact) => fact.kind === 'target').map(factLine))
+  return (metrics?.unconfirmed_facts ?? []).filter((fact) => !targets.has(fact))
+}

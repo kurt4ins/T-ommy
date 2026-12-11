@@ -89,6 +89,10 @@ const skillNames: Record<string, string> = {
   math: 'Математика',
   web: 'Веб-разработка',
   sql: 'Базы данных и SQL',
+  data_analysis: 'Анализ данных',
+  ml: 'Машинное обучение',
+  git: 'Git',
+  testing: 'Тестирование',
 }
 
 export function skillLabel(code: string): string {

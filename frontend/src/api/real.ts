@@ -184,6 +184,13 @@ export const realDomain: DomainApi = {
   async getInternships() {
     return body(await api.GET('/api/catalog/opportunities', { params: { query: { kind: ['internship'], limit: CATALOG_PAGE } } }))
   },
+  async getOpportunity(id) {
+    return body(await api.GET('/api/catalog/opportunities/{opportunity_id}', { params: { path: { opportunity_id: id } } }))
+  },
+  async getProgramNames() {
+    const programs = body(await api.GET('/api/catalog/programs', { params: { query: { limit: CATALOG_PAGE } } }))
+    return Object.fromEntries(programs.map((program) => [program.id, program.name]))
+  },
   async getGoal() {
     return bodyOrNull(await api.GET('/api/planning/goal'), 'goal_not_found')
   },

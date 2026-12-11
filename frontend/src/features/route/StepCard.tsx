@@ -7,6 +7,7 @@ import { type RouteNode, servesText } from '../../domain/graph'
 import { EXAM_PREP, feedbackLabels, resultLabels } from '../../domain/labels'
 import { Alert, Button, Choice, Field, Sheet } from '../../ui'
 import { errorText } from '../../ui/errors'
+import { StepGives } from './StepGives'
 import { StepKind } from './StepKind'
 import { StepStatusBadge } from './StepStatus'
 
@@ -131,6 +132,7 @@ export function StepCard({ node, onClose }: { node: RouteNode | null; onClose: (
             {step.actual_hours !== null && <span>Ушло {formatHours(step.actual_hours)}</span>}
           </dd>
         </div>
+        <StepGives opportunityId={step.opportunity_id} />
         {serves && (
           <div className="metric">
             <dt>Зачем</dt>

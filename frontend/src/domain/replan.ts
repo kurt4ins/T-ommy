@@ -5,6 +5,8 @@ export interface ReplanView {
   changed: (PlanDiffItem & { beforeText: string | null; afterText: string | null })[]
   /** Finished steps: they stay whatever the person decides. */
   keptDone: { step_id: string; title: string }[]
+  /** Steps that did not work out: they stay in the history. */
+  keptFailed: { step_id: string; title: string }[]
   /** Steps that are still ahead or in progress and do not change. */
   keptOpen: { step_id: string; title: string; status: StepStatus }[]
 }
@@ -24,6 +26,7 @@ export function viewReplan(diff: PlanDiff): ReplanView {
       .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))
       .map((item) => ({ ...item, beforeText: readable(item.before), afterText: readable(item.after) })),
     keptDone: diff.kept.filter((item) => item.status === 'done').map(({ step_id, title }) => ({ step_id, title })),
-    keptOpen: diff.kept.filter((item) => item.status !== 'done'),
+    keptFailed: diff.kept.filter((item) => item.status === 'failed').map(({ step_id, title }) => ({ step_id, title })),
+    keptOpen: diff.kept.filter((item) => item.status !== 'done' && item.status !== 'failed'),
   }
 }

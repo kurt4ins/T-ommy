@@ -10,6 +10,7 @@ import { ChatPanel } from '../features/chat/ChatPanel'
 import { StepCard } from '../features/route/StepCard'
 import { StepList } from '../features/route/StepList'
 import { DomainSampleNotice } from '../layout/Shell'
+import { pendingFacts } from '../domain/caveats'
 import { PlanCaveats } from '../features/route/PlanCaveats'
 import { Alert, Button, Card, LoadError, PageHeader, Segmented, Spinner } from '../ui'
 
@@ -43,7 +44,8 @@ export function RouteScreen() {
   if (!version || !model) return <Navigate to="/strategies" replace />
 
   const progress = progressOf(version.steps)
-  const facts = version.metrics?.unconfirmed_facts ?? []
+  const facts = pendingFacts(version.metrics)
+  const failedSteps = version.steps.filter((step) => step.status === 'failed').length
   const selectedNode = model.nodes.find((node) => node.id === selected) ?? null
   return (
     <div className="stack-lg">
@@ -59,7 +61,7 @@ export function RouteScreen() {
       />
       <DomainSampleNotice />
       {proposal.data && (
-        <Alert tone="warning" title="Изменились условия. Подготовили другой маршрут" action={<Link to="/replan" className="btn btn-sm btn-primary">Посмотреть</Link>}>
+        <Alert tone="warning" title="Есть новая версия маршрута" action={<Link to="/replan" className="btn btn-sm btn-primary">Посмотреть</Link>}>
           Текущий маршрут действует, пока ты не примешь новый.
         </Alert>
       )}
@@ -94,6 +96,7 @@ export function RouteScreen() {
         <div className="row-between">
           <strong>
             Сделано {progress.done} из {progress.total} {plural(progress.total, 'шага', 'шагов', 'шагов')}
+            {failedSteps > 0 && ` · не получилось: ${failedSteps}`}
           </strong>
           <span className="legend">
             <span className="legend-swatch" aria-hidden />

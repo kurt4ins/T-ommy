@@ -81,6 +81,8 @@ export interface PlanMetrics {
   risk?: string
   /** Facts the version relies on that are not confirmed for the current year, ready to show. */
   unconfirmed_facts?: string[]
+  /** The same facts with their kind. `target`: the goal's own step did not work out; the detail says where else to apply. */
+  unconfirmed_fact_details?: { kind: 'admission_rules' | 'deadline' | 'benefit' | 'requirement' | 'target'; ref_id: string; title: string; detail: string }[]
   /** Ids of the steps whose effort nobody knows: their hours are zero and must not be shown as a number. */
   hours_unknown?: string[]
   /** What the goal needs and nothing open in the catalog gives. The plan is still built, as a conditional one. */
