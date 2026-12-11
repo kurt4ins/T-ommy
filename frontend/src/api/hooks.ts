@@ -226,7 +226,7 @@ export function useBuildRun() {
 export const useStrategies = (enabled: boolean) =>
   useQuery({ queryKey: keys.strategies, queryFn: domain.getStrategies, enabled })
 export const useAcceptedVersion = (enabled = true) => useQuery({ queryKey: keys.accepted, queryFn: domain.getAcceptedVersion, enabled })
-export const useReplanProposal = () => useQuery({ queryKey: keys.replan, queryFn: domain.getReplanProposal })
+export const useReplanProposal = (enabled = true) => useQuery({ queryKey: keys.replan, queryFn: domain.getReplanProposal, enabled })
 
 export function usePlanActions() {
   const client = useQueryClient()

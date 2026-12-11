@@ -16,7 +16,7 @@ function cx(...parts: (string | false | null | undefined)[]): string {
 }
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
   size?: 'sm' | 'md' | 'lg'
   loading?: boolean
   block?: boolean
@@ -253,10 +253,11 @@ export function Sheet({ open, onClose, title, children, side = false }: { open: 
   )
 }
 
-export function PageHeader({ title, lead, action }: { title: string; lead?: ReactNode; action?: ReactNode }) {
+export function PageHeader({ title, lead, action, eyebrow }: { title: string; lead?: ReactNode; action?: ReactNode; eyebrow?: string }) {
   return (
     <header className="page-header">
       <div>
+        {eyebrow && <div className="eyebrow">{eyebrow}</div>}
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
       </div>

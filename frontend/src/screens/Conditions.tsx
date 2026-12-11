@@ -82,7 +82,7 @@ export function Conditions() {
       paid_tuition: tuitionAsked && answers.paidTuition === 'yes',
     })
     clearDraft()
-    navigate(profile ? '/profile' : '/achievements')
+    navigate(profile ? '/profile' : '/achievements', { state: { onboarding: !profile } })
   }
 
   const screens = [

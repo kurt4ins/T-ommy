@@ -27,8 +27,8 @@
   --nav-content-max: 1280px;
   --nav-motion-fast: 150ms; --nav-motion-normal: 200ms; --nav-motion-slow: 250ms;
   --nav-shadow-overlay: 0 8px 24px rgb(0 0 0 / 10%);
-  --nav-display: 48px; --nav-h1: 36px; --nav-h2: 28px; --nav-h3: 20px;
-  --nav-body: 16px; --nav-caption: 13px;
+  --nav-display: 48px; --nav-h1: 36px; --nav-h2: 24px; --nav-h3: 17px;
+  --nav-body: 15px; --nav-caption: 13px;
 }
 @media (max-width: 767px) { :root { --nav-display: 36px; --nav-h1: 28px; } }
 @media (prefers-reduced-motion: reduce) { :root { --nav-motion-fast: 0ms; --nav-motion-normal: 0ms; --nav-motion-slow: 0ms; } }
@@ -55,7 +55,7 @@
 :root {
   --nav-side-w: 224px;
   --nav-side-w-compact: 190px;
-  --nav-header-h: 72px;
+  --nav-header-h: 76px;
   --nav-radius-quiz: 32px;
   --nav-radius-choice: 16px;
   --nav-radius-node: 16px;
@@ -71,4 +71,23 @@
   --nav-shadow-card: 0 3px 9px rgb(32 42 53 / 6%);
   --nav-shadow-card-hover: 0 6px 16px rgb(32 42 53 / 13%);
   --nav-shadow-panel: 0 20px 48px rgb(32 37 43 / 2%);
+}
+
+/* The working screens of the prototype: sidebar, top bar, hero, stats, calendar, map. */
+:root {
+  --nav-text-strong: #24272B;
+  --nav-nav-text: #51575F;
+  --nav-nav-label: #8B9199;
+  --nav-hero: #FFF2AD;
+  --nav-hero-text: #514B32;
+  --nav-hero-eyebrow: #756331;
+  --nav-notice: #FFF9DC;
+  --nav-notice-border: #F4E9A1;
+  --nav-notice-text: #665D3C;
+  --nav-today: #FFF6CE;
+  --nav-calday: #F7F8FA;
+  --nav-row-line: #EDF0F2;
+  --nav-tabs-bg: #E9ECEF;
+  --nav-radius-card-lg: 22px;
+  --nav-letter-tight: -0.04em;
 }

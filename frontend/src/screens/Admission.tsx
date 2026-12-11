@@ -1,9 +1,9 @@
-import { Minus, Plus, X } from 'lucide-react'
+import { Info, Layers, Minus, Plus, X } from 'lucide-react'
 import { type CSSProperties, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAdmission, useExamScoreActions, useExamScores, useGoal, useProfile, useWhatIf } from '../api/hooks'
-import type { AdmissionResult, ExamScore, ExamScoreKind, VariantAdmission, WhatIf } from '../api/types'
+import type { AdmissionResult, ExamScore, ExamScoreKind, FundingComparison, VariantAdmission, WhatIf } from '../api/types'
 import {
   basisLabels,
   benefitStateLabels,
@@ -18,7 +18,7 @@ import {
   shownComparisons,
   splitScoreKey,
 } from '../domain/admission'
-import { formatDate, formatSigned } from '../domain/format'
+import { formatDate, formatSigned, plural } from '../domain/format'
 import { examScoreKindLabels, subjectCodes, subjectLabel } from '../domain/labels'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Segmented, Select, Spinner } from '../ui'
@@ -139,8 +139,8 @@ function Scores({ required }: { required: string[] }) {
     <Card className="stack">
       <div className="row-between">
         <div>
-          <h3>Твои баллы</h3>
-          <p className="caption">Введи число или подвинь ползунок. В расчёт идёт итоговый балл, если его нет, то прогноз, а потом самый свежий пробный.</p>
+          <h2>Твой прогноз по экзаменам</h2>
+          <p className="muted">Введи число или подвинь ползунок. В расчёт идёт итоговый балл, если его нет, то прогноз, а потом самый свежий пробный.</p>
         </div>
         <Segmented
           label="Какой балл"
@@ -181,6 +181,13 @@ function Scores({ required }: { required: string[] }) {
         </Select>
       )}
       {(add.isError || remove.isError) && <Alert tone="error">{errorText(add.error ?? remove.error)}</Alert>}
+      <div className="notice">
+        <Info size={20} aria-hidden />
+        <div>
+          <b>Проходные прошлых лет, не прогноз зачисления</b>
+          <p>Проходной балл каждый год меняется, а правила приёма нового года публикуются позже. Неизвестные минимумы не дают оснований обещать поступление.</p>
+        </div>
+      </div>
       {records.length > 0 && (
         <details className="score-records">
           <summary>Все сохранённые баллы: {records.length}</summary>
@@ -254,72 +261,89 @@ function Subjects({ result }: { result: AdmissionResult }) {
   )
 }
 
-/** The count for one program: the total, last year's passing score with its year and the gap. No probabilities. */
-function ProgramCard({ item, paidTuition }: { item: VariantAdmission; paidTuition: boolean }) {
+/** The gap as the prototype's badge: "+12 к ориентиру" in green, "−8 к ориентиру" in red, or what is missing. */
+function GapBadge({ result, comparison }: { result: AdmissionResult; comparison: FundingComparison | undefined }) {
+  if (result.subjects.some((line) => line.passes_minimum === false)) return <Badge tone="error">Ниже предметного минимума</Badge>
+  if (comparison?.verdict === 'without_exams' || result.without_exams) return <Badge tone="success">Без экзаменов</Badge>
+  if (!comparison || comparison.gap === null) return <Badge>Нужна проверка</Badge>
+  return <Badge tone={comparison.gap >= 0 ? 'success' : 'error'}>{`${formatSigned(comparison.gap)} к ориентиру`}</Badge>
+}
+
+/** One program of the goal as the prototype's portfolio card: the total, last year's passing score and the gap; the details fold out. */
+function ProgramCard({ item, main, paidTuition }: { item: VariantAdmission; main: boolean; paidTuition: boolean }) {
   const { result } = item
   const note = rulesNote(result)
   const problems = problemTexts(result)
+  const comparisons = shownComparisons(result, paidTuition)
+  const first = comparisons[0]
+  const [university, ...rest] = item.label.split(' · ')
   return (
-    <Card as="article" className="stack" aria-label={item.label}>
-      <div>
-        <h3>{item.label}</h3>
-        {note && <p className="caption">{note}</p>}
+    <Card as="article" className="program-card" aria-label={item.label}>
+      <div className="row-between">
+        <span className="brandicon" aria-hidden>
+          {(university ?? item.label).slice(0, 2)}
+        </span>
+        <Badge tone={main ? 'brand' : 'neutral'}>{main ? 'Основная цель' : 'Альтернатива'}</Badge>
       </div>
-      <Subjects result={result} />
-      {result.benefits.length > 0 && (
-        <ul className="plain-list stack-sm">
-          {result.benefits.map((benefit) => (
-            <li key={benefit.outcome_id} className="caption">
-              Льгота за олимпиаду{benefit.subject ? ` (${subjectLabel(benefit.subject).toLowerCase()})` : ''}: {benefitStateLabels[benefit.state]}
-              {benefit.confirm_min_score !== null && benefit.state !== 'applied' && `, от ${benefit.confirm_min_score}`}
-            </li>
-          ))}
-        </ul>
-      )}
-      <dl className="metric-list">
-        <div className="metric">
-          <dt>Твоя сумма</dt>
-          <dd>
-            {result.without_exams ? (
-              <span className="metric-value">Без экзаменов</span>
-            ) : result.total === null ? (
-              <span className="muted">Неизвестна</span>
-            ) : (
-              <span className="metric-value">
-                {result.total}
-                {result.max_total_score ? ` из ${result.max_total_score}` : ''}
-              </span>
-            )}
-            {result.extra_points > 0 && <span className="caption">Из них за достижения: {result.extra_points}</span>}
-            {problems.map((problem) => (
-              <span key={problem} className="caption">
-                {problem}
-              </span>
-            ))}
-          </dd>
+      <div>
+        <h3>{rest.join(' · ') || item.label}</h3>
+        <small className="muted">{university}</small>
+      </div>
+      <div className="row-between program-scores">
+        <div>
+          <div className="score">{result.without_exams ? '—' : (result.total ?? '—')}</div>
+          <small className="muted">Твой расчёт</small>
         </div>
-        {shownComparisons(result, paidTuition).map((comparison) => {
-          const gap = gapView(comparison)
-          return (
-            <div key={comparison.funding} className="metric">
-              <dt>{comparison.funding === 'paid' ? 'Платное' : 'Бюджет'}</dt>
-              <dd>
-                <span>{passingText(comparison)}</span>
-                {gap.text && (
-                  <span>
-                    <Badge tone={gap.tone}>{gap.text}</Badge>
-                  </span>
-                )}
-                {gap.reasons.map((reason) => (
-                  <span key={reason} className="caption">
-                    {reason}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          )
-        })}
-      </dl>
+        <div>
+          <div className="score">{first?.passing_score ?? '—'}</div>
+          <small className="muted">Ориентир {first?.passing_year ?? ''}</small>
+        </div>
+        <GapBadge result={result} comparison={first} />
+      </div>
+      <small className="muted">
+        {note ?? 'Условия приёма нового года нужно проверить'}
+        {problems.length > 0 && ` · ${problems.join(' · ')}`}
+      </small>
+      <details className="program-details">
+        <summary>Условия</summary>
+        <div className="stack">
+          <Subjects result={result} />
+          {result.benefits.length > 0 && (
+            <ul className="plain-list stack-sm">
+              {result.benefits.map((benefit) => (
+                <li key={benefit.outcome_id} className="caption">
+                  Льгота за олимпиаду{benefit.subject ? ` (${subjectLabel(benefit.subject).toLowerCase()})` : ''}: {benefitStateLabels[benefit.state]}
+                  {benefit.confirm_min_score !== null && benefit.state !== 'applied' && `, от ${benefit.confirm_min_score}`}
+                </li>
+              ))}
+            </ul>
+          )}
+          {result.extra_points > 0 && <p className="caption">Из суммы за достижения: {result.extra_points}</p>}
+          <dl className="metric-list">
+            {comparisons.map((comparison) => {
+              const gap = gapView(comparison)
+              return (
+                <div key={comparison.funding} className="metric">
+                  <dt>{comparison.funding === 'paid' ? 'Платное' : 'Бюджет'}</dt>
+                  <dd>
+                    <span>{passingText(comparison)}</span>
+                    {gap.text && (
+                      <span>
+                        <Badge tone={gap.tone}>{gap.text}</Badge>
+                      </span>
+                    )}
+                    {gap.reasons.map((reason) => (
+                      <span key={reason} className="caption">
+                        {reason}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )
+            })}
+          </dl>
+        </div>
+      </details>
     </Card>
   )
 }
@@ -369,7 +393,7 @@ function Scenario({ results, paidTuition }: { results: AdmissionResult[]; paidTu
   if (subjects.length === 0) {
     return (
       <Card className="stack-sm">
-        <h3>Что если</h3>
+        <h3>Сдвинь один балл</h3>
         <p className="muted">Сценарий заработает, когда появится балл хотя бы по одному нужному предмету.</p>
       </Card>
     )
@@ -377,7 +401,7 @@ function Scenario({ results, paidTuition }: { results: AdmissionResult[]; paidTu
   return (
     <Card className="stack">
       <div>
-        <h3>Что если</h3>
+        <h3>Сдвинь один балл</h3>
         <p className="caption">Сдвинь балл по одному предмету и посмотри, как изменится разрыв. Это только расчёт: твои баллы и маршрут не меняются.</p>
       </div>
       <form
@@ -421,7 +445,7 @@ function Scenario({ results, paidTuition }: { results: AdmissionResult[]; paidTu
 }
 
 /**
- * Scores against last year's passing scores for every program of the goal.
+ * Scores against last year's passing scores for every program of the goal, laid out as the prototype's admission page.
  * The screen shows the numbers and the difference, each with its year, and never a chance of admission.
  */
 export function Admission() {
@@ -429,30 +453,46 @@ export function Admission() {
   const profile = useProfile()
   const admission = useAdmission()
 
+  const header = <PageHeader title="Поступление" lead="Сравни программы цели и проверь, как изменение баллов повлияет на выбор." action={<Link to="/goal" className="btn btn-outline"><Layers size={18} aria-hidden /> Изменить программы</Link>} />
   if (goal.isPending || admission.isPending) return <Spinner />
   if (goal.isError) return <LoadError error={goal.error} onRetry={() => void goal.refetch()} />
   if (admission.isError) return <LoadError error={admission.error} onRetry={() => void admission.refetch()} />
   if (!goal.data || goal.data.type !== 'university' || admission.data.length === 0) {
     return (
-      <EmptyState title="Расчёт появится вместе с целью «поступить в вуз»" action={<Link to="/goal" className="btn btn-primary">К цели</Link>}>
-        Здесь сравниваем твои баллы с проходными прошлого года по каждой выбранной программе.
-      </EmptyState>
+      <>
+        {header}
+        <EmptyState title="Расчёт появится вместе с целью «поступить в вуз»" action={<Link to="/goal" className="btn btn-primary">К цели</Link>}>
+          Здесь сравниваем твои баллы с проходными прошлого года по каждой выбранной программе.
+        </EmptyState>
+      </>
     )
   }
 
   const results = admission.data.map((item) => item.result)
   const paidTuition = profile.data?.paid_tuition ?? false
+  const count = admission.data.length
   return (
-    <div className="stack-lg">
-      <PageHeader title="Баллы и проходные" lead="Проходной балл прошлого года, твоя сумма и разница. Это не прогноз поступления: проходной каждый год меняется." />
+    <>
+      {header}
       <DomainSampleNotice />
       <Scores required={requiredSubjects(results)} />
-      <Scenario results={results} paidTuition={paidTuition} />
-      <div className="admission-grid">
-        {admission.data.map((item) => (
-          <ProgramCard key={item.variant_id} item={item} paidTuition={paidTuition} />
+      <div className="section-title">
+        <h2>
+          Твоя цель <span className="muted">{count} {plural(count, 'программа', 'программы', 'программ')}</span>
+        </h2>
+        <Link to="/goal" className="textbtn">
+          <Plus size={18} aria-hidden /> Добавить программы
+        </Link>
+      </div>
+      <div className="grid2">
+        {admission.data.map((item, index) => (
+          <ProgramCard key={item.variant_id} item={item} main={index === 0} paidTuition={paidTuition} />
         ))}
       </div>
-    </div>
+      <div className="section-title">
+        <h2>Что, если изменятся баллы?</h2>
+      </div>
+      <Scenario results={results} paidTuition={paidTuition} />
+    </>
   )
 }

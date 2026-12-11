@@ -1,65 +1,17 @@
-import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Bookmark, Search } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { useCreateGoal, useFeed, useGoal, useProgramNames, useReact, useStartExploration, useStartGoalSuggestions } from '../api/hooks'
-import type { FeedState, Opportunity, Reaction, SuggestedGoal } from '../api/types'
+import type { FeedState, OpportunityKind, SuggestedGoal } from '../api/types'
 import { isActive, isAgentNotNow, isRefused, refusalText } from '../domain/agent'
-import { formatDate, formatHours, formatMoney, plural } from '../domain/format'
-import { kindLabels } from '../domain/labels'
-import { outcomeLines, type ProgramContext } from '../domain/opportunity'
+import { formatHours, plural } from '../domain/format'
+import type { ProgramContext } from '../domain/opportunity'
+import { OpportunityCard } from '../features/feed/OpportunityCard'
 import { AgentStages } from '../features/route/AgentStages'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
+import { Alert, Button, Card, LoadError, PageHeader, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
-
-function OpportunityCard({ item, programs, reaction, onReact }: { item: Opportunity; programs: ProgramContext | undefined; reaction: Reaction | undefined; onReact: (reaction: Reaction) => void }) {
-  const gives = outcomeLines(item, programs)
-  return (
-    <Card as="article" className="feed-card" aria-label={item.title}>
-      <div className="row-between">
-        <Badge>{kindLabels[item.kind]}</Badge>
-        {item.is_stale && <Badge tone="warning">Уточняется</Badge>}
-      </div>
-      <div>
-        <h3>{item.title}</h3>
-        <p className="caption">{item.organization_name}</p>
-      </div>
-      {gives.length > 0 && (
-        <ul className="plain-list stack-sm">
-          {gives.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      )}
-      <p className="caption">
-        {[
-          item.deadline_on ? `Срок: ${formatDate(item.deadline_on)}` : null,
-          item.hours_per_week ? `${formatHours(item.hours_per_week)} в неделю` : null,
-          item.hours_per_week === null && item.hours_total ? `${formatHours(item.hours_total)} всего` : null,
-          item.price === null ? null : formatMoney(item.price),
-          item.verified_at ? `Проверено ${formatDate(item.verified_at)}` : null,
-        ]
-          .filter(Boolean)
-          .join(' · ')}
-      </p>
-      {item.url && (
-        <a href={item.url} target="_blank" rel="noreferrer">
-          Открыть источник
-        </a>
-      )}
-      <div className="row">
-        <Button size="sm" aria-pressed={reaction === 'like'} onClick={() => onReact('like')}>
-          <ThumbsUp size={16} aria-hidden />
-          Интересно
-        </Button>
-        <Button size="sm" aria-pressed={reaction === 'dislike'} onClick={() => onReact('dislike')}>
-          <ThumbsDown size={16} aria-hidden />
-          Не моё
-        </Button>
-      </div>
-    </Card>
-  )
-}
 
 function SuggestedGoals({ goals }: { goals: SuggestedGoal[] }) {
   const navigate = useNavigate()
@@ -71,7 +23,7 @@ function SuggestedGoals({ goals }: { goals: SuggestedGoal[] }) {
         <p className="lead">Цели подобраны по твоим реакциям. У каждой видна цена пути. Выбери одну, и построим маршруты.</p>
       </div>
       {createGoal.isError && <Alert tone="error">{errorText(createGoal.error)}</Alert>}
-      <div className="grid-cards">
+      <div className="grid3">
         {goals.map((goal) => (
           <Card key={goal.id} as="article" className="feed-card" aria-label={goal.title}>
             <h3>{goal.title}</h3>
@@ -170,38 +122,93 @@ function GoalSuggestions({ feed }: { feed: FeedState }) {
   )
 }
 
-/** Real opportunities to react to. Without a goal, reactions turn into two or three suggested goals. */
+const FILTERS: { value: OpportunityKind | 'all'; label: string }[] = [
+  { value: 'all', label: 'Все' },
+  { value: 'course', label: 'Курсы' },
+  { value: 'olympiad', label: 'Олимпиады' },
+  { value: 'internship', label: 'Стажировки' },
+  { value: 'exam', label: 'Экзамены' },
+  { value: 'event', label: 'События' },
+]
+
+/** Real opportunities to react to, as the prototype's catalog: search, filters by kind, cards. Without a goal, reactions turn into goals. */
 export function Feed() {
   const feed = useFeed()
   const goal = useGoal()
   const react = useReact()
   const names = useProgramNames()
+  const [filter, setFilter] = useState<OpportunityKind | 'all'>('all')
+  const [typed, setTyped] = useState('')
+  const [search, setSearch] = useState('')
+  const [onlyLiked, setOnlyLiked] = useState(false)
   if (feed.isPending) return <Spinner />
   if (feed.isError) return <LoadError error={feed.error} onRetry={() => void feed.refetch()} />
   const { items, reactions } = feed.data
   const hasGoal = Boolean(goal.data)
   const programs: ProgramContext | undefined = names.data ? { names: new Map(Object.entries(names.data)) } : undefined
   const reacted = Object.keys(reactions).length
+  const needle = search.trim().toLowerCase()
+  const entries = items.filter(
+    (item) =>
+      (filter === 'all' || item.kind === filter) &&
+      (!onlyLiked || reactions[item.id] === 'like') &&
+      (!needle || `${item.title} ${item.organization_name}`.toLowerCase().includes(needle)),
+  )
   return (
-    <div className="stack-lg">
-      <PageHeader title="Возможности" lead={hasGoal ? 'Отмечай, что интересно: это учтём при следующей перестройке маршрута.' : 'Отмечай, что интересно, а что нет. По отметкам подберём цели.'} />
+    <>
+      <PageHeader
+        title="Возможности"
+        lead={hasGoal ? 'Курсы, олимпиады и стажировки для твоего направления. Отмечай интересное: учтём при перестройке маршрута.' : 'Курсы, олимпиады и стажировки. Отмечай, что интересно, а что нет: по отметкам подберём цели.'}
+        action={
+          <Button variant="outline" aria-pressed={onlyLiked} onClick={() => setOnlyLiked(!onlyLiked)}>
+            <Bookmark size={18} aria-hidden />
+            {onlyLiked ? 'Все возможности' : 'Интересные'}
+          </Button>
+        }
+      />
       <DomainSampleNotice />
       {goal.isSuccess && !hasGoal && <GoalSuggestions feed={feed.data} />}
       {react.isError && <Alert tone="error">{errorText(react.error)}</Alert>}
-      {reacted > 0 && items.length > 0 && (
-        <p className="caption">
-          Уже отмечено: {reacted}. Отмеченное из ленты уходит, чтобы не показывать одно и то же.
-        </p>
-      )}
-      {items.length === 0 ? (
-        <EmptyState title={reacted > 0 ? 'Ты отметил всё, что есть' : 'Не нашли подходящие варианты'}>Каталог обновляется сам. Загляни позже.</EmptyState>
+      <form
+        className="row catalog-search"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault()
+          setSearch(typed)
+        }}
+      >
+        <label className="search grow">
+          <Search size={20} aria-hidden />
+          <input aria-label="Найти курс или стажировку" placeholder="Найти курс или стажировку" value={typed} onChange={(event) => setTyped(event.target.value)} />
+        </label>
+        <Button type="submit" variant="primary">
+          Найти
+        </Button>
+      </form>
+      <div className="filters" role="group" aria-label="Вид возможности">
+        {FILTERS.map((item) => (
+          <button key={item.value} type="button" className="chip" aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <p className="muted catalog-count">
+        {entries.length} {plural(entries.length, 'возможность', 'возможности', 'возможностей')} · из каталога проекта
+        {reacted > 0 && ` · отмечено: ${reacted}, отмеченное с «Не моё» уходит из ленты`}
+      </p>
+      {entries.length === 0 ? (
+        <div className="card empty empty-center">
+          <Search size={30} aria-hidden />
+          <h3>{items.length === 0 ? (reacted > 0 ? 'Ты отметил всё, что есть' : 'Не нашли подходящие варианты') : 'Ничего не нашли'}</h3>
+          <p className="muted">{items.length === 0 ? 'Каталог обновляется сам. Загляни позже.' : 'Попробуй другой запрос или сбрось фильтр.'}</p>
+        </div>
       ) : (
-        <div className="grid-cards">
-          {items.map((item) => (
+        <div className="grid3">
+          {entries.map((item) => (
             <OpportunityCard key={item.id} item={item} programs={programs} reaction={reactions[item.id]} onReact={(reaction) => react.mutate({ opportunityId: item.id, reaction })} />
           ))}
         </div>
       )}
-    </div>
+    </>
   )
 }

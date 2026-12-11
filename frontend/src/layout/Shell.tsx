@@ -1,109 +1,167 @@
-import { Compass, Gauge, Route as RouteIcon, UserRound } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Award, Bell, CalendarDays, ChevronRight, GraduationCap, House, LayoutGrid, type LucideIcon, Menu, MessageCircle, Route as RouteIcon, UserRound } from 'lucide-react'
+import { type ReactNode, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
 
-import { useGoal, useMe } from '../api/hooks'
+import { useGoal, useMe, useProfile, useReplanProposal } from '../api/hooks'
 import { backend } from '../api/index'
-import { EmptyState, LoadError, SampleDataNotice, Spinner } from '../ui'
+import { studyLabel } from '../domain/onboarding'
+import { ChatPanel } from '../features/chat/ChatPanel'
+import { Button, EmptyState, LoadError, SampleDataNotice, Sheet, Spinner } from '../ui'
 
 export function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="Т-Навигатор">
+    <Link to="/" className="brand" aria-label="Т-Будущее, на главную">
       <span className="brand-mark" aria-hidden>
         Т
       </span>
-      Навигатор
+      Будущее
     </Link>
   )
 }
 
-const links = [
-  { to: '/route', label: 'Маршрут', icon: RouteIcon },
-  { to: '/feed', label: 'Возможности', icon: Compass },
-  { to: '/profile', label: 'Профиль', icon: UserRound },
-]
+interface Section {
+  to: string
+  label: string
+  icon: LucideIcon
+  /** Shown in the bottom bar on phones; the rest are in the menu. */
+  mobile: boolean
+}
 
-/** Scores against passing scores make sense only for a university goal. */
-const admissionLink = { to: '/admission', label: 'Баллы', icon: Gauge }
+/** The sections of the prototype, in its order. */
+const sections: Section[] = [
+  { to: '/home', label: 'Главная', icon: House, mobile: true },
+  { to: '/route', label: 'Мой маршрут', icon: RouteIcon, mobile: true },
+  { to: '/feed', label: 'Возможности', icon: LayoutGrid, mobile: true },
+  { to: '/admission', label: 'Поступление', icon: GraduationCap, mobile: true },
+  { to: '/calendar', label: 'Календарь', icon: CalendarDays, mobile: false },
+  { to: '/achievements', label: 'Достижения', icon: Award, mobile: false },
+  { to: '/profile', label: 'Профиль', icon: UserRound, mobile: true },
+]
 
 /** Screens reached from other screens: the top bar still says where the person is. */
 const titles: Record<string, string> = {
   '/goal': 'Цель',
   '/strategies': 'Стратегии',
-  '/replan': 'Новый план',
-  '/achievements': 'Достижения',
+  '/replan': 'Изменения',
   '/staff': 'Каталог: проверка',
 }
 
-function useSections() {
+function SideNav({ onGo }: { onGo?: () => void }) {
   const goal = useGoal()
-  return goal.data?.type === 'university' ? [links[0]!, admissionLink, ...links.slice(1)] : links
-}
-
-function NavLinks() {
+  // The number next to "Поступление" is the number of programs in the goal, as the prototype counts its portfolio.
+  const programs = goal.data?.type === 'university' ? goal.data.variants.length : 0
   return (
-    <>
-      {useSections().map(({ to, label, icon: Icon }) => (
-        <NavLink key={to} to={to} className="nav-link">
+    <nav className="nav" aria-label="Разделы">
+      {sections.map(({ to, label, icon: Icon }) => (
+        <NavLink key={to} to={to} className="nav-item" onClick={onGo}>
           <Icon size={20} aria-hidden />
-          {label}
+          <span>{label}</span>
+          {to === '/admission' && programs > 0 && (
+            <span className="nav-num" aria-label={`программ: ${programs}`}>
+              {programs}
+            </span>
+          )}
         </NavLink>
       ))}
-    </>
+    </nav>
+  )
+}
+
+function SideBottom({ email, onGo }: { email: string; onGo?: () => void }) {
+  const profile = useProfile()
+  return (
+    <div className="side-bottom">
+      <div className="side-note">
+        <strong>Твои цели — твой выбор</strong>
+        <br />
+        Маршрут меняется вместе с тобой. Прогресс сохраняется.
+      </div>
+      <Link to="/profile" className="profile-btn" onClick={onGo}>
+        <span className="avatar" aria-hidden>
+          {email.slice(0, 1).toUpperCase()}
+        </span>
+        <span className="grow">
+          <b className="profile-btn-name">{email}</b>
+          <small>{profile.data ? studyLabel(profile.data) : 'Профиль'}</small>
+        </span>
+        <ChevronRight size={16} aria-hidden />
+      </Link>
+    </div>
   )
 }
 
 /**
- * Pages for a signed-in person: a side menu and a top bar with the name of the section;
- * on phones the menu becomes a bottom bar.
+ * Pages for a signed-in person, laid out as the prototype: a side menu with seven sections, a note and the profile;
+ * a top bar with the section, the assistant and the bell. On phones a bottom bar with five sections and a menu.
  */
 export function Shell() {
   const me = useMe()
   const location = useLocation()
+  const proposal = useReplanProposal(Boolean(me.data))
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
   if (me.isPending) return <Spinner />
   if (me.isError) {
     return (
-      <main className="shell-main shell-main-narrow">
+      <main className="content content-narrow">
         <LoadError error={me.error} onRetry={() => void me.refetch()} />
       </main>
     )
   }
   if (!me.data) return <Navigate to="/login" replace state={{ from: location.pathname }} />
-  const section = [...links, admissionLink].find((link) => link.to === location.pathname)?.label ?? titles[location.pathname]
+  const section = sections.find((item) => item.to === location.pathname)?.label ?? titles[location.pathname] ?? ''
+  const close = () => setMenuOpen(false)
   return (
     <div className="shell">
-      <aside className="shell-side">
+      <aside className="sidebar">
         <Brand />
-        <nav className="side-nav" aria-label="Разделы">
-          <span className="side-nav-label" aria-hidden>
-            Разделы
-          </span>
-          <NavLinks />
-        </nav>
-        <Link to="/profile" className="side-profile">
-          <span className="avatar" aria-hidden>
-            {me.data.email.slice(0, 1).toUpperCase()}
-          </span>
-          <span className="side-profile-text">
-            <span className="side-profile-name">{me.data.email}</span>
-            <span className="caption">Профиль и настройки</span>
-          </span>
-        </Link>
+        <div className="nav-label">Навигатор</div>
+        <SideNav />
+        <SideBottom email={me.data.email} />
       </aside>
-      <div className="shell-body">
-        <header className="shell-top">
-          <span className="shell-top-brand">
-            <Brand />
-          </span>
-          {section && <span className="shell-crumb">{section}</span>}
+      <div className="main">
+        <header className="topbar">
+          <div className="row">
+            <button type="button" className="icon-btn mobile-menu" aria-label="Меню" onClick={() => setMenuOpen(true)}>
+              <Menu size={20} aria-hidden />
+            </button>
+            <div className="crumb">
+              <span>Т-Будущее</span>
+              <ChevronRight size={14} aria-hidden />
+              <b>{section}</b>
+            </div>
+          </div>
+          <div className="top-actions">
+            {backend.mocked.domain && <span className="demo">Демо · примеры данных</span>}
+            <Button variant="outline" onClick={() => setChatOpen(true)}>
+              <MessageCircle size={20} aria-hidden />
+              <span className="top-label">Помощник</span>
+            </Button>
+            <Link to="/replan" className="icon-btn" aria-label={proposal.data ? 'Изменения: есть новая версия маршрута' : 'Изменения'}>
+              <Bell size={20} aria-hidden />
+              {proposal.data && <i className="dot" aria-hidden />}
+            </Link>
+          </div>
         </header>
-        <main className="shell-main">
+        <main className="content">
           <Outlet />
         </main>
       </div>
-      <nav className="tabbar" aria-label="Разделы">
-        <NavLinks />
+      <nav className="navmobile" aria-label="Разделы">
+        {sections
+          .filter((item) => item.mobile)
+          .map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to}>
+              <Icon size={20} aria-hidden />
+              {label}
+            </NavLink>
+          ))}
       </nav>
+      <Sheet open={menuOpen} onClose={close} title="Меню" side>
+        <SideNav onGo={close} />
+        <SideBottom email={me.data.email} onGo={close} />
+      </Sheet>
+      <ChatPanel open={chatOpen} onClose={() => setChatOpen(false)} />
     </div>
   )
 }
@@ -127,7 +185,7 @@ export function DomainSampleNotice() {
 
 export function NotFound() {
   return (
-    <main className="shell-main shell-main-narrow">
+    <main className="content content-narrow">
       <EmptyState title="Такой страницы нет" action={<Link to="/" className="btn btn-primary">На главную</Link>}>
         Проверь адрес или вернись на главную.
       </EmptyState>

@@ -1,10 +1,11 @@
-import { CalendarDays, Copy, RefreshCw, Send } from 'lucide-react'
+import { Award, CalendarDays, Copy, LogOut, Pencil, RefreshCw, Route as RouteIcon, Send } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import {
   useAuthActions,
   useCalendarUrl,
+  useGoal,
   useMe,
   useNotificationSettings,
   useProfile,
@@ -16,7 +17,7 @@ import {
 import type { QuietHours } from '../api/types'
 import { backend } from '../api/index'
 import { formatHours } from '../domain/format'
-import { hoursRangeLabel } from '../domain/onboarding'
+import { hoursRangeLabel, studyLabel } from '../domain/onboarding'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, Checkbox, Field, LoadError, PageHeader, SampleDataNotice, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
@@ -191,88 +192,98 @@ function NotificationsCard() {
   )
 }
 
-function AnswersCard() {
-  const profile = useProfile()
-  if (profile.isPending) return <Spinner />
-  if (profile.isError) return <LoadError error={profile.error} onRetry={() => void profile.refetch()} />
-  const value = profile.data
-  return (
-    <Card className="stack">
-      <div className="row-between">
-        <h3>О тебе</h3>
-        <Link to="/start">{value ? 'Изменить' : 'Заполнить'}</Link>
-      </div>
-      <DomainSampleNotice />
-      {value ? (
-        <dl className="metric-list">
-          <div className="metric">
-            <dt>Учёба</dt>
-            <dd>{value.track === 'school' ? `Школа, ${value.grade} класс` : `Колледж, ${value.grade} курс`}</dd>
-          </div>
-          <div className="metric">
-            <dt>Регион</dt>
-            <dd>{value.region}</dd>
-          </div>
-          <div className="metric">
-            <dt>Время</dt>
-            <dd>{hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)} в неделю</dd>
-          </div>
-          <div className="metric">
-            <dt>Деньги</dt>
-            <dd>
-              {[
-                value.paid_prep ? 'Готов платить за курсы' : 'Только бесплатная подготовка',
-                value.track === 'school' ? (value.paid_tuition ? 'платное обучение рассматриваю' : 'только бюджет') : null,
-              ]
-                .filter(Boolean)
-                .join(', ')}
-            </dd>
-          </div>
-        </dl>
-      ) : (
-        <p className="muted">Ответы онбординга ещё не сохранены.</p>
-      )}
-      <div className="row">
-        <Link to="/achievements" className="btn btn-sm">
-          Достижения
-        </Link>
-        <Link to="/goal" className="btn btn-sm">
-          Цель
-        </Link>
-        <Link to="/admission" className="btn btn-sm">
-          Баллы и проходные
-        </Link>
-      </div>
-    </Card>
-  )
+function moneyText(paidPrep: boolean, paidTuition: boolean, school: boolean): string {
+  const prep = paidPrep ? 'Готов платить за курсы' : 'Только бесплатные возможности'
+  return school ? `${prep}, ${paidTuition ? 'платное обучение рассматриваю' : 'вуз только на бюджет'}` : prep
 }
 
+/** The prototype's profile: who the person is on the left, the goal, time and money on the right, the rest below. */
 export function Profile() {
   const navigate = useNavigate()
   const me = useMe()
+  const profile = useProfile()
+  const goal = useGoal()
   const { logout } = useAuthActions()
+  const value = profile.data
+  const email = me.data?.email ?? ''
   return (
-    <div className="stack-lg">
-      <PageHeader
-        title="Профиль"
-        lead={me.data?.email}
-        action={
-          <Button loading={logout.isPending} onClick={() => logout.mutate(undefined, { onSuccess: () => navigate('/login') })}>
-            Выйти
-          </Button>
-        }
-      />
+    <>
+      <PageHeader title="Профиль" lead="Настрой цель и ограничения. Изменения плана требуют твоего подтверждения." />
       {logout.isError && <Alert tone="error">{errorText(logout.error)}</Alert>}
-      <div className="two-cols">
-        <div className="stack">
-          <AnswersCard />
-          <NotificationsCard />
-        </div>
-        <div className="stack">
-          <TelegramCard />
-          <CalendarCard />
-        </div>
+      <DomainSampleNotice />
+      {profile.isPending && <Spinner />}
+      {profile.isError && <LoadError error={profile.error} onRetry={() => void profile.refetch()} />}
+      <div className="grid2">
+        <section className="card stack">
+          <div className="row">
+            <span className="avatar avatar-lg" aria-hidden>
+              {email.slice(0, 1).toUpperCase()}
+            </span>
+            <div>
+              <h2 className="profile-name">{email}</h2>
+              <small className="muted">{value ? `${studyLabel(value)} · ${value.region}` : 'Анкета ещё не заполнена'}</small>
+            </div>
+          </div>
+          {value && (
+            <dl className="metric-list">
+              <div className="metric">
+                <dt>Где ты учишься</dt>
+                <dd>{studyLabel(value)}</dd>
+              </div>
+              <div className="metric">
+                <dt>Регион</dt>
+                <dd>{value.region}</dd>
+              </div>
+            </dl>
+          )}
+          <Link to="/start" className="btn btn-primary">
+            <Pencil size={18} aria-hidden /> {value ? 'Изменить анкету' : 'Заполнить анкету'}
+          </Link>
+          <Button variant="outline" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onSuccess: () => navigate('/login') })}>
+            <LogOut size={18} aria-hidden /> Выйти
+          </Button>
+        </section>
+        <section className="card stack">
+          <h2>Твои предпочтения</h2>
+          <div className="subtle">
+            <small className="muted">Цель</small>
+            <h3>{goal.data?.title ?? 'Пока не выбрана'}</h3>
+            <Link to="/goal" className="textbtn">
+              <Pencil size={16} aria-hidden /> Изменить
+            </Link>
+          </div>
+          <div className="subtle">
+            <small className="muted">Свободное время</small>
+            <div className="score">{value ? `${value.hours_per_week} ч / нед.` : '—'}</div>
+            {value && <small className="muted">{hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)} в неделю</small>}
+            <Link to="/conditions" className="textbtn">
+              <Pencil size={16} aria-hidden /> Настроить
+            </Link>
+          </div>
+          <div className="subtle">
+            <small className="muted">Бюджет на обучение</small>
+            <h3>{value ? moneyText(value.paid_prep, value.paid_tuition, value.track === 'school') : 'Пока не задан'}</h3>
+            <Link to="/conditions" className="textbtn">
+              <Pencil size={16} aria-hidden /> Изменить
+            </Link>
+          </div>
+          <div className="divider" />
+          <Link to="/achievements" className="btn btn-outline">
+            <Award size={18} aria-hidden /> Достижения
+          </Link>
+          <Link to="/goal" className="btn btn-outline">
+            <RouteIcon size={18} aria-hidden /> Начать новый маршрут
+          </Link>
+        </section>
       </div>
-    </div>
+      <div className="section-title">
+        <h2>Напоминания</h2>
+      </div>
+      <div className="grid3 reminders-grid">
+        <TelegramCard />
+        <CalendarCard />
+        <NotificationsCard />
+      </div>
+    </>
   )
 }
