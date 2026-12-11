@@ -146,7 +146,7 @@ function GoalSuggestions({ feed }: { feed: FeedState }) {
           {suggested_goals.length > 0
             ? 'Цели можно подобрать заново с учётом новых отметок.'
             : isRefused(run)
-              ? `${refusalText(run)} Цель можно выбрать и самому.`
+              ? refusalText(run)
               : 'Помощник предложит две-три цели и покажет цену пути к каждой.'}
         </Alert>
       )}

@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-import { useCreateStaffEvent, useMe, useQuarantine, useQuarantineActions, useStaffEventTargets } from '../api/hooks'
-import { backend } from '../api/index'
+import { useCreateStaffEvent, useMe, useQuarantine, useQuarantineActions, useStaffEvent, useStaffEventTargets } from '../api/hooks'
 import type { StaffEventType } from '../api/types'
+import { outcomesSummary } from '../domain/changes'
 import { failedChecks } from '../domain/quarantine'
 import { DomainSampleNotice, NotFound } from '../layout/Shell'
 import { Alert, Button, Card, EmptyState, Field, LoadError, PageHeader, Select, Spinner } from '../ui'
@@ -84,6 +84,7 @@ function QuarantineList() {
 function CreateEvent() {
   const targets = useStaffEventTargets()
   const create = useCreateStaffEvent()
+  const created = useStaffEvent(create.data?.id ?? null)
   const [type, setType] = useState<StaffEventType>('rule_changed')
   const [target, setTarget] = useState('')
   const [note, setNote] = useState('')
@@ -120,13 +121,19 @@ function CreateEvent() {
         ))}
       </Select>
       {targets.isSuccess && fitting.length === 0 && <p className="caption">У этой учётной записи нет принятого маршрута с подходящими записями.</p>}
-      <Field label="Пояснение" value={note} onChange={(event) => setNote(event.target.value)} maxLength={300} hint="Попадёт в описание причины перестройки" />
+      <Field label="Что случилось, одной строкой" value={note} onChange={(event) => setNote(event.target.value)} maxLength={300} hint="Эту строку человек увидит как причину перестройки. Сам каталог событие не меняет." />
       {create.isError && <Alert tone="error">{errorText(create.error)}</Alert>}
-      {create.isSuccess && (
-        <Alert title="Событие создано" action={<Link to="/replan" className="btn btn-sm">Открыть</Link>}>
-          Предложение появится на экране перестройки.
+      {create.isSuccess && !created.data?.processed && (
+        <Alert title="Событие записано">
+          <Spinner label="Ждём обработки. События уходят в работу раз в минуту." />
         </Alert>
       )}
+      {create.isSuccess && created.data?.processed && (
+        <Alert title="Событие обработано" action={<Link to="/replan" className="btn btn-sm">Мой маршрут</Link>}>
+          {outcomesSummary(created.data.outcomes)}
+        </Alert>
+      )}
+      {created.isError && <Alert tone="error">{errorText(created.error)}</Alert>}
       <Button type="submit" variant="primary" loading={create.isPending} disabled={!target}>
         Создать событие
       </Button>
@@ -149,11 +156,7 @@ export function Staff() {
         </Card>
         <Card className="stack">
           <h3>Создать событие</h3>
-          {backend.pending.staffEvents ? (
-            <p className="muted">Создание событий ещё не подключено: оно появится вместе с перестройкой маршрута по событиям.</p>
-          ) : (
-            <CreateEvent />
-          )}
+          <CreateEvent />
         </Card>
       </div>
     </div>

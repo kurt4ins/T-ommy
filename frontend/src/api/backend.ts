@@ -18,7 +18,9 @@ import type {
   QuarantineItem,
   Reaction,
   SkippedStrategy,
+  PlanChange,
   StaffEvent,
+  StaffEventState,
   StaffEventTarget,
   StepProgress,
   TelegramBot,
@@ -61,8 +63,7 @@ export interface AccountsApi {
 /**
  * Everything the screens need besides accounts.
  *
- * The real implementation is in `real.ts`. Manual events are not served by the backend yet and are
- * reported as not connected: see `Backend.pending`.
+ * The real implementation is in `real.ts`, the in-browser one for the mode without a backend in `mock/`.
  */
 export interface DomainApi {
   getProfile(): Promise<Profile | null>
@@ -104,6 +105,8 @@ export interface DomainApi {
   getAcceptedVersion(): Promise<PlanVersion | null>
   /** The version a replan proposes, if one is waiting for a decision. */
   getReplanProposal(): Promise<PlanVersion | null>
+  /** What has happened to the person's plan lately and what it led to, newest first. */
+  getPlanChanges(): Promise<PlanChange[]>
   /** Fails with the code `plan_version_stale` when the accepted version has changed since. */
   acceptVersion(versionId: string, basedOnNumber: number | null): Promise<PlanVersion>
   rejectVersion(versionId: string): Promise<void>
@@ -133,8 +136,11 @@ export interface DomainApi {
   /** A person vouches for the extraction: it is published. */
   acceptQuarantined(id: string): Promise<void>
   rejectQuarantined(id: string): Promise<void>
+  /** What can be named in a hand-made event: programs of the staff member's own goal and opportunities of their accepted route. */
   getStaffEventTargets(): Promise<StaffEventTarget[]>
-  createStaffEvent(body: StaffEvent): Promise<void>
+  /** Records the event. It is processed in the background: ask `getStaffEvent` what it did. */
+  createStaffEvent(body: StaffEvent): Promise<StaffEventState>
+  getStaffEvent(id: string): Promise<StaffEventState>
 }
 
 export interface Backend {
@@ -142,9 +148,4 @@ export interface Backend {
   domain: DomainApi
   /** True for the parts that run on in-browser sample data. Screens show a notice for them. */
   mocked: { accounts: boolean; domain: boolean }
-  /**
-   * True for the parts whose backend is not merged yet and that cannot honestly run on samples
-   * next to real data. Screens say that the part is not connected instead of showing examples.
-   */
-  pending: { staffEvents: boolean }
 }
