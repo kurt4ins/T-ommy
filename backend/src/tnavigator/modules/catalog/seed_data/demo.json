@@ -1,0 +1,2551 @@
+{
+  "about": "СИНТЕТИЧЕСКИЙ демо-набор каталога. Все программы, цифры приёма, олимпиады, курсы, стажировки, даты и льготы придуманы для показа и с источниками не сверялись. Города и регионы настоящие, названия регионов совпадают со списком анкеты. Загружается отдельной командой (make demo), убирается командой make demo-remove; в рабочий каталог (make seed) не попадает. Даты рассчитаны на декабрь 2026 года.",
+  "organizations": [
+    {
+      "name": "Центральный университет",
+      "kind": "university"
+    },
+    {
+      "name": "МФТИ",
+      "kind": "university"
+    },
+    {
+      "name": "Уральский федеральный университет",
+      "kind": "university"
+    },
+    {
+      "name": "Казанский федеральный университет",
+      "kind": "university"
+    },
+    {
+      "name": "Новосибирский государственный университет",
+      "kind": "university"
+    },
+    {
+      "name": "ННГУ им. Н. И. Лобачевского",
+      "kind": "university"
+    },
+    {
+      "name": "Кубанский государственный университет",
+      "kind": "university"
+    },
+    {
+      "name": "Сириус.Курсы",
+      "kind": "platform"
+    },
+    {
+      "name": "Т-Образование",
+      "kind": "platform"
+    },
+    {
+      "name": "Stepik",
+      "kind": "platform"
+    },
+    {
+      "name": "Т-Банк",
+      "kind": "employer"
+    },
+    {
+      "name": "VK",
+      "kind": "employer"
+    },
+    {
+      "name": "Сбер",
+      "kind": "employer"
+    },
+    {
+      "name": "Ozon",
+      "kind": "employer"
+    },
+    {
+      "name": "Авито",
+      "kind": "employer"
+    },
+    {
+      "name": "Лаборатория Касперского",
+      "kind": "employer"
+    },
+    {
+      "name": "МТС",
+      "kind": "employer"
+    },
+    {
+      "name": "СКБ Контур",
+      "kind": "employer"
+    },
+    {
+      "name": "Яндекс",
+      "kind": "employer"
+    }
+  ],
+  "programs": [
+    {
+      "organization": "Центральный университет",
+      "name": "Разработка программного обеспечения",
+      "code": "09.03.04",
+      "level": "bachelor",
+      "tuition_price": 550000,
+      "max_total_score": 300,
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 278,
+          "places": 30
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 225,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 50,
+          "choice_group": null
+        }
+      ],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "МФТИ",
+      "name": "Прикладная математика и информатика",
+      "code": "01.03.02",
+      "level": "bachelor",
+      "tuition_price": 480000,
+      "max_total_score": 300,
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 292,
+          "places": 120
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 250,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 70,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 70,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 50,
+          "choice_group": null
+        }
+      ],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Уральский федеральный университет",
+      "name": "Программная инженерия",
+      "code": "09.03.04",
+      "level": "bachelor",
+      "tuition_price": 270000,
+      "max_total_score": 300,
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 262,
+          "places": 75
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 205,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 50,
+          "choice_group": null
+        }
+      ],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Казанский федеральный университет",
+      "name": "Программная инженерия",
+      "code": "09.03.04",
+      "level": "bachelor",
+      "tuition_price": 260000,
+      "max_total_score": 300,
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 258,
+          "places": 60
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 200,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 50,
+          "choice_group": null
+        }
+      ],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Новосибирский государственный университет",
+      "name": "Математика и компьютерные науки",
+      "code": "02.03.01",
+      "level": "bachelor",
+      "tuition_price": 290000,
+      "max_total_score": 300,
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 255,
+          "places": 50
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 195,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 65,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 50,
+          "choice_group": null
+        }
+      ],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "ННГУ им. Н. И. Лобачевского",
+      "name": "Фундаментальная информатика и информационные технологии",
+      "code": "02.03.02",
+      "level": "bachelor",
+      "tuition_price": 240000,
+      "max_total_score": 300,
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 248,
+          "places": 45
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 190,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 50,
+          "choice_group": null
+        }
+      ],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Кубанский государственный университет",
+      "name": "Прикладная информатика",
+      "code": "09.03.03",
+      "level": "bachelor",
+      "tuition_price": 210000,
+      "max_total_score": 300,
+      "admission_stats": [
+        {
+          "year": 2026,
+          "funding": "budget",
+          "passing_score": 236,
+          "places": 40
+        },
+        {
+          "year": 2026,
+          "funding": "paid",
+          "passing_score": 180,
+          "places": null
+        }
+      ],
+      "exam_requirements": [
+        {
+          "year": 2026,
+          "subject": "math",
+          "exam_kind": "ege",
+          "min_score": 62,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "informatics",
+          "exam_kind": "ege",
+          "min_score": 55,
+          "choice_group": null
+        },
+        {
+          "year": 2026,
+          "subject": "russian",
+          "exam_kind": "ege",
+          "min_score": 50,
+          "choice_group": null
+        }
+      ],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    }
+  ],
+  "opportunities": [
+    {
+      "organization": "Сириус.Курсы",
+      "source_url": null,
+      "kind": "course",
+      "title": "Подготовка к ЕГЭ по профильной математике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 72,
+      "hours_per_week": 3,
+      "starts_on": "2026-09-15",
+      "deadline_on": null,
+      "ends_on": "2027-05-24",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "math",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Сириус.Курсы",
+      "source_url": null,
+      "kind": "course",
+      "title": "Подготовка к ЕГЭ по информатике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 60,
+      "hours_per_week": 3,
+      "starts_on": "2026-09-15",
+      "deadline_on": null,
+      "ends_on": "2027-05-24",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Сириус.Курсы",
+      "source_url": null,
+      "kind": "course",
+      "title": "Подготовка к ЕГЭ по физике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 64,
+      "hours_per_week": 3,
+      "starts_on": "2026-09-15",
+      "deadline_on": null,
+      "ends_on": "2027-05-24",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "physics",
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Образование",
+      "source_url": null,
+      "kind": "course",
+      "title": "Русский язык для ЕГЭ: практикум",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 36,
+      "hours_per_week": 2,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": "2027-05-24",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "russian",
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Образование",
+      "source_url": null,
+      "kind": "course",
+      "title": "Интенсив по информатике с наставником",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 11,
+      "grade_max": 11,
+      "price": 18000,
+      "hours_total": 40,
+      "hours_per_week": 4,
+      "starts_on": "2027-01-20",
+      "deadline_on": "2027-01-15",
+      "ends_on": "2027-04-30",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "algorithms",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Образование",
+      "source_url": null,
+      "kind": "course",
+      "title": "Математика ЕГЭ: очные занятия, Москва",
+      "url": null,
+      "audience_track": "school",
+      "format": "offline",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 24000,
+      "hours_total": 56,
+      "hours_per_week": 4,
+      "starts_on": "2027-01-18",
+      "deadline_on": "2027-01-12",
+      "ends_on": "2027-05-24",
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Москва",
+              "Московская область"
+            ]
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "math",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Образование",
+      "source_url": null,
+      "kind": "course",
+      "title": "Информатика ЕГЭ: очные занятия, Казань",
+      "url": null,
+      "audience_track": "school",
+      "format": "offline",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 16000,
+      "hours_total": 48,
+      "hours_per_week": 4,
+      "starts_on": "2027-01-18",
+      "deadline_on": "2027-01-12",
+      "ends_on": "2027-05-24",
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Республика Татарстан"
+            ]
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Stepik",
+      "source_url": null,
+      "kind": "course",
+      "title": "ЕГЭ по информатике: 27 задач с разбором",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 2900,
+      "hours_total": 30,
+      "hours_per_week": 2,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Образование",
+      "source_url": null,
+      "kind": "course",
+      "title": "Python: основы",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 40,
+      "hours_per_week": 4,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": "2027-03-31",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "python",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Образование",
+      "source_url": null,
+      "kind": "course",
+      "title": "Python: продвинутый курс",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 48,
+      "hours_per_week": 4,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "python",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Образование",
+      "source_url": null,
+      "kind": "course",
+      "title": "Алгоритмы и структуры данных: базовый курс",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 48,
+      "hours_per_week": 4,
+      "starts_on": "2027-02-01",
+      "deadline_on": "2027-01-25",
+      "ends_on": "2027-05-15",
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "algorithms",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Stepik",
+      "source_url": null,
+      "kind": "course",
+      "title": "Базы данных и SQL: первый курс",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 24,
+      "hours_per_week": 3,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "sql",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Stepik",
+      "source_url": null,
+      "kind": "course",
+      "title": "Git и командная работа",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 10,
+      "hours_per_week": 2,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "git",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Stepik",
+      "source_url": null,
+      "kind": "course",
+      "title": "Java для начинающих",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 50,
+      "hours_per_week": 4,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "java",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Stepik",
+      "source_url": null,
+      "kind": "course",
+      "title": "Тестирование ПО: с нуля до первой работы",
+      "url": null,
+      "audience_track": "spo",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 4900,
+      "hours_total": 36,
+      "hours_per_week": 3,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "testing",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Stepik",
+      "source_url": null,
+      "kind": "course",
+      "title": "Веб-разработка: HTML, CSS и JavaScript",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 60,
+      "hours_per_week": 4,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "web",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Сириус.Курсы",
+      "source_url": null,
+      "kind": "course",
+      "title": "Введение в анализ данных",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 20,
+      "hours_per_week": 2,
+      "starts_on": null,
+      "deadline_on": null,
+      "ends_on": "2027-04-30",
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "data_analysis",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Сбер",
+      "source_url": null,
+      "kind": "course",
+      "title": "Школа анализа данных для студентов колледжей, Новосибирск",
+      "url": null,
+      "audience_track": "spo",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 64,
+      "hours_per_week": 6,
+      "starts_on": "2027-02-15",
+      "deadline_on": "2027-02-01",
+      "ends_on": "2027-05-31",
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Новосибирская область"
+            ]
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "data_analysis",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "sql",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "СКБ Контур",
+      "source_url": null,
+      "kind": "course",
+      "title": "Школа бэкенд-разработки, Екатеринбург",
+      "url": null,
+      "audience_track": "any",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 80,
+      "hours_per_week": 6,
+      "starts_on": "2027-02-08",
+      "deadline_on": "2027-01-28",
+      "ends_on": "2027-05-30",
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Свердловская область"
+            ]
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "git",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Лаборатория Касперского",
+      "source_url": null,
+      "kind": "course",
+      "title": "Основы информационной безопасности для школьников",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 8,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 24,
+      "hours_per_week": 2,
+      "starts_on": "2027-01-25",
+      "deadline_on": "2027-01-20",
+      "ends_on": "2027-03-28",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "МТС",
+      "source_url": null,
+      "kind": "course",
+      "title": "Курс по DevOps для начинающих, Нижний Новгород",
+      "url": null,
+      "audience_track": "any",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 40,
+      "hours_per_week": 4,
+      "starts_on": "2027-03-01",
+      "deadline_on": "2027-02-20",
+      "ends_on": "2027-05-20",
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Нижегородская область"
+            ]
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "devops",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "certificate",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "МФТИ",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Олимпиада «Физтех» по информатике: отборочный этап",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 9,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 16,
+      "hours_per_week": null,
+      "starts_on": "2026-12-20",
+      "deadline_on": "2027-01-25",
+      "ends_on": "2027-01-31",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 9,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "next_stage",
+          "condition": "prize_winner",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": "Олимпиада «Физтех» по информатике: заключительный этап"
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_informatics",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "МФТИ",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Олимпиада «Физтех» по информатике: заключительный этап",
+      "url": null,
+      "audience_track": "school",
+      "format": "offline",
+      "grade_min": 9,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 40,
+      "hours_per_week": null,
+      "starts_on": "2027-02-27",
+      "deadline_on": "2027-02-20",
+      "ends_on": "2027-02-28",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 9,
+            "max": 11
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "algorithms",
+          "min_level": 2,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "МФТИ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "МФТИ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Центральный университет",
+            "name": "Разработка программного обеспечения"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Уральский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_informatics",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "МФТИ",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Олимпиада «Физтех» по математике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 9,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 30,
+      "hours_per_week": null,
+      "starts_on": "2027-01-10",
+      "deadline_on": "2027-02-01",
+      "ends_on": "2027-03-01",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 9,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "МФТИ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Новосибирский государственный университет",
+            "name": "Математика и компьютерные науки"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_math",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Уральский федеральный университет",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Олимпиада «Изумруд» по информатике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 8,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 20,
+      "hours_per_week": null,
+      "starts_on": "2027-01-15",
+      "deadline_on": "2027-01-31",
+      "ends_on": "2027-03-15",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 8,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Уральский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Казанский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 70,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Кубанский государственный университет",
+            "name": "Прикладная информатика"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_informatics",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Казанский федеральный университет",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Олимпиада КФУ по программированию для школьников",
+      "url": null,
+      "audience_track": "school",
+      "format": "offline",
+      "grade_min": 9,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 10,
+      "hours_per_week": null,
+      "starts_on": "2027-03-14",
+      "deadline_on": "2027-03-01",
+      "ends_on": "2027-03-14",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 9,
+            "max": 11
+          }
+        },
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Республика Татарстан"
+            ]
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 70,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Казанский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_informatics",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Новосибирский государственный университет",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Открытая олимпиада НГУ по математике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 9,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 12,
+      "hours_per_week": null,
+      "starts_on": "2027-02-05",
+      "deadline_on": "2027-01-30",
+      "ends_on": "2027-02-28",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 9,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Новосибирский государственный университет",
+            "name": "Математика и компьютерные науки"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 70,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "ННГУ им. Н. И. Лобачевского",
+            "name": "Фундаментальная информатика и информационные технологии"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_math",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Центральный университет",
+      "source_url": null,
+      "kind": "event",
+      "title": "Конкурс портфолио Центрального университета",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 10,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 8,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": "2027-03-31",
+      "ends_on": null,
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "extra_points",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Центральный университет",
+            "name": "Разработка программного обеспечения"
+          },
+          "subject": null,
+          "points": 10,
+          "next_title": null
+        },
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Яндекс",
+      "source_url": null,
+      "kind": "event",
+      "title": "Хакатон для начинающих",
+      "url": null,
+      "audience_track": "any",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 12,
+      "hours_per_week": null,
+      "starts_on": "2027-02-13",
+      "deadline_on": "2027-02-06",
+      "ends_on": "2027-02-14",
+      "requirements": [],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "programming",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Банк",
+      "source_url": null,
+      "kind": "event",
+      "title": "День открытых дверей в ИТ-команде Т-Банка, Санкт-Петербург",
+      "url": null,
+      "audience_track": "any",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 3,
+      "hours_per_week": null,
+      "starts_on": "2027-01-30",
+      "deadline_on": "2027-01-27",
+      "ends_on": "2027-01-30",
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Санкт-Петербург",
+              "Ленинградская область"
+            ]
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "VK",
+      "source_url": null,
+      "kind": "event",
+      "title": "Хакатон VK для студентов колледжей, Краснодар",
+      "url": null,
+      "audience_track": "spo",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 24,
+      "hours_per_week": null,
+      "starts_on": "2027-03-20",
+      "deadline_on": "2027-03-10",
+      "ends_on": "2027-03-21",
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Краснодарский край"
+            ]
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "git",
+          "level": 1,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Банк",
+      "source_url": null,
+      "kind": "exam",
+      "title": "Отборочный тест на стажировку в Т-Банке",
+      "url": null,
+      "audience_track": "spo",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": 0,
+      "hours_total": 4,
+      "hours_per_week": null,
+      "starts_on": null,
+      "deadline_on": "2027-06-10",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 2,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "next_stage",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": "Стажировка разработчиком в Т-Банке"
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Т-Банк",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Стажировка разработчиком в Т-Банке",
+      "url": null,
+      "audience_track": "spo",
+      "format": "any",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": "2027-07-01",
+      "deadline_on": "2027-06-20",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "sql",
+          "min_level": 1,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 2
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "VK",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Стажировка в VK для студентов колледжей",
+      "url": null,
+      "audience_track": "spo",
+      "format": "any",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": "2027-07-01",
+      "deadline_on": "2027-06-15",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "git",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Сбер",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Стажировка в Сбере: аналитик данных",
+      "url": null,
+      "audience_track": "spo",
+      "format": "any",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": "2027-07-01",
+      "deadline_on": "2027-06-01",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "sql",
+          "min_level": 1,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "python",
+          "min_level": 2,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "data_analysis",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Ozon",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Стажировка в Ozon: бэкенд-разработчик, Москва",
+      "url": null,
+      "audience_track": "spo",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 30,
+      "starts_on": "2027-07-05",
+      "deadline_on": "2027-06-10",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Москва",
+              "Московская область"
+            ]
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "algorithms",
+          "min_level": 2,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Авито",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Стажировка в Авито: тестировщик",
+      "url": null,
+      "audience_track": "spo",
+      "format": "online",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": "2027-06-15",
+      "deadline_on": "2027-05-20",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "skill",
+          "skill_code": "testing",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "testing",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Лаборатория Касперского",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Стажировка в «Лаборатории Касперского»: младший аналитик SOC",
+      "url": null,
+      "audience_track": "spo",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 30,
+      "starts_on": "2027-06-01",
+      "deadline_on": "2027-04-30",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Москва",
+              "Московская область"
+            ]
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "СКБ Контур",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Стажировка в Контуре: разработчик, Екатеринбург",
+      "url": null,
+      "audience_track": "spo",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 20,
+      "starts_on": "2027-06-01",
+      "deadline_on": "2027-04-15",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Свердловская область"
+            ]
+          }
+        },
+        {
+          "type": "skill",
+          "skill_code": "programming",
+          "min_level": 2,
+          "value": null
+        },
+        {
+          "type": "skill",
+          "skill_code": "git",
+          "min_level": 1,
+          "value": null
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "МТС",
+      "source_url": null,
+      "kind": "internship",
+      "title": "Начальная вакансия в МТС: инженер техподдержки, Нижний Новгород",
+      "url": null,
+      "audience_track": "spo",
+      "format": "offline",
+      "grade_min": null,
+      "grade_max": null,
+      "price": null,
+      "hours_total": null,
+      "hours_per_week": 40,
+      "starts_on": null,
+      "deadline_on": "2027-05-31",
+      "ends_on": null,
+      "requirements": [
+        {
+          "type": "region",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "regions": [
+              "Нижегородская область"
+            ]
+          }
+        },
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 3
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "portfolio",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": null,
+          "level": null,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    }
+  ]
+}

@@ -96,10 +96,11 @@ async def get_feed(
     exclude_ids: Iterable[uuid.UUID] = (),
     today: date | None = None,
     limit: int = 20,
+    region: str | None = None,
 ) -> list[Opportunity]:
     """The feed for a person without a goal: published opportunities that fit the profile and are still open.
 
-    Pass the answers of onboarding (``Profile.track``, ``grade``, ``not paid_prep``, ``format``) and the
+    Pass the answers of onboarding (``Profile.track``, ``grade``, ``not paid_prep``, ``format``, ``region``) and the
     opportunities the person has already reacted to. Kinds are mixed so that reactions tell directions apart.
     """
     from datetime import UTC, datetime  # noqa: PLC0415
@@ -115,6 +116,7 @@ async def get_feed(
         exclude_ids=exclude_ids,
         today=today or datetime.now(UTC).date(),
         limit=limit,
+        region=region,
     )
 
 
