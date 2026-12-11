@@ -7,7 +7,7 @@ from typing import Any
 
 from tnavigator.broker import broker
 from tnavigator.db import session_scope
-from tnavigator.modules.accompaniment.application import events, reminders
+from tnavigator.modules.accompaniment.application import events, reminders, replanning
 from tnavigator.modules.accompaniment.domain.values import OUTBOX_TOPIC_EVENT
 from tnavigator.modules.accompaniment.infrastructure import repository
 from tnavigator.modules.accompaniment.infrastructure.telegram import get_gateway
@@ -16,6 +16,9 @@ from tnavigator.modules.profile import interface as profile
 logger = logging.getLogger(__name__)
 
 DELIVERY_BATCH = 500
+
+# The rebuild of plans is a reaction to every event. Registered here because the worker loads this file.
+events.register_event_handler(replanning.rebuild_affected_plans)
 
 
 async def _deliver_due() -> int:

@@ -18,6 +18,7 @@ from tnavigator.modules.accompaniment.domain.values import (
     NotificationStatus,
 )
 from tnavigator.modules.accompaniment.infrastructure.models import (
+    EventImpactModel,
     EventModel,
     NotificationModel,
     NotificationSettingsModel,
@@ -81,6 +82,57 @@ async def list_event_rows(session: AsyncSession, *, limit: int) -> list[EventMod
     return list(
         await session.scalars(select(EventModel).order_by(EventModel.created_at.desc(), EventModel.id).limit(limit))
     )
+
+
+# What an event did to the plans it touched
+
+
+async def get_impact(session: AsyncSession, event_id: uuid.UUID, plan_id: uuid.UUID) -> EventImpactModel | None:
+    return await session.scalar(
+        select(EventImpactModel).where(EventImpactModel.event_id == event_id, EventImpactModel.plan_id == plan_id)
+    )
+
+
+async def add_impact(
+    session: AsyncSession,
+    *,
+    event_id: uuid.UUID,
+    plan_id: uuid.UUID,
+    resolution: str,
+    plan_version_id: uuid.UUID | None,
+) -> EventImpactModel:
+    impact = EventImpactModel(
+        event_id=event_id, plan_id=plan_id, resolution=resolution, plan_version_id=plan_version_id
+    )
+    session.add(impact)
+    await session.flush()
+    return impact
+
+
+async def list_impacts(session: AsyncSession, event_ids: Sequence[uuid.UUID]) -> list[EventImpactModel]:
+    if not event_ids:
+        return []
+    return list(
+        await session.scalars(
+            select(EventImpactModel)
+            .where(EventImpactModel.event_id.in_(event_ids))
+            .order_by(EventImpactModel.created_at, EventImpactModel.id)
+        )
+    )
+
+
+async def list_plan_changes(
+    session: AsyncSession, plan_id: uuid.UUID, *, limit: int
+) -> list[tuple[EventImpactModel, EventModel]]:
+    """What happened to one plan, newest first: each impact with its event."""
+    rows = await session.execute(
+        select(EventImpactModel, EventModel)
+        .join(EventModel, EventModel.id == EventImpactModel.event_id)
+        .where(EventImpactModel.plan_id == plan_id)
+        .order_by(EventModel.created_at.desc(), EventImpactModel.id)
+        .limit(limit)
+    )
+    return [(impact, event) for impact, event in rows.all()]
 
 
 async def missed_deadline_reported(session: AsyncSession, step_id: uuid.UUID, deadline_on: str) -> bool:

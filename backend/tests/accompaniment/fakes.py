@@ -37,6 +37,7 @@ class FakePlanning:
         self.results: dict[uuid.UUID, dict[str, Any] | None] = {}
         self.feedback: dict[uuid.UUID, planning.StepFeedback] = {}
         self.affected_plan_ids: list[uuid.UUID] = []
+        self.replans: list[tuple[uuid.UUID, planning.ReplanEvent]] = []
 
     def install(self, monkeypatch: pytest.MonkeyPatch) -> None:
         for name in (
@@ -45,6 +46,7 @@ class FakePlanning:
             "get_plan_owner",
             "find_plan_ids_affected_by",
             "set_step_status",
+            "replan",
         ):
             monkeypatch.setattr(planning, name, getattr(self, name))
 
@@ -158,6 +160,13 @@ class FakePlanning:
         self.change(step_id, status=status)
         self.results[step_id] = result
         return True
+
+    async def replan(
+        self, session: AsyncSession, plan_id: uuid.UUID, event: planning.ReplanEvent, **_: Any
+    ) -> planning.ReplanOutcome:
+        """The rebuild itself is planning's work and is tested there: here it only records that it was asked."""
+        self.replans.append((plan_id, event))
+        return planning.ReplanOutcome(planning.ReplanResolution.NO_CHANGE, None, ())
 
 
 class FakeGateway:

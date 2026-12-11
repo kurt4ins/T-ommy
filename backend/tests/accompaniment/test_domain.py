@@ -2,16 +2,17 @@
 
 import uuid
 from datetime import UTC, date, datetime, time, timedelta
+from typing import Any
 from zoneinfo import ZoneInfo
 
 import pytest
 
-from tnavigator.modules.accompaniment.domain import calendar, messages, quiet_hours, schedule
+from tnavigator.modules.accompaniment.domain import calendar, impact, messages, quiet_hours, schedule
 from tnavigator.modules.accompaniment.domain.calendar import CalendarEntry
 from tnavigator.modules.accompaniment.domain.events import InvalidEventTypeError, clean_event_type
 from tnavigator.modules.accompaniment.domain.quiet_hours import InvalidQuietHoursError, QuietHours
 from tnavigator.modules.accompaniment.domain.schedule import Clock, Reminder, StepDeadline
-from tnavigator.modules.accompaniment.domain.values import NotificationKind
+from tnavigator.modules.accompaniment.domain.values import EventType, NotificationKind
 
 MSK = ZoneInfo("Europe/Moscow")
 CLOCK = Clock(tz=MSK, send_hour=10)
@@ -286,3 +287,76 @@ def test_week_start_is_monday() -> None:
     assert schedule.week_start(date(2026, 12, 20)) == date(2026, 12, 14)
     assert schedule.week_start(date(2026, 12, 14)) == date(2026, 12, 14)
     assert schedule.week_start(date(2026, 12, 14)) + timedelta(days=6) == date(2026, 12, 20)
+
+
+# What an event did to a plan
+
+
+def test_change_notice_says_what_the_rebuild_did_to_the_plan() -> None:
+    texts = {
+        outcome: messages.change_notice("rule_changed", "ИТМО изменил правила приёма", outcome).text
+        for outcome in impact.ChangeOutcome
+    }
+
+    assert all(text.startswith("Изменились условия: ИТМО изменил правила приёма. ") for text in texts.values())
+    assert "принять или отклонить" in texts[impact.ChangeOutcome.PROPOSED]
+    assert "всё сделанное сохранено" in texts[impact.ChangeOutcome.PROPOSED]
+    assert "план уже обновлён" in texts[impact.ChangeOutcome.AUTO_APPLIED]
+    assert texts[impact.ChangeOutcome.NO_CHANGE].endswith("Шаги твоего плана остаются прежними.")
+    assert "действует прежняя версия" in texts[impact.ChangeOutcome.FAILED]
+    assert len(set(texts.values())) == len(impact.ChangeOutcome)
+
+
+def test_every_known_event_type_has_its_own_opening_words() -> None:
+    heads = {event_type: impact.event_head(event_type.value) for event_type in EventType}
+
+    assert impact.DEFAULT_HEAD not in heads.values()
+    assert len(set(heads.values())) == len(EventType)
+    assert impact.event_head("interest_added") == impact.DEFAULT_HEAD
+
+
+def test_reason_of_a_rebuild_names_what_changed_when_the_event_says_it() -> None:
+    assert impact.replan_reason("deadline_moved", {"title": "Олимпиада «Высшая проба»."}) == (
+        "Сдвинулся срок: Олимпиада «Высшая проба»"
+    )
+    assert impact.replan_reason("rule_changed", {"summary": "новые правила", "title": "ИТМО"}) == (
+        "Изменились условия: новые правила"
+    )
+    # Without a subject planning's own wording for the event type is used.
+    assert impact.replan_reason("step_result", {"status": "failed", "title": "  "}) is None
+
+
+def test_failed_rebuild_is_noted_in_the_payload_per_plan() -> None:
+    first, second = uuid.uuid4(), uuid.uuid4()
+    payload = impact.with_failure({"hours_per_week": 4}, first, impact.FailureKind.INVALID, [{"code": "week_overload"}])
+    payload = impact.with_failure(payload, second, impact.FailureKind.ERROR)
+
+    assert payload["hours_per_week"] == 4
+    assert payload["replan"] == {
+        str(first): {"outcome": "invalid", "errors": [{"code": "week_overload"}]},
+        str(second): {"outcome": "error", "errors": []},
+    }
+    assert impact.outcome_of("no_change", first, payload) is impact.ChangeOutcome.FAILED
+    assert impact.outcome_of("no_change", uuid.uuid4(), payload) is impact.ChangeOutcome.NO_CHANGE
+    assert impact.outcome_of("proposed", uuid.uuid4(), {}) is impact.ChangeOutcome.PROPOSED
+
+
+def test_proposals_are_the_same_when_they_change_the_same_steps_of_the_same_version() -> None:
+    def diff(base: int, week: str) -> dict[str, Any]:
+        return {
+            "base_version": base,
+            "reason": "does not matter",
+            "changed": [
+                {"step_id": "b", "kind": "removed", "to": None},
+                {"step_id": "a", "kind": "moved", "to": {"week_start": week, "hours_planned": 6}},
+            ],
+            "kept": [],
+        }
+
+    reordered = {**diff(1, "2027-01-04"), "changed": list(reversed(diff(1, "2027-01-04")["changed"]))}
+
+    assert impact.proposal_signature(diff(1, "2027-01-04")) == impact.proposal_signature(reordered)
+    assert impact.proposal_signature(diff(1, "2027-01-04")) != impact.proposal_signature(diff(2, "2027-01-04"))
+    assert impact.proposal_signature(diff(1, "2027-01-04")) != impact.proposal_signature(diff(1, "2027-01-11"))
+    assert impact.proposal_signature({"changed": [], "kept": []}) is None
+    assert impact.proposal_signature(None) is None

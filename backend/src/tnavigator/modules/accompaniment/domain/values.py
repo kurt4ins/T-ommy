@@ -11,6 +11,8 @@ class EventType(StrEnum):
     STEP_RESULT = "step_result"
     TIME_CHANGED = "time_changed"
     DEADLINE_MISSED = "deadline_missed"
+    # The person added or removed a variant of the goal; planning reports it.
+    GOAL_CHANGED = "goal_changed"
     # News a person tells about themselves through the profile.
     PROFILE_CHANGED = "profile_changed"
     ACHIEVEMENT_ADDED = "achievement_added"
