@@ -172,15 +172,17 @@ def test_failed_selection_keeps_the_progress_and_drops_only_the_closed_branch() 
     draft, diff = rebuild(request, current, event)
 
     after = titles(draft.graph)
-    assert set(after) == {"course_python", "yandex_internship"}
+    assert set(after) == {"course_python", "yandex_internship", "tbank_test"}
+    assert after["tbank_test"].status is StepStatus.FAILED  # what was tried stays in the history
     assert after["course_python"].status is StepStatus.DONE
     assert weeks(draft.graph)["course_python"] == weeks(current)["course_python"]
-    assert titles_of(diff, DiffKind.REMOVED) == ["tbank_internship", "tbank_test"]
+    assert titles_of(diff, DiffKind.REMOVED) == ["tbank_internship"]
     # The sql course was needed only for the closed internship: the person decides what to do with it.
     assert draft.not_needed == (titles(current)["course_sql"].key,)
     assert titles_of(diff, DiffKind.NOT_NEEDED) == ["course_sql"]
     assert diff["kept"] == [
         {"step_id": str(after["course_python"].key), "title": "course_python", "status": "done"},
+        {"step_id": str(after["tbank_test"].key), "title": "tbank_test", "status": "failed"},
         {"step_id": str(after["yandex_internship"].key), "title": "yandex_internship", "status": "planned"},
     ]
     assert [n.variant_id for n in draft.uncovered] == [uid("variant.tbank_internship")]
@@ -322,7 +324,8 @@ def test_done_step_stays_in_the_plan_when_nothing_needs_it_any_more() -> None:
 
     assert titles(draft.graph)["course_algorithms"].status is StepStatus.DONE
     assert weeks(draft.graph)["course_algorithms"] == weeks(current)["course_algorithms"]
-    assert titles_of(diff, DiffKind.REMOVED) == ["olymp_vp_qualifying"]
+    assert titles(draft.graph)["olymp_vp_qualifying"].status is StepStatus.FAILED
+    assert titles_of(diff, DiffKind.REMOVED) == []
     assert titles_of(diff, DiffKind.NOT_NEEDED) == ["olymp_vp_final"]
     assert [s.key for s in draft.graph.steps if s.key in draft.not_needed] == []
 

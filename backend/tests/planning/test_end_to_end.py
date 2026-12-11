@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from tests.planning.conftest import Client, accept, by_title, propose, register
 from tnavigator.modules.accompaniment.infrastructure.models import EventModel
 from tnavigator.modules.catalog import interface as catalog
+from tnavigator.modules.planning import interface as planning
 from tnavigator.modules.planning.application import clock
 from tnavigator.modules.profile import interface as profile
 
@@ -139,10 +140,10 @@ async def test_college_student_gets_a_route_to_an_internship_with_the_missing_sk
         {"kind": "skill", "variant_id": variant, "subject": "programming", "level": 2},
     ]
     assert "Стажировка в Яндексе: Срок неизвестен" in route["metrics"]["unconfirmed_facts"]
-    assert (
-        "Стажировка в Яндексе: В каталоге сейчас нет открытого шага, который даёт навык «algorithms» уровня 2"
-        in route["metrics"]["unconfirmed_facts"]
-    )
+    no_algorithms = "В каталоге сейчас нет открытого шага, который даёт навык «Алгоритмы и структуры данных»"
+    assert f"Стажировка в Яндексе: {no_algorithms} (уверенный уровень)" in route["metrics"]["unconfirmed_facts"]
+    # Hours the catalog does not know are shown as unknown, for the internship too.
+    assert set(route["metrics"]["hours_unknown"]) == {course["id"], target["id"]}
     accepted = await accept(client, route)
     assert accepted["status"] == "accepted"
     assert (await client.get(f"/api/planning/plan/versions/{route['id']}/validation")).json() == []
@@ -167,3 +168,60 @@ async def test_route_through_olympiads_is_skipped_with_a_reason_when_their_regis
         ("olympiads", "empty", "В каталоге сейчас нет подходящих и открытых шагов для этого пути"),
         ("combined", "duplicate", "Этот путь совпадает с другим маршрутом из списка"),
     ]
+
+
+async def test_turned_down_application_keeps_the_goal_the_preparation_and_the_history(
+    client: Client, real_catalog: None, db_session: AsyncSession
+) -> None:
+    """The second acceptance scenario on the verified catalog: "did not pass the selection"."""
+    user_id = await register(client)
+    await client.put("/api/profile", json={**ANSWERS, "track": "spo", "grade": 3, "region": "Казань"})
+    found = await catalog.search_opportunities(db_session, catalog.OpportunityFilter())
+    internship = next(o for o in found if o.kind is catalog.OpportunityKind.INTERNSHIP)
+    await client.post(
+        "/api/planning/goal",
+        json={"type": "internship", "title": "Стажировка в Яндексе", "opportunity_id": str(internship.id)},
+    )
+    route = (await propose(client))["versions"][0]
+    await accept(client, route)
+    target = by_title(route)["Стажировка в Яндексе"]
+    failed = await client.post(f"/api/planning/steps/{target['id']}/status", json={"status": "failed"})
+    assert failed.status_code == 200, failed.text
+
+    outcome = await planning.replan(
+        db_session,
+        await plan_id_of(db_session, user_id),
+        planning.ReplanEvent("step_result", step_id=uuid.UUID(target["id"])),
+    )
+    await db_session.commit()
+
+    version = outcome.version
+    assert outcome.resolution is planning.ReplanResolution.PROPOSED
+    assert version is not None
+    # The route is not empty: the course still leads to the goal, the failed attempt stays in the history.
+    assert {s.title: s.status.value for s in version.steps} == {
+        "Яндекс Лицей: самостоятельные онлайн-курсы": "planned",
+        "Стажировка в Яндексе": "failed",
+    }
+    assert version.diff is not None
+    assert [c["kind"] for c in version.diff["changed"]] == []
+    nothing_to_apply_to = (
+        "Здесь не получилось. Других подходящих вариантов в каталоге сейчас нет: "
+        "они появятся при обновлении каталога, а подготовка остаётся в плане"
+    )
+    assert version.summary is not None
+    assert nothing_to_apply_to in version.summary
+    assert version.metrics is not None
+    assert f"Стажировка в Яндексе: {nothing_to_apply_to}" in version.metrics["unconfirmed_facts"]
+    assert version.feasibility is planning.Feasibility.CONDITIONAL
+    goal = await planning.get_active_goal(db_session, user_id)
+    assert goal is not None
+    assert [v.opportunity_id for v in goal.variants] == [internship.id]  # the goal is still there
+    accepted = await client.post(f"/api/planning/plan/versions/{version.id}/accept", json={"based_on_number": 1})
+    assert accepted.status_code == 200, accepted.text
+
+
+async def plan_id_of(session: AsyncSession, user_id: uuid.UUID) -> uuid.UUID:
+    version = await planning.get_accepted_version(session, user_id)
+    assert version is not None
+    return version.plan_id
