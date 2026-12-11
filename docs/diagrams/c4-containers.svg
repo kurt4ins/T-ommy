@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 145 1870 925" width="1870" height="925" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<rect x="40" y="145" width="1870" height="925" fill="#ffffff"/>
+<rect x="61" y="301" width="1498" height="638" rx="20" ry="20" fill="rgb(250, 250, 251)" stroke="rgb(133, 139, 148)" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="471" y="511" width="1058" height="258" rx="20" ry="20" fill="rgb(242, 245, 253)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<text x="843.1" y="327.5" font-size="16" font-weight="600" fill="rgb(74, 79, 87)">Т-Навигатор · модульный монолит: один репозиторий, один образ бэкенда, одна база</text>
+<text x="492.0" y="537.5" font-size="16" font-weight="600" fill="rgb(74, 79, 87)">Worker · Taskiq: фоновые задачи</text>
+<defs>
+   <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5B616B"></path></marker>
+   <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2A9D62"></path></marker>
+   <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#D93643"></path></marker></defs><polyline points="240,275 240,340" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="630,270 630,340" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="390,400 470,400" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="790,400 870,400" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="1230,400 1150,400" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="1010,460 1010,510" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="520,460 520,485 240,485 240,510" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="470,640 390,640" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="470,865 390,865" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="716,655 748,655" fill="none" stroke="#2A9D62" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ag)"></polyline><polyline points="1012,655 980,655" fill="none" stroke="#2A9D62" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ag)"></polyline><polyline points="620,975 620,920" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="900,770 900,1015 770,1015" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="1530,585 1620,585" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline><polyline points="1530,735 1620,735" fill="none" stroke="#5B616B" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"></polyline>
+<rect x="91" y="166" width="298" height="108" rx="14" ry="14" fill="rgb(255, 221, 45)" stroke="rgb(201, 168, 0)" stroke-width="2"/>
+<rect x="471" y="176" width="318" height="93" rx="14" ry="14" fill="rgb(240, 241, 243)" stroke="rgb(133, 139, 148)" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="91" y="341" width="298" height="118" rx="14" ry="14" fill="rgb(255, 255, 255)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="471" y="341" width="318" height="118" rx="14" ry="14" fill="rgb(255, 255, 255)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="871" y="341" width="278" height="118" rx="28" ry="22" fill="rgb(238, 243, 254)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="1231" y="341" width="298" height="118" rx="14" ry="14" fill="rgb(255, 255, 255)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="91" y="511" width="298" height="398" rx="28" ry="22" fill="rgb(238, 243, 254)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="485" y="561" width="230" height="188" rx="14" ry="14" fill="rgb(255, 246, 194)" stroke="rgb(201, 168, 0)" stroke-width="2"/>
+<rect x="749" y="561" width="230" height="188" rx="14" ry="14" fill="rgb(232, 246, 238)" stroke="rgb(42, 157, 98)" stroke-width="2"/>
+<rect x="1013" y="561" width="230" height="188" rx="14" ry="14" fill="rgb(255, 255, 255)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="1277" y="561" width="230" height="188" rx="14" ry="14" fill="rgb(255, 255, 255)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="471" y="811" width="298" height="108" rx="14" ry="14" fill="rgb(255, 255, 255)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="471" y="976" width="298" height="78" rx="14" ry="14" fill="rgb(240, 241, 243)" stroke="rgb(133, 139, 148)" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="1621" y="521" width="268" height="128" rx="14" ry="14" fill="rgb(240, 241, 243)" stroke="rgb(133, 139, 148)" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="1621" y="681" width="268" height="108" rx="14" ry="14" fill="rgb(240, 241, 243)" stroke="rgb(133, 139, 148)" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="240.0" text-anchor="middle" y="203.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Школьник или студент</text>
+<text x="240.0" text-anchor="middle" y="225.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[Человек]</text>
+<text x="240.0" text-anchor="middle" y="252.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Строит маршрут к цели в ИТ</text>
+<text x="630.0" text-anchor="middle" y="205.7" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Календарь человека</text>
+<text x="630.0" text-anchor="middle" y="227.9" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[подписка ICS]</text>
+<text x="630.0" text-anchor="middle" y="255.0" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Любое приложение календаря</text>
+<text x="240.0" text-anchor="middle" y="372.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Веб-приложение</text>
+<text x="240.0" text-anchor="middle" y="394.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[React 19, Vite, React Flow]</text>
+<text x="240.0" text-anchor="middle" y="421.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Анкета, лента, граф маршрута,</text>
+<text x="240.0" text-anchor="middle" y="443.6" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">диалог с агентом</text>
+<text x="630.0" text-anchor="middle" y="372.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">API</text>
+<text x="630.0" text-anchor="middle" y="394.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[Python 3.13, Litestar, JWT]</text>
+<text x="630.0" text-anchor="middle" y="421.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">REST и OpenAPI, ставит запуски</text>
+<text x="630.0" text-anchor="middle" y="443.6" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">агента в очередь</text>
+<text x="1010.0" text-anchor="middle" y="372.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Redis 7</text>
+<text x="1010.0" text-anchor="middle" y="394.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[Redis Streams]</text>
+<text x="1010.0" text-anchor="middle" y="421.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Очередь задач с</text>
+<text x="1010.0" text-anchor="middle" y="443.6" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">подтверждением</text>
+<text x="1380.0" text-anchor="middle" y="372.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Планировщик задач</text>
+<text x="1380.0" text-anchor="middle" y="394.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[Taskiq scheduler]</text>
+<text x="1380.0" text-anchor="middle" y="421.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Обход источников,</text>
+<text x="1380.0" text-anchor="middle" y="443.6" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">напоминания</text>
+<text x="240.0" text-anchor="middle" y="593.8" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">PostgreSQL 17</text>
+<text x="240.0" text-anchor="middle" y="616.0" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[SQLAlchemy, Alembic]</text>
+<text x="240.0" text-anchor="middle" y="643.1" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Профили и анкеты</text>
+<text x="240.0" text-anchor="middle" y="687.3" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Каталог с версиями и</text>
+<text x="240.0" text-anchor="middle" y="709.4" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">проверками</text>
+<text x="240.0" text-anchor="middle" y="753.6" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Планы и их версии</text>
+<text x="240.0" text-anchor="middle" y="797.8" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Запуски агента по шагам</text>
+<text x="240.0" text-anchor="middle" y="841.9" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">События и outbox</text>
+<text x="600.0" text-anchor="middle" y="620.0" font-size="18" font-weight="700" fill="rgb(51, 51, 51)">Агент</text>
+<text x="600.0" text-anchor="middle" y="641.6" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[LangGraph, 19</text>
+<text x="600.0" text-anchor="middle" y="659.8" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">инструментов]</text>
+<text x="600.0" text-anchor="middle" y="683.9" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">Выбирает возможности и</text>
+<text x="600.0" text-anchor="middle" y="703.4" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">объясняет маршрут</text>
+<text x="864.0" text-anchor="middle" y="617.5" font-size="18" font-weight="700" fill="rgb(51, 51, 51)">Планировщик</text>
+<text x="864.0" text-anchor="middle" y="640.8" font-size="18" font-weight="700" fill="rgb(51, 51, 51)">маршрутов</text>
+<text x="864.0" text-anchor="middle" y="662.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[чистый Python, без LLM]</text>
+<text x="864.0" text-anchor="middle" y="686.5" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">Строит граф шагов и</text>
+<text x="864.0" text-anchor="middle" y="706.0" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">проверяет план</text>
+<text x="1128.0" text-anchor="middle" y="629.1" font-size="18" font-weight="700" fill="rgb(51, 51, 51)">Сопровождение</text>
+<text x="1128.0" text-anchor="middle" y="650.7" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[события, outbox]</text>
+<text x="1128.0" text-anchor="middle" y="674.8" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">Перестройка плана,</text>
+<text x="1128.0" text-anchor="middle" y="694.3" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">напоминания</text>
+<text x="1392.0" text-anchor="middle" y="629.1" font-size="18" font-weight="700" fill="rgb(51, 51, 51)">Сборщик каталога</text>
+<text x="1392.0" text-anchor="middle" y="650.7" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[httpx, 4 проверки]</text>
+<text x="1392.0" text-anchor="middle" y="674.8" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">Извлекает записи,</text>
+<text x="1392.0" text-anchor="middle" y="694.3" font-size="15" font-weight="400" fill="rgb(51, 51, 51)">публикует или в карантин</text>
+<text x="620.0" text-anchor="middle" y="848.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Telegram-бот</text>
+<text x="620.0" text-anchor="middle" y="870.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[aiogram, long polling]</text>
+<text x="620.0" text-anchor="middle" y="897.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Привязка аккаунта, кнопки</text>
+<text x="976.0" y="849.3" font-size="16" font-weight="400" fill="rgb(74, 79, 87)">Все процессы бэкенда собраны из одного образа и отличаются</text>
+<text x="976.0" y="870.1" font-size="16" font-weight="400" fill="rgb(74, 79, 87)">только командой запуска:</text>
+<text x="976.0" y="890.9" font-size="16" font-weight="700" fill="rgb(74, 79, 87)">api · worker · scheduler · bot · migrate</text>
+<text x="620.0" text-anchor="middle" y="1022.4" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Telegram Bot API</text>
+<text x="1755.0" text-anchor="middle" y="557.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Языковая модель</text>
+<text x="1755.0" text-anchor="middle" y="579.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[OpenAI-совместимый API]</text>
+<text x="1755.0" text-anchor="middle" y="606.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">Агент и извлечение</text>
+<text x="1755.0" text-anchor="middle" y="628.6" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">записей</text>
+<text x="1755.0" text-anchor="middle" y="718.2" font-size="20" font-weight="700" fill="rgb(51, 51, 51)">Сайты источников</text>
+<text x="1755.0" text-anchor="middle" y="740.4" font-size="14" font-weight="400" fill="rgb(105, 111, 120)">[вузы, олимпиады, курсы]</text>
+<text x="1755.0" text-anchor="middle" y="767.5" font-size="17" font-weight="400" fill="rgb(51, 51, 51)">robots.txt, пауза 3 с</text>
+<rect x="1621" y="177" width="24" height="16" rx="5" ry="5" fill="rgb(255, 246, 194)" stroke="rgb(201, 168, 0)" stroke-width="2"/>
+<rect x="1621" y="211" width="24" height="16" rx="5" ry="5" fill="rgb(232, 246, 238)" stroke="rgb(42, 157, 98)" stroke-width="2"/>
+<rect x="1621" y="245" width="24" height="16" rx="5" ry="5" fill="rgb(255, 255, 255)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="1621" y="279" width="24" height="16" rx="9" ry="9" fill="rgb(238, 243, 254)" stroke="rgb(51, 111, 238)" stroke-width="2"/>
+<rect x="1621" y="313" width="24" height="16" rx="5" ry="5" fill="rgb(240, 241, 243)" stroke="rgb(133, 139, 148)" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="250" y="284" width="58.40625" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="640" y="284" width="94.75" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="404.8828125" y="368.25" width="50.234375" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="801" y="351.5" width="58" height="37" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="1169.1484375" y="368.25" width="41.703125" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="1020" y="472" width="59.796875" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="360" y="474" width="39.609375" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="410.1953125" y="608.25" width="39.609375" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="410.1953125" y="833.25" width="39.609375" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="632" y="935" width="145.46875" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<rect x="910" y="960" width="104.4375" height="19.5" rx="6" ry="6" fill="rgb(255, 255, 255)"/>
+<text x="1656.0" y="190.5" font-size="16" font-weight="400" fill="rgb(74, 79, 87)">Работает с моделью</text>
+<text x="1656.0" y="224.5" font-size="16" font-weight="400" fill="rgb(74, 79, 87)">Детерминированный код</text>
+<text x="1656.0" y="258.5" font-size="16" font-weight="400" fill="rgb(74, 79, 87)">Контейнер или модуль</text>
+<text x="1656.0" y="292.5" font-size="16" font-weight="400" fill="rgb(74, 79, 87)">Хранилище</text>
+<text x="1656.0" y="326.5" font-size="16" font-weight="400" fill="rgb(74, 79, 87)">Внешняя система</text>
+<text x="256.0" y="298.6" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">HTTPS</text>
+<text x="646.0" y="298.6" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">GET plan.ics</text>
+<text x="410.9" y="382.8" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">JSON</text>
+<text x="807.0" y="366.1" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">запуск</text>
+<text x="807.0" y="383.6" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">агента</text>
+<text x="1175.1" y="382.8" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">cron</text>
+<text x="1026.0" y="486.6" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">задачи</text>
+<text x="366.0" y="488.6" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">SQL</text>
+<text x="416.2" y="622.8" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">SQL</text>
+<text x="416.2" y="847.8" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">SQL</text>
+<text x="638.0" y="949.6" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">сообщения, кнопки</text>
+<text x="916.0" y="974.6" font-size="14" font-weight="400" fill="rgb(74, 79, 87)">уведомления</text>
+</svg>

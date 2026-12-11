@@ -7,6 +7,7 @@
 | Файл | Что это |
 | --- | --- |
 | `c4-containers.png` | C4, уровень контейнеров, для слайда |
+| `c4-containers.svg` | Та же схема без заголовка, векторная. Пересобрать: `node slides/to-svg.js slides/c4.html c4-containers.svg 40 145 1870 925` |
 | `agent-build-graph.png` | Граф агента при построении маршрута, для слайда |
 | `agent-chat-graph.png` | Граф агента в диалоге, запасной слайд |
 | `*.mmd` | Исходники Mermaid тех же схем |
