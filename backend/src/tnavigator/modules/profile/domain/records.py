@@ -46,6 +46,11 @@ class InvalidSubjectError(InvalidInputError):
     detail = "Укажи предмет"
 
 
+class UnknownSubjectError(InvalidInputError):
+    code = "unknown_subject"
+    detail = "Такого предмета нет в списке. Выбери предмет из предложенных"
+
+
 class AchievementNotFoundError(NotFoundError):
     code = "achievement_not_found"
     detail = "Достижение не найдено"

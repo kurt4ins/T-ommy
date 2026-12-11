@@ -5,15 +5,27 @@ from datetime import date
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator.modules.catalog import interface as catalog
 from tnavigator.modules.profile.application import events
 from tnavigator.modules.profile.domain import records as rules
 from tnavigator.modules.profile.domain.entities import StoredExamScore
-from tnavigator.modules.profile.domain.records import ExamScoreNotFoundError
+from tnavigator.modules.profile.domain.records import ExamScoreNotFoundError, UnknownSubjectError
 from tnavigator.modules.profile.domain.values import ExamScoreKind
 from tnavigator.modules.profile.infrastructure import repository
 from tnavigator.modules.profile.infrastructure.models import ExamScoreModel
 
 EVENT_EXAM_SCORE_CHANGED = "exam_score_changed"
+# A university's own entrance test is stored next to EGE scores under this prefix; planning looks it up the same way.
+INTERNAL_PREFIX = "internal:"
+_SUBJECT_CODES = frozenset(subject.value for subject in catalog.Subject)
+
+
+def known_subject(subject: str) -> str:
+    """Scores are compared with program requirements by subject code, so only the catalog's codes are accepted."""
+    subject = rules.clean_subject(subject)
+    if subject.removeprefix(INTERNAL_PREFIX) not in _SUBJECT_CODES:
+        raise UnknownSubjectError
+    return subject
 
 
 async def add_exam_score(
@@ -27,7 +39,7 @@ async def add_exam_score(
     taken_on: date | None = None,
 ) -> StoredExamScore:
     """Trial scores accumulate. A subject has one final and one predicted score: a new one replaces it."""
-    subject = rules.clean_subject(subject)
+    subject = known_subject(subject)
     rules.check_exam_score(score)
     if kind is not ExamScoreKind.PREDICTED:
         rules.check_not_future(taken_on, today)

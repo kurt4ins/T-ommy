@@ -44,7 +44,7 @@ async def test_snapshot_gathers_everything_known_about_a_person(client: Client, 
     await client.put("/api/profile", json=ANSWERS)
     await skills(db_session, "python")
     await client.post("/api/profile/skills/answers", json={"skill_code": "python", "min_level": 1, "answer": True})
-    await client.post("/api/profile/exam-scores", json={"subject": "математика", "score": 80, "kind": "final"})
+    await client.post("/api/profile/exam-scores", json={"subject": "math", "score": 80, "kind": "final"})
     await client.post("/api/profile/achievements", json={"title": "Хакатон", "result": "winner"})
 
     snapshot = await profile.get_snapshot(db_session, user_id)
@@ -62,7 +62,7 @@ async def test_snapshot_gathers_everything_known_about_a_person(client: Client, 
         format=profile.StudyFormat.ONLINE,
     )
     assert snapshot.skill_levels == {"python": 1}
-    assert snapshot.exam_scores == (profile.ExamScore("математика", 80, profile.ExamScoreKind.FINAL, None),)
+    assert snapshot.exam_scores == (profile.ExamScore("math", 80, profile.ExamScoreKind.FINAL, None),)
     assert [a.title for a in snapshot.achievements] == ["Хакатон"]
     assert snapshot.feed_reactions == {}
 

@@ -312,25 +312,23 @@ async def test_trial_predicted_and_final_scores_are_kept_apart(client: Client, d
     user_id = await register(client)
 
     for kind, score in (("trial", 70), ("predicted", 85), ("final", 78)):
-        response = await client.post(
-            "/api/profile/exam-scores", json={"subject": "Математика", "score": score, "kind": kind}
-        )
+        response = await client.post("/api/profile/exam-scores", json={"subject": "Math", "score": score, "kind": kind})
         assert response.status_code == 201
 
     scores = await profile.get_exam_scores(db_session, user_id)
     assert {(s.subject, s.kind.value, s.score) for s in scores} == {
-        ("математика", "trial", 70),
-        ("математика", "predicted", 85),
-        ("математика", "final", 78),
+        ("math", "trial", 70),
+        ("math", "predicted", 85),
+        ("math", "final", 78),
     }
 
 
 async def test_a_new_forecast_replaces_the_forecast_and_leaves_the_fact(client: Client) -> None:
     await register(client)
-    await client.post("/api/profile/exam-scores", json={"subject": "математика", "score": 78, "kind": "final"})
-    await client.post("/api/profile/exam-scores", json={"subject": "математика", "score": 80, "kind": "predicted"})
+    await client.post("/api/profile/exam-scores", json={"subject": "math", "score": 78, "kind": "final"})
+    await client.post("/api/profile/exam-scores", json={"subject": "math", "score": 80, "kind": "predicted"})
 
-    await client.post("/api/profile/exam-scores", json={"subject": "математика", "score": 90, "kind": "predicted"})
+    await client.post("/api/profile/exam-scores", json={"subject": "math", "score": 90, "kind": "predicted"})
 
     listed = {(s["kind"], s["score"]) for s in (await client.get("/api/profile/exam-scores")).json()}
     assert listed == {("final", 78), ("predicted", 90)}
@@ -342,7 +340,7 @@ async def test_trial_scores_accumulate(client: Client) -> None:
     for score, day in ((60, "2026-10-01"), (72, "2026-11-01")):
         await client.post(
             "/api/profile/exam-scores",
-            json={"subject": "информатика", "score": score, "kind": "trial", "taken_on": day},
+            json={"subject": "informatics", "score": score, "kind": "trial", "taken_on": day},
         )
 
     assert [s["score"] for s in (await client.get("/api/profile/exam-scores")).json()] == [60, 72]
@@ -351,9 +349,7 @@ async def test_trial_scores_accumulate(client: Client) -> None:
 async def test_exam_score_outside_the_scale_is_rejected(client: Client) -> None:
     await register(client)
 
-    response = await client.post(
-        "/api/profile/exam-scores", json={"subject": "математика", "score": 101, "kind": "final"}
-    )
+    response = await client.post("/api/profile/exam-scores", json={"subject": "math", "score": 101, "kind": "final"})
 
     assert response.status_code == 422
     assert response.json()["code"] == "invalid_exam_score"
@@ -364,11 +360,11 @@ async def test_a_fact_cannot_be_dated_in_the_future_but_a_forecast_can(client: C
     future = date(TODAY.year + 1, 6, 1).isoformat()
 
     fact = await client.post(
-        "/api/profile/exam-scores", json={"subject": "математика", "score": 80, "kind": "final", "taken_on": future}
+        "/api/profile/exam-scores", json={"subject": "math", "score": 80, "kind": "final", "taken_on": future}
     )
     forecast = await client.post(
         "/api/profile/exam-scores",
-        json={"subject": "математика", "score": 80, "kind": "predicted", "taken_on": future},
+        json={"subject": "math", "score": 80, "kind": "predicted", "taken_on": future},
     )
 
     assert fact.status_code == 422
@@ -377,9 +373,7 @@ async def test_a_fact_cannot_be_dated_in_the_future_but_a_forecast_can(client: C
 
 async def test_exam_score_can_be_removed_only_by_its_owner(client: Client) -> None:
     await register(client, "masha@example.com")
-    created = await client.post(
-        "/api/profile/exam-scores", json={"subject": "математика", "score": 80, "kind": "final"}
-    )
+    created = await client.post("/api/profile/exam-scores", json={"subject": "math", "score": 80, "kind": "final"})
     score_id = created.json()["id"]
     await register(client, "petya@example.com")
     assert (await client.delete(f"/api/profile/exam-scores/{score_id}")).status_code == 404
@@ -394,10 +388,10 @@ async def test_exam_score_can_be_removed_only_by_its_owner(client: Client) -> No
 async def test_new_exam_score_is_reported_as_an_event(client: Client, db_session: AsyncSession) -> None:
     await register(client)
 
-    await client.post("/api/profile/exam-scores", json={"subject": "математика", "score": 80, "kind": "final"})
+    await client.post("/api/profile/exam-scores", json={"subject": "math", "score": 80, "kind": "final"})
 
     (event,) = await events_of(db_session, "exam_score_changed")
-    assert event.payload == {"subject": "математика", "kind": "final", "score": 80}
+    assert event.payload == {"subject": "math", "kind": "final", "score": 80}
 
 
 # Yes/no answers about skills
@@ -509,3 +503,46 @@ async def seed_step(session: AsyncSession, user_id: uuid.UUID) -> uuid.UUID:
 
     step = await FakePlanning().add_step(session, user_id, "Курс по Python")
     return step.id
+
+
+async def test_exam_subject_must_be_a_catalog_code(client: Client) -> None:
+    await register(client)
+
+    unknown = await client.post(
+        "/api/profile/exam-scores", json={"subject": "астрология", "score": 80, "kind": "final"}
+    )
+    internal = await client.post(
+        "/api/profile/exam-scores", json={"subject": "internal:Math", "score": 80, "kind": "final"}
+    )
+
+    assert unknown.status_code == 422
+    assert unknown.json()["code"] == "unknown_subject"
+    assert internal.status_code == 201
+    # A university's own test is kept apart from the EGE score in the same subject.
+    assert internal.json()["subject"] == "internal:math"
+
+
+async def test_achievement_from_the_real_catalog_brings_its_skills(client: Client, db_session: AsyncSession) -> None:
+    """The same flow against the catalog itself, on its hand-verified data set, without a stand-in."""
+    user_id = await register(client)
+    await catalog.load_fixture_catalog(db_session)
+    await db_session.commit()
+    found = await catalog.search_opportunities(db_session, catalog.OpportunityFilter(), limit=200)
+    opportunity = next(
+        item for item in found if any(outcome.type is catalog.OutcomeType.SKILL for outcome in item.outcomes)
+    )
+
+    response = await client.post(
+        "/api/profile/achievements", json={"opportunity_id": str(opportunity.id), "result": "winner"}
+    )
+    reaction = await client.put(f"/api/profile/reactions/{opportunity.id}", json={"reaction": "like"})
+
+    assert response.status_code == 201
+    assert response.json()["title"] == opportunity.title
+    expected = {
+        outcome.skill_code
+        for outcome in opportunity.outcomes
+        if outcome.type is catalog.OutcomeType.SKILL and outcome.skill_code
+    }
+    assert set(await profile.get_skill_levels(db_session, user_id)) == expected
+    assert reaction.status_code == 200
