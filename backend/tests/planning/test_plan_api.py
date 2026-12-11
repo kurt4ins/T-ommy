@@ -214,11 +214,42 @@ async def test_candidates_can_be_named_explicitly(client: Client, schoolgirl: uu
 
     proposals = await propose(client, strategies=["exams"], opportunity_ids=only)
 
-    assert set(by_title(proposals["versions"][0])) == {"course_math", "course_russian"}
-    assert proposals["versions"][0]["metrics"]["uncovered"] == [
-        {"kind": "exam_subject", "variant_id": proposals["versions"][0]["steps"][0]["serves_variant_ids"][0],
-         "subject": "informatics"}
-    ]  # fmt: skip
+    assert set(by_title(proposals["versions"][0])) == {
+        "course_math",
+        "course_russian",
+        "Подготовка к экзамену: информатика",
+    }
+
+
+async def test_subject_without_a_course_is_prepared_for_on_ones_own(
+    client: Client, schoolgirl: uuid.UUID, db_session: AsyncSession
+) -> None:
+    goal = await create_university_goal(client, "hse_se", "itmo_se")
+    only = [str(uid(name)) for name in ("course_math", "course_russian")]
+
+    version = (await propose(client, strategies=["exams"], opportunity_ids=only))["versions"][0]
+    await accept(client, version)
+
+    own = by_title(version)["Подготовка к экзамену: информатика"]
+    assert (own["kind"], own["opportunity_id"], own["hours_planned"]) == ("exam_prep", None, 0)
+    # Both programs ask for informatics, so the step is a shared node like any other.
+    assert set(own["serves_variant_ids"]) == {v["id"] for v in goal["variants"]}
+    assert own["priority"] == 20
+    assert version["metrics"]["uncovered"] == []
+    assert version["metrics"]["hours_unknown"] == [own["id"]]  # nothing is made up about the effort
+    assert (await client.get(f"/api/planning/plan/versions/{version['id']}/validation")).json() == []
+    # The same step is found again by the next build instead of being created twice.
+    again = (await propose(client, strategies=["exams"], opportunity_ids=only))["versions"][0]
+    assert by_title(again)["Подготовка к экзамену: информатика"]["id"] == own["id"]
+    assert len(list(await db_session.scalars(select(StepModel)))) == 3
+
+
+async def test_course_from_the_catalog_is_preferred_to_preparing_alone(client: Client, schoolgirl: uuid.UUID) -> None:
+    await create_university_goal(client, "hse_se")
+
+    version = (await propose(client, strategies=["exams"]))["versions"][0]
+
+    assert all(step["kind"] != "exam_prep" for step in version["steps"])
 
 
 async def test_exploration_goal_gets_light_steps_and_follows_the_feed_reactions(

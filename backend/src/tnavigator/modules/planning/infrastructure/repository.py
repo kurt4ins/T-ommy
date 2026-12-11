@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tnavigator.modules.planning.domain.graph import GraphEdge, GraphLink, GraphStep, PlanGraph
+from tnavigator.modules.planning.domain.ownprep import planning_opportunity_id
 from tnavigator.modules.planning.domain.values import (
     EdgeReason,
     GoalStatus,
@@ -129,7 +130,9 @@ async def load_graph(session: AsyncSession, version_id: uuid.UUID, steps: Sequen
         steps=tuple(
             GraphStep(
                 key=row.step_id,
-                opportunity_id=by_id[row.step_id].opportunity_id,
+                opportunity_id=planning_opportunity_id(
+                    by_id[row.step_id].opportunity_id, by_id[row.step_id].kind, by_id[row.step_id].title
+                ),
                 kind=by_id[row.step_id].kind,
                 title=by_id[row.step_id].title,
                 status=StepStatus(by_id[row.step_id].status),

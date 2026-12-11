@@ -22,6 +22,7 @@ from tnavigator.modules.planning.domain.errors import (
     PlanVersionStaleError,
 )
 from tnavigator.modules.planning.domain.graph import PlanGraph
+from tnavigator.modules.planning.domain.ownprep import OWN_PREP_KIND, stored_opportunity_id
 from tnavigator.modules.planning.domain.validation import PlanError, SkippedStrategy, validate_plan
 from tnavigator.modules.planning.domain.values import (
     Feasibility,
@@ -204,7 +205,7 @@ async def _store(
     for key in sorted(draft.new_keys, key=str):
         step = StepModel(
             plan_id=context.plan.id,
-            opportunity_id=by_key[key].opportunity_id,
+            opportunity_id=stored_opportunity_id(by_key[key].opportunity_id, by_key[key].kind),
             kind=by_key[key].kind,
             title=by_key[key].title,
             status=StepStatus.PLANNED,
@@ -260,12 +261,14 @@ async def _store(
         StepEdgeModel(plan_version_id=version.id, from_step_id=e.from_key, to_step_id=e.to_key, reason=e.reason)
         for e in graph.edges
     )
+    own = {step.key: step.kind == OWN_PREP_KIND for step in graph.steps}
     session.add_all(
         StepVariantLinkModel(
             plan_version_id=version.id,
             step_id=link.step_key,
             goal_variant_id=link.variant_id,
-            outcome_id=link.outcome_id,
+            # An outcome of own preparation is not a catalog record.
+            outcome_id=None if own[link.step_key] else link.outcome_id,
         )
         for link in graph.links
     )

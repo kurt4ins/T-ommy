@@ -21,6 +21,7 @@ from tnavigator.modules.planning.domain.facts import (
     ProgramFacts,
     with_finished_steps,
 )
+from tnavigator.modules.planning.domain.ownprep import own_preparations, planning_opportunity_id
 from tnavigator.modules.planning.domain.values import GoalType, StepStatus
 from tnavigator.modules.planning.infrastructure import repository
 from tnavigator.modules.planning.infrastructure.models import (
@@ -160,6 +161,10 @@ async def load_goal_context(
     needed |= {s.opportunity_id for s in steps if s.opportunity_id is not None}
     needed |= {a.opportunity_id for a in person.achievements}
     reactions = await profile.get_feed_reactions(session, goal.user_id) if goal.type == GoalType.EXPLORATION else {}
+    programs = await load_programs(session, [v.program_id for v in variants if v.program_id is not None])
+    opportunities = await _load_opportunities(session, needed, candidate_ids)
+    # A subject without a course in the catalog is still prepared for, on one's own.
+    opportunities |= {o.id: o for o in own_preparations(programs.values())}
     return PlanningContext(
         goal=goal,
         variants=tuple(variants),
@@ -167,8 +172,8 @@ async def load_goal_context(
         accepted=await repository.get_version(session, plan.accepted_version_id) if plan.accepted_version_id else None,
         steps=tuple(steps),
         person=person,
-        programs=await load_programs(session, [v.program_id for v in variants if v.program_id is not None]),
-        opportunities=await _load_opportunities(session, needed, candidate_ids),
+        programs=programs,
+        opportunities=opportunities,
         excluded=frozenset(i for i, r in reactions.items() if r is profile.Reaction.DISLIKE),
         preferred=frozenset(i for i, r in reactions.items() if r is profile.Reaction.LIKE),
         today=clock.today(),
@@ -183,7 +188,7 @@ async def existing_steps(session: AsyncSession, context: PlanningContext) -> tup
     return tuple(
         ExistingStep(
             id=step.id,
-            opportunity_id=step.opportunity_id,
+            opportunity_id=planning_opportunity_id(step.opportunity_id, step.kind, step.title),
             status=StepStatus(step.status),
             result=step_result(step),
             slot=(latest[step.id].week_start, latest[step.id].week_end) if step.id in latest else None,

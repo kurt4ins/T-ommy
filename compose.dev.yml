@@ -18,3 +18,7 @@ services:
   scheduler:
     volumes:
       - ./backend/src:/app/src:ro
+
+  bot:
+    volumes:
+      - ./backend/src:/app/src:ro

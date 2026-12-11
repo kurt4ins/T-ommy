@@ -91,7 +91,7 @@ class Problem:
     """Why the total is unknown or not enough, with the subjects involved."""
 
     reason: Reason
-    subjects: tuple[str, ...] = ()
+    subjects: tuple[str, ...]
     exam_kind: str | None = None
     choice_group: int | None = None
 
@@ -303,7 +303,7 @@ def calculate_admission(
     if rules:
         counted, problems = _counted_subjects(rules, scores, replaced)
     else:
-        counted, problems = [], [Problem(Reason.NO_EXAM_RULES)]
+        counted, problems = [], [Problem(Reason.NO_EXAM_RULES, ())]
     blocking = {Reason.NO_EXAM_RULES, Reason.MISSING_SCORE, Reason.MINIMUM_UNKNOWN}
     total = None if any(p.reason in blocking for p in problems) else sum(line.score or 0 for line in counted) + extra
     below_minimum = any(p.reason is Reason.BELOW_MINIMUM for p in problems)

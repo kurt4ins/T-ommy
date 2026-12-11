@@ -46,6 +46,7 @@ from tnavigator.modules.planning.domain.facts import (
     with_finished_steps,
 )
 from tnavigator.modules.planning.domain.graph import GraphEdge, GraphLink, GraphStep, PlanGraph
+from tnavigator.modules.planning.domain.ownprep import OWN_PREP_KIND
 from tnavigator.modules.planning.domain.requirements import result_prerequisites, unmet_personal
 from tnavigator.modules.planning.domain.schedule import Slot, WorkItem, schedule
 from tnavigator.modules.planning.domain.values import (
@@ -468,10 +469,12 @@ class _Builder:
             and self._closable(o.id)
         }
 
-        def order(opportunity_id: uuid.UUID) -> tuple[int, tuple[bool, bool, int, int, str, str]]:
+        def order(opportunity_id: uuid.UUID) -> tuple[int, bool, tuple[bool, bool, int, int, str, str]]:
             # An opportunity that closes more of the open needs goes first: this is what makes shared nodes.
+            # Preparing on one's own is what is left when the catalog has no course for the subject.
             gain = sum(1 for variant_id, s in options[opportunity_id] if (variant_id, _exam_need(s)) not in covered)
-            return (-gain, self._rank(self.usable[opportunity_id]))
+            opportunity = self.usable[opportunity_id]
+            return (-gain, opportunity.kind == OWN_PREP_KIND, self._rank(opportunity))
 
         for subject in sorted(needs, key=lambda s: (-len(needs[s]), s)):
             waiting = {v for v in needs[subject] if (v, _exam_need(subject)) not in covered}
@@ -693,7 +696,7 @@ class _Builder:
                 gives_benefit = any(o.type in BENEFIT_OUTCOMES for o in opportunity.outcomes)
                 kind = FactKind.BENEFIT if gives_benefit else FactKind.DEADLINE
                 facts.append(UnconfirmedFact(kind, opportunity.id, opportunity.title, "Данные источника уточняются"))
-            elif opportunity.due_on is None:
+            elif opportunity.due_on is None and opportunity.kind != OWN_PREP_KIND:
                 facts.append(UnconfirmedFact(FactKind.DEADLINE, opportunity.id, opportunity.title, "Срок неизвестен"))
         return tuple(dict.fromkeys(facts))
 

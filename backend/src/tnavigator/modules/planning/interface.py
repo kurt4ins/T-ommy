@@ -50,6 +50,7 @@ from tnavigator.modules.planning.domain.errors import (
     VariantNotFoundError,
 )
 from tnavigator.modules.planning.domain.goals import NewVariant
+from tnavigator.modules.planning.domain.ownprep import stored_opportunity_id
 from tnavigator.modules.planning.domain.validation import PlanError, PlanErrorCode, SkippedStrategy
 from tnavigator.modules.planning.domain.values import (
     EdgeReason,
@@ -575,7 +576,7 @@ async def build_draft(
         steps=tuple(
             DraftStep(
                 step_id=None if s.key in new else s.key,
-                opportunity_id=s.opportunity_id,
+                opportunity_id=stored_opportunity_id(s.opportunity_id, s.kind),
                 kind=s.kind,
                 title=s.title,
                 status=s.status,

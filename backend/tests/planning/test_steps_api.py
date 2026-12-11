@@ -121,7 +121,7 @@ async def test_result_can_be_added_to_a_step_finished_without_one(
     assert len(neighbours.events.recorded) == 2
 
 
-async def test_feedback_is_saved_without_an_event(
+async def test_feedback_is_saved_without_an_event_and_reaches_the_profile(
     client: Client, schoolgirl: uuid.UUID, neighbours: Neighbours
 ) -> None:
     steps = await accepted_plan(client)
@@ -131,6 +131,25 @@ async def test_feedback_is_saved_without_an_event(
 
     assert (response.json()["feedback"], response.json()["actual_hours"]) == ("hard", 30)
     assert len(neighbours.events.recorded) == 1
+    assert neighbours.profile.feedback == [
+        {
+            "user_id": schoolgirl,
+            "step_id": uuid.UUID(steps["course_algorithms"]["id"]),
+            "feedback": "hard",
+            "actual_hours": 30,
+            "planned_hours": 24,
+        }
+    ]
+
+
+async def test_feedback_on_a_step_that_is_not_done_does_not_touch_the_skills(
+    client: Client, schoolgirl: uuid.UUID, neighbours: Neighbours
+) -> None:
+    steps = await accepted_plan(client)
+
+    await mark(client, steps["course_algorithms"], "in_progress", feedback="easy")
+
+    assert neighbours.profile.feedback == []
 
 
 async def test_unknown_result_or_score_is_refused(client: Client, schoolgirl: uuid.UUID) -> None:

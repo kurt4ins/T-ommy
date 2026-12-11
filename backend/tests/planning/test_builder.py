@@ -18,6 +18,13 @@ from tnavigator.modules.planning.domain.builder import (
 )
 from tnavigator.modules.planning.domain.facts import OpportunityFacts, Person
 from tnavigator.modules.planning.domain.graph import GraphStep
+from tnavigator.modules.planning.domain.ownprep import (
+    OWN_PREP_KIND,
+    own_prep_id,
+    own_preparations,
+    planning_opportunity_id,
+    stored_opportunity_id,
+)
 from tnavigator.modules.planning.domain.values import EdgeReason, GoalType, StepStatus, Strategy
 
 FOUR = ("itmo_se", "itmo_ai", "hse_se", "mipt_ami")
@@ -145,6 +152,38 @@ def test_need_without_a_suitable_opportunity_is_reported_not_invented() -> None:
     assert [(n.kind, n.subject) for n in draft.uncovered] == [(NeedKind.EXAM_SUBJECT, "russian")] * 2
     assert {n.variant_id for n in draft.uncovered} == {uid("variant.hse_se"), uid("variant.itmo_ai")}
     assert all(step.opportunity_id is not None for step in draft.graph.steps)
+
+
+def test_subject_without_a_course_gets_a_step_of_own_preparation_shared_by_the_programs() -> None:
+    programs = [v.program for v in world.variants("hse_se", "itmo_ai") if v.program]
+    candidates = (*without("course_russian"), *own_preparations(programs))
+
+    draft = build(Strategy.EXAMS, targets=("hse_se", "itmo_ai"), candidates=candidates)
+
+    own = steps(draft)["Подготовка к экзамену: русский язык"]
+    assert not draft.uncovered
+    assert (own.kind, own.hours_planned, own.serves_variants_count) == (OWN_PREP_KIND, 0, 2)
+    assert draft.hours_unknown == (own.key,)  # the effort is not made up
+    assert own.opportunity_id == own_prep_id(own.title)
+    assert planning_opportunity_id(None, own.kind, own.title) == own.opportunity_id
+    assert stored_opportunity_id(own.opportunity_id, own.kind) is None
+    # Subjects the catalog has a course for keep that course.
+    assert {"course_math", "course_informatics"} <= set(steps(draft))
+    assert [s.kind for s in draft.graph.steps].count(OWN_PREP_KIND) == 1
+
+
+def test_own_preparation_is_offered_for_every_exam_subject_of_the_programs() -> None:
+    programs = [v.program for v in world.variants("hse_se", "mipt_ami") if v.program]
+
+    offered = own_preparations(programs)
+
+    assert [o.title for o in offered] == [
+        "Подготовка к экзамену: информатика",
+        "Подготовка к экзамену: математика",
+        "Подготовка к экзамену: физика",
+        "Подготовка к экзамену: русский язык",
+    ]
+    assert len({o.id for o in offered}) == 4
 
 
 def test_opportunity_with_a_passed_deadline_is_never_chosen() -> None:

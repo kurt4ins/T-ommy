@@ -12,6 +12,15 @@ x-backend: &backend
     TNAV_JWT_SECRET: ${TNAV_JWT_SECRET:-dev-insecure-secret-change-me}
     TNAV_COOKIE_SECURE: ${TNAV_COOKIE_SECURE:-false}
     TNAV_CORS_ORIGINS: ${TNAV_CORS_ORIGINS:-["http://localhost:5173"]}
+    TNAV_PUBLIC_BASE_URL: ${TNAV_PUBLIC_BASE_URL:-http://localhost:8000}
+    # Without a token the bot idles and reminders are not sent; everything else works.
+    TNAV_TELEGRAM_BOT_TOKEN: ${TNAV_TELEGRAM_BOT_TOKEN:-}
+    TNAV_TELEGRAM_BOT_USERNAME: ${TNAV_TELEGRAM_BOT_USERNAME:-}
+    TNAV_NOTIFICATIONS_TIMEZONE: ${TNAV_NOTIFICATIONS_TIMEZONE:-Europe/Moscow}
+    # Language model (OpenAI-compatible API). Empty means "not configured": the crawler extracts nothing.
+    TNAV_LLM_BASE_URL: ${TNAV_LLM_BASE_URL:-}
+    TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
+    TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
   restart: unless-stopped
 
 services:
@@ -93,6 +102,14 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+
+  # Receives messages and button taps from Telegram by long polling. Exactly one instance must run.
+  bot:
+    <<: *backend
+    command: ["python", "-m", "tnavigator.modules.accompaniment.infrastructure.bot"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   postgres-data:

@@ -4,6 +4,7 @@ Other modules import only from this file. Every function takes the caller's
 ``AsyncSession`` and takes part in the caller's transaction.
 """
 
+import secrets
 import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -31,6 +32,7 @@ __all__ = [
     "get_user",
     "link_telegram",
     "require_staff",
+    "rotate_calendar_token",
 ]
 
 
@@ -46,6 +48,16 @@ async def get_calendar_token(session: AsyncSession, user_id: uuid.UUID) -> str:
     row = await repository.get_user_row(session, user_id)
     if row is None:
         raise UserNotFoundError
+    return row.calendar_token
+
+
+async def rotate_calendar_token(session: AsyncSession, user_id: uuid.UUID) -> str:
+    """Replaces the calendar secret and returns the new one. The previous subscription link stops working."""
+    row = await repository.get_user_row(session, user_id)
+    if row is None:
+        raise UserNotFoundError
+    row.calendar_token = secrets.token_urlsafe(32)
+    await session.flush()
     return row.calendar_token
 
 

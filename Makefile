@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 COMPOSE_DEV := docker compose -f compose.yml -f compose.dev.yml
 
-.PHONY: help up dev down logs infra migrate migration test lint format typecheck check schema-docs openapi frontend-install frontend-dev frontend-check frontend-mock
+.PHONY: help up dev down logs infra migrate seed migration test lint format typecheck check schema-docs openapi frontend-install frontend-dev frontend-check frontend-mock
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -23,6 +23,9 @@ infra: ## Start only PostgreSQL and Redis (for running the backend and tests fro
 
 migrate: ## Apply migrations to the local database
 	cd backend && uv run alembic upgrade head
+
+seed: ## Fill the catalog with the sources list and the hand-verified data set (safe to repeat)
+	cd backend && uv run python -m tnavigator.modules.catalog.infrastructure.seed_cli
 
 migration: ## Create a migration from model changes: make migration m="add something"
 	cd backend && uv run alembic revision --autogenerate -m "$(m)"

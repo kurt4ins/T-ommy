@@ -2,8 +2,9 @@
 
 from functools import cache
 from typing import Literal
+from zoneinfo import ZoneInfo
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEV_JWT_SECRET = "dev-insecure-secret-change-me"  # noqa: S105
@@ -22,6 +23,41 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173"]
 
     telegram_link_code_ttl_minutes: int = Field(default=15, gt=0)
+    # Without a token the bot process idles and nothing is sent; everything else keeps working.
+    telegram_bot_token: str | None = None
+    telegram_bot_username: str | None = None
+
+    # Address the service is reachable at from outside; the calendar subscription link is built from it.
+    public_base_url: str = "http://localhost:8000"
+
+    # People have no time zone of their own in the profile: reminders go out by this one for everybody.
+    notifications_timezone: str = "Europe/Moscow"
+    reminder_hour: int = Field(default=10, ge=0, le=23)
+    # Full days after a deadline before an unmarked step is reported as missed.
+    deadline_missed_grace_days: int = Field(default=1, ge=0)
+
+    @field_validator("telegram_bot_token", "telegram_bot_username", mode="before")
+    @classmethod
+    def _empty_means_unset(cls, value: object) -> object:
+        # Compose passes unset variables as empty strings.
+        return value or None
+
+    @field_validator("notifications_timezone")
+    @classmethod
+    def _known_timezone(cls, value: str) -> str:
+        ZoneInfo(value)
+        return value
+
+    # Language model behind an OpenAI-compatible API. Without these the crawler does not extract anything.
+    llm_base_url: str | None = None
+    llm_api_key: str | None = None
+    llm_model: str | None = None
+    llm_timeout_seconds: float = Field(default=120, gt=0)
+
+    # The crawler introduces itself with this name and pauses between requests to one site.
+    crawler_user_agent: str = "TNavigatorBot/0.1 (educational project; reads public pages)"
+    crawler_delay_seconds: float = Field(default=3, ge=0)
+    crawler_timeout_seconds: float = Field(default=30, gt=0)
 
     @model_validator(mode="after")
     def _forbid_dev_secret_in_prod(self) -> "Settings":

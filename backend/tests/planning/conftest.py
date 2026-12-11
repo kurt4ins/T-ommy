@@ -65,6 +65,7 @@ class FakeProfile:
     achievements: list[profile.Achievement] = field(default_factory=list)
     reactions: dict[uuid.UUID, profile.Reaction] = field(default_factory=dict)
     recorded_steps: list[dict[str, Any]] = field(default_factory=list)
+    feedback: list[dict[str, Any]] = field(default_factory=list)
 
     def onboard(self, user_id: uuid.UUID, **answers: Any) -> None:
         self.answers[user_id] = replace(world.answers(**answers), user_id=user_id)
@@ -86,6 +87,9 @@ class FakeProfile:
 
     async def record_step_result(self, _: AsyncSession, user_id: uuid.UUID, **kwargs: Any) -> None:
         self.recorded_steps.append({"user_id": user_id, **kwargs})
+
+    async def apply_step_feedback(self, _: AsyncSession, user_id: uuid.UUID, **kwargs: Any) -> None:
+        self.feedback.append({"user_id": user_id, **kwargs})
 
 
 @dataclass
@@ -164,7 +168,7 @@ async def neighbours(monkeypatch: pytest.MonkeyPatch) -> Neighbours:
         monkeypatch.setattr(catalog, name, getattr(fake_catalog, name))
     for name in (
         "get_profile", "get_skill_levels", "get_exam_scores", "get_achievements", "get_feed_reactions",
-        "record_step_result",
+        "record_step_result", "apply_step_feedback",
     ):  # fmt: skip
         monkeypatch.setattr(profile, name, getattr(fake_profile, name))
     monkeypatch.setattr(accompaniment, "record_event", fake_events.record_event)
