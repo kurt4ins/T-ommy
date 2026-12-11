@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 // The dev server forwards API calls to the backend, so the browser sees one origin
 // and the session cookie works without CORS.
@@ -13,5 +13,10 @@ export default defineConfig({
       '/api': backend,
       '/schema': backend,
     },
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    css: false,
   },
 })
