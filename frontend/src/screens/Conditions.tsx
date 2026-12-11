@@ -112,7 +112,7 @@ export function Conditions() {
     },
     {
       title: 'Сколько времени есть в неделю?',
-      why: 'План не займёт больше. Число можно поменять в любой момент, и маршрут перестроится.',
+      why: 'План не займёт больше. Ответ можно поменять в любой момент, и маршрут перестроится.',
       body: (
         <div {...advance.wrapperProps}>
           <Choice
@@ -123,7 +123,7 @@ export function Conditions() {
               set({ hours })
               advance.chosen(null)
             }}
-            options={HOURS.map((option) => ({ ...option }))}
+            options={HOURS.map(({ value, label, hint }) => ({ value, label, hint }))}
           />
         </div>
       ),

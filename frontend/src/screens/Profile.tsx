@@ -16,6 +16,7 @@ import {
 import type { QuietHours } from '../api/types'
 import { backend } from '../api/index'
 import { formatHours } from '../domain/format'
+import { hoursRangeLabel } from '../domain/onboarding'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, Checkbox, Field, LoadError, PageHeader, SampleDataNotice, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
@@ -214,7 +215,7 @@ function AnswersCard() {
           </div>
           <div className="metric">
             <dt>Время</dt>
-            <dd>{formatHours(value.hours_per_week)} в неделю</dd>
+            <dd>{hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)} в неделю</dd>
           </div>
           <div className="metric">
             <dt>Деньги</dt>

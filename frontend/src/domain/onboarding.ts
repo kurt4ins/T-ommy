@@ -90,17 +90,26 @@ export function summarizePrograms<P extends ProgramLike>(programs: P[], count = 
   return { sample: [...firstPerUniversity.values()].slice(0, count), programs: active.length, universities: firstPerUniversity.size }
 }
 
-/** Hours a week said the way people think about them. */
+/**
+ * Hours a week as ranges: people know their time roughly. `value` is what the profile stores,
+ * a number inside the range, so the plan fits the time without counting on its top.
+ */
 export const HOURS = [
-  { value: '4', label: '4 часа', hint: 'Около получаса в день' },
-  { value: '6', label: '6 часов', hint: 'Около 50 минут в день' },
-  { value: '8', label: '8 часов', hint: 'Чуть больше часа в день' },
-  { value: '12', label: '12 часов', hint: 'Около двух часов по будням' },
-  { value: '16', label: '16 и больше', hint: 'Подготовка в приоритете' },
+  { value: '2', min: 1, max: 3, label: '1–3 часа', hint: 'Пара занятий в неделю' },
+  { value: '5', min: 4, max: 6, label: '4–6 часов', hint: 'Около 40 минут в день' },
+  { value: '8', min: 7, max: 10, label: '7–10 часов', hint: 'Около часа в день' },
+  { value: '12', min: 11, max: 15, label: '11–15 часов', hint: 'Полтора-два часа в день' },
+  { value: '16', min: 16, max: Infinity, label: '16 часов и больше', hint: 'Подготовка в приоритете' },
 ] as const
 
+/** "7–10 часов" for 8: the answer as the person gave it. */
+export function hoursRangeLabel(hours: number): string | null {
+  return HOURS.find((option) => option.min <= hours && hours <= option.max)?.label ?? null
+}
+
+/** The range a stored number of hours falls into. */
 export function hoursOption(hours: number): string | null {
-  return HOURS.some((option) => option.value === String(hours)) ? String(hours) : null
+  return HOURS.find((option) => option.min <= hours && hours <= option.max)?.value ?? null
 }
 
 export const REGIONS = [

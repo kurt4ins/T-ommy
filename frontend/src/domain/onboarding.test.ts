@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Opportunity } from '../api/types'
-import { daysUntil, goalIntent, hoursOption, nearestDeadlines, parseStudy, regionValid, studyLabel, studyValue, summarizePrograms } from './onboarding'
+import { daysUntil, goalIntent, hoursOption, hoursRangeLabel, nearestDeadlines, parseStudy, regionValid, studyLabel, studyValue, summarizePrograms } from './onboarding'
 
 const opportunity = (id: string, deadline_on: string | null, extra: Partial<Opportunity> = {}) => ({ id, title: id, deadline_on, is_stale: false, ...extra }) as Opportunity
 
@@ -25,9 +25,14 @@ describe('onboarding answers', () => {
     expect(goalIntent('spo')).toBe('internship')
   })
 
-  it('keeps hours only when they are one of the offered options', () => {
-    expect(hoursOption(8)).toBe('8')
-    expect(hoursOption(7)).toBeNull()
+  it('puts stored hours into the range that holds them', () => {
+    expect(hoursOption(1)).toBe('2')
+    expect(hoursOption(6)).toBe('5')
+    expect(hoursOption(7)).toBe('8')
+    expect(hoursOption(15)).toBe('12')
+    expect(hoursOption(40)).toBe('16')
+    expect(hoursOption(0)).toBeNull()
+    expect(hoursRangeLabel(8)).toBe('7–10 часов')
   })
 
   it('needs a region of at least two letters', () => {
