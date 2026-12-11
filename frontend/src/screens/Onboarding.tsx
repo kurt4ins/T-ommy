@@ -1,73 +1,92 @@
 import { ArrowLeft } from 'lucide-react'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
-import { useMe, useProfile, useSaveProfile } from '../api/hooks'
-import type { Track } from '../api/types'
-import { type Intent, readIntent, saveDraft } from '../features/onboarding/draft'
+import { useMe, useProfile } from '../api/hooks'
+import {
+  goalIntent,
+  type Intent,
+  parseStudy,
+  SCHOOL_GRADES,
+  SPO_YEARS,
+  type Study,
+  studyLabel,
+  studyValue,
+} from '../domain/onboarding'
+import { useAutoAdvance } from '../features/onboarding/autoAdvance'
+import { readDraft, saveDraft } from '../features/onboarding/draft'
 import { Wizard } from '../layout/Shell'
-import { Alert, Button, Choice, Field } from '../ui'
-import { errorText } from '../ui/errors'
+import { Button, Choice } from '../ui'
 
-const REGIONS = ['Москва', 'Санкт-Петербург', 'Московская область', 'Республика Татарстан', 'Новосибирская область', 'Свердловская область', 'Краснодарский край', 'Нижегородская область']
-const HOURS = ['4', '6', '8', '12', '16'] as const
-const STEPS = 4
-
-interface Answers {
-  track: Track | null
-  grade: string | null
-  region: string
-  intent: Intent | null
-  hours: string | null
-  paidPrep: 'yes' | 'no' | null
-  paidTuition: 'yes' | 'no' | null
+const STEPS = 2
+function Dots({ step }: { step: number }) {
+  return (
+    <div className="steps-dots" role="img" aria-label={`Шаг ${step + 1} из ${STEPS}`}>
+      {Array.from({ length: STEPS }, (_, index) => (
+        <span key={index} className={index <= step ? 'is-done' : undefined} />
+      ))}
+    </div>
+  )
 }
 
-/** One to two minutes before registration: only taps, one short text field. */
+function Question({ title, why, children }: { title: string; why: string; children: ReactNode }) {
+  return (
+    <>
+      <div>
+        <h2>{title}</h2>
+        <p className="muted">{why}</p>
+      </div>
+      {children}
+    </>
+  )
+}
+
+/**
+ * Two taps before anything else: who the person is and what they want.
+ * Then the preview of the catalog for these answers; region, time and money are asked after registration.
+ */
 export function Onboarding() {
   const navigate = useNavigate()
   const me = useMe()
-  const existing = useProfile(Boolean(me.data))
-  const saveProfile = useSaveProfile()
-  const [step, setStep] = useState(0)
+  const signedIn = Boolean(me.data)
+  const existing = useProfile(signedIn)
   const [started, setStarted] = useState(false)
-  const [answers, setAnswers] = useState<Answers>({ track: null, grade: null, region: '', intent: null, hours: null, paidPrep: null, paidTuition: null })
+  const [step, setStep] = useState(0)
+  const [study, setStudy] = useState<Study | null>(null)
+  const [intent, setIntent] = useState<Intent | null>(null)
 
-  // Someone who came to change their answers starts from what is saved.
+  // Whoever comes back starts from what they answered: the saved profile or the draft of this browser.
   const [prefilled, setPrefilled] = useState(false)
-  if (!prefilled && me.data && existing.data) {
+  if (!prefilled && !me.isPending && (!signedIn || !existing.isPending)) {
     setPrefilled(true)
-    setStarted(true)
-    setAnswers({
-      track: existing.data.track,
-      grade: String(existing.data.grade),
-      region: existing.data.region,
-      intent: readIntent(),
-      hours: (HOURS as readonly string[]).includes(String(existing.data.hours_per_week)) ? String(existing.data.hours_per_week) : null,
-      paidPrep: existing.data.paid_prep ? 'yes' : 'no',
-      paidTuition: existing.data.paid_tuition ? 'yes' : 'no',
-    })
+    const draft = readDraft()
+    if (draft) {
+      setStudy({ track: draft.track, grade: draft.grade })
+      setIntent(draft.intent)
+    } else if (existing.data) {
+      setStudy(parseStudy(studyValue(existing.data)))
+    }
+    if (signedIn && existing.data) setStarted(true)
   }
 
-  const set = (patch: Partial<Answers>) => setAnswers((current) => ({ ...current, ...patch }))
-  const school = answers.track === 'school'
-  const tuitionAsked = answers.intent !== 'internship' && school
-  const complete = [
-    answers.track !== null && answers.grade !== null && answers.region.trim().length > 1,
-    answers.intent !== null,
-    answers.hours !== null,
-    answers.paidPrep !== null && (!tuitionAsked || answers.paidTuition !== null),
-  ]
+  function finish(chosenIntent: Intent | null = intent) {
+    if (!study || !chosenIntent) return
+    saveDraft({ ...study, intent: chosenIntent })
+    navigate(signedIn ? '/conditions' : '/start/preview')
+  }
+
+  const studyAdvance = useAutoAdvance<null>(() => setStep(1))
+  const intentAdvance = useAutoAdvance<Intent>((value) => finish(value))
 
   if (!started) {
     return (
-      <Wizard aside={!me.data && <Link to="/login">Войти</Link>}>
+      <Wizard aside={!signedIn && <Link to="/login">Войти</Link>}>
         <div className="stack-lg">
           <div className="hero">
             <h1>Маршрут к цели в ИТ</h1>
             <p>Покажем несколько путей к поступлению или стажировке, напомним о сроках и перестроим план, если что-то изменится.</p>
           </div>
-          <p className="muted">Пара вопросов займёт около минуты. Писать почти ничего не нужно.</p>
+          <p className="muted">Два вопроса, и сразу покажем ближайшие сроки и программы под твою цель. Регистрация не нужна, чтобы посмотреть.</p>
           <Button variant="primary" size="lg" block onClick={() => setStarted(true)}>
             Начать
           </Button>
@@ -76,139 +95,62 @@ export function Onboarding() {
     )
   }
 
-  async function finish() {
-    const draft = {
-      intent: answers.intent!,
-      profile: {
-        track: answers.track!,
-        grade: Number(answers.grade),
-        region: answers.region.trim(),
-        hours_per_week: Number(answers.hours),
-        paid_prep: answers.paidPrep === 'yes',
-        paid_tuition: tuitionAsked && answers.paidTuition === 'yes',
-      },
-    }
-    saveDraft(draft)
-    if (!me.data) {
-      navigate('/register')
-      return
-    }
-    await saveProfile.mutateAsync(draft.profile)
-    navigate(existing.data ? '/profile' : '/achievements')
-  }
+  const studyGroups = [
+    { legend: 'Школа', options: SCHOOL_GRADES.map((grade) => ({ value: studyValue({ track: 'school', grade }), label: studyLabel({ track: 'school', grade }) })) },
+    { legend: 'Колледж или техникум', options: SPO_YEARS.map((grade) => ({ value: studyValue({ track: 'spo', grade }), label: `${grade} курс` })) },
+  ]
+  // The intent is offered for the chosen track; the answer is kept only while it still fits.
+  const goal = study ? goalIntent(study.track) : null
+  const intentValue = intent === 'unknown' || intent === goal ? intent : null
 
-  const grades = school ? ['8', '9', '10', '11'] : ['1', '2', '3', '4']
   return (
-    <Wizard
-      aside={
-        <div className="steps-dots" role="img" aria-label={`Шаг ${step + 1} из ${STEPS}`}>
-          {Array.from({ length: STEPS }, (_, index) => (
-            <span key={index} className={index <= step ? 'is-done' : undefined} />
-          ))}
-        </div>
-      }
-    >
+    <Wizard aside={<Dots step={step} />}>
       <form
         className="stack-lg"
         onSubmit={(event) => {
           event.preventDefault()
-          if (!complete[step]) return
-          if (step < STEPS - 1) setStep(step + 1)
-          else void finish()
+          if (step === 0 && study) setStep(1)
+          else if (step === 1) finish(intentValue)
         }}
       >
         {step === 0 && (
-          <>
-            <h2>Где ты учишься</h2>
-            <Choice
-              legend="Сейчас я"
-              columns={2}
-              value={answers.track}
-              onChange={(track) => set({ track, grade: null, intent: null })}
-              options={[
-                { value: 'school', label: 'В школе' },
-                { value: 'spo', label: 'В колледже', hint: 'Или техникуме' },
-              ]}
-            />
-            {answers.track && (
-              <Choice
-                legend={school ? 'Класс' : 'Курс'}
-                columns={4}
-                value={answers.grade}
-                onChange={(grade) => set({ grade })}
-                options={grades.map((value) => ({ value, label: value }))}
-              />
-            )}
-            <Field
-              label="Регион"
-              list="regions"
-              value={answers.region}
-              onChange={(event) => set({ region: event.target.value })}
-              hint="От региона зависят олимпиады и очные занятия"
-              autoComplete="address-level1"
-            />
-            <datalist id="regions">
-              {REGIONS.map((region) => (
-                <option key={region} value={region} />
+          <Question title="Где ты сейчас учишься" why="От класса или курса зависят олимпиады, курсы и сроки, которые тебе подходят.">
+            <div className="stack" {...studyAdvance.wrapperProps}>
+              {studyGroups.map((group) => (
+                <Choice
+                  key={group.legend}
+                  legend={group.legend}
+                  columns={4}
+                  value={study ? studyValue(study) : null}
+                  onChange={(value) => {
+                    setStudy(parseStudy(value))
+                    studyAdvance.chosen(null)
+                  }}
+                  options={group.options}
+                />
               ))}
-            </datalist>
-          </>
+            </div>
+          </Question>
         )}
-        {step === 1 && (
-          <>
-            <h2>Какая у тебя цель</h2>
-            <Choice
-              legend="Хочу"
-              value={answers.intent}
-              onChange={(intent) => set({ intent })}
-              options={[
-                school
-                  ? { value: 'university' as const, label: 'Поступить в вуз на ИТ-направление', hint: 'Выберешь до 4 вузов и программы в них' }
-                  : { value: 'internship' as const, label: 'Попасть на стажировку или первую работу', hint: 'Выберешь стажировку из каталога' },
-                { value: 'unknown' as const, label: 'Пока не знаю', hint: 'Покажем настоящие возможности и предложим цели по твоим реакциям' },
-              ]}
-            />
-          </>
-        )}
-        {step === 2 && (
-          <>
-            <h2>Сколько времени есть в неделю</h2>
-            <Choice
-              legend="Часов в неделю на подготовку"
-              columns={3}
-              value={answers.hours}
-              onChange={(hours) => set({ hours })}
-              options={HOURS.map((value) => ({ value, label: value === '16' ? '16 и больше' : value }))}
-            />
-            <p className="muted">Это можно поменять позже. План не будет занимать больше, чем ты указал.</p>
-          </>
-        )}
-        {step === 3 && (
-          <>
-            <h2>Про деньги</h2>
-            <Choice
-              legend="Подготовка"
-              value={answers.paidPrep}
-              onChange={(paidPrep) => set({ paidPrep })}
-              options={[
-                { value: 'no', label: 'Только бесплатная' },
-                { value: 'yes', label: 'Готов платить за курсы' },
-              ]}
-            />
-            {tuitionAsked && (
+        {step === 1 && study && (
+          <Question title="Чего хочешь добиться" why="Под цель подберём программы и сроки. Если пока не знаешь, это нормально: начнём с ленты возможностей.">
+            <div {...intentAdvance.wrapperProps}>
               <Choice
-                legend="Рассматриваешь платное обучение в вузе?"
-                columns={2}
-                value={answers.paidTuition}
-                onChange={(paidTuition) => set({ paidTuition })}
+                legend="Цель"
+                value={intentValue}
+                onChange={(value) => {
+                  setIntent(value)
+                  intentAdvance.chosen(value)
+                }}
                 options={[
-                  { value: 'no', label: 'Нет, только бюджет' },
-                  { value: 'yes', label: 'Да', hint: 'Покажем оба пути рядом' },
+                  goal === 'university'
+                    ? { value: 'university' as const, label: 'Поступить в вуз на ИТ-направление', hint: 'Покажем программы и олимпиады, которые дают льготы' }
+                    : { value: 'internship' as const, label: 'Попасть на стажировку или первую работу', hint: 'Покажем стажировки и сроки подачи заявок' },
+                  { value: 'unknown' as const, label: 'Пока не знаю', hint: 'Покажем, что есть для твоего класса, и поможем выбрать' },
                 ]}
               />
-            )}
-            {saveProfile.isError && <Alert tone="error">{errorText(saveProfile.error)}</Alert>}
-          </>
+            </div>
+          </Question>
         )}
         <div className="wizard-actions">
           {step > 0 && (
@@ -216,8 +158,8 @@ export function Onboarding() {
               <ArrowLeft size={20} aria-hidden />
             </Button>
           )}
-          <Button type="submit" variant="primary" disabled={!complete[step]} loading={saveProfile.isPending}>
-            {step < STEPS - 1 ? 'Дальше' : me.data ? 'Сохранить' : 'К регистрации'}
+          <Button type="submit" variant="primary" disabled={step === 0 ? !study : !intentValue}>
+            {step === 0 ? 'Дальше' : signedIn ? 'Дальше' : 'Показать, что есть'}
           </Button>
         </div>
       </form>

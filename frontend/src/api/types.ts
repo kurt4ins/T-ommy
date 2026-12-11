@@ -53,6 +53,22 @@ export type AdmissionStat = Schema['AdmissionStat']
 export type Program = Schema['Program'] & { admission_stats: AdmissionStat[] }
 export type Organization = Pick<Schema['Organization'], 'id' | 'name'>
 
+/** What onboarding shows before registration, from the open catalog. */
+export interface PreviewRequest {
+  track: Track
+  grade: number
+  intent: 'university' | 'internship' | 'unknown'
+  /** "YYYY-MM-DD": deadlines before it have passed. */
+  today: string
+}
+
+export interface Preview {
+  /** The nearest deadlines that matter for the goal, soonest first. */
+  deadlines: Opportunity[]
+  /** For the university goal only: a sample of programs and the size of the catalog. */
+  programs: { sample: Schema['Program'][]; programs: number; universities: number } | null
+}
+
 export type GoalVariant = Schema['VariantResponse']
 export type Goal = Schema['GoalResponse']
 

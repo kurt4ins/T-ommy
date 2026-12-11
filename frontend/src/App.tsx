@@ -3,14 +3,16 @@ import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { useAcceptedVersion, useGoal, useMe, useProfile } from './api/hooks'
-import { readIntent } from './features/onboarding/draft'
+import { readDraft, readIntent } from './features/onboarding/draft'
 import { NotFound, Shell } from './layout/Shell'
 import { Achievements } from './screens/Achievements'
 import { Admission } from './screens/Admission'
+import { Conditions } from './screens/Conditions'
 import { Login, Register } from './screens/Auth'
 import { Feed } from './screens/Feed'
 import { GoalSetup } from './screens/GoalSetup'
 import { Onboarding } from './screens/Onboarding'
+import { OnboardingPreview } from './screens/OnboardingPreview'
 import { Profile } from './screens/Profile'
 import { Replan } from './screens/Replan'
 import { RouteScreen } from './screens/RouteScreen'
@@ -32,7 +34,8 @@ function Home() {
   if (profile.isPending || goal.isPending || accepted.isPending) return <Spinner />
   const failed = [profile, goal, accepted].find((query) => query.isError)
   if (failed) return <LoadError error={failed.error} onRetry={() => void failed.refetch()} />
-  if (!profile.data) return <Navigate to="/start" replace />
+  // Registered after the two answers but left before the conditions: continue from there.
+  if (!profile.data) return <Navigate to={readDraft() ? '/conditions' : '/start'} replace />
   if (accepted.data) return <Navigate to="/route" replace />
   if (goal.data) return <Navigate to="/strategies" replace />
   return <Navigate to={readIntent() === 'unknown' ? '/feed' : '/goal'} replace />
@@ -43,6 +46,8 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/start" element={<Onboarding />} />
+      <Route path="/start/preview" element={<OnboardingPreview />} />
+      <Route path="/conditions" element={<Conditions />} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
       <Route element={<Shell />}>
