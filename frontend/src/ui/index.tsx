@@ -1,4 +1,4 @@
-import { CircleAlert, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react'
+import { Check, CircleAlert, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react'
 import {
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
@@ -16,7 +16,7 @@ function cx(...parts: (string | false | null | undefined)[]): string {
 }
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
   size?: 'sm' | 'md' | 'lg'
   loading?: boolean
   block?: boolean
@@ -120,10 +120,14 @@ export function Select({ label, id, children, ...rest }: SelectProps) {
   )
 }
 
+/** A checkbox drawn as the questionnaire draws its options: a rounded box that turns yellow with a check. */
 export function Checkbox({ label, ...rest }: { label: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="check">
-      <input type="checkbox" {...rest} />
+      <input type="checkbox" className="check-input" {...rest} />
+      <span className="check-box" aria-hidden>
+        <Check size={15} strokeWidth={3} />
+      </span>
       <span>{label}</span>
     </label>
   )
@@ -253,10 +257,11 @@ export function Sheet({ open, onClose, title, children, side = false }: { open: 
   )
 }
 
-export function PageHeader({ title, lead, action }: { title: string; lead?: ReactNode; action?: ReactNode }) {
+export function PageHeader({ title, lead, action, eyebrow }: { title: string; lead?: ReactNode; action?: ReactNode; eyebrow?: string }) {
   return (
     <header className="page-header">
       <div>
+        {eyebrow && <div className="eyebrow">{eyebrow}</div>}
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
       </div>
@@ -272,5 +277,30 @@ export function SampleDataNotice() {
       <Info size={16} aria-hidden />
       Здесь пока примеры данных: названия и цифры не настоящие.
     </p>
+  )
+}
+
+/** A small "i" next to a heading: the hint shows on hover and on keyboard focus, and screen readers read it with the button. */
+export function InfoTip({ label, children }: { label: string; children: ReactNode }) {
+  const id = useId()
+  return (
+    <span className="infotip">
+      <button type="button" className="infotip-btn" aria-label={label} aria-describedby={id}>
+        <Info size={16} aria-hidden />
+      </button>
+      <span role="tooltip" id={id} className="infotip-text">
+        {children}
+      </span>
+    </span>
+  )
+}
+
+/** An on/off switch for a setting that applies at once. Read as a switch by assistive technology. */
+export function Switch({ label, checked, disabled, onChange }: { label: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
+  return (
+    <label className="switch">
+      <input type="checkbox" role="switch" aria-label={label} checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
+      <span className="switch-track" aria-hidden />
+    </label>
   )
 }

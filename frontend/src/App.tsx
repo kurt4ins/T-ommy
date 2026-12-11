@@ -11,6 +11,7 @@ import { Conditions } from './screens/Conditions'
 import { Login, Register } from './screens/Auth'
 import { Feed } from './screens/Feed'
 import { GoalSetup } from './screens/GoalSetup'
+import { Home as HomeScreen } from './screens/Home'
 import { Onboarding } from './screens/Onboarding'
 import { OnboardingPreview } from './screens/OnboardingPreview'
 import { Profile } from './screens/Profile'
@@ -36,9 +37,10 @@ function Home() {
   if (failed) return <LoadError error={failed.error} onRetry={() => void failed.refetch()} />
   // Registered after the two answers but left before the conditions: continue from there.
   if (!profile.data) return <Navigate to={readDraft() ? '/conditions' : '/start'} replace />
-  if (accepted.data) return <Navigate to="/route" replace />
+  if (accepted.data) return <Navigate to="/home" replace />
   if (goal.data) return <Navigate to="/strategies" replace />
-  return <Navigate to={readIntent() === 'unknown' ? '/feed' : '/goal'} replace />
+  // The catalog has no college programs yet, so this goal starts from the feed: reactions there lead to a route.
+  return <Navigate to={readIntent() === 'college' ? '/feed' : '/goal'} replace />
 }
 
 export function AppRoutes() {
@@ -51,6 +53,7 @@ export function AppRoutes() {
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
       <Route element={<Shell />}>
+        <Route path="/home" element={<HomeScreen />} />
         <Route path="/achievements" element={<Achievements />} />
         <Route path="/goal" element={<GoalSetup />} />
         <Route path="/strategies" element={<Strategies />} />

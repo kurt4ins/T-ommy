@@ -6,9 +6,13 @@ import { useCreateGoal, useGoal, useInternships, useOrganizations, useProfile, u
 import type { Program } from '../api/types'
 import { formatDate } from '../domain/format'
 import { MAX_PROGRAMS_PER_UNIVERSITY, MAX_UNIVERSITIES, type Selection, moveProgram, passingScoreText, toggleProgram } from '../domain/goal'
+import { availableIntents, goalIntent, type Intent } from '../domain/onboarding'
+import { readIntent } from '../features/onboarding/draft'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Button, Card, Checkbox, Choice, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
+import { Alert, Button, Card, Checkbox, Choice, EmptyState, LoadError, PageHeader, Segmented, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
+
+type GoalKind = Exclude<Intent, 'college'>
 
 function ProgramPicker({ organizationId, selection, paid, onToggle }: { organizationId: string; selection: Selection; paid: boolean; onToggle: (program: Program) => void }) {
   const programs = usePrograms(organizationId)
@@ -170,28 +174,47 @@ function InternshipGoal() {
   )
 }
 
-/** One goal: up to 4 universities with up to 4 programs each, or one internship for a college student. */
+const goalLeads = {
+  university: 'Выбери программы, на которые хочешь поступить. Маршруты построим сразу под все.',
+  internship: 'Выбери стажировку, к которой будем готовиться.',
+}
+
+/** One goal: up to 4 universities with up to 4 programs each, or one internship. */
 export function GoalSetup() {
   const profile = useProfile()
   const goal = useGoal()
+  const [picked, setPicked] = useState<GoalKind | null>(null)
   if (profile.isPending || goal.isPending) return <Spinner />
   if (profile.isError) return <LoadError error={profile.error} onRetry={() => void profile.refetch()} />
-  const school = profile.data?.track !== 'spo'
+  const study = profile.data ? { track: profile.data.track, grade: profile.data.grade } : null
+  // Both goals are offered where the questionnaire offers both; it opens on the one picked there.
+  const offered = (study ? availableIntents(study) : (['university'] as Intent[])).filter((intent): intent is GoalKind => intent !== 'college')
+  const asked = readIntent()
+  const fallback = asked && asked !== 'college' && offered.includes(asked) ? asked : offered.includes(goalIntent(study?.track ?? 'school')) ? goalIntent(study?.track ?? 'school') : offered[0]!
+  const kind = picked && offered.includes(picked) ? picked : fallback
   return (
     <div className="stack-lg">
-      <PageHeader title="Цель" lead={school ? 'Выбери программы, на которые хочешь поступить. Маршруты построим сразу под все.' : 'Выбери стажировку, к которой будем готовиться.'} />
+      <PageHeader title="Цель" lead={goalLeads[kind]} />
       <DomainSampleNotice />
       {goal.data && (
         <Alert tone="warning" title={`Сейчас цель: ${goal.data.title}`}>
           Активная цель одна. Новая заменит её, а выполненные шаги останутся в достижениях.
         </Alert>
       )}
+      {offered.length > 1 && (
+        <Segmented
+          label="Какая цель"
+          value={kind}
+          onChange={setPicked}
+          options={offered.map((value) => ({ value, label: value === 'university' ? 'Поступить в вуз' : 'Попасть на стажировку' }))}
+        />
+      )}
       {!goal.data && (
         <p className="muted">
           Пока не знаешь, чего хочешь? Отмечай интересное <Link to="/feed">в ленте возможностей</Link>: по отметкам подберём цели или соберём маршрут из лёгких шагов.
         </p>
       )}
-      {school ? <UniversityGoal paid={profile.data?.paid_tuition ?? false} /> : <InternshipGoal />}
+      {kind === 'university' ? <UniversityGoal paid={profile.data?.paid_tuition ?? false} /> : <InternshipGoal />}
     </div>
   )
 }

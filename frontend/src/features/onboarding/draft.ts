@@ -1,4 +1,4 @@
-import { type Intent, parseStudy, type Study, studyValue } from '../../domain/onboarding'
+import { availableIntents, INTENTS, type Intent, parseStudy, type Study, studyValue } from '../../domain/onboarding'
 
 export type { Intent } from '../../domain/onboarding'
 
@@ -14,7 +14,7 @@ const DRAFT_KEY = 'tnav-onboarding-v2'
 const INTENT_KEY = 'tnav-intent'
 
 function isIntent(value: unknown): value is Intent {
-  return value === 'university' || value === 'internship' || value === 'unknown'
+  return (INTENTS as readonly unknown[]).includes(value)
 }
 
 /** Onboarding happens before registration, so its answers wait in the browser until the profile is saved. */
@@ -29,7 +29,8 @@ export function readDraft(): OnboardingDraft | null {
   try {
     const value = JSON.parse(raw) as Partial<OnboardingDraft>
     const study = parseStudy(studyValue({ track: value.track!, grade: Number(value.grade) }))
-    return study && isIntent(value.intent) ? { ...study, intent: value.intent } : null
+    // A goal that is no longer offered for this study (an older draft) means the questions are asked again.
+    return study && isIntent(value.intent) && availableIntents(study).includes(value.intent) ? { ...study, intent: value.intent } : null
   } catch {
     return null
   }
@@ -39,7 +40,7 @@ export function clearDraft(): void {
   window.localStorage.removeItem(DRAFT_KEY)
 }
 
-/** "I don't know yet" leads to the feed instead of the goal form. Not part of the profile table, so kept locally. */
+/** The goal picked in the questionnaire decides what the goal screen opens with. Not part of the profile table, so kept locally. */
 export function readIntent(): Intent | null {
   const value = window.localStorage.getItem(INTENT_KEY)
   return isIntent(value) ? value : null

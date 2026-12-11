@@ -7,7 +7,7 @@ export function StepList({ model, onSelect }: { model: RouteModel; onSelect: (st
     <ol className="step-list" aria-label="Шаги маршрута">
       {orderForList(model).map((node) => (
         <li key={node.id}>
-          <button type="button" className={`step-row${node.shared ? ' is-shared' : ''}${node.step.status === 'not_needed' ? ' is-muted' : ''}`} onClick={() => onSelect(node.id)}>
+          <button type="button" className={`step-row is-${node.step.status}${node.shared ? ' is-shared' : ''}${node.step.status === 'not_needed' ? ' is-muted' : ''}`} onClick={() => onSelect(node.id)}>
             <StepSummary node={node} />
           </button>
         </li>

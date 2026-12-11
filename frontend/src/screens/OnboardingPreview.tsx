@@ -9,7 +9,7 @@ import { daysUntil, type Intent, intentLabel, studyLabel } from '../domain/onboa
 import { outcomeLines } from '../domain/opportunity'
 import { readDraft } from '../features/onboarding/draft'
 import { DomainSampleNotice, Wizard } from '../layout/Shell'
-import { Badge, Button, Card, LoadError, Spinner } from '../ui'
+import { Alert, Badge, Button, Card, LoadError, Spinner } from '../ui'
 
 function today(): string {
   const now = new Date()
@@ -47,7 +47,7 @@ function DeadlineCard({ item, from }: { item: Opportunity; from: string }) {
 const DEADLINES_TITLE: Record<Intent, string> = {
   university: 'Ближайшие сроки: олимпиады и курсы',
   internship: 'Ближайшие сроки подачи заявок',
-  unknown: 'Что скоро начинается',
+  college: 'Что скоро начинается для твоего класса',
 }
 
 function PreviewContent({ preview, intent, from }: { preview: Preview; intent: Intent; from: string }) {
@@ -98,7 +98,7 @@ export function OnboardingPreview() {
   const signedIn = Boolean(me.data)
 
   return (
-    <Wizard aside={!signedIn && <Link to="/login">Войти</Link>}>
+    <Wizard size="quiz" aside={!signedIn && <Link to="/login">Войти</Link>}>
       <div className="stack-lg">
         <div className="stack-sm">
           <h1>Вот с чего можно начать</h1>
@@ -107,6 +107,11 @@ export function OnboardingPreview() {
           </p>
         </div>
         <DomainSampleNotice />
+        {draft.intent === 'college' && (
+          <Alert tone="info" title="Программ колледжей в каталоге пока нет">
+            Начнём с возможностей для твоего класса: отмечай интересное, и по отметкам соберём маршрут.
+          </Alert>
+        )}
         {preview.isPending && <Spinner label="Ищем сроки и программы" />}
         {preview.isError && <LoadError error={preview.error} onRetry={() => void preview.refetch()} />}
         {preview.data && <PreviewContent preview={preview.data} intent={draft.intent} from={from} />}

@@ -1,14 +1,14 @@
-import { CalendarDays, Copy, RefreshCw, Send } from 'lucide-react'
-import { useState } from 'react'
+import { Check, ChevronRight, Send } from 'lucide-react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import {
+  useAchievements,
   useAuthActions,
-  useCalendarUrl,
+  useGoal,
   useMe,
   useNotificationSettings,
   useProfile,
-  useRotateCalendarUrl,
   useSaveNotificationSettings,
   useTelegramActions,
   useTelegramBot,
@@ -16,16 +16,49 @@ import {
 import type { QuietHours } from '../api/types'
 import { backend } from '../api/index'
 import { formatHours } from '../domain/format'
-import { hoursRangeLabel } from '../domain/onboarding'
+import { hoursRangeLabel, studyLabel } from '../domain/onboarding'
+import { CalendarPanel } from '../features/calendar/CalendarButton'
+import { useCalendarMark } from '../features/calendar/subscription'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Badge, Button, Card, Checkbox, Field, LoadError, PageHeader, SampleDataNotice, Spinner } from '../ui'
+import { Alert, Button, LoadError, PageHeader, SampleDataNotice, Spinner, Switch } from '../ui'
 import { errorText } from '../ui/errors'
 
 /** What the server uses until the person saves their own. */
+/** How often the page asks whether the bot has linked the account. */
+const LINK_CHECK_MS = 3000
 const DEFAULT_QUIET_HOURS: QuietHours = { from: '22:00', to: '08:00' }
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
 
-function TelegramCard() {
+/**
+ * One line of a settings list, as settings screens usually draw it: the name on the left (a short note under it
+ * when needed), the current value in grey on the right, then a chevron for a link or a control.
+ */
+function SettingRow({ title, caption, value, to, action, children }: { title: string; caption?: ReactNode; value?: ReactNode; to?: string; action?: ReactNode; children?: ReactNode }) {
+  const body = (
+    <>
+      <span className="grow setting-text">
+        <span className="setting-title">{title}</span>
+        {caption && <small>{caption}</small>}
+      </span>
+      {value && <span className="setting-value">{value}</span>}
+      {to ? <ChevronRight size={18} aria-hidden className="setting-chevron" /> : action}
+    </>
+  )
+  return (
+    <li className="setting">
+      {to ? (
+        <Link to={to} className="setting-row setting-link">
+          {body}
+        </Link>
+      ) : (
+        <div className="setting-row">{body}</div>
+      )}
+      {children && <div className="setting-more">{children}</div>}
+    </li>
+  )
+}
+
+function TelegramRow() {
   const me = useMe()
   const bot = useTelegramBot()
   const { createCode, unlink } = useTelegramActions()
@@ -35,131 +68,138 @@ function TelegramCard() {
   const configured = bot.data?.configured ?? false
   const link = code && bot.data?.link_template ? bot.data.link_template.replace('{code}', code) : null
   const username = bot.data?.username
-  return (
-    <Card className="stack">
-      <div className="row-between">
-        <h3 className="row">
-          <Send size={20} aria-hidden />
-          Telegram
-        </h3>
-        <Badge tone={linked ? 'success' : 'neutral'}>{linked ? 'Привязан' : 'Не привязан'}</Badge>
-      </div>
-      <p className="muted">Бот напомнит о дедлайне за 7 дней и за день, пришлёт недельную сводку и сразу сообщит, если условия изменились.</p>
-      {backend.mocked.accounts && <SampleDataNotice />}
-      {linked ? (
-        <Button variant="danger" loading={unlink.isPending} onClick={() => unlink.mutate()}>
-          Отвязать
-        </Button>
-      ) : code ? (
-        <div className="stack-sm">
-          <p>
-            {link ? (
-              <>
-                Открой <a href={link} target="_blank" rel="noreferrer">бота{username ? ` @${username}` : ''}</a> и нажми «Запустить». Или отправь ему команду:
-              </>
-            ) : (
-              'Отправь боту Т-Навигатора команду:'
-            )}
+  const expiresAt = createCode.data?.expires_at
+  const { refetch } = me
+
+  // The bot links the account when the person presses "Start"; the page notices by itself while the code is valid.
+  useEffect(() => {
+    if (!code || linked || !expiresAt) return
+    const until = Date.parse(expiresAt)
+    const timer = window.setInterval(() => {
+      if (Date.now() > until) window.clearInterval(timer)
+      else void refetch()
+    }, LINK_CHECK_MS)
+    return () => window.clearInterval(timer)
+  }, [code, linked, expiresAt, refetch])
+  const action = linked ? (
+    <button type="button" className="textbtn" disabled={unlink.isPending} onClick={() => unlink.mutate()}>
+      Отключить
+    </button>
+  ) : code || bot.isPending || !configured ? null : (
+    <button type="button" className="textbtn" disabled={createCode.isPending} onClick={() => createCode.mutate()}>
+      Подключить
+    </button>
+  )
+  const value = linked ? (
+    <span className="setting-on">
+      <Check size={14} aria-hidden /> Подключён
+    </span>
+  ) : code ? (
+    'Ждём нажатия «Запустить»'
+  ) : null
+  const more =
+    !linked && code ? (
+      <div className="stack-sm">
+        {link ? (
+          <>
+            <a className="btn btn-primary btn-sm tg-open" href={link} target="_blank" rel="noreferrer">
+              <Send size={16} aria-hidden /> Открыть Telegram
+            </a>
+            <p className="caption">В Telegram нажми «Запустить» внизу экрана. Здесь всё подтвердится само.</p>
+            <details className="tg-fallback">
+              <summary>Не открывается?</summary>
+              <p className="caption">
+                Найди в Telegram бота{username ? ` @${username}` : ''} и отправь ему: <span className="code">/start {code}</span>. Код действует недолго.
+              </p>
+            </details>
+          </>
+        ) : (
+          <p className="caption">
+            Отправь боту команду <span className="code">/start {code}</span>. Код действует недолго, привязка подтвердится сама.
           </p>
-          <span className="code">/start {code}</span>
-          <p className="caption">Код одноразовый и действует недолго. После привязки нажми «Проверить привязку».</p>
-          <Button loading={me.isFetching} onClick={() => void me.refetch()}>
-            Проверить привязку
-          </Button>
-        </div>
-      ) : bot.isPending ? (
-        <Spinner />
-      ) : bot.isError ? (
-        <LoadError error={bot.error} onRetry={() => void bot.refetch()} />
-      ) : configured ? (
-        <Button variant="primary" loading={createCode.isPending} onClick={() => createCode.mutate()}>
-          Привязать Telegram
-        </Button>
-      ) : (
-        <Alert tone="warning">Бот на этом сервере пока не настроен, поэтому привязать Telegram нельзя. Дедлайны можно получать через календарь.</Alert>
-      )}
-      {(createCode.isError || unlink.isError) && <Alert tone="error">{errorText(createCode.error ?? unlink.error)}</Alert>}
-    </Card>
-  )
-}
-
-function CalendarCard() {
-  const calendar = useCalendarUrl()
-  const rotate = useRotateCalendarUrl()
-  const [copied, setCopied] = useState<boolean | null>(null)
+        )}
+      </div>
+    ) : bot.isError ? (
+      <LoadError error={bot.error} onRetry={() => void bot.refetch()} />
+    ) : !linked && bot.data && !configured ? (
+      <p className="caption">Бот на этом сервере пока не настроен, поэтому подключить Telegram нельзя. Дедлайны можно получать через календарь.</p>
+    ) : (createCode.isError || unlink.isError) ? (
+      <Alert tone="error">{errorText(createCode.error ?? unlink.error)}</Alert>
+    ) : null
   return (
-    <Card className="stack">
-      <h3 className="row">
-        <CalendarDays size={20} aria-hidden />
-        Календарь
-      </h3>
-      <p className="muted">Личная ссылка-подписка: добавь её в свой календарь, и дедлайны появятся там сами. Календарь обновляется с задержкой до суток, поэтому срочное дублируем в Telegram.</p>
-      <DomainSampleNotice />
-      {calendar.isPending && <Spinner />}
-      {calendar.isError && <LoadError error={calendar.error} onRetry={() => void calendar.refetch()} />}
-      {calendar.data && (
-        <>
-          <span className="code">{calendar.data}</span>
-          <div className="row">
-            <Button
-              onClick={() =>
-                navigator.clipboard.writeText(calendar.data).then(
-                  () => setCopied(true),
-                  () => setCopied(false),
-                )
-              }
-            >
-              <Copy size={18} aria-hidden />
-              Скопировать ссылку
-            </Button>
-            <span role="status" className="caption">
-              {copied === true && 'Ссылка скопирована'}
-              {copied === false && 'Не получилось скопировать. Выдели ссылку вручную'}
-            </span>
-          </div>
-          <p className="caption">Ссылка секретная: по ней виден твой план. Не делись ей.</p>
-          <div className="row">
-            <Button
-              size="sm"
-              variant="ghost"
-              loading={rotate.isPending}
-              onClick={() => {
-                setCopied(null)
-                rotate.mutate()
-              }}
-            >
-              <RefreshCw size={16} aria-hidden />
-              Выдать новую ссылку
-            </Button>
-            <span role="status" className="caption">
-              {rotate.isSuccess && 'Ссылка заменена. Прежняя больше не работает: добавь в календарь новую'}
-            </span>
-          </div>
-          {rotate.isError && <Alert tone="error">{errorText(rotate.error)}</Alert>}
-        </>
-      )}
-    </Card>
+    <SettingRow title="Telegram" caption={linked ? undefined : 'Напоминания и сводка приходят в бота'} value={value} action={action}>
+      {backend.mocked.accounts && more ? <SampleDataNotice /> : null}
+      {more}
+    </SettingRow>
   )
 }
 
-/** Quiet hours as two times. Saved when both are valid; the time zone is the server's (Moscow). */
+function CalendarRow({ userId }: { userId: string }) {
+  const [state, mark] = useCalendarMark(userId)
+  const [open, setOpen] = useState(false)
+  return (
+    <SettingRow
+      title="Календарь"
+      caption={state === 'connected' ? undefined : 'Дедлайны маршрута в твоём календаре'}
+      value={
+        state === 'connected' ? (
+          <span className="setting-on">
+            <Check size={14} aria-hidden /> Подключён
+          </span>
+        ) : null
+      }
+      action={
+        <button
+          type="button"
+          className="textbtn"
+          aria-expanded={open}
+          onClick={() => {
+            if (state === 'new') mark('seen')
+            setOpen(!open)
+          }}
+        >
+          {open ? 'Свернуть' : state === 'connected' ? 'Настроить' : 'Подключить'}
+        </button>
+      }
+    >
+      {open && <CalendarPanel inline state={state} onMark={mark} />}
+    </SettingRow>
+  )
+}
+
+/** Every half hour of the day in 24-hour form, and the saved time if it falls between them. */
+function timeOptions(current: string): string[] {
+  const times = Array.from({ length: 48 }, (_, index) => `${String(Math.floor(index / 2)).padStart(2, '0')}:${index % 2 ? '30' : '00'}`)
+  return times.includes(current) ? times : [...times, current].sort()
+}
+
+/** Quiet hours as two times in 24-hour form, saved as soon as one changes. The time zone is the server's (Moscow). */
 function QuietHoursFields({ value, disabled, onSave }: { value: QuietHours; disabled: boolean; onSave: (value: QuietHours) => void }) {
-  const [from, setFrom] = useState(value.from)
-  const [to, setTo] = useState(value.to)
-  const valid = TIME.test(from) && TIME.test(to) && from !== to
-  const changed = from !== value.from || to !== value.to
+  const pick = (from: string, to: string) => {
+    if (TIME.test(from) && TIME.test(to) && from !== to) onSave({ from, to })
+  }
+  const select = (label: string, current: string, other: string, onPick: (time: string) => void) => (
+    <select className="time-select" aria-label={label} value={current} disabled={disabled} onChange={(event) => onPick(event.target.value)}>
+      {timeOptions(current).map((time) => (
+        <option key={time} value={time} disabled={time === other}>
+          {time}
+        </option>
+      ))}
+    </select>
+  )
   return (
-    <div className="row quiet-hours">
-      <Field label="С" type="time" value={from} onChange={(event) => setFrom(event.target.value)} disabled={disabled} />
-      <Field label="До" type="time" value={to} onChange={(event) => setTo(event.target.value)} disabled={disabled} />
-      <Button size="sm" disabled={!valid || !changed || disabled} onClick={() => onSave({ from, to })} style={{ alignSelf: 'flex-end' }}>
-        Сохранить
-      </Button>
+    <div className="quiet-hours">
+      <span>с</span>
+      {select('Тихие часы с', value.from, value.to, (time) => pick(time, value.to))}
+      <span>до</span>
+      {select('Тихие часы до', value.to, value.from, (time) => pick(value.from, time))}
+      <span className="muted">по Москве</span>
     </div>
   )
 }
 
-function NotificationsCard() {
+/** What the bot sends, as switches in the same list as Telegram and the calendar. */
+function NotificationSettings() {
   const settings = useNotificationSettings()
   const save = useSaveNotificationSettings()
   if (settings.isPending) return <Spinner />
@@ -167,112 +207,97 @@ function NotificationsCard() {
   const value = settings.data
   const quiet = value.quiet_hours
   return (
-    <Card className="stack">
-      <h3>Уведомления</h3>
-      <DomainSampleNotice />
-      <div>
-        <Checkbox label="Напоминания о дедлайнах: за 7 дней и за день" checked={value.deadline_reminders} disabled={save.isPending} onChange={(event) => save.mutate({ ...value, deadline_reminders: event.target.checked })} />
-        <Checkbox label="Недельная сводка" checked={value.weekly_digest} disabled={save.isPending} onChange={(event) => save.mutate({ ...value, weekly_digest: event.target.checked })} />
-        <Checkbox
-          label={quiet ? `Не беспокоить с ${quiet.from} до ${quiet.to}` : 'Не беспокоить ночью'}
-          checked={quiet !== null}
-          disabled={save.isPending}
-          onChange={(event) => save.mutate({ ...value, quiet_hours: event.target.checked ? DEFAULT_QUIET_HOURS : null })}
+    <>
+      <div className="settings-label">Что присылать</div>
+      <ul className="settings">
+        <SettingRow
+          title="Дедлайны"
+          caption="За 7 дней и за день"
+          action={<Switch label="Напоминания о дедлайнах" checked={value.deadline_reminders} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, deadline_reminders: on })} />}
         />
-      </div>
-      {quiet && (
-        <>
-          <QuietHoursFields key={`${quiet.from}-${quiet.to}`} value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />
-          <p className="caption">Время московское. В тихие часы бот молчит, а накопившееся пришлёт после них.</p>
-        </>
-      )}
+        <SettingRow
+          title="Сводка за неделю"
+          caption="Шаги на неделю и ближайшие дедлайны"
+          action={<Switch label="Сводка за неделю" checked={value.weekly_digest} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, weekly_digest: on })} />}
+        />
+        <SettingRow
+          title="Тихие часы"
+          caption={quiet ? 'В это время бот молчит, а накопившееся пришлёт после' : 'Бот пишет в любое время'}
+          action={<Switch label="Тихие часы" checked={quiet !== null} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, quiet_hours: on ? DEFAULT_QUIET_HOURS : null })} />}
+        >
+          {quiet && <QuietHoursFields value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />}
+        </SettingRow>
+      </ul>
       {save.isError && <Alert tone="error">{errorText(save.error)}</Alert>}
-    </Card>
+    </>
   )
 }
 
-function AnswersCard() {
-  const profile = useProfile()
-  if (profile.isPending) return <Spinner />
-  if (profile.isError) return <LoadError error={profile.error} onRetry={() => void profile.refetch()} />
-  const value = profile.data
-  return (
-    <Card className="stack">
-      <div className="row-between">
-        <h3>О тебе</h3>
-        <Link to="/start">{value ? 'Изменить' : 'Заполнить'}</Link>
-      </div>
-      <DomainSampleNotice />
-      {value ? (
-        <dl className="metric-list">
-          <div className="metric">
-            <dt>Учёба</dt>
-            <dd>{value.track === 'school' ? `Школа, ${value.grade} класс` : `Колледж, ${value.grade} курс`}</dd>
-          </div>
-          <div className="metric">
-            <dt>Регион</dt>
-            <dd>{value.region}</dd>
-          </div>
-          <div className="metric">
-            <dt>Время</dt>
-            <dd>{hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)} в неделю</dd>
-          </div>
-          <div className="metric">
-            <dt>Деньги</dt>
-            <dd>
-              {[
-                value.paid_prep ? 'Готов платить за курсы' : 'Только бесплатная подготовка',
-                value.track === 'school' ? (value.paid_tuition ? 'платное обучение рассматриваю' : 'только бюджет') : null,
-              ]
-                .filter(Boolean)
-                .join(', ')}
-            </dd>
-          </div>
-        </dl>
-      ) : (
-        <p className="muted">Ответы онбординга ещё не сохранены.</p>
-      )}
-      <div className="row">
-        <Link to="/achievements" className="btn btn-sm">
-          Достижения
-        </Link>
-        <Link to="/goal" className="btn btn-sm">
-          Цель
-        </Link>
-        <Link to="/admission" className="btn btn-sm">
-          Баллы и проходные
-        </Link>
-      </div>
-    </Card>
-  )
+/** Money in a few words, to fit on the right of a settings row. */
+function moneyShort(paidPrep: boolean, paidTuition: boolean, school: boolean): string {
+  const prep = paidPrep ? 'Курсы платно' : 'Только бесплатно'
+  return school ? `${prep}, ${paidTuition ? 'вуз и платно' : 'вуз на бюджет'}` : prep
 }
 
+/**
+ * The profile as a settings page: who the person is on top, then two short lists. The left one is about the route
+ * (goal, time, money, achievements), the right one about reminders (Telegram, calendar, what to send).
+ * Every line says its current value and opens the place where it changes.
+ */
 export function Profile() {
   const navigate = useNavigate()
   const me = useMe()
+  const profile = useProfile()
+  const goal = useGoal()
+  const achievements = useAchievements()
   const { logout } = useAuthActions()
+  const value = profile.data
+  const email = me.data?.email ?? ''
+  const achieved = achievements.data?.length ?? 0
   return (
-    <div className="stack-lg">
-      <PageHeader
-        title="Профиль"
-        lead={me.data?.email}
-        action={
-          <Button loading={logout.isPending} onClick={() => logout.mutate(undefined, { onSuccess: () => navigate('/login') })}>
-            Выйти
-          </Button>
-        }
-      />
+    <>
+      <PageHeader title="Профиль" />
       {logout.isError && <Alert tone="error">{errorText(logout.error)}</Alert>}
-      <div className="two-cols">
-        <div className="stack">
-          <AnswersCard />
-          <NotificationsCard />
+      <DomainSampleNotice />
+      {profile.isPending && <Spinner />}
+      {profile.isError && <LoadError error={profile.error} onRetry={() => void profile.refetch()} />}
+      <section className="card profile-hero">
+        <span className="avatar avatar-lg" aria-hidden>
+          {email.slice(0, 1).toUpperCase()}
+        </span>
+        <div className="grow">
+          <h2 className="profile-name">{email}</h2>
+          <small className="muted">{value ? `${studyLabel(value)} · ${value.region}` : 'Анкета ещё не заполнена'}</small>
         </div>
-        <div className="stack">
-          <TelegramCard />
-          <CalendarCard />
-        </div>
+      </section>
+      <div className="grid2 profile-grid">
+        <section className="card">
+          <h2 className="settings-head">Маршрут</h2>
+          <ul className="settings">
+            <SettingRow title="Анкета" value={value ? studyLabel(value) : 'Не заполнена'} to="/start" />
+            <SettingRow title="Цель" value={goal.data?.title ?? 'Не выбрана'} to="/goal" />
+            <SettingRow title="Время в неделю" value={value ? (hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)) : 'Не задано'} to="/conditions" />
+            <SettingRow title="Деньги" value={value ? moneyShort(value.paid_prep, value.paid_tuition, value.track === 'school') : 'Не задано'} to="/conditions" />
+            <SettingRow title="Достижения" value={achieved ? String(achieved) : 'Пока нет'} to="/achievements" />
+          </ul>
+          <Link to="/goal" className="textbtn settings-action">
+            Начать новый маршрут
+          </Link>
+        </section>
+        <section className="card">
+          <h2 className="settings-head">Уведомления</h2>
+          <ul className="settings">
+            <TelegramRow />
+            {me.data && <CalendarRow userId={me.data.id} />}
+          </ul>
+          <NotificationSettings />
+        </section>
       </div>
-    </div>
+      <div className="profile-exit">
+        <Button variant="ghost" loading={logout.isPending} onClick={() => logout.mutate(undefined, { onSuccess: () => navigate('/login') })}>
+          Выйти из аккаунта
+        </Button>
+      </div>
+    </>
   )
 }

@@ -17,7 +17,7 @@
 4px grid: 4,8,12,16,24,32,48,64. Controls radius 12; cards 20–24; large panels 24–32. Buttons height 40/48/56; content width 1200–1280 (graph canvas exception, fills available workspace); subtle shadow only overlays. Motion 150–250ms, disable nonessential animations with prefers-reduced-motion. Responsive typography at <768px: H1 28, display 36. No neon, glassmorphism, gratuitous gradients, decorative AI icons, badges or large marketing hero on authenticated dashboard.
 
 ## Shell
-Desktop sidebar 240px, main area max 1280 except roadmap, contextual inspector 360px (proposed defaults); header contains page title, profile and notifications. Mobile <768: drawer navigation, inspector as sheet, persistent accessible list/graph toggle. Keyboard navigation, focus restore on dialog/drawer close, 44px touch targets or equivalent spacing. No fixed widths that overflow mobile; tables can scroll within container.
+Desktop sidebar 224px (190px below 1100), main area max 1280 except roadmap, contextual inspector 360px (proposed defaults); header contains page title, profile and notifications. Mobile <768: bottom tab bar instead of the sidebar, inspector as sheet, persistent accessible list/graph toggle. Keyboard navigation, focus restore on dialog/drawer close, 44px touch targets or equivalent spacing. No fixed widths that overflow mobile; tables can scroll within container.
 
 Screens: dashboard (next action + goal + progress), roadmap, catalog, admissions portfolio and scenario compare, profile, achievements, calendar. P0 includes required profile/catalog/roadmap/portfolio/proposal screens, P1 enhancements per roadmap; full assistant P2. Avoid duplicate controls and competing yellow primary actions within same panel.
 

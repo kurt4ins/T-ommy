@@ -1,13 +1,17 @@
-import { Plus, X } from 'lucide-react'
+import { Award, Plus, X } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import { useAchievementActions, useAchievementOptions, useAchievements } from '../api/hooks'
 import type { Achievement, AchievementResult, Opportunity } from '../api/types'
 import { readIntent } from '../features/onboarding/draft'
 import { kindLabels, resultLabels, subjectLabel } from '../domain/labels'
+import { formatDate } from '../domain/format'
+import { StepCard } from '../features/route/StepCard'
+import { TaskRow } from '../features/route/TaskRow'
+import { usePlan } from '../features/route/usePlan'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Badge, Button, Card, Choice, EmptyState, Field, LoadError, PageHeader, Sheet, Spinner } from '../ui'
+import { Alert, Badge, Button, Card, Choice, Field, LoadError, PageHeader, Sheet, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
 /** What the achievement gives at admission, in words. Benefits tied to one program are counted on the admission screen. */
@@ -22,16 +26,13 @@ function benefitLines(achievement: Achievement): string[] {
   return [...new Set(lines.filter((line): line is string => line !== null))]
 }
 
-/** "What you already have": pick from the catalogue, nothing to rate or describe. Can be skipped. */
-export function Achievements() {
-  const navigate = useNavigate()
+function AddPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [text, setText] = useState('')
   const [custom, setCustom] = useState('')
   const [picking, setPicking] = useState<Opportunity | null>(null)
   const achievements = useAchievements()
   const options = useAchievementOptions(text)
-  const { add, remove } = useAchievementActions()
-  const next = () => navigate(readIntent() === 'unknown' ? '/feed' : '/')
+  const { add } = useAchievementActions()
   const taken = new Set(achievements.data?.map((item) => item.opportunity_id))
 
   function addCustom(event: FormEvent) {
@@ -42,40 +43,43 @@ export function Achievements() {
   }
 
   return (
-    <div className="stack-lg">
-      <PageHeader
-        title="Что уже было"
-        lead="Отметь олимпиады и курсы, которые ты уже прошёл. Навыки и льготы подставим сами. Можно пропустить и вернуться позже."
-        action={<Button variant="ghost" onClick={next}>Пропустить</Button>}
-      />
-      <DomainSampleNotice />
-      <div className="two-cols">
-        <Card className="stack">
-          <h3>Из каталога</h3>
-          <Field label="Поиск" type="search" value={text} onChange={(event) => setText(event.target.value)} placeholder="Например, олимпиада по информатике" />
+    <Sheet open={open} onClose={onClose} title={picking ? picking.title : 'Добавить достижение'} side>
+      {picking ? (
+        <Choice
+          legend="С каким результатом"
+          value={null}
+          onChange={(result: AchievementResult) => {
+            add.mutate({ opportunity_id: picking.id, title: null, result })
+            setPicking(null)
+          }}
+          options={(Object.keys(resultLabels) as AchievementResult[]).map((value) => ({ value, label: resultLabels[value] }))}
+        />
+      ) : (
+        <div className="stack">
+          <Field label="Поиск по каталогу" type="search" value={text} onChange={(event) => setText(event.target.value)} placeholder="Например, олимпиада по информатике" />
           {options.isPending && <Spinner />}
           {options.isError && <LoadError error={options.error} onRetry={() => void options.refetch()} />}
           {options.data?.length === 0 && <p className="muted">Не нашли такого в каталоге. Добавь одной строкой ниже.</p>}
-          <ul className="option-list">
+          <div>
             {options.data?.map((item) => (
-              <li key={item.id} className="option">
+              <div key={item.id} className="taskrow">
                 <div className="grow">
-                  <div className="option-title">{item.title}</div>
-                  <div className="caption">
+                  <b>{item.title}</b>
+                  <small>
                     {kindLabels[item.kind]} · {item.organization_name}
-                  </div>
+                  </small>
                 </div>
                 {taken.has(item.id) ? (
                   <Badge tone="success">Добавлено</Badge>
                 ) : (
-                  <Button size="sm" onClick={() => (item.kind === 'olympiad' ? setPicking(item) : add.mutate({ opportunity_id: item.id, title: null, result: 'participant' }))}>
+                  <Button size="sm" variant="outline" onClick={() => (item.kind === 'olympiad' ? setPicking(item) : add.mutate({ opportunity_id: item.id, title: null, result: 'participant' }))}>
                     <Plus size={16} aria-hidden />
                     Добавить
                   </Button>
                 )}
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
           <form className="row" onSubmit={addCustom}>
             <div className="grow">
               <Field label="Нет в каталоге? Впиши одной строкой" value={custom} onChange={(event) => setCustom(event.target.value)} maxLength={200} />
@@ -84,56 +88,119 @@ export function Achievements() {
               Добавить
             </Button>
           </form>
-          {(add.isError || remove.isError) && <Alert tone="error">{errorText(add.error ?? remove.error)}</Alert>}
-        </Card>
-        <div className="stack">
-          {achievements.isPending && <Spinner />}
-          {achievements.isError && <LoadError error={achievements.error} onRetry={() => void achievements.refetch()} />}
-          {achievements.data?.length === 0 && <EmptyState title="Пока пусто">Это нормально: маршрут построится с начального уровня.</EmptyState>}
-          {achievements.data && achievements.data.length > 0 && (
-            <Card className="stack">
-              <h3>Твои достижения</h3>
-              <ul className="option-list">
-                {achievements.data.map((item) => (
-                  <li key={item.id} className="option">
-                    <div className="grow">
-                      <div className="option-title">{item.title}</div>
-                      <div className="caption">{item.result === 'score' ? 'Результат записан' : resultLabels[item.result]}</div>
-                      {benefitLines(item).map((line) => (
-                        <div key={line} className="caption">
-                          {line}
-                        </div>
-                      ))}
-                    </div>
-                    {/* What a finished step of the plan gave stays: progress is never taken away. */}
-                    {item.step_id ? (
-                      <Badge>Из маршрута</Badge>
-                    ) : (
-                      <button type="button" className="icon-btn" aria-label={`Убрать: ${item.title}`} onClick={() => remove.mutate(item.id)}>
-                        <X size={18} aria-hidden />
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
+          {add.isError && <Alert tone="error">{errorText(add.error)}</Alert>}
+        </div>
+      )}
+    </Sheet>
+  )
+}
+
+function AchievementCard({ item, onRemove }: { item: Achievement; onRemove: () => void }) {
+  const lines = benefitLines(item)
+  return (
+    <Card as="article" className="op-card" aria-label={item.title}>
+      <div className="row-between">
+        <span className="brandicon brandicon-olympiad" aria-hidden>
+          <Award size={22} />
+        </span>
+        <Badge tone={item.step_id ? 'success' : item.opportunity_id ? 'neutral' : 'warning'}>{item.step_id ? 'Из маршрута' : item.opportunity_id ? 'Из каталога' : 'Записано тобой'}</Badge>
+      </div>
+      <h3>{item.title}</h3>
+      <p className="muted">{item.result === 'score' ? 'Результат записан' : resultLabels[item.result]}</p>
+      {lines.length > 0 && (
+        <div className="row">
+          {lines.map((line) => (
+            <Badge key={line} tone="brand">
+              {line}
+            </Badge>
+          ))}
+        </div>
+      )}
+      <div className="row-between op-actions">
+        <small className="muted">{item.obtained_on ? formatDate(item.obtained_on) : ''}</small>
+        {/* What a finished step of the plan gave stays: progress is never taken away. */}
+        {!item.step_id && (
+          <Button size="sm" variant="outline" aria-label={`Убрать: ${item.title}`} onClick={onRemove}>
+            <X size={16} aria-hidden /> Убрать
+          </Button>
+        )}
+      </div>
+    </Card>
+  )
+}
+
+/**
+ * Achievements as the prototype shows them: cards of what the person has, and the finished steps of the route.
+ * Right after the questionnaire the page is a step of it: "Дальше" leads on, the page can be skipped.
+ */
+export function Achievements() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const onboarding = Boolean((location.state as { onboarding?: boolean } | null)?.onboarding)
+  const [adding, setAdding] = useState(false)
+  const achievements = useAchievements()
+  const { remove } = useAchievementActions()
+  const { accepted, model } = usePlan()
+  const [selected, setSelected] = useState<string | null>(null)
+  const next = () => navigate(readIntent() === 'college' ? '/feed' : '/')
+  const done = model?.nodes.filter((node) => node.step.status === 'done') ?? []
+
+  return (
+    <>
+      <PageHeader
+        title="Достижения"
+        lead={onboarding ? 'Отметь олимпиады и курсы, которые ты уже прошёл. Навыки и льготы подставим сами. Можно пропустить и вернуться позже.' : 'Собирай результаты учёбы, олимпиады и курсы. Они пригодятся в разных маршрутах.'}
+        action={
+          <div className="row">
+            {onboarding && (
+              <Button variant="ghost" onClick={next}>
+                Пропустить
+              </Button>
+            )}
+            <Button variant="primary" onClick={() => setAdding(true)}>
+              <Plus size={18} aria-hidden /> Добавить достижение
+            </Button>
+          </div>
+        }
+      />
+      <DomainSampleNotice />
+      {achievements.isPending && <Spinner />}
+      {achievements.isError && <LoadError error={achievements.error} onRetry={() => void achievements.refetch()} />}
+      {remove.isError && <Alert tone="error">{errorText(remove.error)}</Alert>}
+      {achievements.data?.length === 0 && (
+        <div className="card empty empty-center">
+          <Award size={30} aria-hidden />
+          <h3>Пока пусто</h3>
+          <p className="muted">Это нормально: маршрут построится с начального уровня.</p>
+        </div>
+      )}
+      <div className="grid3">
+        {achievements.data?.map((item) => (
+          <AchievementCard key={item.id} item={item} onRemove={() => remove.mutate(item.id)} />
+        ))}
+      </div>
+      {onboarding && (
+        <div className="row onboarding-next">
           <Button variant="primary" size="lg" onClick={next}>
             Дальше
           </Button>
         </div>
-      </div>
-      <Sheet open={picking !== null} onClose={() => setPicking(null)} title={picking?.title ?? ''}>
-        <Choice
-          legend="С каким результатом"
-          value={null}
-          onChange={(result: AchievementResult) => {
-            if (picking) add.mutate({ opportunity_id: picking.id, title: null, result })
-            setPicking(null)
-          }}
-          options={(Object.keys(resultLabels) as AchievementResult[]).map((value) => ({ value, label: resultLabels[value] }))}
-        />
-      </Sheet>
-    </div>
+      )}
+      {accepted.data && model && (
+        <>
+          <div className="section-title">
+            <h2>Выполненные шаги</h2>
+          </div>
+          <section className="card">
+            {done.length === 0 && <p className="muted">Пока нет завершённых шагов.</p>}
+            {done.map((node) => (
+              <TaskRow key={node.id} node={node} onOpen={setSelected} />
+            ))}
+          </section>
+          <StepCard node={model.nodes.find((node) => node.id === selected) ?? null} onClose={() => setSelected(null)} />
+        </>
+      )}
+      <AddPanel open={adding} onClose={() => setAdding(false)} />
+    </>
   )
 }

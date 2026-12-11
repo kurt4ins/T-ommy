@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Opportunity } from '../api/types'
-import { daysUntil, goalIntent, hoursOption, hoursRangeLabel, nearestDeadlines, parseStudy, regionValid, studyLabel, studyValue, summarizePrograms } from './onboarding'
+import { availableIntents, daysUntil, goalIntent, hoursOption, hoursRangeLabel, nearestDeadlines, parseStudy, regionValid, spoStage, studyLabel, studyValue, summarizePrograms } from './onboarding'
 
 const opportunity = (id: string, deadline_on: string | null, extra: Partial<Opportunity> = {}) => ({ id, title: id, deadline_on, is_stale: false, ...extra }) as Opportunity
 
@@ -17,10 +17,19 @@ describe('onboarding answers', () => {
 
   it('names the study the way people say it', () => {
     expect(studyLabel({ track: 'school', grade: 11 })).toBe('11 класс')
-    expect(studyLabel({ track: 'spo', grade: 1 })).toBe('1 курс колледжа')
+    expect(studyLabel({ track: 'spo', grade: 1 })).toBe('Колледж, не выпускной курс')
+    expect(studyLabel({ track: 'spo', grade: 4 })).toBe('Выпускной курс колледжа')
+    expect(studyLabel({ track: 'spo', grade: 5 })).toBe('Колледж окончен')
+    expect(spoStage(3)).toBe('studying')
   })
 
-  it('offers a university to a school student and an internship to a college student', () => {
+  it('offers a college only after the 9th grade, a university after the 11th grade or a college, an internship from the 10th grade', () => {
+    expect(availableIntents({ track: 'school', grade: 8 })).toEqual(['college', 'university'])
+    expect(availableIntents({ track: 'school', grade: 9 })).toEqual(['college', 'university'])
+    expect(availableIntents({ track: 'school', grade: 10 })).toEqual(['university', 'internship'])
+    expect(availableIntents({ track: 'school', grade: 11 })).toEqual(['university', 'internship'])
+    expect(availableIntents({ track: 'spo', grade: 2 })).toEqual(['university', 'internship'])
+    expect(availableIntents({ track: 'spo', grade: 5 })).toEqual(['university', 'internship'])
     expect(goalIntent('school')).toBe('university')
     expect(goalIntent('spo')).toBe('internship')
   })

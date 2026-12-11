@@ -60,7 +60,8 @@ export function Conditions() {
 
   const set = (patch: Partial<Answers>) => setAnswers({ ...answers, ...patch })
   const intent = draft?.intent ?? null
-  const tuitionAsked = study.track === 'school' && intent !== 'internship'
+  // Paid tuition is a question about a university.
+  const tuitionAsked = intent ? intent === 'university' : study.track === 'school'
   const complete = [
     regionValid(answers.region),
     answers.hours !== null,
@@ -81,7 +82,7 @@ export function Conditions() {
       paid_tuition: tuitionAsked && answers.paidTuition === 'yes',
     })
     clearDraft()
-    navigate(profile ? '/profile' : '/achievements')
+    navigate(profile ? '/profile' : '/achievements', { state: { onboarding: !profile } })
   }
 
   const screens = [
@@ -163,7 +164,7 @@ export function Conditions() {
   const screen = screens[step]!
 
   return (
-    <Wizard>
+    <Wizard size="quiz">
       <QuizStep
         step={step}
         total={STEPS}
