@@ -1,7 +1,8 @@
-"""First filling of the catalog: the list of sources and the small hand-verified data set.
+"""Filling of the catalog: the list of sources and the small hand-verified data set.
 
-Everything here is safe to repeat: what already exists is left as it is, so a later run
-never overwrites what the crawler or a person has changed since.
+Everything here is safe to repeat. A record that came from this data set follows it: when the
+set changes, the record gets a new version by the usual rules of the catalog. A record the
+crawler or a person has changed since is left as it is, and so are programs that already exist.
 """
 
 import json
@@ -12,6 +13,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator.modules.accompaniment import interface as accompaniment
 from tnavigator.modules.catalog.application import publishing
 from tnavigator.modules.catalog.domain import snapshot as snapshots
 from tnavigator.modules.catalog.domain.extraction import title_key
@@ -36,7 +38,7 @@ def load_seed_file(name: str) -> dict[str, Any]:
 
 
 async def seed_catalog(session: AsyncSession) -> dict[str, int]:
-    """Sources first, then the hand-verified records. Returns how many rows of each kind were added."""
+    """Sources first, then the hand-verified records. Returns how many rows of each kind were added or updated."""
     added = await seed_sources(session, load_seed_file("sources.json"))
     added.update(await seed_fixtures(session, load_seed_file("fixtures.json")))
     return added
@@ -72,7 +74,7 @@ async def seed_sources(session: AsyncSession, data: dict[str, Any]) -> dict[str,
 
 
 async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str, int]:
-    added = {"programs": 0, "opportunities": 0}
+    added = {"programs": 0, "opportunities": 0, "updated": 0}
     for entry in data["programs"]:
         organization = await _organization(session, entry["organization"])
         if await repository.find_program(session, organization.id, entry["name"]) is not None:
@@ -95,20 +97,8 @@ async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str
     for entry in data["opportunities"]:
         organization = await _organization(session, entry["organization"])
         siblings = await repository.opportunities_of_organization(session, organization.id)
-        if any(title_key(o.title) == title_key(entry["title"]) for o in siblings):
-            continue
-        source_id = await session.scalar(select(SourceModel.id).where(SourceModel.url == entry["source_url"]))
         verified_on = entry.get("verified_on") or data["verified_on"]  # a record checked later says so itself
-        opportunity = OpportunityModel(
-            organization_id=organization.id,
-            source_id=source_id,
-            kind=entry["kind"],
-            title=entry["title"],
-            url=entry["url"],
-            status=OpportunityStatus.PENDING,
-        )
-        session.add(opportunity)
-        await session.flush()
+        verified_at = datetime.fromisoformat(verified_on).replace(hour=12, tzinfo=UTC)
         snapshot = snapshots.canonical(
             {
                 **entry,
@@ -129,24 +119,87 @@ async def seed_fixtures(session: AsyncSession, data: dict[str, Any]) -> dict[str
                 ],
             }
         )
+        checks = {"passed": True, "manual": {"verified_on": verified_on, "note": entry["note"]}}
+        excerpt = "\n".join(entry["excerpt"])
+        existing = next((o for o in siblings if title_key(o.title) == title_key(entry["title"])), None)
+        if existing is not None:
+            added["updated"] += await _follow_the_set(
+                session, existing, snapshot=snapshot, excerpt=excerpt, checks=checks, verified_at=verified_at
+            )
+            continue
+        source_id = await session.scalar(select(SourceModel.id).where(SourceModel.url == entry["source_url"]))
+        opportunity = OpportunityModel(
+            organization_id=organization.id,
+            source_id=source_id,
+            kind=entry["kind"],
+            title=entry["title"],
+            url=entry["url"],
+            status=OpportunityStatus.PENDING,
+        )
+        session.add(opportunity)
+        await session.flush()
         version = OpportunityVersionModel(
             opportunity_id=opportunity.id,
             version=1,
             snapshot=snapshot,
             diff=None,
-            source_excerpt="\n".join(entry["excerpt"]),
-            checks={"passed": True, "manual": {"verified_on": verified_on, "note": entry["note"]}},
+            source_excerpt=excerpt,
+            checks=checks,
             status=VersionStatus.AUTO_PUBLISHED,
         )
         session.add(version)
         await session.flush()
         await publishing.apply_snapshot(session, opportunity, snapshot)
         opportunity.status = OpportunityStatus.PUBLISHED
-        opportunity.verified_at = datetime.fromisoformat(verified_on).replace(hour=12, tzinfo=UTC)
+        opportunity.verified_at = verified_at
         opportunity.current_version = 1
         added["opportunities"] += 1
     await session.flush()
     return added
+
+
+async def _follow_the_set(
+    session: AsyncSession,
+    opportunity: OpportunityModel,
+    *,
+    snapshot: snapshots.Snapshot,
+    excerpt: str,
+    checks: dict[str, Any],
+    verified_at: datetime,
+) -> int:
+    """Brings a record that came from the data set up to the set. Returns 1 when a new version was published.
+
+    The record is ours to update only while its latest version is the published one and was written
+    from the data set: anything the crawler or a person did after that wins over the set.
+    """
+    latest = await repository.latest_version(session, opportunity.id)
+    from_the_set = (
+        latest is not None
+        and latest.version == opportunity.current_version
+        and latest.status == VersionStatus.AUTO_PUBLISHED
+        and "manual" in (latest.checks or {})
+    )
+    if not from_the_set or opportunity.status != OpportunityStatus.PUBLISHED:
+        return 0
+    previous = await publishing.current_snapshot(session, opportunity)
+    changes = snapshots.diff(previous, snapshot)
+    if not changes:
+        return 0
+    version = OpportunityVersionModel(
+        opportunity_id=opportunity.id,
+        version=await publishing.next_version_number(session, opportunity),
+        snapshot=snapshot,
+        diff=changes,
+        source_excerpt=excerpt,
+        checks=checks,
+        status=VersionStatus.AUTO_PUBLISHED,
+    )
+    session.add(version)
+    await session.flush()
+    await publishing.publish(
+        session, opportunity, version, previous=previous, now=verified_at, origin=accompaniment.EventOrigin.STAFF
+    )
+    return 1
 
 
 async def _organization(session: AsyncSession, name: str) -> OrganizationModel:
