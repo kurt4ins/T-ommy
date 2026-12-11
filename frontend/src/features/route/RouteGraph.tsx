@@ -193,8 +193,9 @@ export function RouteGraph({ model, summary = null, onSelect, onLayoutError, pre
           preventScrolling={false}
           deleteKeyCode={null}
           fitView
-          fitViewOptions={{ padding: 0.2 }}
+          fitViewOptions={{ padding: 0.2, maxZoom: 1.1 }}
           minZoom={0.1}
+          maxZoom={1.1}
           proOptions={{ hideAttribution: true }}
           aria-hidden
         />

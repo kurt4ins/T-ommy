@@ -336,6 +336,7 @@ textarea.input {
 }
 
 .check {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--nav-space-3);
@@ -344,12 +345,46 @@ textarea.input {
   cursor: pointer;
 }
 
-.check input {
-  flex: none;
+.check-input {
+  position: absolute;
   width: 22px;
   height: 22px;
-  margin: 1px 0 0;
-  accent-color: var(--nav-text);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.check-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 2px solid var(--nav-control-border);
+  border-radius: 7px;
+  background: var(--nav-surface);
+  color: transparent;
+  transition: background var(--nav-motion-fast), border-color var(--nav-motion-fast);
+}
+
+.check:hover .check-box {
+  border-color: var(--nav-brand-border);
+}
+
+.check-input:checked + .check-box {
+  border-color: var(--nav-brand-border);
+  background: var(--nav-brand);
+  color: var(--nav-text-strong);
+}
+
+.check-input:focus-visible + .check-box {
+  outline: 2px solid var(--nav-focus);
+  outline-offset: 2px;
+}
+
+.check-input:disabled + .check-box {
+  opacity: 0.6;
 }
 
 .choice {

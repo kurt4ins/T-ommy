@@ -473,36 +473,6 @@ button.textbtn {
 }
 
 /* A small still copy of the route by stages; the whole block opens "Мой маршрут". */
-.mini-route {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 230px;
-  overflow: hidden;
-  border: 1px solid var(--nav-brand-line);
-  border-radius: 18px;
-  background: var(--nav-brand-paper);
-  color: var(--nav-text);
-  text-decoration: none;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-a.mini-route:hover,
-a.mini-route:focus-visible {
-  box-shadow: var(--nav-shadow-card-hover);
-  transform: translateY(-1px);
-}
-
-.mini-route-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--nav-muted);
-}
-
 .mini-route-body {
   position: relative;
   flex: 1;
@@ -513,8 +483,62 @@ a.mini-route:focus-visible {
   pointer-events: none;
 }
 
-.hero:has(.mini-route) {
-  grid-template-columns: 1fr 1.05fr;
+.mini-route-body .react-flow {
+  background: transparent;
+}
+
+.hero-route {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-height: 0;
+  padding: 26px 28px 20px;
+  color: var(--nav-text);
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+a.hero-route:hover,
+a.hero-route:focus-visible {
+  box-shadow: var(--nav-shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.hero-route-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-title {
+  display: block;
+  margin-top: 6px;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  color: var(--nav-text-strong);
+}
+
+.hero-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--nav-surface);
+  color: var(--nav-text-strong);
+}
+
+.hero-route .mini-route-body {
+  overflow: hidden;
+  min-height: 230px;
+  border: 1px solid var(--nav-brand-line);
+  border-radius: 18px;
+  background: var(--nav-brand-paper);
 }
 
 /* A stage in the home-page copy of the route: smaller than on the map, the text still readable. */
@@ -544,14 +568,6 @@ a.mini-route:focus-visible {
 
 .rf-mini.rf-done {
   border-color: var(--nav-success);
-}
-
-.mini-route-empty {
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-  color: var(--nav-muted);
 }
 
 .stats {
@@ -1145,8 +1161,12 @@ a.mini-route:focus-visible {
     font-size: 14px;
   }
 
-  .hero-art {
-    display: none;
+  .hero-title {
+    font-size: 25px;
+  }
+
+  .hero-route .mini-route-body {
+    min-height: 180px;
   }
 
   .stats {
@@ -1418,7 +1438,15 @@ a.mini-route:focus-visible {
 }
 
 .profile-grid {
-  align-items: start;
+  align-items: stretch;
+}
+
+/* Both lists are the same size: equal columns, and each card fills the row's height. */
+.profile-grid > .card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
 }
 
 .profile-grid h2 {
@@ -1463,7 +1491,7 @@ a.mini-route:focus-visible {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--nav-brand-soft);
+  background: var(--nav-brand);
   color: var(--nav-text-strong);
 }
 
@@ -1505,6 +1533,35 @@ a.mini-route:focus-visible {
 
 .notify-settings h3 {
   margin: 0;
+}
+
+/* What to send: rows like the questionnaire's options, yellow when on. */
+.notify-settings .check {
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--nav-border);
+  border-radius: var(--nav-radius-control);
+  background: var(--nav-surface);
+  transition: background var(--nav-motion-fast), border-color var(--nav-motion-fast);
+}
+
+.notify-settings .check:hover {
+  background: var(--nav-bg);
+}
+
+.notify-settings .check:has(.check-input:checked) {
+  border-color: var(--nav-brand-border);
+  background: var(--nav-brand-soft);
+}
+
+.notify-settings .check-box {
+  margin-top: 0;
+}
+
+.notify-settings .check-input {
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .profile-exit {

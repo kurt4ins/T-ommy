@@ -6,7 +6,6 @@ import { useAdmission, useFeed, useProfile } from '../api/hooks'
 import { availableSteps, isBlocked } from '../domain/availability'
 import { plural } from '../domain/format'
 import { progressOf } from '../domain/graph'
-import { strategyLabels } from '../domain/labels'
 import { stagesGraph } from '../domain/levels'
 import { studyLabel } from '../domain/onboarding'
 import { OpportunityCard } from '../features/feed/OpportunityCard'
@@ -100,42 +99,43 @@ export function Home() {
     <>
       <PageHeader eyebrow="Твой личный навигатор" title="Привет!" lead={[study, goal.data?.title].filter(Boolean).join(' · ') || 'Начнём с цели'} />
       <DomainSampleNotice />
-      <section className="hero">
-        <div>
-          <div className="eyebrow hero-eyebrow">Твоё направление</div>
-          <h1>{title}</h1>
-          <p>
-            {version
-              ? `${strategyLabels[version.strategy]}. Маршрут состоит из конкретных шагов, которые можно делать в своём темпе.`
-              : goal.data
-                ? 'Цель выбрана. Осталось сравнить маршруты и выбрать один.'
-                : 'Выбери цель, и соберём маршрут из конкретных шагов.'}
-          </p>
-          <div className="row">
-            <Link to={version ? '/route' : goal.data ? '/strategies' : '/goal'} className="btn btn-primary">
-              {version ? 'Открыть маршрут' : goal.data ? 'Сравнить маршруты' : 'Выбрать цель'} <ArrowRight size={20} aria-hidden />
-            </Link>
-            <Link to="/start" className="btn btn-outline">
-              <Pencil size={18} aria-hidden /> Уточнить анкету
-            </Link>
-          </div>
-        </div>
-        {model && stages && stages.nodes.length > 0 && !previewFailed ? (
-          <Link to="/route" className="mini-route" aria-label="Открыть «Мой маршрут»">
-            <span className="mini-route-head">
-              <span>Твой маршрут по этапам</span>
-              <ArrowRight size={16} aria-hidden />
+      {model && stages && stages.nodes.length > 0 && !previewFailed ? (
+        <Link to="/route" className="hero hero-route" aria-label={`Твоё направление: ${title}. Открыть «Мой маршрут»`}>
+          <span className="hero-route-head">
+            <span>
+              <span className="eyebrow hero-eyebrow">Твоё направление</span>
+              <span className="hero-title">{title}</span>
             </span>
-            <span className="mini-route-body">
-              <Suspense fallback={<Spinner label="Рисуем маршрут" />}>
-                <RouteGraph model={model} summary={stages} preview onSelect={() => undefined} onLayoutError={() => setPreviewFailed(true)} />
-              </Suspense>
+            <span className="hero-go" aria-hidden>
+              <ArrowRight size={22} />
             </span>
-          </Link>
-        ) : (
-          <div className="mini-route mini-route-empty">{version ? 'Открой маршрут, чтобы увидеть шаги.' : 'Здесь появится твой маршрут, когда выберешь его.'}</div>
-        )}
-      </section>
+          </span>
+          <span className="mini-route-body">
+            <Suspense fallback={<Spinner label="Рисуем маршрут" />}>
+              <RouteGraph model={model} summary={stages} preview onSelect={() => undefined} onLayoutError={() => setPreviewFailed(true)} />
+            </Suspense>
+          </span>
+        </Link>
+      ) : (
+        <section className="hero hero-route">
+          <span className="hero-route-head">
+            <span>
+              <span className="eyebrow hero-eyebrow">Твоё направление</span>
+              <span className="hero-title">{title}</span>
+            </span>
+            {!version && (
+              <Link to={goal.data ? '/strategies' : '/goal'} className="btn btn-primary">
+                {goal.data ? 'Выбрать маршрут' : 'Выбрать цель'} <ArrowRight size={20} aria-hidden />
+              </Link>
+            )}
+            {version && (
+              <Link to="/route" className="btn btn-primary">
+                Открыть маршрут <ArrowRight size={20} aria-hidden />
+              </Link>
+            )}
+          </span>
+        </section>
+      )}
       <div className="stats">
         <div className="stat">
           <div className="stat-icon">

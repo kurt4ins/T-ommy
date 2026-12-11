@@ -20,7 +20,7 @@ import { hoursRangeLabel, studyLabel } from '../domain/onboarding'
 import { CalendarPanel } from '../features/calendar/CalendarButton'
 import { useCalendarMark } from '../features/calendar/subscription'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Button, Checkbox, Field, LoadError, PageHeader, SampleDataNotice, Spinner } from '../ui'
+import { Alert, Button, Checkbox, LoadError, PageHeader, SampleDataNotice, Select, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
 
 /** What the server uses until the person saves their own. */
@@ -156,19 +156,33 @@ function CalendarRow({ userId }: { userId: string }) {
   )
 }
 
-/** Quiet hours as two times. Saved when both are valid; the time zone is the server's (Moscow). */
+/** Every half hour of the day in 24-hour form, and the saved time if it falls between them. */
+function timeOptions(current: string): string[] {
+  const times = Array.from({ length: 48 }, (_, index) => `${String(Math.floor(index / 2)).padStart(2, '0')}:${index % 2 ? '30' : '00'}`)
+  return times.includes(current) ? times : [...times, current].sort()
+}
+
+/** Quiet hours as two times in 24-hour form, saved as soon as one changes. The time zone is the server's (Moscow). */
 function QuietHoursFields({ value, disabled, onSave }: { value: QuietHours; disabled: boolean; onSave: (value: QuietHours) => void }) {
-  const [from, setFrom] = useState(value.from)
-  const [to, setTo] = useState(value.to)
-  const valid = TIME.test(from) && TIME.test(to) && from !== to
-  const changed = from !== value.from || to !== value.to
+  const pick = (from: string, to: string) => {
+    if (TIME.test(from) && TIME.test(to) && from !== to) onSave({ from, to })
+  }
   return (
     <div className="row quiet-hours">
-      <Field label="С" type="time" value={from} onChange={(event) => setFrom(event.target.value)} disabled={disabled} />
-      <Field label="До" type="time" value={to} onChange={(event) => setTo(event.target.value)} disabled={disabled} />
-      <Button size="sm" disabled={!valid || !changed || disabled} onClick={() => onSave({ from, to })} style={{ alignSelf: 'flex-end' }}>
-        Сохранить
-      </Button>
+      <Select label="С" value={value.from} disabled={disabled} onChange={(event) => pick(event.target.value, value.to)}>
+        {timeOptions(value.from).map((time) => (
+          <option key={time} value={time} disabled={time === value.to}>
+            {time}
+          </option>
+        ))}
+      </Select>
+      <Select label="До" value={value.to} disabled={disabled} onChange={(event) => pick(value.from, event.target.value)}>
+        {timeOptions(value.to).map((time) => (
+          <option key={time} value={time} disabled={time === value.from}>
+            {time}
+          </option>
+        ))}
+      </Select>
     </div>
   )
 }
@@ -195,7 +209,7 @@ function NotificationSettings() {
       </div>
       {quiet && (
         <>
-          <QuietHoursFields key={`${quiet.from}-${quiet.to}`} value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />
+          <QuietHoursFields value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />
           <p className="caption">Время московское. В тихие часы бот молчит, а накопившееся пришлёт после них.</p>
         </>
       )}

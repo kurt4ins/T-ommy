@@ -1,4 +1,4 @@
-import { CircleAlert, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react'
+import { Check, CircleAlert, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react'
 import {
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
@@ -120,10 +120,14 @@ export function Select({ label, id, children, ...rest }: SelectProps) {
   )
 }
 
+/** A checkbox drawn as the questionnaire draws its options: a rounded box that turns yellow with a check. */
 export function Checkbox({ label, ...rest }: { label: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="check">
-      <input type="checkbox" {...rest} />
+      <input type="checkbox" className="check-input" {...rest} />
+      <span className="check-box" aria-hidden>
+        <Check size={15} strokeWidth={3} />
+      </span>
       <span>{label}</span>
     </label>
   )
