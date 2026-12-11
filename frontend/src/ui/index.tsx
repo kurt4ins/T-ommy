@@ -294,3 +294,13 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
     </span>
   )
 }
+
+/** An on/off switch for a setting that applies at once. Read as a switch by assistive technology. */
+export function Switch({ label, checked, disabled, onChange }: { label: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
+  return (
+    <label className="switch">
+      <input type="checkbox" role="switch" aria-label={label} checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
+      <span className="switch-track" aria-hidden />
+    </label>
+  )
+}

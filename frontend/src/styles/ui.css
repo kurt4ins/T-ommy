@@ -369,11 +369,11 @@ textarea.input {
 }
 
 .check:hover .check-box {
-  border-color: var(--nav-brand-border);
+  border-color: var(--nav-muted);
 }
 
 .check-input:checked + .check-box {
-  border-color: var(--nav-brand-border);
+  border-color: var(--nav-brand);
   background: var(--nav-brand);
   color: var(--nav-text-strong);
 }
@@ -1708,9 +1708,6 @@ textarea.input {
   font-variant-numeric: tabular-nums;
 }
 
-.quiet-hours > .field {
-  flex: 0 1 8rem;
-}
 
 /* A program's count holds a table: wider columns than ordinary cards. */
 .admission-grid {

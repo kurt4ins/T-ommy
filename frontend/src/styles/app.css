@@ -1531,37 +1531,89 @@ a.hero-route:focus-visible {
   display: none;
 }
 
-.notify-settings h3 {
-  margin: 0;
+.settings-title {
+  margin: 20px 0 4px;
 }
 
-/* What to send: rows like the questionnaire's options, yellow when on. */
-.notify-settings .check {
+.quiet-hours {
+  display: flex;
   align-items: center;
-  margin-bottom: 8px;
-  padding: 12px 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.time-select {
+  min-height: 36px;
+  padding: 0 10px;
   border: 1px solid var(--nav-border);
-  border-radius: var(--nav-radius-control);
+  border-radius: 10px;
   background: var(--nav-surface);
-  transition: background var(--nav-motion-fast), border-color var(--nav-motion-fast);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--nav-text);
+  cursor: pointer;
 }
 
-.notify-settings .check:hover {
-  background: var(--nav-bg);
+.time-select:focus-visible {
+  outline: 2px solid var(--nav-focus);
+  outline-offset: 2px;
 }
 
-.notify-settings .check:has(.check-input:checked) {
-  border-color: var(--nav-brand-border);
-  background: var(--nav-brand-soft);
+/* On/off switch: grey track, yellow when on, a white knob. */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  cursor: pointer;
 }
 
-.notify-settings .check-box {
-  margin-top: 0;
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.notify-settings .check-input {
-  top: 50%;
-  transform: translateY(-50%);
+.switch-track {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--nav-control-border);
+  transition: background var(--nav-motion-fast);
+}
+
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--nav-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  transition: transform var(--nav-motion-fast);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--nav-brand);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(18px);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--nav-focus);
+  outline-offset: 2px;
+}
+
+.switch input:disabled + .switch-track {
+  opacity: 0.6;
 }
 
 .profile-exit {

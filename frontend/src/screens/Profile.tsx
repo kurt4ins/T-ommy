@@ -1,4 +1,4 @@
-import { Award, CalendarDays, Check, ChevronRight, Clock, LogOut, Pencil, Route as RouteIcon, Send, Target, Wallet } from 'lucide-react'
+import { Award, BellRing, CalendarDays, Check, ChevronRight, Clock, ListChecks, LogOut, Moon, Pencil, Route as RouteIcon, Send, Target, Wallet } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -20,7 +20,7 @@ import { hoursRangeLabel, studyLabel } from '../domain/onboarding'
 import { CalendarPanel } from '../features/calendar/CalendarButton'
 import { useCalendarMark } from '../features/calendar/subscription'
 import { DomainSampleNotice } from '../layout/Shell'
-import { Alert, Button, Checkbox, LoadError, PageHeader, SampleDataNotice, Select, Spinner } from '../ui'
+import { Alert, Button, LoadError, PageHeader, SampleDataNotice, Spinner, Switch } from '../ui'
 import { errorText } from '../ui/errors'
 
 /** What the server uses until the person saves their own. */
@@ -167,26 +167,27 @@ function QuietHoursFields({ value, disabled, onSave }: { value: QuietHours; disa
   const pick = (from: string, to: string) => {
     if (TIME.test(from) && TIME.test(to) && from !== to) onSave({ from, to })
   }
+  const select = (label: string, current: string, other: string, onPick: (time: string) => void) => (
+    <select className="time-select" aria-label={label} value={current} disabled={disabled} onChange={(event) => onPick(event.target.value)}>
+      {timeOptions(current).map((time) => (
+        <option key={time} value={time} disabled={time === other}>
+          {time}
+        </option>
+      ))}
+    </select>
+  )
   return (
-    <div className="row quiet-hours">
-      <Select label="С" value={value.from} disabled={disabled} onChange={(event) => pick(event.target.value, value.to)}>
-        {timeOptions(value.from).map((time) => (
-          <option key={time} value={time} disabled={time === value.to}>
-            {time}
-          </option>
-        ))}
-      </Select>
-      <Select label="До" value={value.to} disabled={disabled} onChange={(event) => pick(value.from, event.target.value)}>
-        {timeOptions(value.to).map((time) => (
-          <option key={time} value={time} disabled={time === value.from}>
-            {time}
-          </option>
-        ))}
-      </Select>
+    <div className="quiet-hours">
+      <span>с</span>
+      {select('Тихие часы с', value.from, value.to, (time) => pick(time, value.to))}
+      <span>до</span>
+      {select('Тихие часы до', value.to, value.from, (time) => pick(value.from, time))}
+      <span className="muted">по Москве</span>
     </div>
   )
 }
 
+/** What the bot sends, as switches in the same list as Telegram and the calendar. */
 function NotificationSettings() {
   const settings = useNotificationSettings()
   const save = useSaveNotificationSettings()
@@ -195,26 +196,32 @@ function NotificationSettings() {
   const value = settings.data
   const quiet = value.quiet_hours
   return (
-    <div className="stack-sm notify-settings">
-      <h3>Что присылать</h3>
-      <div>
-        <Checkbox label="Напоминания о дедлайнах: за 7 дней и за день" checked={value.deadline_reminders} disabled={save.isPending} onChange={(event) => save.mutate({ ...value, deadline_reminders: event.target.checked })} />
-        <Checkbox label="Сводка за неделю" checked={value.weekly_digest} disabled={save.isPending} onChange={(event) => save.mutate({ ...value, weekly_digest: event.target.checked })} />
-        <Checkbox
-          label={quiet ? `Не беспокоить с ${quiet.from} до ${quiet.to}` : 'Не беспокоить ночью'}
-          checked={quiet !== null}
-          disabled={save.isPending}
-          onChange={(event) => save.mutate({ ...value, quiet_hours: event.target.checked ? DEFAULT_QUIET_HOURS : null })}
+    <>
+      <h3 className="settings-title">Что присылать</h3>
+      <ul className="settings">
+        <SettingRow
+          icon={<BellRing size={20} />}
+          title="Дедлайны"
+          value="Напомним за 7 дней и за день"
+          action={<Switch label="Напоминания о дедлайнах" checked={value.deadline_reminders} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, deadline_reminders: on })} />}
         />
-      </div>
-      {quiet && (
-        <>
-          <QuietHoursFields value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />
-          <p className="caption">Время московское. В тихие часы бот молчит, а накопившееся пришлёт после них.</p>
-        </>
-      )}
+        <SettingRow
+          icon={<ListChecks size={20} />}
+          title="Сводка за неделю"
+          value="Шаги на неделю и ближайшие дедлайны"
+          action={<Switch label="Сводка за неделю" checked={value.weekly_digest} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, weekly_digest: on })} />}
+        />
+        <SettingRow
+          icon={<Moon size={20} />}
+          title="Тихие часы"
+          value={quiet ? 'Ночью бот молчит, а накопившееся пришлёт утром' : 'Бот пишет в любое время'}
+          action={<Switch label="Тихие часы" checked={quiet !== null} disabled={save.isPending} onChange={(on) => save.mutate({ ...value, quiet_hours: on ? DEFAULT_QUIET_HOURS : null })} />}
+        >
+          {quiet && <QuietHoursFields value={quiet} disabled={save.isPending} onSave={(quiet_hours) => save.mutate({ ...value, quiet_hours })} />}
+        </SettingRow>
+      </ul>
       {save.isError && <Alert tone="error">{errorText(save.error)}</Alert>}
-    </div>
+    </>
   )
 }
 
@@ -279,7 +286,6 @@ export function Profile() {
             <TelegramRow />
             {me.data && <CalendarRow userId={me.data.id} />}
           </ul>
-          <div className="divider" />
           <NotificationSettings />
         </section>
       </div>
