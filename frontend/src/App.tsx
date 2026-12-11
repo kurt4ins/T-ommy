@@ -1,15 +1,73 @@
-/** Placeholder: screens arrive with the frontend work. */
-export function App() {
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+
+import { useAcceptedVersion, useGoal, useMe, useProfile } from './api/hooks'
+import { readIntent } from './features/onboarding/draft'
+import { NotFound, Shell } from './layout/Shell'
+import { Achievements } from './screens/Achievements'
+import { Login, Register } from './screens/Auth'
+import { Feed } from './screens/Feed'
+import { GoalSetup } from './screens/GoalSetup'
+import { Onboarding } from './screens/Onboarding'
+import { Profile } from './screens/Profile'
+import { Replan } from './screens/Replan'
+import { RouteScreen } from './screens/RouteScreen'
+import { Staff } from './screens/Staff'
+import { Strategies } from './screens/Strategies'
+import { LoadError, Spinner } from './ui'
+
+/** Sends the person to the next thing to do: onboarding, goal, strategies or the route. */
+function Home() {
+  const me = useMe()
+  const signedIn = Boolean(me.data)
+  const profile = useProfile()
+  const goal = useGoal()
+  const accepted = useAcceptedVersion()
+
+  if (me.isPending) return <Spinner />
+  if (me.isError) return <LoadError error={me.error} onRetry={() => void me.refetch()} />
+  if (!signedIn) return <Navigate to="/start" replace />
+  if (profile.isPending || goal.isPending || accepted.isPending) return <Spinner />
+  const failed = [profile, goal, accepted].find((query) => query.isError)
+  if (failed) return <LoadError error={failed.error} onRetry={() => void failed.refetch()} />
+  if (!profile.data) return <Navigate to="/start" replace />
+  if (accepted.data) return <Navigate to="/route" replace />
+  if (goal.data) return <Navigate to="/strategies" replace />
+  return <Navigate to={readIntent() === 'unknown' ? '/feed' : '/goal'} replace />
+}
+
+export function AppRoutes() {
   return (
-    <main
-      style={{
-        maxWidth: 'var(--nav-content-max)',
-        margin: '0 auto',
-        padding: 'var(--nav-space-8) var(--nav-space-4)',
-      }}
-    >
-      <h1 style={{ fontSize: 'var(--nav-h1)', margin: 0 }}>Т-Навигатор</h1>
-      <p style={{ color: 'var(--nav-muted)' }}>Каркас фронтенда. Экраны появятся позже.</p>
-    </main>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/start" element={<Onboarding />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
+      <Route element={<Shell />}>
+        <Route path="/achievements" element={<Achievements />} />
+        <Route path="/goal" element={<GoalSetup />} />
+        <Route path="/strategies" element={<Strategies />} />
+        <Route path="/route" element={<RouteScreen />} />
+        <Route path="/replan" element={<Replan />} />
+        <Route path="/feed" element={<Feed />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/staff" element={<Staff />} />
+      </Route>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  )
+}
+
+export function App() {
+  const [client] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } }),
+  )
+  return (
+    <QueryClientProvider client={client}>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </QueryClientProvider>
   )
 }
