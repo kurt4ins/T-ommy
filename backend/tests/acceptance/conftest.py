@@ -6,9 +6,8 @@ message leaves the process. The calendar is fixed on 1 September 2026, the day t
 for. The catalog is the hand-verified data set plus the synthetic supplement of ``evaluation``:
 the verified one alone has two universities and no internships, which is not enough for the scenarios.
 
-Steps that need the agent (three routes explained in words, goals suggested from the feed) are not
-here: the agent module is a stub in this branch. ``test_no_goal.py`` skips the one step that cannot
-be done without it and says so.
+No model key is available to the tests, so routes are built by the planner directly. The one step
+only the agent can do, goals suggested from the feed, runs in ``test_no_goal.py`` on a scripted model.
 """
 
 import uuid

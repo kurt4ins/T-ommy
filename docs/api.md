@@ -145,7 +145,9 @@
 | `POST /api/accompaniment/calendar/rotate` | Выдаёт новую ссылку, прежняя перестаёт работать | 200, `url` |
 | `GET /api/accompaniment/calendar/{token}/plan.ics` | Сам календарь в формате iCalendar. Без входа: защищает только секрет в адресе | 200, `text/calendar` |
 | `POST /api/accompaniment/events` | Создаёт событие вручную, только для `is_staff` | 201, событие |
-| `GET /api/accompaniment/events` | Последние события, только для `is_staff` | 200, список |
+| `GET /api/accompaniment/events` | Последние события с их последствиями для планов (`impacts`), только для `is_staff` | 200, список |
+| `GET /api/accompaniment/events/{id}` | Одно событие с последствиями, только для `is_staff` | 200, событие; 404 `event_not_found` |
+| `GET /api/accompaniment/changes` | Что произошло с планом человека и чем кончилось: событие, итог (`proposed`, `auto_applied`, `no_change`, `failed`) и версия плана. Сначала новые | 200, список |
 
 Пока человек не сохранил свои настройки, действуют такие: напоминания и сводка включены, тихие часы
 с 22:00 до 08:00. Время в тихих часах московское (настройка сервера), в формате `ЧЧ:ММ`.

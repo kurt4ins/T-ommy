@@ -141,9 +141,9 @@ async def _ask_agent_to_explain(
 
     Planning has already built, checked and stored the version, with a description made from the diff.
     The agent finds the version by ``trigger_event_id``, checks it and writes its own description and
-    explanation; the run starts after this transaction commits. Nothing here depends on it: while the
-    agent module is a stub, or when it fails, the description from the diff stays and the event is
-    processed all the same.
+    explanation; the run starts after this transaction commits. Nothing here depends on it: when the
+    agent cannot be started or fails (no model key, for example), the description from the diff stays
+    and the event is processed all the same.
     """
     savepoint = await session.begin_nested()
     try:
@@ -154,8 +154,6 @@ async def _ask_agent_to_explain(
             goal_id=version.goal_id,
             trigger_event_id=event.id,
         )
-    except NotImplementedError:
-        await savepoint.rollback()
     except SQLAlchemyError:
         raise
     except Exception:

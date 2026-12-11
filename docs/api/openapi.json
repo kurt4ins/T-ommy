@@ -478,6 +478,17 @@
         "title": "CalendarResponse",
         "type": "object"
       },
+      "ChangeOutcome": {
+        "description": "What the person is told about their plan after an event.",
+        "enum": [
+          "proposed",
+          "auto_applied",
+          "no_change",
+          "failed"
+        ],
+        "title": "ChangeOutcome",
+        "type": "string"
+      },
       "ChatMessageResponse": {
         "properties": {
           "content": {
@@ -893,6 +904,12 @@
             "format": "uuid",
             "type": "string"
           },
+          "impacts": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactResponse"
+            },
+            "type": "array"
+          },
           "opportunity_id": {
             "oneOf": [
               {
@@ -1248,6 +1265,48 @@
           "status"
         ],
         "title": "HealthResponse",
+        "type": "object"
+      },
+      "ImpactResolution": {
+        "enum": [
+          "auto_applied",
+          "proposed",
+          "no_change"
+        ],
+        "title": "ImpactResolution",
+        "type": "string"
+      },
+      "ImpactResponse": {
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/ChangeOutcome"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "plan_version_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resolution": {
+            "$ref": "#/components/schemas/ImpactResolution"
+          }
+        },
+        "required": [
+          "outcome",
+          "plan_id",
+          "plan_version_id",
+          "resolution"
+        ],
+        "title": "ImpactResponse",
         "type": "object"
       },
       "LoginRequest": {
@@ -1687,6 +1746,96 @@
         ],
         "title": "OutcomeType",
         "type": "string"
+      },
+      "PlanChangeResponse": {
+        "properties": {
+          "event_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "happened_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/EventOrigin"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ChangeOutcome"
+          },
+          "plan_version_id": {
+            "oneOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_url": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "version_number": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version_status": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version_summary": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "event_id",
+          "happened_at",
+          "origin",
+          "outcome",
+          "plan_version_id",
+          "source_url",
+          "summary",
+          "type",
+          "version_number",
+          "version_status",
+          "version_summary"
+        ],
+        "title": "PlanChangeResponse",
+        "type": "object"
       },
       "PlanErrorCode": {
         "enum": [
@@ -3557,6 +3706,86 @@
         ]
       }
     },
+    "/api/accompaniment/changes": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentChangesListChanges",
+        "parameters": [
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50.0,
+              "minimum": 1.0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlanChangeResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "What has happened to the person's plan lately and what it led to, newest first",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
     "/api/accompaniment/events": {
       "get": {
         "deprecated": false,
@@ -3701,6 +3930,79 @@
           }
         },
         "summary": "Create an event by hand (staff only, for demos)",
+        "tags": [
+          "accompaniment"
+        ]
+      }
+    },
+    "/api/accompaniment/events/{event_id}": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAccompanimentEventsEventIdReadEvent",
+        "parameters": [
+          {
+            "deprecated": false,
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "One event with what it did to the plans it touched (staff only)",
         "tags": [
           "accompaniment"
         ]

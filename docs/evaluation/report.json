@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T01:31:32.959192+00:00",
+ "generated_at": "2026-12-11T05:30:36.398180+00:00",
  "today": "2026-09-01",
  "summaries": [
   {
@@ -27,8 +27,8 @@
     "routes_with_unknown_hours": 7,
     "reuse_mean": 1.0,
     "reuse_routes": 6,
-    "seconds_median": 0.226,
-    "seconds_max": 0.241,
+    "seconds_median": 0.475,
+    "seconds_max": 0.544,
     "requests_median": 6
    },
    "replan_success": {
@@ -224,8 +224,8 @@
     "routes_with_unknown_hours": 13,
     "reuse_mean": 0.601,
     "reuse_routes": 33,
-    "seconds_median": 0.23,
-    "seconds_max": 0.338,
+    "seconds_median": 0.493,
+    "seconds_max": 0.747,
     "requests_median": 5
    },
    "replan_success": {
@@ -525,7 +525,7 @@
   },
   {
    "what": "Планы, собранные агентом",
-   "why": "Модуль агента в этой ветке ещё заглушка, поэтому все числа получены на планировщике без языковой модели. Объяснения шагов и разговор с агентом не оценивались."
+   "why": "Маршруты в прогоне строит планировщик напрямую, через тот же API, что и сайт. Агент на языковой модели (подбор кандидатов, объяснения, разговор) этим прогоном не оценивался: без ключа модели каждый его запуск честно завершается отказом, а описание перестройки остаётся тем, что собрал планировщик."
   },
   {
    "what": "Время до первого плана у живого человека",
@@ -547,7 +547,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.191,
+     "seconds_to_first_plan": 0.399,
      "requests": 4,
      "versions": [
       {
@@ -579,7 +579,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.226,
+     "seconds_to_first_plan": 0.525,
      "requests": 7,
      "versions": [
       {
@@ -611,7 +611,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.228,
+     "seconds_to_first_plan": 0.529,
      "requests": 7,
      "versions": [
       {
@@ -643,7 +643,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.167,
+     "seconds_to_first_plan": 0.344,
      "requests": 4,
      "versions": [
       {
@@ -675,7 +675,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.241,
+     "seconds_to_first_plan": 0.544,
      "requests": 7,
      "versions": [
       {
@@ -707,7 +707,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.159,
+     "seconds_to_first_plan": 0.342,
      "requests": 4,
      "versions": [
       {
@@ -739,7 +739,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.192,
+     "seconds_to_first_plan": 0.359,
      "requests": 5,
      "versions": [],
      "skipped": [
@@ -755,7 +755,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.232,
+     "seconds_to_first_plan": 0.475,
      "requests": 6,
      "versions": [
       {
@@ -1896,7 +1896,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.187,
+     "seconds_to_first_plan": 0.376,
      "requests": 4,
      "versions": [
       {
@@ -1935,7 +1935,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.284,
+     "seconds_to_first_plan": 0.529,
      "requests": 7,
      "versions": [
       {
@@ -1980,7 +1980,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.259,
+     "seconds_to_first_plan": 0.656,
      "requests": 7,
      "versions": [
       {
@@ -2025,7 +2025,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.191,
+     "seconds_to_first_plan": 0.393,
      "requests": 4,
      "versions": [
       {
@@ -2064,7 +2064,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.278,
+     "seconds_to_first_plan": 0.592,
      "requests": 7,
      "versions": [
       {
@@ -2109,7 +2109,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.16,
+     "seconds_to_first_plan": 0.399,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2133,7 +2133,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.187,
+     "seconds_to_first_plan": 0.456,
      "requests": 4,
      "versions": [
       {
@@ -2172,7 +2172,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.247,
+     "seconds_to_first_plan": 0.625,
      "requests": 6,
      "versions": [
       {
@@ -2217,7 +2217,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.294,
+     "seconds_to_first_plan": 0.67,
      "requests": 7,
      "versions": [
       {
@@ -2256,7 +2256,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 3,
-     "seconds_to_first_plan": 0.174,
+     "seconds_to_first_plan": 0.526,
      "requests": 4,
      "versions": [
       {
@@ -2301,7 +2301,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.181,
+     "seconds_to_first_plan": 0.553,
      "requests": 4,
      "versions": [
       {
@@ -2340,7 +2340,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 1,
-     "seconds_to_first_plan": 0.212,
+     "seconds_to_first_plan": 0.493,
      "requests": 4,
      "versions": [
       {
@@ -2372,7 +2372,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 8,
-     "seconds_to_first_plan": 0.338,
+     "seconds_to_first_plan": 0.747,
      "requests": 9,
      "versions": [
       {
@@ -2417,7 +2417,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 2,
-     "seconds_to_first_plan": 0.274,
+     "seconds_to_first_plan": 0.52,
      "requests": 6,
      "versions": [
       {
@@ -2456,7 +2456,7 @@
      "track": "school",
      "goal_type": "university",
      "variants": 4,
-     "seconds_to_first_plan": 0.179,
+     "seconds_to_first_plan": 0.443,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2480,7 +2480,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.227,
+     "seconds_to_first_plan": 0.423,
      "requests": 5,
      "versions": [
       {
@@ -2503,7 +2503,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.237,
+     "seconds_to_first_plan": 0.363,
      "requests": 4,
      "versions": [
       {
@@ -2526,7 +2526,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.245,
+     "seconds_to_first_plan": 0.493,
      "requests": 6,
      "versions": [
       {
@@ -2549,7 +2549,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 3,
-     "seconds_to_first_plan": 0.226,
+     "seconds_to_first_plan": 0.435,
      "requests": 4,
      "versions": [
       {
@@ -2572,7 +2572,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.171,
+     "seconds_to_first_plan": 0.34,
      "requests": 4,
      "versions": [],
      "skipped": [
@@ -2588,7 +2588,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 2,
-     "seconds_to_first_plan": 0.212,
+     "seconds_to_first_plan": 0.428,
      "requests": 5,
      "versions": [
       {
@@ -2611,7 +2611,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 1,
-     "seconds_to_first_plan": 0.18,
+     "seconds_to_first_plan": 0.391,
      "requests": 4,
      "versions": [
       {
@@ -2634,7 +2634,7 @@
      "track": "spo",
      "goal_type": "internship",
      "variants": 2,
-     "seconds_to_first_plan": 0.275,
+     "seconds_to_first_plan": 0.543,
      "requests": 9,
      "versions": [
       {
@@ -2657,7 +2657,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.23,
+     "seconds_to_first_plan": 0.438,
      "requests": 6,
      "versions": [
       {
@@ -2680,7 +2680,7 @@
      "track": "spo",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.252,
+     "seconds_to_first_plan": 0.494,
      "requests": 7,
      "versions": [
       {
@@ -2703,7 +2703,7 @@
      "track": "school",
      "goal_type": "exploration",
      "variants": 0,
-     "seconds_to_first_plan": 0.154,
+     "seconds_to_first_plan": 0.316,
      "requests": 4,
      "versions": [
       {
