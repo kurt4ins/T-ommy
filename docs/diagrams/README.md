@@ -7,7 +7,7 @@
 | Файл | Что это |
 | --- | --- |
 | `c4-containers.png` | C4, уровень контейнеров, для слайда |
-| `c4-containers.svg` | Та же схема без заголовка, векторная. Пересобрать: `node slides/to-svg.js slides/c4.html c4-containers.svg 40 145 1870 925` |
+| `c4-containers.svg` | Та же схема без заголовка, векторная. Пересобрать: `node slides/to-svg.js slides/c4.html c4-containers.svg 40 145 1870 735` |
 | `agent-build-graph.png` | Граф агента при построении маршрута, для слайда |
 | `agent-chat-graph.png` | Граф агента в диалоге, запасной слайд |
 | `*.mmd` | Исходники Mermaid тех же схем |
@@ -40,7 +40,6 @@ flowchart TB
         direction TB
         spa["<b>Веб-приложение</b><br/><span class='t'>[React 19, Vite, TanStack Query, React Flow]</span><br/>Анкета, лента, граф маршрута,<br/>диалог с агентом"]
         api["<b>API</b><br/><span class='t'>[Python 3.13, Litestar, JWT в cookie]</span><br/>REST и OpenAPI. Ставит запуски агента<br/>в очередь, отдаёт календарь plan.ics"]
-        bot["<b>Telegram-бот</b><br/><span class='t'>[aiogram, long polling]</span><br/>Привязка аккаунта,<br/>ответы на кнопки"]
         scheduler["<b>Планировщик задач</b><br/><span class='t'>[Taskiq scheduler, cron]</span><br/>Обход источников, напоминания"]
 
         subgraph worker["Worker · Taskiq: фоновые задачи"]
@@ -57,11 +56,9 @@ flowchart TB
 
     llm["<b>Языковая модель</b><br/><span class='t'>[OpenAI-совместимый API]</span>"]
     sites["<b>Сайты источников</b><br/><span class='t'>[вузы, олимпиады, курсы]</span>"]
-    tg["<b>Telegram Bot API</b>"]
     cal["<b>Календарь человека</b><br/><span class='t'>[подписка ICS, любое приложение]</span>"]
 
     user -- "HTTPS" --> spa
-    user -- "чат" --> tg
     spa -- "JSON, опрос статуса запуска" --> api
     cal -- "GET /calendar/{token}/plan.ics" --> api
     api -- "SQL" --> pg
@@ -74,9 +71,6 @@ flowchart TB
     agent -- "выбор и объяснение" --> llm
     crawler -- "извлечение записей, 2 прогона" --> llm
     crawler -- "HTTP, robots.txt, пауза 3 с" --> sites
-    accomp -- "уведомления" --> tg
-    tg -- "сообщения и кнопки" --> bot
-    bot -- "SQL" --> pg
 
     classDef person fill:#FFDD2D,stroke:#C9A800,color:#333333
     classDef container fill:#FFFFFF,stroke:#336FEE,stroke-width:2px,color:#333333
@@ -85,11 +79,11 @@ flowchart TB
     classDef store fill:#EEF3FE,stroke:#336FEE,stroke-width:2px,color:#333333
     classDef external fill:#F0F1F3,stroke:#858B94,stroke-dasharray:5 4,color:#333333
     class user person
-    class spa,api,bot,scheduler,crawler,accomp container
+    class spa,api,scheduler,crawler,accomp container
     class agent model
     class planner code
     class redis,pg store
-    class llm,sites,tg,cal external
+    class llm,sites,cal external
     style sys fill:#FAFAFB,stroke:#696F78,stroke-width:1px,stroke-dasharray:8 4,color:#333333
     style worker fill:#F6F7F8,stroke:#336FEE,stroke-width:2px,color:#333333
 ```
