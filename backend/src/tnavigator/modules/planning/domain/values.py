@@ -53,3 +53,33 @@ class StepFeedback(StrEnum):
 class EdgeReason(StrEnum):
     REQUIREMENT = "requirement"
     NEXT_STAGE = "next_stage"
+
+
+class VariantStatus(StrEnum):
+    """``goal_variants.status``. A removed variant stays in the table so that old versions keep their links."""
+
+    ACTIVE = "active"
+    REMOVED = "removed"
+
+
+FINISHED_STEP_STATUSES = frozenset({StepStatus.DONE, StepStatus.FAILED, StepStatus.SKIPPED, StepStatus.NOT_NEEDED})
+"""Steps in these statuses take no time in future weeks and are never rescheduled."""
+
+DEAD_STEP_STATUSES = frozenset({StepStatus.FAILED, StepStatus.SKIPPED, StepStatus.NOT_NEEDED})
+"""Steps in these statuses give nothing: their outcomes close no requirement."""
+
+
+class SkipReason(StrEnum):
+    """Why a strategy was not proposed."""
+
+    EMPTY = "empty"
+    DUPLICATE = "duplicate"
+    INVALID = "invalid"
+
+
+class ReplanResolution(StrEnum):
+    AUTO_APPLIED = "auto_applied"
+    PROPOSED = "proposed"
+    NO_CHANGE = "no_change"
+    # The rebuilt plan did not pass the check. Nothing is stored, the accepted version stays.
+    INVALID = "invalid"

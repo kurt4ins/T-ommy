@@ -28,6 +28,7 @@ from tnavigator.modules.accompaniment.infrastructure.http import AccompanimentCo
 from tnavigator.modules.accounts.infrastructure.auth import jwt_auth
 from tnavigator.modules.accounts.infrastructure.http import AccountsController
 from tnavigator.modules.catalog.infrastructure.http import CatalogController, CatalogStaffController
+from tnavigator.modules.planning.infrastructure.http import PlanningController
 from tnavigator.modules.profile.infrastructure.http import ProfileController
 from tnavigator.web import DB_SESSION_KEY, provide_db_session
 
@@ -96,6 +97,7 @@ def create_app() -> Litestar:
             CatalogController,
             CatalogStaffController,
             AccompanimentController,
+            PlanningController,
         ],
         dependencies={DB_SESSION_KEY: Provide(provide_db_session)},
         on_app_init=[jwt_auth.on_app_init],
