@@ -54,14 +54,12 @@ async def test_schoolgirl_goes_from_a_goal_to_a_result_on_the_real_catalog(
     assert created.status_code == 201, created.text
     variants = [v["id"] for v in created.json()["variants"]]
 
-    # The catalog has no exam courses, so every subject is prepared for on one's own. The olympiad of the
-    # data set is not tied to programs yet, so no route is built on a benefit nobody has verified.
+    # The catalog has no exam courses, so every subject is prepared for on one's own. «Высшая проба» is tied
+    # to the HSE program by the university's own document, so the routes through the olympiad are built too.
     proposals = await propose(client)
-    assert [v["strategy"] for v in proposals["versions"]] == ["exams"]
-    assert [(s["strategy"], s["reason"]) for s in proposals["skipped"]] == [
-        ("olympiads", "empty"),
-        ("combined", "duplicate"),
-    ]
+    assert [v["strategy"] for v in proposals["versions"]] == ["exams", "olympiads", "combined"]
+    assert proposals["skipped"] == []
+    assert set(by_title(proposals["versions"][1])) == {"Олимпиада «Высшая проба»: информатика"}
     exams = proposals["versions"][0]
     assert set(by_title(exams)) == {
         "Подготовка к экзамену: информатика",

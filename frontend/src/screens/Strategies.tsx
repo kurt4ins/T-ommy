@@ -19,6 +19,8 @@ import { errorText } from '../ui/errors'
 function skippedText(item: SkippedStrategy): string | null {
   const name = strategyLabels[item.strategy]
   if (item.reason === 'duplicate') return null
+  // The server's own words first: it knows, for example, that the olympiads' deadlines have passed.
+  if (item.message?.trim()) return `${name}: ${item.message.trim().replace(/\.$/, '')}`
   if (item.reason === 'empty') return `${name}: в каталоге сейчас нет подходящих шагов`
   return `${name}: ${item.messages.length > 0 ? item.messages.join('. ') : 'маршрут не прошёл проверку'}`
 }
