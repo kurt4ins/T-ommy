@@ -11,6 +11,7 @@ from evaluation.checks import (
     SkillGrant,
     check_plan,
     feasible_share,
+    named_skill_gaps,
 )
 
 TODAY = date(2026, 9, 1)
@@ -110,6 +111,31 @@ def test_required_skill_must_come_from_the_profile_or_an_earlier_step() -> None:
     assert problems(in_order, [basics, advanced]) == [set(), set()]
     skilled = PersonFacts(track="school", grade=11, hours_per_week=10, paid_prep=False, skills={"python": 3})
     assert problems([step(advanced)], [basics, advanced], skilled) == [set()]
+
+
+def test_gap_the_plan_names_makes_the_step_conditional_not_infeasible() -> None:
+    internship = facts("Стажировка", skill_requirements=(SkillGrant("algorithms", 2), SkillGrant("python", 2)))
+    known = {internship.id: internship}
+
+    def verdict(named: dict[str, int]) -> tuple[bool, bool, set[str]]:
+        (found,) = check_plan([step(internship)], opportunities=known, person=PERSON, today=TODAY, named_gaps=named)
+        return found.feasible, found.conditional, {p.value for p in found.problems}
+
+    assert verdict({"algorithms": 2, "python": 2}) == (False, True, set())
+    assert verdict({"algorithms": 2}) == (False, False, {Problem.SKILL_MISSING}), "one gap is kept silent"
+    assert verdict({"algorithms": 1, "python": 2}) == (False, False, {Problem.SKILL_MISSING}), "a smaller gap is named"
+    assert named_skill_gaps(
+        {"uncovered": [{"kind": "skill", "subject": "python", "level": 2}, {"kind": "target", "subject": None}]}
+    ) == {"python": 2}
+
+
+def test_named_gap_does_not_excuse_other_problems() -> None:
+    closed = facts("Закрытая", deadline_on=date(2026, 8, 1), skill_requirements=(SkillGrant("python", 2),))
+    (found,) = check_plan(
+        [step(closed)], opportunities={closed.id: closed}, person=PERSON, today=TODAY, named_gaps={"python": 2}
+    )
+    assert not found.feasible
+    assert not found.conditional
 
 
 def test_final_stage_needs_the_qualifying_stage_before_it() -> None:
