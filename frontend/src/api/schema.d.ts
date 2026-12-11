@@ -4,6 +4,110 @@
  */
 
 export interface paths {
+    "/api/accompaniment/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The personal calendar subscription link */
+        get: operations["ApiAccompanimentCalendarCalendarLink"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accompaniment/calendar/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Replace the calendar link; the old one stops working */
+        post: operations["ApiAccompanimentCalendarRotateRotateCalendarLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accompaniment/calendar/{token}/plan.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The calendar feed. The token in the address is the only protection */
+        get: operations["ApiAccompanimentCalendarTokenPlanIcsCalendarFeed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accompaniment/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent events, newest first (staff only) */
+        get: operations["ApiAccompanimentEventsListEvents"];
+        put?: never;
+        /** Create an event by hand (staff only, for demos) */
+        post: operations["ApiAccompanimentEventsCreateEvent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accompaniment/notification-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the bot sends and when it stays silent */
+        get: operations["ApiAccompanimentNotificationSettingsReadSettings"];
+        /** Change notification settings */
+        put: operations["ApiAccompanimentNotificationSettingsSaveSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accompaniment/telegram": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How to reach the bot */
+        get: operations["ApiAccompanimentTelegramTelegramBot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/accounts/login": {
         parameters: {
             query?: never;
@@ -276,10 +380,193 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Onboarding answers of the current user */
+        get: operations["ApiProfileRead"];
+        /** Save onboarding answers (right after registration) or replace them */
+        put: operations["ApiProfileSave"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change some of the onboarding answers */
+        patch: operations["ApiProfileEdit"];
+        trace?: never;
+    };
+    "/api/profile/achievements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Achievements with the benefits they give */
+        get: operations["ApiProfileAchievementsListAchievements"];
+        put?: never;
+        /** Add an achievement from the catalog or by hand */
+        post: operations["ApiProfileAchievementsAddAchievement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/profile/achievements/{achievement_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove an achievement added by the person */
+        delete: operations["ApiProfileAchievementsAchievementIdRemoveAchievement"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/profile/exam-scores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exam scores: trial, predicted and final separately */
+        get: operations["ApiProfileExamScoresListExamScores"];
+        put?: never;
+        /** Add an exam score */
+        post: operations["ApiProfileExamScoresAddExamScore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/profile/exam-scores/{score_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove an exam score */
+        delete: operations["ApiProfileExamScoresScoreIdRemoveExamScore"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/profile/reactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reactions of the person in the feed */
+        get: operations["ApiProfileReactionsListReactions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/profile/reactions/{opportunity_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Mark an opportunity as interesting or not */
+        put: operations["ApiProfileReactionsOpportunityIdReact"];
+        post?: never;
+        /** Withdraw a reaction */
+        delete: operations["ApiProfileReactionsOpportunityIdWithdrawReaction"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/profile/skills": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Known skill levels. A skill missing from the list is unknown and counts as zero */
+        get: operations["ApiProfileSkillsListSkills"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/profile/skills/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer yes or no to a requirement of the route */
+        post: operations["ApiProfileSkillsAnswersAnswerSkill"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AchievementRequest */
+        AchievementRequest: {
+            link?: string | null;
+            obtained_on?: string | null;
+            opportunity_id?: string | null;
+            result: components["schemas"]["AchievementResult"];
+            title?: string | null;
+        };
+        /** AchievementResponse */
+        AchievementResponse: {
+            benefits: components["schemas"]["BenefitResponse"][];
+            /** Format: uuid */
+            id: string;
+            link: string | null;
+            obtained_on: string | null;
+            opportunity_id: string | null;
+            result: components["schemas"]["AchievementResult"];
+            step_id: string | null;
+            title: string;
+        };
+        /**
+         * AchievementResult
+         * @enum {string}
+         */
+        AchievementResult: "participant" | "prize_winner" | "winner" | "score";
         /** AdmissionStat */
         AdmissionStat: {
             funding: components["schemas"]["Funding"];
@@ -293,6 +580,51 @@ export interface components {
          * @enum {string}
          */
         AudienceTrack: "school" | "spo" | "any";
+        /** BenefitResponse */
+        BenefitResponse: {
+            confirm_min_score: number | null;
+            points: number | null;
+            program_id: string | null;
+            subject: string | null;
+            type: string;
+        };
+        /** CalendarResponse */
+        CalendarResponse: {
+            url: string;
+        };
+        /**
+         * EventOrigin
+         * @enum {string}
+         */
+        EventOrigin: "crawler" | "user" | "system" | "staff";
+        /** EventRequest */
+        EventRequest: {
+            opportunity_id?: string | null;
+            payload?: {
+                [key: string]: unknown;
+            };
+            program_id?: string | null;
+            step_id?: string | null;
+            type: string;
+            user_id?: string | null;
+        };
+        /** EventResponse */
+        EventResponse: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            opportunity_id: string | null;
+            origin: components["schemas"]["EventOrigin"];
+            payload: {
+                [key: string]: unknown;
+            };
+            processed_at: string | null;
+            program_id: string | null;
+            step_id: string | null;
+            type: string;
+            user_id: string | null;
+        };
         /**
          * ExamKind
          * @enum {string}
@@ -307,6 +639,27 @@ export interface components {
             year: number;
         };
         /**
+         * ExamScoreKind
+         * @enum {string}
+         */
+        ExamScoreKind: "trial" | "predicted" | "final";
+        /** ExamScoreRequest */
+        ExamScoreRequest: {
+            kind: components["schemas"]["ExamScoreKind"];
+            score: number;
+            subject: string;
+            taken_on?: string | null;
+        };
+        /** ExamScoreResponse */
+        ExamScoreResponse: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ExamScoreKind"];
+            score: number;
+            subject: string;
+            taken_on: string | null;
+        };
+        /**
          * Funding
          * @enum {string}
          */
@@ -319,6 +672,12 @@ export interface components {
         LoginRequest: {
             email: string;
             password: string;
+        };
+        /** NotificationSettingsBody */
+        NotificationSettingsBody: {
+            deadline_reminders: boolean;
+            quiet_hours: components["schemas"]["QuietHoursBody"] | null;
+            weekly_digest: boolean;
         };
         /** Opportunity */
         Opportunity: {
@@ -399,6 +758,39 @@ export interface components {
          * @enum {string}
          */
         OutcomeType: "admission_without_exams" | "exam_100" | "extra_points" | "skill" | "certificate" | "portfolio" | "next_stage";
+        /** ProfilePatchRequest */
+        ProfilePatchRequest: {
+            format?: components["schemas"]["StudyFormat"];
+            grade?: number;
+            hours_per_week?: number;
+            paid_prep?: boolean;
+            paid_tuition?: boolean;
+            prep_budget_monthly?: number | null;
+            region?: string;
+            track?: components["schemas"]["Track"];
+        };
+        /** ProfileRequest */
+        ProfileRequest: {
+            format?: components["schemas"]["StudyFormat"];
+            grade: number;
+            hours_per_week: number;
+            paid_prep: boolean;
+            paid_tuition: boolean;
+            prep_budget_monthly?: number | null;
+            region: string;
+            track: components["schemas"]["Track"];
+        };
+        /** ProfileResponse */
+        ProfileResponse: {
+            format: components["schemas"]["StudyFormat"];
+            grade: number;
+            hours_per_week: number;
+            paid_prep: boolean;
+            paid_tuition: boolean;
+            prep_budget_monthly: number | null;
+            region: string;
+            track: components["schemas"]["Track"];
+        };
         /** Program */
         Program: {
             code: string | null;
@@ -443,6 +835,26 @@ export interface components {
             title: string;
             version: number;
         };
+        /** QuietHoursBody */
+        QuietHoursBody: {
+            from: string;
+            to: string;
+        };
+        /**
+         * Reaction
+         * @enum {string}
+         */
+        Reaction: "like" | "dislike";
+        /** ReactionRequest */
+        ReactionRequest: {
+            reaction: components["schemas"]["Reaction"];
+        };
+        /** ReactionResponse */
+        ReactionResponse: {
+            /** Format: uuid */
+            opportunity_id: string;
+            reaction: components["schemas"]["Reaction"];
+        };
         /** RegisterRequest */
         RegisterRequest: {
             age_confirmed: boolean;
@@ -464,12 +876,48 @@ export interface components {
          * @enum {string}
          */
         RequirementType: "grade" | "region" | "skill" | "result" | "time" | "money";
+        /** SkillAnswerRequest */
+        SkillAnswerRequest: {
+            answer: boolean;
+            min_level: number;
+            skill_code: string;
+        };
+        /** SkillResponse */
+        SkillResponse: {
+            code: string;
+            domain: string;
+            level: number;
+            name: string;
+            source: components["schemas"]["SkillSource"];
+        };
+        /**
+         * SkillSource
+         * @enum {string}
+         */
+        SkillSource: "achievement" | "answer" | "step" | "feedback" | "import";
+        /**
+         * StudyFormat
+         * @default any
+         * @enum {string}
+         */
+        StudyFormat: "online" | "offline" | "any";
+        /** TelegramBotResponse */
+        TelegramBotResponse: {
+            configured: boolean;
+            link_template: string | null;
+            username: string | null;
+        };
         /** TelegramLinkCodeResponse */
         TelegramLinkCodeResponse: {
             code: string;
             /** Format: date-time */
             expires_at: string;
         };
+        /**
+         * Track
+         * @enum {string}
+         */
+        Track: "school" | "spo";
         /** UserResponse */
         UserResponse: {
             /** Format: date-time */
@@ -489,6 +937,238 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    ApiAccompanimentCalendarCalendarLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarResponse"];
+                };
+            };
+        };
+    };
+    ApiAccompanimentCalendarRotateRotateCalendarLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarResponse"];
+                };
+            };
+        };
+    };
+    ApiAccompanimentCalendarTokenPlanIcsCalendarFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/calendar": string;
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAccompanimentEventsListEvents: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventResponse"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAccompanimentEventsCreateEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventRequest"];
+            };
+        };
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAccompanimentNotificationSettingsReadSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationSettingsBody"];
+                };
+            };
+        };
+    };
+    ApiAccompanimentNotificationSettingsSaveSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationSettingsBody"];
+            };
+        };
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationSettingsBody"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiAccompanimentTelegramTelegramBot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramBotResponse"];
+                };
+            };
+        };
+    };
     ApiAccountsLoginLogin: {
         parameters: {
             query?: never;
@@ -999,6 +1679,447 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    ApiProfileRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileResponse"];
+                };
+            };
+        };
+    };
+    ApiProfileSave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileEdit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfilePatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileAchievementsListAchievements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AchievementResponse"][];
+                };
+            };
+        };
+    };
+    ApiProfileAchievementsAddAchievement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AchievementRequest"];
+            };
+        };
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AchievementResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileAchievementsAchievementIdRemoveAchievement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                achievement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, nothing follows */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileExamScoresListExamScores: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamScoreResponse"][];
+                };
+            };
+        };
+    };
+    ApiProfileExamScoresAddExamScore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamScoreRequest"];
+            };
+        };
+        responses: {
+            /** @description Document created, URL follows */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamScoreResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileExamScoresScoreIdRemoveExamScore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                score_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, nothing follows */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileReactionsListReactions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReactionResponse"][];
+                };
+            };
+        };
+    };
+    ApiProfileReactionsOpportunityIdReact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                opportunity_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReactionRequest"];
+            };
+        };
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReactionResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileReactionsOpportunityIdWithdrawReaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                opportunity_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, nothing follows */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
+                };
+            };
+        };
+    };
+    ApiProfileSkillsListSkills: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillResponse"][];
+                };
+            };
+        };
+    };
+    ApiProfileSkillsAnswersAnswerSkill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SkillAnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillResponse"];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
                 };
             };
         };
