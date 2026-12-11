@@ -1,14 +1,49 @@
 import { ArrowRight, CircleCheck } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 
-import { usePlanActions, useReplanProposal } from '../api/hooks'
-import { plural } from '../domain/format'
+import { usePlanActions, usePlanChanges, useReplanProposal } from '../api/hooks'
+import type { PlanChange } from '../api/types'
+import { changeNote, outcomeLabels, outcomeTones } from '../domain/changes'
+import { formatDate, plural } from '../domain/format'
 import { diffLabels } from '../domain/labels'
 import { viewReplan } from '../domain/replan'
 import { StepStatusBadge } from '../features/route/StepStatus'
 import { DomainSampleNotice } from '../layout/Shell'
 import { Alert, Badge, Button, Card, EmptyState, LoadError, PageHeader, Spinner } from '../ui'
 import { errorText } from '../ui/errors'
+
+/** What has happened to the plan lately and how each event ended, including the ones that needed no decision. */
+function RecentChanges() {
+  const changes = usePlanChanges()
+  if (changes.isPending) return null
+  if (changes.isError) return <LoadError error={changes.error} onRetry={() => void changes.refetch()} />
+  if (changes.data.length === 0) return null
+  return (
+    <Card as="section" className="stack" aria-label="Недавние изменения">
+      <h3>Недавние изменения</h3>
+      <ul className="diff-list">
+        {changes.data.map((change: PlanChange) => (
+          <li key={`${change.event_id}-${change.plan_version_id ?? 'none'}`} className="diff-item">
+            <div className="row-between">
+              <strong>{change.summary}</strong>
+              <Badge tone={outcomeTones[change.outcome]}>{outcomeLabels[change.outcome]}</Badge>
+            </div>
+            <p className="caption">
+              {formatDate(change.happened_at.slice(0, 10))}
+              {change.version_number !== null && ` · версия ${change.version_number}`}
+              {changeNote(change) && ` · ${changeNote(change)}`}
+            </p>
+            {change.source_url && (
+              <a href={change.source_url} target="_blank" rel="noreferrer">
+                Открыть источник
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Card>
+  )
+}
 
 /** A proposed new version of the route: what changed, what stays, accept or reject. */
 export function Replan() {
@@ -27,6 +62,7 @@ export function Replan() {
         <EmptyState title="Новых предложений нет" action={<Link to="/route" className="btn btn-primary">К маршруту</Link>}>
           Когда изменятся условия или ты сообщишь что-то новое, здесь появится новая версия маршрута.
         </EmptyState>
+        <RecentChanges />
       </div>
     )
   }
@@ -40,6 +76,8 @@ export function Replan() {
       <Card className="stack-sm">
         <h3>Что произошло</h3>
         <p>{version.diff.reason ?? version.summary}</p>
+        {/* The version's description: the planner's words, or the agent's once it has explained the change. */}
+        {version.diff.reason && version.summary && version.summary !== version.diff.reason && <p className="pre-line">{version.summary}</p>}
         {version.diff.source_url && (
           <a href={version.diff.source_url} target="_blank" rel="noreferrer">
             Открыть источник
@@ -130,6 +168,7 @@ export function Replan() {
           Оставить как есть
         </Button>
       </div>
+      <RecentChanges />
     </div>
   )
 }

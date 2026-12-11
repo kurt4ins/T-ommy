@@ -621,8 +621,14 @@ export function createMockBackend(
         .map((variant) => ({ id: variant.program_id!, title: variant.label, kind: 'program' as const }))
       return [...programTargets, ...stepTargets]
     },
+    async getStaffEvent(id) {
+      return { id, processed: true, outcomes: ['proposed'] }
+    },
+    async getPlanChanges() {
+      return []
+    },
     async createStaffEvent(body) {
-      update((state) => {
+      return update((state) => {
         const current = accepted(state)
         if (!current) throw new BackendError(409, 'no_accepted_plan', 'Нет принятого маршрута, который можно перестроить')
         const targets = [
@@ -636,6 +642,7 @@ export function createMockBackend(
         state.versions = state.versions.filter((version) => !(version.status === 'proposed' && version.diff !== null))
         const number = Math.max(...state.versions.map((version) => version.number)) + 1
         state.versions.push(buildReplan(current, number, reason, now()))
+        return { id: nextId(state, 'event'), processed: true, outcomes: ['proposed' as const] }
       })
     },
   }
