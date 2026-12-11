@@ -20,6 +20,17 @@ describe('sample backend', () => {
     return domain.acceptVersion(first!.id, null)
   }
 
+  it('says which internship the profile keeps the person from, and why', async () => {
+    await domain.saveProfile({ track: 'spo', grade: 3, region: 'Москва', hours_per_week: 10, paid_prep: false, paid_tuition: false })
+
+    const fit = await domain.getFit(['opp-intern-vk', 'opp-intern-tbank', 'nothing'])
+
+    expect(fit).toEqual({
+      'opp-intern-vk': ['она только для регионов Санкт-Петербург, Ленинградская область, а в профиле у тебя Москва'],
+      'opp-intern-tbank': [],
+    })
+  })
+
   it('proposes two or three strategies and accepting one withdraws the others', async () => {
     const strategies = await domain.getStrategies()
     expect(strategies.length).toBeGreaterThanOrEqual(2)

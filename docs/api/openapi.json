@@ -1127,6 +1127,26 @@
         "title": "Feasibility",
         "type": "string"
       },
+      "FitResponse": {
+        "properties": {
+          "opportunity_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "opportunity_id",
+          "problems"
+        ],
+        "title": "FitResponse",
+        "type": "object"
+      },
       "Funding": {
         "default": "budget",
         "enum": [
@@ -5602,6 +5622,87 @@
           }
         },
         "summary": "The person's total, last year's passing score and the gap for every program",
+        "tags": [
+          "planning"
+        ]
+      }
+    },
+    "/api/planning/fit": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiPlanningFitReadFit",
+        "parameters": [
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "in": "query",
+            "name": "opportunity_ids",
+            "required": true,
+            "schema": {
+              "items": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FitResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Validation Exception",
+                  "examples": [
+                    {
+                      "detail": "Bad Request",
+                      "extra": {},
+                      "status_code": 400
+                    }
+                  ],
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    },
+                    "extra": {
+                      "additionalProperties": {},
+                      "type": [
+                        "null",
+                        "object",
+                        "array"
+                      ]
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "status_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request syntax or unsupported method"
+          }
+        },
+        "summary": "What in the profile keeps the person from these opportunities as goals",
         "tags": [
           "planning"
         ]

@@ -25,8 +25,9 @@ from tnavigator.modules.agent.application.loop import (
 from tnavigator.modules.agent.application.runtime import PendingEvent, Runtime
 from tnavigator.modules.agent.application.tools import ToolInputError, goal_arguments
 from tnavigator.modules.agent.domain.limits import RunFailedError
-from tnavigator.modules.agent.domain.texts import OFF_TOPIC_REPLY, STRATEGY_NAMES
+from tnavigator.modules.agent.domain.texts import OFF_TOPIC_REPLY, STRATEGY_NAMES, UNREACHABLE_ADVICE
 from tnavigator.modules.agent.domain.values import FailureCode, Intent, RunTrigger, Stage
+from tnavigator.modules.planning import interface as planning
 
 MAX_SUGGESTIONS = 3
 _OVERLOAD = "week_overload"
@@ -60,6 +61,14 @@ async def _person_and_goal(rt: Runtime, *, goal_required: bool) -> None:
         raise RunFailedError(FailureCode.PROFILE_REQUIRED)
     if goal_required and not (await ensure(rt, "get_goal")).get("goal"):
         raise RunFailedError(FailureCode.GOAL_REQUIRED)
+    if goal_required:
+        async with rt.scope() as session:
+            reasons = await planning.unreachable_goal(session, rt.user_id)
+        if reasons:
+            # The profile changed after the run was started: no route can pass, and the person hears why.
+            raise RunFailedError(
+                FailureCode.GOAL_UNREACHABLE, "; ".join(reasons), advice=". ".join((*reasons, UNREACHABLE_ADVICE))
+            )
 
 
 def _plan_invalid(rt: Runtime) -> RunFailedError:

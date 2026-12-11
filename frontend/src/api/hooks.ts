@@ -35,6 +35,7 @@ export const keys = {
   organizations: ['organizations'] as const,
   programs: (organizationId: string) => ['programs', organizationId] as const,
   internships: ['internships'] as const,
+  fit: ['fit'] as const,
   goal: ['goal'] as const,
   plan: ['plan'] as const,
   buildRun: ['plan', 'build-run'] as const,
@@ -83,8 +84,8 @@ export function useSaveProfile() {
     mutationFn: (profile: ProfileInput) => domain.saveProfile(profile),
     onSuccess: (profile) => {
       client.setQueryData(keys.profile, profile)
-      // Paid tuition decides which gaps the admission screen shows.
-      return client.invalidateQueries({ queryKey: keys.admission })
+      // Paid tuition decides which gaps the admission screen shows; the region and the rest, which goals fit.
+      return Promise.all([client.invalidateQueries({ queryKey: keys.admission }), client.invalidateQueries({ queryKey: keys.fit })])
     },
   })
 }
@@ -118,6 +119,9 @@ export const useOpportunity = (id: string | null) =>
   useQuery({ queryKey: ['opportunity', id ?? ''], queryFn: () => domain.getOpportunity(id!), enabled: id !== null, staleTime: 5 * 60_000 })
 export const useProgramNames = () => useQuery({ queryKey: ['program-names'], queryFn: domain.getProgramNames, staleTime: 5 * 60_000 })
 export const useInternships = () => useQuery({ queryKey: keys.internships, queryFn: domain.getInternships })
+/** What in the profile keeps the person from each of these opportunities as a goal. Asked again after the profile changes. */
+export const useFit = (opportunityIds: string[]) =>
+  useQuery({ queryKey: [...keys.fit, ...opportunityIds], queryFn: () => domain.getFit(opportunityIds), enabled: opportunityIds.length > 0 })
 export const useGoal = (enabled = true) => useQuery({ queryKey: keys.goal, queryFn: domain.getGoal, enabled })
 
 /** Strategies that gave no route the last time routes were built here by the planning code. Lives only in memory. */

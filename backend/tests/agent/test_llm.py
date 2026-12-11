@@ -136,6 +136,8 @@ async def test_refusal_of_the_api_is_the_model_being_unavailable(status: int) ->
     # The key and the text of the server do not leak into the recorded reason.
     assert "secret" not in str(raised.value)
     assert "нет" not in str(raised.value)
+    # The status is kept: it tells a wrong key from a malformed request in the log.
+    assert str(status) in str(raised.value)
     assert attempts <= 2
 
 

@@ -534,6 +534,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/planning/fit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What in the profile keeps the person from these opportunities as goals */
+        get: operations["ApiPlanningFitReadFit"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/planning/goal": {
         parameters: {
             query?: never;
@@ -1207,6 +1224,12 @@ export interface components {
          * @enum {string}
          */
         Feasibility: "confirmed" | "conditional";
+        /** FitResponse */
+        FitResponse: {
+            /** Format: uuid */
+            opportunity_id: string;
+            problems: string[];
+        };
         /**
          * Funding
          * @default budget
@@ -2847,6 +2870,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdmissionResponse"];
+                };
+            };
+        };
+    };
+    ApiPlanningFitReadFit: {
+        parameters: {
+            query: {
+                opportunity_ids: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Request fulfilled, document follows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FitResponse"][];
+                };
+            };
+            /** @description Bad request syntax or unsupported method */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        detail: string;
+                        extra?: null | {
+                            [key: string]: unknown;
+                        } | unknown[];
+                        status_code: number;
+                    };
                 };
             };
         };

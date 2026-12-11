@@ -84,6 +84,8 @@ export interface DomainApi {
   getOrganizations(): Promise<Organization[]>
   getPrograms(organizationId: string): Promise<Program[]>
   getInternships(): Promise<Opportunity[]>
+  /** For each opportunity, what in the profile keeps the person from it as a goal. An empty list: it fits. */
+  getFit(opportunityIds: string[]): Promise<Record<string, string[]>>
   /** Works without an account: onboarding shows it before registration. */
   getPreview(request: PreviewRequest): Promise<Preview>
   /** One record of the catalog: what a step of the route is about. */

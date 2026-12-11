@@ -365,6 +365,20 @@ export function createMockBackend(
     async getInternships() {
       return sampleOpportunities(now()).filter((item) => item.kind === 'internship')
     },
+    async getFit(opportunityIds) {
+      // The sample checks only the region: enough to show how a goal out of reach looks.
+      const profile = load().profile
+      const known = new Map(sampleOpportunities(now()).map((item) => [item.id, item]))
+      return Object.fromEntries(
+        opportunityIds.flatMap((id) => {
+          const item = known.get(id)
+          if (!item) return []
+          const regions = item.requirements.flatMap((requirement) => (requirement.type === 'region' ? ((requirement.value?.regions as string[] | undefined) ?? []) : []))
+          const away = profile && regions.length > 0 && !regions.includes(profile.region)
+          return [[id, away ? [`она только для ${regions.length > 1 ? 'регионов' : 'региона'} ${regions.join(', ')}, а в профиле у тебя ${profile.region}`] : []]]
+        }),
+      )
+    },
     async getGoal() {
       return load().goal
     },

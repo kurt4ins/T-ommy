@@ -268,3 +268,17 @@ async def test_changing_variants_of_a_goal_with_an_accepted_plan_is_reported_as_
         ("goal_changed", "user", uid("itmo_ai"), "variant_removed")
     ]
     assert neighbours.events.recorded[0]["user_id"] == schoolgirl
+
+
+async def test_fit_says_what_in_the_profile_keeps_the_person_from_each_internship(
+    client: Client, schoolgirl: uuid.UUID
+) -> None:
+    ids = [uid("tbank_internship"), uid("meetup")]
+
+    response = await client.get("/api/planning/fit", params={"opportunity_ids": [str(i) for i in ids]})
+
+    assert response.status_code == 200, response.text
+    assert response.json() == [
+        {"opportunity_id": str(uid("tbank_internship")), "problems": ["она для студентов колледжей"]},
+        {"opportunity_id": str(uid("meetup")), "problems": []},
+    ]
