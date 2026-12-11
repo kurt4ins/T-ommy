@@ -14,7 +14,7 @@ A requirement that cannot be read counts as not met: what did not parse does not
 
 import uuid
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from tnavigator.modules.planning.domain.admission import effective_scores
@@ -144,6 +144,8 @@ def _fixed(requirement: RequirementFacts, person: Person, capacity: int) -> Unme
 def unmet_personal(opportunity: OpportunityFacts, person: Person, *, capacity: int) -> list[Unmet]:
     """Requirements no other step can close: who the person is, their time and money."""
     unmet: list[Unmet] = []
+    if opportunity.next_season:
+        person = replace(person, grade=person.grade + 1)  # by then the person is a grade older
     if opportunity.audience_track is not None and opportunity.audience_track != person.track:
         unmet.append(Unmet("track", {"required": opportunity.audience_track, "actual": person.track}))
     low, high = opportunity.grade_min, opportunity.grade_max
