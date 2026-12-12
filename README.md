@@ -55,6 +55,7 @@ compose.yml         Запуск всего одной командой
 | [docs/catalog.md](docs/catalog.md) | Каталог и сборщик: единый формат, четыре проверки, карантин, источники, наполнение |
 | [docs/database.md](docs/database.md) | Все 34 таблицы с типами и ограничениями |
 | [docs/api.md](docs/api.md) | HTTP API: авторизация, формат ошибок, эндпоинты аккаунтов |
+| [docs/analytics.md](docs/analytics.md) | Продуктовая аналитика в PostHog: три метрики гипотезы, события, настройка воронки, формул и дашборда |
 | [docs/quality.md](docs/quality.md) | Качество: что измерено на синтетическом наборе, что нет, и как повторить |
 | [docs/development.md](docs/development.md) | Как разрабатывать: окружение, тесты, миграции, git flow, добавление кода в модуль |
 | [docs/deployment.md](docs/deployment.md) | Настройки окружения и запуск на сервере |

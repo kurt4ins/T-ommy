@@ -5,6 +5,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator import analytics
 from tnavigator.modules.catalog import interface as catalog
 from tnavigator.modules.planning.application import clock
 from tnavigator.modules.planning.application.facts import opportunity_facts
@@ -25,6 +26,8 @@ SCORE_KEY = "score"
 MAX_SCORE = 100
 
 _ENDED = (StepStatus.DONE, StepStatus.FAILED, StepStatus.SKIPPED)
+_STARTED = (StepStatus.IN_PROGRESS, StepStatus.DONE)
+"""Marking a step with one of these counts as acting on the route, for the "conversion to action" metric."""
 
 
 def _checked_result(result: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -85,7 +88,8 @@ async def set_step_status(
     if result is not None and step.result is not None and result != step.result:
         raise StepResultLockedError
 
-    status_changed = step.status != status
+    previous = StepStatus(step.status)
+    status_changed = previous is not status
     result_added = result is not None and step.result is None
     if status_changed:
         step.status = status
@@ -99,8 +103,25 @@ async def set_step_status(
     await session.flush()
 
     changed = status_changed or result_added
-    if changed and status is StepStatus.DONE:
-        owner = await repository.get_plan_owner(session, step.plan_id)
-        if owner is not None:
-            await _add_to_profile(session, owner, step)
-    return changed
+    if not changed:
+        return False
+    owner = await repository.get_plan_owner(session, step.plan_id)
+    if owner is None:
+        return True
+    if status is StepStatus.DONE:
+        await _add_to_profile(session, owner, step)
+    if status_changed:
+        _report_mark(session, owner, step, previous, status)
+    return True
+
+
+def _report_mark(
+    session: AsyncSession, owner: uuid.UUID, step: StepModel, previous: StepStatus, status: StepStatus
+) -> None:
+    """The person's own mark on a step: progress for the action metric, "did not work out" for feasibility."""
+    properties = {"step_kind": step.kind, "status": status.value, "previous_status": previous.value}
+    analytics.capture_after_commit(session, owner, analytics.STEP_MARKED, properties)
+    if status in _STARTED and previous not in _STARTED:
+        analytics.capture_after_commit(
+            session, owner, analytics.ACTION_STARTED, {"kind": f"step_{status.value}", "step_kind": step.kind}
+        )

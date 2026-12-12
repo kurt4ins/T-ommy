@@ -1,5 +1,6 @@
 import { useGoal, useOpportunity, useProgramNames } from '../../api/hooks'
 import { outcomeLines } from '../../domain/opportunity'
+import { track } from '../analytics/analytics'
 
 /**
  * What the step gives when it works out, from the catalog: a skill, a certificate, an admission benefit.
@@ -24,7 +25,7 @@ export function StepGives({ opportunityId }: { opportunityId: string | null }) {
           ))}
         </ul>
         {opportunity.data.url && (
-          <a href={opportunity.data.url} target="_blank" rel="noreferrer">
+          <a href={opportunity.data.url} target="_blank" rel="noreferrer" onClick={() => track('action_started', { kind: 'opened_source', step_kind: opportunity.data.kind })}>
             Открыть источник
           </a>
         )}

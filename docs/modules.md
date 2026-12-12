@@ -147,6 +147,7 @@ class ProfileController(Controller):
 | `find_plan_ids_affected_by(session, opportunity_ids=..., program_ids=...)` | Какие планы затрагивает изменение в каталоге |
 | `set_step_status(session, step_id, status, ...)` | Отметить прогресс. Возвращает `False`, если ничего не изменилось: повторная отметка не должна порождать второе событие. Событие эта функция не пишет |
 | `build_draft(session, user_id, strategy=..., ...)` | Собрать и проверить план, ничего не сохраняя. Так план чинят: читают `errors` и зовут снова с другими кандидатами, исключением или часами |
+| `recommendation_check(draft)` | Вердикт по маршруту для метрики «доля выполнимых рекомендаций»: `feasible`, `needs_clarification` или `infeasible`, с кодами ошибок и счётчиками. См. [analytics.md](analytics.md) |
 | `propose_version(...)` | Собрать, проверить и сохранить одну предложенную версию. План, не прошедший проверку, не сохраняется: `PlanInvalidError.errors` |
 | `propose_strategies(...)` | Маршруты для сравнения: экзамены, олимпиады и оба пути. Пустой, повторяющий другой или не прошедший проверку маршрут пропускается с причиной |
 | `accept_version(session, user_id, id, based_on_number=...)`, `reject_version` | Решение человека. Принятие сверяет номер принятой версии, которую человек видел: иначе `PlanVersionStaleError` (409) |

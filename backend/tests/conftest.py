@@ -3,8 +3,9 @@
 import os
 import subprocess
 import sys
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
+from typing import Any
 
 DEFAULT_TEST_DATABASE_URL = "postgresql+asyncpg://tnav:tnav@localhost:5432/tnavigator_test"
 
@@ -19,6 +20,7 @@ from litestar.testing import AsyncTestClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator import analytics
 from tnavigator.app import create_app
 from tnavigator.config import get_settings
 from tnavigator.db import get_engine, get_sessionmaker
@@ -78,3 +80,31 @@ async def db_session() -> AsyncIterator[AsyncSession]:
     """A session for arranging data and checking what the code under test wrote."""
     async with get_sessionmaker()() as session:
         yield session
+
+
+class RecordedAnalytics:
+    """Product analytics events the code sent, instead of PostHog."""
+
+    def __init__(self) -> None:
+        self.sent: list[tuple[str, str, dict[str, Any]]] = []
+
+    def capture(self, event: str, *, distinct_id: str, properties: dict[str, Any]) -> None:
+        self.sent.append((event, distinct_id, properties))
+
+    def named(self, event: str) -> list[dict[str, Any]]:
+        return [properties for name, _, properties in self.sent if name == event]
+
+
+@pytest.fixture(autouse=True)
+def _no_analytics() -> Iterator[None]:
+    """Nothing is ever sent to PostHog from tests, whatever the environment says."""
+    analytics.use_sink(None)
+    yield
+    analytics.reset()
+
+
+@pytest.fixture
+def analytics_events() -> RecordedAnalytics:
+    recorded = RecordedAnalytics()
+    analytics.use_sink(recorded)
+    return recorded

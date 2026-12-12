@@ -23,6 +23,9 @@ x-backend: &backend
     TNAV_LLM_BASE_URL: ${TNAV_LLM_BASE_URL:-}
     TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
     TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
+    # Product analytics (PostHog). Empty key: nothing is sent; the frontend gets the key from the API.
+    TNAV_POSTHOG_API_KEY: ${TNAV_POSTHOG_API_KEY:-}
+    TNAV_POSTHOG_HOST: ${TNAV_POSTHOG_HOST:-https://eu.i.posthog.com}
   restart: unless-stopped
 
 services:
