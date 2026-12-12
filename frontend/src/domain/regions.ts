@@ -161,8 +161,6 @@ export interface RegionMatch {
   via: string | null
 }
 
-const LIMIT = 8
-
 function normalize(text: string): string {
   return text.toLowerCase().replaceAll('ё', 'е').replace(/[—–]/g, ' ').replace(/[^a-zа-я0-9\- ]/g, ' ').replace(/\s+/g, ' ').trim()
 }
@@ -177,20 +175,22 @@ function capitalized(text: string): string {
   return text.replace(/(^|[ -])(\S)/g, (_, before: string, letter: string) => before + letter.toUpperCase())
 }
 
+const BY_NAME = [...ALL_REGIONS].sort((one, other) => one.localeCompare(other, 'ru'))
+
 /**
  * Regions for what the person has typed, best first: the name starts with it, a word of the name does,
- * a city of the region does. Nothing typed, nothing offered.
+ * a city of the region does. Nothing typed gives every region, in alphabetical order.
  */
 export function searchRegions(input: string): RegionMatch[] {
   const query = normalize(input)
-  if (!query) return []
+  if (!query) return BY_NAME.map((region) => ({ region, via: null }))
   const found = new Map<string, RegionMatch>()
   for (const region of ALL_REGIONS) if (normalize(region).startsWith(query)) found.set(region, { region, via: null })
   for (const region of ALL_REGIONS) if (!found.has(region) && wordsMatch(region, query)) found.set(region, { region, via: null })
   for (const [alias, region] of Object.entries(ALIASES)) {
     if (!found.has(region) && alias.startsWith(query)) found.set(region, { region, via: capitalized(alias) })
   }
-  return [...found.values()].slice(0, LIMIT)
+  return [...found.values()]
 }
 
 /** The region exactly as the list names it, whatever the case: an old free-form answer may still match. */

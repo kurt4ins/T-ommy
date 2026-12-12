@@ -1867,3 +1867,68 @@ textarea.input {
 .range:hover::-moz-range-thumb {
   background: var(--nav-brand-hover);
 }
+
+/* A field with a drop-down list that narrows as one types */
+
+.combo {
+  position: relative;
+}
+
+.combo-input {
+  padding-right: calc(var(--nav-space-3) * 2 + 20px);
+}
+
+.combo-chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--nav-space-3);
+  transform: translateY(-50%);
+  color: var(--nav-muted);
+  pointer-events: none;
+}
+
+.combo-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--nav-space-1));
+  left: 0;
+  right: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--nav-space-1);
+  list-style: none;
+  background: var(--nav-surface);
+  border: 1px solid var(--nav-border);
+  border-radius: var(--nav-radius-control);
+  box-shadow: var(--nav-shadow-overlay);
+}
+
+.combo-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nav-space-2);
+  padding: var(--nav-space-2) var(--nav-space-3);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.combo-option small {
+  color: var(--nav-muted);
+  font-size: var(--nav-caption);
+}
+
+.combo-option.is-active {
+  background: var(--nav-field);
+}
+
+.combo-option.is-selected {
+  background: var(--nav-brand-soft);
+  font-weight: 500;
+}
+
+.combo-empty {
+  padding: var(--nav-space-2) var(--nav-space-3);
+  color: var(--nav-muted);
+}
