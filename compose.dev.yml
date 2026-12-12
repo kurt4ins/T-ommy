@@ -1,24 +1,69 @@
 # Development overrides: code is mounted from the host and reloaded on change.
 services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tnav
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tnav}
+      POSTGRES_DB: tnavigator
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tnav -d tnavigator"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    ports:
+      - "127.0.0.1:5173:80"
+
   migrate:
+    environment:
+      TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - ./backend/src:/app/src:ro
       - ./backend/migrations:/app/migrations:ro
 
   api:
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    environment:
+      TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
     command: ["uvicorn", "tnavigator.app:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
     volumes:
       - ./backend/src:/app/src:ro
 
   worker:
+    environment:
+      TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
     command: ["taskiq", "worker", "tnavigator.worker:broker", "--reload"]
     volumes:
       - ./backend/src:/app/src:ro
 
   scheduler:
+    environment:
+      TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
     volumes:
       - ./backend/src:/app/src:ro
 
   bot:
+    environment:
+      TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
     volumes:
       - ./backend/src:/app/src:ro
+
+volumes:
+  postgres-data:
+
+networks:
+  proxy_net:
+    external: false
+    name: tnavigator-dev-proxy

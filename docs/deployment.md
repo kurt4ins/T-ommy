@@ -37,16 +37,12 @@
 | `TNAV_CRAWLER_TIMEOUT_SECONDS` | `30` | Сколько ждать ответа сайта |
 
 `docker compose` дополнительно понимает переменные из файла `.env` в корне репозитория
-(образец в `.env.example`): `POSTGRES_PASSWORD`, `POSTGRES_PORT`, `WEB_PORT` (только для локального
-`compose.yml`), `REDIS_PORT`, `API_PORT`, а на сервере `TNAV_DATABASE_URL` для `compose.prod.yml`.
+(образец в `.env.example`): `POSTGRES_PASSWORD`, `POSTGRES_PORT` (для dev), `REDIS_PORT`, `API_PORT`.
 
 Тесты берут базу из `TNAV_TEST_DATABASE_URL`, по умолчанию
 `postgresql+asyncpg://tnav:tnav@localhost:5432/tnavigator_test`.
 
 ## Запуск на сервере
-
-На сервере используется отдельный файл `compose.prod.yml`. Обычный `compose.yml` предназначен для
-локального запуска: он поднимает свой PostgreSQL и открывает порты на `127.0.0.1`.
 
 Нужны внешняя Docker-сеть `proxy_net`, PostgreSQL с заранее созданными базой и пользователем,
 а также основной Caddy, подключённый к `proxy_net`. PostgreSQL должен быть доступен из этой сети
@@ -69,8 +65,8 @@ TNAV_PUBLIC_BASE_URL=https://example.com
 При необходимости задайте переменные модели и Telegram из `.env.example`.
 
 ```bash
-docker compose -f compose.prod.yml up --build -d --wait   # или make prod
-docker compose -f compose.prod.yml run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
+docker compose up --build -d --wait
+docker compose run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
 ```
 
 В основной Caddyfile сервера добавьте, заменив домен:

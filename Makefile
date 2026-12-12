@@ -1,13 +1,19 @@
 .DEFAULT_GOAL := help
 COMPOSE_DEV := docker compose -f compose.yml -f compose.dev.yml
 
-.PHONY: help up prod dev down logs infra migrate seed demo demo-remove migration test lint format typecheck check schema-docs openapi eval frontend-install frontend-dev frontend-check frontend-mock
+.PHONY: help up local local-down dev down logs infra migrate seed demo demo-remove migration test lint format typecheck check schema-docs openapi eval frontend-install frontend-dev frontend-check frontend-mock
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
 
-up: ## Start everything locally (site on http://localhost:5173, API on http://localhost:8000)
+up: ## Start production services (external PostgreSQL and proxy_net)
 	docker compose up --build -d --wait
+
+local: ## Start everything locally, as before (site on http://localhost:5173, API on http://localhost:8000)
+	docker compose -f compose.local.yml up --build -d --wait
+
+local-down: ## Stop the local start (data is kept)
+	docker compose -f compose.local.yml down
 
 dev: ## Start everything with code reload
 	$(COMPOSE_DEV) up --build
@@ -19,10 +25,7 @@ logs: ## Follow the logs
 	docker compose logs -f
 
 infra: ## Start only PostgreSQL and Redis (for running the backend and tests from the host)
-	docker compose up -d --wait postgres redis
-
-prod: ## On the server: start production (needs .env, external PostgreSQL and proxy_net, see docs/deployment.md)
-	docker compose -f compose.prod.yml up --build -d --wait
+	$(COMPOSE_DEV) up -d --wait postgres redis
 
 migrate: ## Apply migrations to the local database
 	cd backend && uv run alembic upgrade head

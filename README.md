@@ -10,21 +10,27 @@
 
 ## Быстрый старт для разработки
 
-Нужен только Docker. Из корня проекта выполните `docker compose up --build` (или `make up`)
-и откройте http://localhost:5173. API доступен на http://localhost:8000/api/health,
-документация API на http://localhost:8000/schema. `make dev` делает то же самое, но перезапускает
-бэкенд при изменении кода. Фронтенд собирается при запуске; после его изменения перезапустите
-команду, чтобы пересобрать его. Для разработки фронтенда с горячей перезагрузкой есть
-`make frontend-dev`: он тоже слушает порт 5173, поэтому задайте `WEB_PORT` в `.env` или остановите `web`.
+Проще всего запустить всё как раньше, одной командой:
+
+```bash
+make local     # или: docker compose -f compose.local.yml up --build -d --wait
+```
+
+Сайт откроется на http://localhost:5173, API на http://localhost:8000/api/health.
+Остановить: `make local-down`. Файл `compose.yml` теперь для сервера, без `-f compose.local.yml`
+он локально не запустится.
+
+Нужен только Docker. Вариант с перезагрузкой бэкенда при изменении кода: `make dev`, адреса те же.
+API доступен на http://localhost:8000/api/health. Фронтенд собирается при запуске;
+после его изменения перезапустите `make dev`, чтобы пересобрать его.
 
 Для заполнения каталога:
 
 ```bash
-docker compose run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
+docker compose -f compose.yml -f compose.dev.yml run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
 ```
 
-Производственный запуск на сервере (`compose.prod.yml`, внешний PostgreSQL и Caddy) описан
-в [docs/deployment.md](docs/deployment.md).
+Производственный запуск описан в [docs/deployment.md](docs/deployment.md).
 
 ## Состав репозитория
 
@@ -35,9 +41,7 @@ backend/            Модульный монолит на Python (Litestar, SQL
   tests/            Тесты pytest на настоящем PostgreSQL
 frontend/           Фронтенд (React, TypeScript, Vite). Пока только заготовка
 docs/               Документация
-compose.yml         Локальный запуск всего одной командой
-compose.dev.yml     Добавка для make dev: перезапуск бэкенда при изменении кода
-compose.prod.yml    Запуск на сервере, см. docs/deployment.md
+compose.yml         Запуск всего одной командой
 .github/workflows/  Автоматические проверки при каждом изменении
 ```
 
@@ -62,8 +66,7 @@ compose.prod.yml    Запуск на сервере, см. docs/deployment.md
 Частые действия собраны в `Makefile`, список выводит `make help`.
 
 ```bash
-make up        # поднять всё локально в Docker
-make prod      # на сервере: поднять production (нужны .env, внешний PostgreSQL и proxy_net)
+make up        # поднять production (нужны внешний PostgreSQL и proxy_net)
 make infra     # поднять только PostgreSQL и Redis, чтобы запускать код и тесты с хоста
 make check     # всё, что проверяет CI для бэкенда: линтер, границы модулей, типы, тесты
 make openapi   # обновить описание API и типы для фронтенда
