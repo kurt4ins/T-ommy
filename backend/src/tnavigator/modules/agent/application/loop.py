@@ -11,6 +11,7 @@ from tnavigator.modules.agent.application.ports import ModelReply, ModelUnavaila
 from tnavigator.modules.agent.application.recorder import clip
 from tnavigator.modules.agent.application.runtime import Runtime
 from tnavigator.modules.agent.application.tools import TOOLS, ToolInputError, call_tool, error_text
+from tnavigator.modules.agent.domain.grounding import jargon
 from tnavigator.modules.agent.domain.limits import RunFailedError
 from tnavigator.modules.agent.domain.values import TOOL_GROUNDING, TOOL_MODEL, FailureCode, Stage
 
@@ -182,6 +183,25 @@ async def as_object(rt: Runtime, text: str | None) -> dict[str, Any]:
     return parsed
 
 
+def _rewrite_request(violations: list[str], unplain: list[str]) -> str:
+    parts = []
+    if violations:
+        parts.append(
+            "В твоём тексте есть значения, которых не было в ответах инструментов: " + "; ".join(violations) + "."
+        )
+    if unplain:
+        parts.append(
+            "Текст читает человек, а не программа. Убери служебное и скажи простыми словами: "
+            + "; ".join(unplain)
+            + "."
+        )
+    parts.append(
+        "Перепиши ответ в том же формате JSON: только значения из ответов инструментов, "
+        "без собственных подсчётов. Если значения нет, скажи об этом словами."
+    )
+    return " ".join(parts)
+
+
 async def grounded(
     rt: Runtime, data: dict[str, Any], texts: Callable[[dict[str, Any]], list[str]]
 ) -> dict[str, Any] | None:
@@ -193,20 +213,16 @@ async def grounded(
     for attempt in range(GROUNDING_ATTEMPTS):
         checked = [t for t in texts(data) if t]
         violations = list(dict.fromkeys(v for text in checked for v in rt.ledger.violations(text)))
-        await rt.recorder.call(
-            rt.stage, TOOL_GROUNDING, input={"texts": [clip(t) for t in checked]}, output={"violations": violations}
-        )
-        if not violations:
+        unplain = list(dict.fromkeys(v for text in checked for v in jargon(text, rt.ledger.field_names)))
+        output: dict[str, Any] = {"violations": violations}
+        if unplain:
+            output["jargon"] = unplain
+        await rt.recorder.call(rt.stage, TOOL_GROUNDING, input={"texts": [clip(t) for t in checked]}, output=output)
+        if not violations and not unplain:
             return data
         if attempt + 1 == GROUNDING_ATTEMPTS:
             break
-        say(
-            rt,
-            "В твоём тексте есть значения, которых не было в ответах инструментов: "
-            + "; ".join(violations)
-            + ". Перепиши ответ в том же формате JSON: только значения из ответов инструментов, "
-            "без собственных подсчётов. Если значения нет, скажи об этом словами.",
-        )
+        say(rt, _rewrite_request(violations, unplain))
         rewritten = parse_object((await model_call(rt, ())).content)
         if rewritten is None:
             break

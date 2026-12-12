@@ -3,7 +3,7 @@
 import pytest
 
 from tnavigator.modules.agent.application.loop import parse_object
-from tnavigator.modules.agent.domain.grounding import FactLedger
+from tnavigator.modules.agent.domain.grounding import FactLedger, jargon
 from tnavigator.modules.agent.domain.limits import Budget, LimitExceededError, RunFailedError, RunLimits
 from tnavigator.modules.agent.domain.texts import OFF_TOPIC_REPLY, failure_text
 from tnavigator.modules.agent.domain.values import FailureCode, RunTrigger
@@ -161,3 +161,39 @@ def test_json_object_is_found_with_words_and_fences_around_it(text: str) -> None
 @pytest.mark.parametrize("text", [None, "", "Просто слова", "[1, 2]", "{не json}", "} {"])
 def test_reply_without_an_object_is_not_an_object(text: str | None) -> None:
     assert parse_object(text) is None
+
+
+# --- plain words -------------------------------------------------------------------------------------
+
+
+def test_tool_output_copied_into_words_is_caught() -> None:
+    text = (
+        "3 шага; в неделю запланировано 0 часов при ёмкости 8, деньги 0, доля общих шагов 1.0, "
+        "steps_with_unknown_hours: 3, note None"
+    )
+
+    assert jargon(text, {"steps_with_unknown_hours"}) == [
+        "служебное имя «steps_with_unknown_hours»",
+        "служебное значение «None»",
+        "служебное слово «ёмкости»: скажи «у тебя N часов в неделю»",
+        "доля «1.0»: скажи в процентах или словами",
+        "«деньги 0»: скажи «бесплатно»",
+        "«0 часов»: если часы неизвестны, так и скажи",
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Все три шага общие для трёх вузов, бесплатно, у тебя 8 часов в неделю.",
+        "Готовься по 7,5 часа в неделю, общих шагов 67%, регистрация до 1.10.",
+        "Правила приёма: https://abit.itmo.ru/rules_2027/bachelor_admission",
+        "Часы на подготовку пока не оценены, 10 часов в неделю хватит с запасом.",
+    ],
+)
+def test_plain_words_pass(text: str) -> None:
+    assert jargon(text, {"rules_2027", "bachelor_admission"}) == []
+
+
+def test_a_code_the_tools_never_named_as_a_field_is_not_jargon() -> None:
+    assert jargon("Цель: поступить на hse_se") == []
