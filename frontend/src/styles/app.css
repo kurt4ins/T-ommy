@@ -21,6 +21,7 @@ small {
   padding: 26px 15px 20px;
   border-right: 1px solid var(--nav-border-soft);
   background: var(--nav-surface);
+  min-width: 0;
 }
 
 .brand {
@@ -100,25 +101,15 @@ small {
 
 .side-bottom {
   display: grid;
+  /* A long email must not widen the menu: the column may shrink below its content. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin-top: auto;
-}
-
-.side-note {
-  margin: 0 5px;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--nav-bg);
-  font-size: 12px;
-  color: var(--nav-muted);
-}
-
-.side-note strong {
-  font-size: 13px;
-  color: var(--nav-text);
+  min-width: 0;
 }
 
 .profile-btn {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 10px;
