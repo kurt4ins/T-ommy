@@ -1,20 +1,21 @@
 import { Link } from 'react-router-dom'
 
 import type { PlanMetrics } from '../../api/types'
-import { overloadView, skillGaps, targetNotes } from '../../domain/caveats'
+import { benefitGaps, overloadView, skillGaps, targetNotes } from '../../domain/caveats'
 import { formatHours } from '../../domain/format'
 import { Alert } from '../../ui'
 
 /**
  * What the person must know about a version before trusting it: steps taken out because the plan did not
  * fit the hours (with the three ways out), skills the goal asks for that the catalog cannot give yet,
- * and, after a failed application, where else the person can apply.
+ * programs the olympiads give no benefit for (and why), and, after a failed application, where else the person can apply.
  */
 export function PlanCaveats({ metrics }: { metrics: PlanMetrics | null }) {
   const overload = overloadView(metrics)
   const gaps = skillGaps(metrics)
   const targets = targetNotes(metrics)
-  if (!overload && gaps.length === 0 && targets.length === 0) return null
+  const benefits = benefitGaps(metrics)
+  if (!overload && gaps.length === 0 && targets.length === 0 && benefits.length === 0) return null
   return (
     <>
       {targets.length > 0 && (
@@ -37,6 +38,15 @@ export function PlanCaveats({ metrics }: { metrics: PlanMetrics | null }) {
                 {exit.kind === 'remove_variant' && <Link to="/goal">{exit.text}</Link>}
                 {exit.kind === 'replace_step' && <span>{exit.text} (кнопка «Спросить» на экране маршрута)</span>}
               </li>
+            ))}
+          </ul>
+        </Alert>
+      )}
+      {benefits.length > 0 && (
+        <Alert title="Олимпиады с льготами есть не для всех вариантов цели">
+          <ul className="plain-list stack-sm">
+            {benefits.map((line) => (
+              <li key={line}>{line}</li>
             ))}
           </ul>
         </Alert>

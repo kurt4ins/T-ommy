@@ -57,11 +57,13 @@ class SkippedStrategy:
     strategy: Strategy
     reason: SkipReason
     errors: tuple[PlanError, ...] = ()
+    detail: str | None = None
+    """A more exact reason, when the planner knows it: for example, that the olympiads' registration is over."""
 
     @property
     def message(self) -> str:
         """Why the route is not shown, in words for the person."""
-        return _SKIP_MESSAGES[self.reason]
+        return self.detail or _SKIP_MESSAGES[self.reason]
 
 
 _SKIP_MESSAGES = {

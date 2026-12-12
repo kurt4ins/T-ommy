@@ -8,6 +8,7 @@ from typing import Any
 from tests.planning import world
 from tests.planning.world import TODAY, uid
 from tnavigator.modules.planning.application.facts import opportunity_facts
+from tnavigator.modules.planning.domain.benefit_gaps import BenefitGap, BenefitOffer, GapReason
 from tnavigator.modules.planning.domain.builder import (
     BuildRequest,
     ExistingStep,
@@ -247,6 +248,39 @@ def test_variant_without_any_benefit_is_reported() -> None:
 
     assert [(n.kind, n.variant_id) for n in draft.uncovered] == [(NeedKind.BENEFIT, uid("variant.mipt_ami"))]
     assert not draft.graph.steps
+    # The only olympiad that would give points there closed its registration: the plan says so.
+    assert draft.benefit_gaps == (
+        BenefitGap("mipt_ami", (BenefitOffer("olymp_past", GapReason.REGISTRATION_CLOSED, date(2026, 11, 1)),)),
+    )
+
+
+def test_program_the_catalog_has_no_olympiad_for_is_named() -> None:
+    draft = build(Strategy.OLYMPIADS, targets=("mipt_ami",), candidates=without("volunteer_points", "olymp_past"))
+
+    assert draft.benefit_gaps == (BenefitGap("mipt_ami", ()),)
+
+
+def test_olympiad_left_out_of_the_route_says_why() -> None:
+    # Extra points from volunteering would cover the program anyway: without them the olympiad is all there is.
+    pool = tuple(replace(o, grade_min=11) if o.title == "olymp_itmo" else o for o in without("volunteer_points"))
+    draft = build(Strategy.OLYMPIADS, targets=("itmo_ai",), candidates=pool, person=world.person(grade=10))
+    taken_out = build(
+        Strategy.OLYMPIADS,
+        targets=("itmo_ai",),
+        candidates=without("volunteer_points"),
+        excluded=frozenset({uid("olymp_itmo")}),
+    )
+
+    def reasons(gaps: tuple[BenefitGap, ...]) -> dict[str, GapReason]:
+        return {offer.title: offer.reason for gap in gaps for offer in gap.offers}
+
+    assert reasons(draft.benefit_gaps)["olymp_itmo"] is GapReason.NOT_FOR_PERSON
+    assert reasons(taken_out.benefit_gaps)["olymp_itmo"] is GapReason.EXCLUDED
+
+
+def test_covered_programs_need_no_explanation() -> None:
+    assert build(Strategy.OLYMPIADS).benefit_gaps == ()
+    assert build(Strategy.EXAMS).benefit_gaps == ()
 
 
 def test_final_stage_brings_the_stage_that_invites_to_it() -> None:

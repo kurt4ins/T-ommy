@@ -161,8 +161,12 @@ class OpportunityFacts:
 
     @property
     def work_end(self) -> date | None:
-        """The last day work on the step can be planned for."""
-        return self.ends_on if self.has_timetable else self.due_on
+        """The last day work on the step can be planned for.
+
+        An olympiad is prepared for until it is over, not until its registration closes: the
+        registration date is what the person must not miss (``due_on``), not the end of the work.
+        """
+        return self.ends_on or self.deadline_on
 
     def planned_hours(self) -> int | None:
         """Total effort, or ``None`` when the catalog does not know it."""

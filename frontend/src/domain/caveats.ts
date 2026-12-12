@@ -12,6 +12,11 @@ export function skillGaps(metrics: PlanMetrics | null): string[] {
   return [...new Set(lines)]
 }
 
+/** Why the olympiads do not cover every program of the goal, one line per program. */
+export function benefitGaps(metrics: PlanMetrics | null): string[] {
+  return (metrics?.benefit_gaps ?? []).map((line) => line.trim()).filter(Boolean)
+}
+
 export interface OverloadView {
   capacity: number
   dropped: string[]

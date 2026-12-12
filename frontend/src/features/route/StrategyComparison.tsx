@@ -87,13 +87,16 @@ function StrategyCard({ item, comparison, onChoose, busy }: { item: StrategySumm
           )}
         </Metric>
         <Metric label="Риск">{item.risk ? <span>{item.risk}</span> : <span className="muted">Оценки риска нет</span>}</Metric>
-        <Metric label="Общие шаги">
-          <span className="metric-value">{formatShare(item.sharedShare)}</span>
-          <span className="muted">
-            {item.sharedSteps} из {item.totalSteps} {plural(item.totalSteps, 'шага', 'шагов', 'шагов')} работают сразу на несколько вариантов
-          </span>
-          {comparison.mostShared.includes(version.id) && <Badge tone="brand">Больше всего</Badge>}
-        </Metric>
+        {comparison.sharedMatters && (
+          <Metric label="Общие шаги">
+            <span className="metric-value">{formatShare(item.sharedShare)}</span>
+            <span className="muted">
+              {item.sharedSteps} из {item.totalSteps} {plural(item.totalSteps, 'шага', 'шагов', 'шагов')} работают сразу на несколько вариантов цели. Это не шанс поступления, а то, сколько работы
+              пригодится для нескольких вузов сразу
+            </span>
+            {comparison.mostShared.includes(version.id) && <Badge tone="brand">Больше всего</Badge>}
+          </Metric>
+        )}
         {item.unconfirmedFacts.length > 0 && (
           <Metric label="Ждёт подтверждения">
             <ul className="plain-list stack-sm">

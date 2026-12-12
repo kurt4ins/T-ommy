@@ -354,7 +354,11 @@ async def propose_strategies(rt: Runtime, session: AsyncSession, args: dict[str,
     for strategy in dict.fromkeys(strategies):
         built, proposal = await _draft(rt, session, strategy, args)
         if not built.steps:
-            skipped.append({"strategy": strategy.value, "reason": planning.SkipReason.EMPTY.value, "errors": []})
+            # Why exactly: the olympiads' registration is over, or the catalog has none for the program.
+            why = ". ".join(built.metrics.get("benefit_gaps") or ()) or None
+            skipped.append(
+                {"strategy": strategy.value, "reason": planning.SkipReason.EMPTY.value, "errors": [], "message": why}
+            )
         elif any(proposal.signature == other.signature for other in accepted):
             skipped.append({"strategy": strategy.value, "reason": planning.SkipReason.DUPLICATE.value, "errors": []})
         elif built.errors:
