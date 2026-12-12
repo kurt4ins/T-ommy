@@ -1,13 +1,19 @@
 .DEFAULT_GOAL := help
 COMPOSE_DEV := docker compose -f compose.yml -f compose.dev.yml
 
-.PHONY: help up dev down logs infra migrate seed demo demo-remove migration test lint format typecheck check schema-docs openapi eval frontend-install frontend-dev frontend-check frontend-mock
+.PHONY: help up local local-down dev down logs infra migrate seed demo demo-remove migration test lint format typecheck check schema-docs openapi eval frontend-install frontend-dev frontend-check frontend-mock
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
 
 up: ## Start production services (external PostgreSQL and proxy_net)
 	docker compose up --build -d --wait
+
+local: ## Start everything locally, as before (site on http://localhost:5173, API on http://localhost:8000)
+	docker compose -f compose.local.yml up --build -d --wait
+
+local-down: ## Stop the local start (data is kept)
+	docker compose -f compose.local.yml down
 
 dev: ## Start everything with code reload
 	$(COMPOSE_DEV) up --build
