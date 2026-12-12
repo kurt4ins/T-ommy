@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage{align-items:flex-start;text-align:left;justify-content:flex-start;padding:14px 16px;font-size:15px}
+.stage b{font-size:19px;line-height:1.2}
+.stage .n{font-size:13px;font-weight:700;color:#805700;letter-spacing:.5px;margin-bottom:4px}
+.stage .m{margin:8px 0 8px;line-height:1.45}
+.stage .c{color:#176E40;border-top:1px solid #E5D48A;padding-top:8px;margin-top:auto}
+.stage .c strong{font-weight:700}
+.dec{border-radius:60px;font-size:16px;padding:10px 26px}
+.pill{border-radius:30px;background:#333;border-color:#333;color:#fff;font-weight:700;font-size:15px;padding:4px}
+.sm{font-size:15px}.sm b{font-size:17px}
+.panel{align-items:flex-start;text-align:left;justify-content:flex-start;border:none;background:#F6F7F8;font-size:16px;line-height:1.45;padding:20px 24px}
+.panel b{font-size:19px;margin-bottom:8px}
+.panel ul{padding-left:20px;margin:0}.panel li{margin:3px 0}
+</style></head><body><div id="canvas">
+<div class="title"><h1>Агент на LangGraph: этапы построения маршрута</h1><p><strong>Маршрут строит код. Модель выбирает возможности и объясняет. Каждое число в ответе сверяется с FactLedger.</strong></p></div>
+<div class="legend" style="left:820px;top:150px">
+<span><i style="background:#FFF6C2;border-color:#C9A800"></i>Модель: выбор инструментов и слова</span>
+<span><i style="background:#E8F6EE;border-color:#2A9D62"></i>Решает код</span>
+<span><i style="background:#FDECEE;border-color:#D93643"></i>Честный отказ</span></div>
+</div>
+<script src="render.js"></script><script>
+const S=(n,name,tools,code)=>`<div class="n">ЭТАП ${n}</div><b>${name}</b><div class="m">${tools}</div><div class="c">${code}</div>`;
+const X=[60,366,672,978,1284,1590],W=270;
+render({
+ boxes:[
+  {x:135,y:138,w:120,h:36,cls:'pill',html:'START'},
+  {x:X[0],y:200,w:W,h:240,cls:'model stage',html:S(1,'Понять цель и профиль','get_profile · get_goal<br>get_plan','<strong>Код</strong> сам дочитает анкету и цель, если модель их не запросила')},
+  {x:X[1],y:200,w:W,h:240,cls:'model stage',html:S(2,'Найти возможности','search_opportunities<br>search_programs<br>get_program_details<br>find_organizations','<strong>Код</strong> ищет в каталоге с учётом класса и трека')},
+  {x:X[2],y:200,w:W,h:240,cls:'model stage',html:S(3,'Проверить условия','get_admission · build_draft','<strong>Код</strong> считает баллы, разрыв с проходным и ошибки маршрута без сохранения')},
+  {x:X[3],y:200,w:W,h:240,cls:'model stage',html:S(4,'Собрать маршруты','propose_strategies</div><div style="color:#4A4F57;margin-bottom:8px">Модель выбирает и исключает возможности','<strong>Планировщик</strong> строит маршрут на каждую стратегию и проверяет его')},
+  {x:X[4],y:200,w:W,h:240,cls:'model stage',html:S(5,'Сравнить стратегии','compare_strategies','<strong>Код</strong> считает часы в неделю, деньги, сроки, долю общих шагов')},
+  {x:X[5],y:200,w:W,h:240,cls:'model stage',html:S(6,'Объяснить','без инструментов,<br>ответ в JSON','<span style="color:#4A4F57">Модель пишет только слова и риски: числа уже посчитаны кодом</span>')},
+
+  {x:X[0],y:520,w:W,h:110,cls:'fail sm',html:'<b>Отказ с подсказкой</b>Нет анкеты или цели: человек получает просьбу заполнить анкету или выбрать цель, а не догадку'},
+
+  {x:X[3],y:490,w:W,h:90,cls:'code dec',html:'Есть маршрут, который прошёл проверку кодом?'},
+  {x:X[3],y:630,w:W,h:120,cls:'model sm',html:'<b>Починка, 1 попытка</b>Модель читает ошибки проверки и меняет выбор возможностей'},
+  {x:X[3],y:800,w:W,h:90,cls:'code dec',html:'Теперь прошёл?'},
+  {x:X[2],y:780,w:W,h:130,cls:'fail sm',html:'<b>Отказ plan_invalid</b>Прежний план в силе. Если не хватает часов, выбор: убрать вариант, облегчить шаг, добавить часы'},
+
+  {x:X[5],y:490,w:W,h:120,cls:'code dec',html:'<span><b style="font-size:17px">FactLedger</b><br>все числа, даты и льготы есть в ответах инструментов?</span>'},
+  {x:1290,y:490,w:250,h:100,cls:'model sm',html:'<b>Переписать</b>Модели называют лишние значения, 1 попытка'},
+  {x:1290,y:690,w:250,h:120,cls:'code sm',html:'<b>Запасной текст</b>Собирает код из чисел планировщика'},
+  {x:X[5],y:690,w:W,h:150,cls:'code sm',html:'<b>Результат</b>Маршруты сохраняются версиями плана «предложена» одной транзакцией. Принимает человек'},
+
+  {x:60,y:690,w:570,h:330,cls:'panel',html:`<b>Ограждения каждого запуска</b><ul>
+   <li>На этапе модели доступны только его инструменты: всего их 19</li>
+   <li>Потолок: 40 вызовов модели, 200 000 токенов, 180 секунд, 6 вызовов на этап</li>
+   <li>Каждый вызов модели и инструмента записан в историю запуска</li>
+   <li>Запуск идёт в worker через очередь, повторная доставка безопасна</li>
+   <li>Ещё три графа на тех же этапах: перестройка плана, диалог с развилкой по намерению, подбор целей</li></ul>`},
+ ],
+ edges:[
+  {pts:[[195,174],[195,200]]},
+  {pts:[[330,320],[366,320]]},{pts:[[636,320],[672,320]]},{pts:[[942,320],[978,320]]},{pts:[[1554,320],[1590,320]]},
+  {pts:[[195,440],[195,520]],c:'r',label:'нет данных',l:[205,470]},
+  {pts:[[1113,440],[1113,490]]},
+  {pts:[[1248,535],[1266,535],[1266,468],[1400,468],[1400,440]],c:'g',label:'да',l:[1300,456]},
+  {pts:[[1248,845],[1266,845],[1266,535]],c:'g',na:1,label:'да',l:[1274,830]},
+  {pts:[[1113,580],[1113,630]],c:'r',label:'нет',l:[1123,594]},
+  {pts:[[1113,750],[1113,800]]},
+  {pts:[[978,845],[942,845]],c:'r',label:'нет',l:[952,822]},
+  {pts:[[1725,440],[1725,490]]},
+  {pts:[[1590,525],[1540,525]],c:'r',label:'нет',l:[1548,502]},
+  {pts:[[1540,570],[1590,570]]},
+  {pts:[[1725,610],[1725,690]],c:'g',label:'да',l:[1735,640]},
+  {pts:[[1650,610],[1650,650],[1415,650],[1415,690]],c:'r',label:'снова нет',l:[1460,638]},
+  {pts:[[1540,750],[1590,750]]},
+ ]});
+</script></body></html>

@@ -1,0 +1,54 @@
+%% C4, уровень контейнеров. Сверено с compose.yml и backend/src/tnavigator на ветке develop.
+flowchart TB
+    user["<b>Школьник или студент колледжа</b><br/><span class='t'>[Человек]</span><br/>Строит маршрут к цели в ИТ<br/>и идёт по нему"]
+
+    subgraph sys["Т-Навигатор · модульный монолит: один репозиторий, один образ бэкенда, одна база"]
+        direction TB
+        spa["<b>Веб-приложение</b><br/><span class='t'>[React 19, Vite, TanStack Query, React Flow]</span><br/>Анкета, лента, граф маршрута,<br/>диалог с агентом"]
+        api["<b>API</b><br/><span class='t'>[Python 3.13, Litestar, JWT в cookie]</span><br/>REST и OpenAPI. Ставит запуски агента<br/>в очередь, отдаёт календарь plan.ics"]
+        scheduler["<b>Планировщик задач</b><br/><span class='t'>[Taskiq scheduler, cron]</span><br/>Обход источников, напоминания"]
+
+        subgraph worker["Worker · Taskiq: фоновые задачи"]
+            direction LR
+            agent["<b>Агент</b><br/><span class='t'>[LangGraph, 19 инструментов]</span><br/>Выбирает возможности<br/>и объясняет маршрут"]
+            planner["<b>Планировщик маршрутов</b><br/><span class='t'>[чистый Python, без LLM]</span><br/>Собирает граф шагов<br/>и проверяет план кодом"]
+            crawler["<b>Сборщик каталога</b><br/><span class='t'>[httpx, 4 проверки]</span><br/>Извлекает записи,<br/>публикует или в карантин"]
+            accomp["<b>Сопровождение</b><br/><span class='t'>[события, outbox]</span><br/>Перестройка плана,<br/>напоминания"]
+        end
+
+        redis[("<b>Redis 7</b><br/><span class='t'>[Redis Streams]</span><br/>Очередь задач с подтверждением")]
+        pg[("<b>PostgreSQL 17</b><br/><span class='t'>[SQLAlchemy, Alembic]</span><br/>Профили, каталог с версиями,<br/>планы, запуски агента, события")]
+    end
+
+    llm["<b>Языковая модель</b><br/><span class='t'>[OpenAI-совместимый API]</span>"]
+    sites["<b>Сайты источников</b><br/><span class='t'>[вузы, олимпиады, курсы]</span>"]
+    cal["<b>Календарь человека</b><br/><span class='t'>[подписка ICS, любое приложение]</span>"]
+
+    user -- "HTTPS" --> spa
+    spa -- "JSON, опрос статуса запуска" --> api
+    cal -- "GET /calendar/{token}/plan.ics" --> api
+    api -- "SQL" --> pg
+    api -- "agent.execute_run" --> redis
+    scheduler -- "периодические задачи" --> redis
+    redis -- "задачи" --> worker
+    agent -- "вызывает напрямую" --> planner
+    accomp -- "replan" --> planner
+    worker -- "SQL" --> pg
+    agent -- "выбор и объяснение" --> llm
+    crawler -- "извлечение записей, 2 прогона" --> llm
+    crawler -- "HTTP, robots.txt, пауза 3 с" --> sites
+
+    classDef person fill:#FFDD2D,stroke:#C9A800,color:#333333
+    classDef container fill:#FFFFFF,stroke:#336FEE,stroke-width:2px,color:#333333
+    classDef code fill:#E8F6EE,stroke:#2A9D62,stroke-width:2px,color:#333333
+    classDef model fill:#FFF6C2,stroke:#C9A800,stroke-width:2px,color:#333333
+    classDef store fill:#EEF3FE,stroke:#336FEE,stroke-width:2px,color:#333333
+    classDef external fill:#F0F1F3,stroke:#858B94,stroke-dasharray:5 4,color:#333333
+    class user person
+    class spa,api,scheduler,crawler,accomp container
+    class agent model
+    class planner code
+    class redis,pg store
+    class llm,sites,cal external
+    style sys fill:#FAFAFB,stroke:#696F78,stroke-width:1px,stroke-dasharray:8 4,color:#333333
+    style worker fill:#F6F7F8,stroke:#336FEE,stroke-width:2px,color:#333333

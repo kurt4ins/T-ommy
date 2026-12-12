@@ -1,0 +1,39 @@
+%% Граф агента для построения маршрута: build_graph в backend/src/tnavigator/modules/agent/application/graph.py
+%% Жёлтое: модель выбирает инструменты этапа и пишет слова. Зелёное: решает код. Красное: честный отказ.
+flowchart LR
+    start([START]) --> understand
+    understand["<b>1. Понять цель и профиль</b><br/>get_profile, get_goal, get_plan"]
+    search["<b>2. Найти возможности</b><br/>search_opportunities, search_programs,<br/>get_program_details, find_organizations"]
+    check["<b>3. Проверить условия</b><br/>get_admission, build_draft"]
+    assemble["<b>4. Собрать маршруты</b><br/>propose_strategies: планировщик строит<br/>и проверяет маршрут кодом"]
+    ok1{"Есть маршрут,<br/>прошедший проверку?"}
+    repair["<b>Починка, 1 попытка</b><br/>модель читает ошибки проверки"]
+    ok2{"Теперь прошёл?"}
+    compare["<b>5. Сравнить стратегии</b><br/>compare_strategies"]
+    explain["<b>6. Объяснить</b><br/>ответ JSON без инструментов"]
+    ledger{"FactLedger: все числа,<br/>даты и льготы из инструментов?"}
+    rewrite["<b>Переписать</b>, 1 попытка"]
+    fallback["<b>Запасной текст</b><br/>из чисел планировщика"]
+    result(["Версии плана «предложена»,<br/>одна транзакция"])
+    noData(["Отказ: нужна анкета или цель"])
+    invalid(["Отказ plan_invalid,<br/>прежний план в силе"])
+
+    understand -- "нет анкеты или цели" --> noData
+    understand --> search --> check --> assemble --> ok1
+    ok1 -- да --> compare
+    ok1 -- нет --> repair --> ok2
+    ok2 -- да --> compare
+    ok2 -- нет --> invalid
+    compare --> explain --> ledger
+    ledger -- да --> result
+    ledger -- нет --> rewrite --> ledger
+    ledger -- "снова нет" --> fallback --> result
+
+    classDef model fill:#FFF6C2,stroke:#C9A800,stroke-width:2px,color:#333333
+    classDef code fill:#E8F6EE,stroke:#2A9D62,stroke-width:2px,color:#333333
+    classDef fail fill:#FDECEE,stroke:#D93643,stroke-width:2px,color:#333333
+    classDef term fill:#333333,stroke:#333333,color:#FFFFFF
+    class understand,search,check,assemble,repair,compare,explain,rewrite model
+    class ok1,ok2,ledger,fallback,result code
+    class noData,invalid fail
+    class start term
