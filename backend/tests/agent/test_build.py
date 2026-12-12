@@ -681,7 +681,7 @@ async def test_explanation_that_copies_tool_fields_is_sent_back_for_plain_words(
     assert run["status"] == "succeeded"
     assert "Текст читает человек, а не программа" in model.instructions()[-1]
     checks = [r.output for r in await steps_of(db_session, run_id) if r.tool == "grounding_check"]
-    assert checks[0]["jargon"] == [
+    assert (checks[0] or {}).get("jargon") == [
         "служебное имя «hours_per_week_capacity»",
         "доля «1.0»: скажи в процентах или словами",
         "«деньги 0»: скажи «бесплатно»",
