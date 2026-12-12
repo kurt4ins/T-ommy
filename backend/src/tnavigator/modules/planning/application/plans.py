@@ -7,6 +7,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator import analytics
 from tnavigator.modules.catalog import interface as catalog
 from tnavigator.modules.planning.application.context import (
     PlanningContext,
@@ -32,6 +33,7 @@ from tnavigator.modules.planning.domain.errors import (
 )
 from tnavigator.modules.planning.domain.graph import PlanGraph
 from tnavigator.modules.planning.domain.ownprep import OWN_PREP_KIND, stored_opportunity_id
+from tnavigator.modules.planning.domain.recommendations import check_recommendation
 from tnavigator.modules.planning.domain.seasons import LAST_GRADE, SCHOOL_TRACK
 from tnavigator.modules.planning.domain.validation import PlanError, PlanErrorCode, SkippedStrategy, validate_plan
 from tnavigator.modules.planning.domain.values import (
@@ -351,6 +353,25 @@ async def propose_version(
     return await _store(session, context, draft, _VersionExtras(summary=summary, risk=risk, agent_run_id=agent_run_id))
 
 
+def _report_check(
+    session: AsyncSession, user_id: uuid.UUID, strategy: Strategy, draft: PlanDraft, errors: Sequence[PlanError]
+) -> None:
+    """Every route made by catalog rules goes to the "feasible recommendations" metric, before the filter."""
+    check = check_recommendation(
+        steps=len(draft.graph.steps),
+        error_codes=(error.code.value for error in errors),
+        unconfirmed_facts=len(draft.unconfirmed),
+        hours_unknown=len(draft.hours_unknown),
+        uncovered=len(draft.uncovered),
+    )
+    analytics.capture_after_commit(
+        session,
+        user_id,
+        analytics.RECOMMENDATION_VALIDATED,
+        {"source": "catalog", "strategy": strategy.value, **check.properties()},
+    )
+
+
 async def propose_strategies(
     session: AsyncSession,
     user_id: uuid.UUID,
@@ -378,9 +399,12 @@ async def propose_strategies(
         if not draft.graph.steps:
             gaps = _benefit_gaps(context, draft)
             skipped.append(SkippedStrategy(strategy, SkipReason.EMPTY, detail=". ".join(gaps) or None))
-        elif chosen in seen:
+            continue
+        if chosen in seen:
             skipped.append(SkippedStrategy(strategy, SkipReason.DUPLICATE))
-        elif errors:
+            continue
+        _report_check(session, user_id, strategy, draft, errors)
+        if errors:
             skipped.append(SkippedStrategy(strategy, SkipReason.INVALID, errors))
         else:
             seen.add(chosen)
@@ -442,6 +466,20 @@ async def accept_version(
         # The catalog or the calendar moved on since the proposal was made.
         raise PlanInvalidError(errors)
     await _make_accepted(session, plan, version)
+    if version.trigger_event_id is None:
+        # A rebuild after an event is accepted here too, but that is not a choice between strategies.
+        analytics.capture_after_commit(
+            session,
+            user_id,
+            analytics.STRATEGY_SELECTED,
+            {
+                "strategy": version.strategy,
+                "version_number": version.number,
+                "first_plan": current is None,
+                "by_agent": version.agent_run_id is not None,
+                "feasibility": version.feasibility,
+            },
+        )
     return version
 
 

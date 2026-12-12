@@ -6,6 +6,7 @@ import { isActive, isAgentNotNow, isGoalUnreachable, isRefused, refusalText } fr
 import { compareStrategies } from '../domain/comparison'
 import { todayIso } from '../domain/format'
 import { strategyLabels } from '../domain/labels'
+import { TrackView } from '../features/analytics/TrackView'
 import { AgentStages } from '../features/route/AgentStages'
 import { StrategyComparison } from '../features/route/StrategyComparison'
 import { DomainSampleNotice } from '../layout/Shell'
@@ -133,6 +134,7 @@ export function Strategies() {
         lead={`Цель: ${goal.data.title}. Выбранный маршрут потом можно перестроить, сделанное не пропадёт.`}
       />
       <DomainSampleNotice />
+      <TrackView event="route_viewed" properties={{ screen: 'strategies', routes_count: comparison.strategies.length, by_agent: byAgent }} />
       {byAgent && last.message && (
         <Card as="section" aria-label="Пояснение помощника">
           <h2>Почему такие маршруты</h2>

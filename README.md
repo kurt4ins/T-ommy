@@ -10,7 +10,17 @@
 
 ## Быстрый старт для разработки
 
-Нужен Docker. Из корня проекта выполните `make dev` и откройте http://localhost:5173.
+Проще всего запустить всё как раньше, одной командой:
+
+```bash
+make local     # или: docker compose -f compose.local.yml up --build -d --wait
+```
+
+Сайт откроется на http://localhost:5173, API на http://localhost:8000/api/health.
+Остановить: `make local-down`. Файл `compose.yml` теперь для сервера, без `-f compose.local.yml`
+он локально не запустится.
+
+Нужен только Docker. Вариант с перезагрузкой бэкенда при изменении кода: `make dev`, адреса те же.
 API доступен на http://localhost:8000/api/health. Фронтенд собирается при запуске;
 после его изменения перезапустите `make dev`, чтобы пересобрать его.
 
@@ -45,6 +55,7 @@ compose.yml         Запуск всего одной командой
 | [docs/catalog.md](docs/catalog.md) | Каталог и сборщик: единый формат, четыре проверки, карантин, источники, наполнение |
 | [docs/database.md](docs/database.md) | Все 34 таблицы с типами и ограничениями |
 | [docs/api.md](docs/api.md) | HTTP API: авторизация, формат ошибок, эндпоинты аккаунтов |
+| [docs/analytics.md](docs/analytics.md) | Продуктовая аналитика в PostHog: три метрики гипотезы, события, настройка воронки, формул и дашборда |
 | [docs/quality.md](docs/quality.md) | Качество: что измерено на синтетическом наборе, что нет, и как повторить |
 | [docs/development.md](docs/development.md) | Как разрабатывать: окружение, тесты, миграции, git flow, добавление кода в модуль |
 | [docs/deployment.md](docs/deployment.md) | Настройки окружения и запуск на сервере |

@@ -13,6 +13,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator import analytics
 from tnavigator.errors import AppError
 from tnavigator.modules.agent.application import clock, serialize
 from tnavigator.modules.agent.application.ports import ToolSpec
@@ -337,6 +338,16 @@ def _brief(proposal: PendingProposal) -> dict[str, Any]:
     }  # fmt: skip
 
 
+def _report_check(rt: Runtime, strategy: planning.Strategy, built: planning.PlanDraft) -> None:
+    """Every route the agent proposes goes to the "feasible recommendations" metric, before the filter drops it."""
+    check = planning.recommendation_check(built)
+    analytics.capture(
+        rt.user_id,
+        analytics.RECOMMENDATION_VALIDATED,
+        {"source": "agent", "trigger": rt.trigger.value, "strategy": strategy.value, **check.properties()},
+    )
+
+
 def _refuse(rt: Runtime, skipped: list[dict[str, Any]]) -> None:
     """Nothing passed the check: the stage ends here, and the graph decides whether a repair is left."""
     rt.invalid = skipped
@@ -359,9 +370,12 @@ async def propose_strategies(rt: Runtime, session: AsyncSession, args: dict[str,
             skipped.append(
                 {"strategy": strategy.value, "reason": planning.SkipReason.EMPTY.value, "errors": [], "message": why}
             )
-        elif any(proposal.signature == other.signature for other in accepted):
+            continue
+        if any(proposal.signature == other.signature for other in accepted):
             skipped.append({"strategy": strategy.value, "reason": planning.SkipReason.DUPLICATE.value, "errors": []})
-        elif built.errors:
+            continue
+        _report_check(rt, strategy, built)
+        if built.errors:
             skipped.append(
                 {
                     "strategy": strategy.value,
@@ -387,6 +401,8 @@ async def propose_strategies(rt: Runtime, session: AsyncSession, args: dict[str,
 async def propose_version(rt: Runtime, session: AsyncSession, args: dict[str, Any]) -> dict[str, Any]:
     strategy = _strategy(args.get("strategy"))
     built, proposal = await _draft(rt, session, strategy, args)
+    if built.steps:
+        _report_check(rt, strategy, built)
     if built.errors or not built.steps:
         reason = planning.SkipReason.INVALID if built.errors else planning.SkipReason.EMPTY
         _refuse(rt, [{"strategy": strategy.value, "reason": reason.value, "errors": proposal.draft["errors"]}])

@@ -77,6 +77,16 @@ class SkipReason(StrEnum):
     INVALID = "invalid"
 
 
+class RecommendationVerdict(StrEnum):
+    """What the check by code says about a proposed route, for the "feasible recommendations" metric."""
+
+    FEASIBLE = "feasible"
+    # Passes the check, but the load of a step is unknown or a need of the goal is not covered by any step.
+    NEEDS_CLARIFICATION = "needs_clarification"
+    # Does not pass the check: never shown to the person.
+    INFEASIBLE = "infeasible"
+
+
 class ReplanResolution(StrEnum):
     AUTO_APPLIED = "auto_applied"
     PROPOSED = "proposed"

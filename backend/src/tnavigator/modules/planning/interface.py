@@ -51,6 +51,7 @@ from tnavigator.modules.planning.domain.errors import (
 )
 from tnavigator.modules.planning.domain.goals import NewVariant
 from tnavigator.modules.planning.domain.ownprep import stored_opportunity_id
+from tnavigator.modules.planning.domain.recommendations import RecommendationCheck, check_recommendation
 from tnavigator.modules.planning.domain.validation import PlanError, PlanErrorCode, SkippedStrategy
 from tnavigator.modules.planning.domain.values import (
     EdgeReason,
@@ -58,6 +59,7 @@ from tnavigator.modules.planning.domain.values import (
     GoalStatus,
     GoalType,
     PlanVersionStatus,
+    RecommendationVerdict,
     ReplanResolution,
     SkipReason,
     StepFeedback,
@@ -99,6 +101,8 @@ __all__ = [
     "ProfileRequiredError",
     "Proposals",
     "Reason",
+    "RecommendationCheck",
+    "RecommendationVerdict",
     "ReplanEvent",
     "ReplanOutcome",
     "ReplanResolution",
@@ -141,6 +145,7 @@ __all__ = [
     "list_versions",
     "propose_strategies",
     "propose_version",
+    "recommendation_check",
     "reject_version",
     "remove_variant",
     "reorder_variants",
@@ -619,6 +624,21 @@ async def build_draft(
         metrics=report.metrics,
         uncovered=report.draft.uncovered,
         unconfirmed=report.draft.unconfirmed,
+    )
+
+
+def recommendation_check(draft: PlanDraft) -> RecommendationCheck:
+    """What the check by code says about a draft route: feasible, needs clarification or infeasible.
+
+    For the "feasible recommendations" metric: the agent reports every route it proposes, before
+    the ones that did not pass are dropped.
+    """
+    return check_recommendation(
+        steps=len(draft.steps),
+        error_codes=(error.code.value for error in draft.errors),
+        unconfirmed_facts=len(draft.unconfirmed),
+        hours_unknown=len(draft.metrics.get("hours_unknown") or ()),
+        uncovered=len(draft.uncovered),
     )
 
 

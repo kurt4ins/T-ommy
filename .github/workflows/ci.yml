@@ -77,6 +77,21 @@ jobs:
       - name: Type-check and build
         run: npm run build
 
+  compose-local:
+    name: Local Docker Compose starts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start everything
+        run: docker compose -f compose.local.yml up --build -d --wait
+      - name: Check the API
+        run: curl --fail --silent --show-error http://localhost:8000/api/health
+      - name: Check the site and the API behind it
+        run: curl --fail --silent --show-error http://localhost:5173/ > /dev/null && curl --fail --silent --show-error http://localhost:5173/api/health
+      - name: Show logs
+        if: failure()
+        run: docker compose -f compose.local.yml logs
+
   compose:
     name: Docker Compose starts
     runs-on: ubuntu-latest

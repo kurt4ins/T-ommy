@@ -35,6 +35,8 @@
 | `TNAV_CRAWLER_USER_AGENT` | `TNavigatorBot/0.1 (...)` | Как сборщик представляется сайтам. По этому имени он ищет свои правила в `robots.txt` |
 | `TNAV_CRAWLER_DELAY_SECONDS` | `3` | Пауза между запросами к одному сайту. Если сайт просит больше (`Crawl-delay`), берётся его значение |
 | `TNAV_CRAWLER_TIMEOUT_SECONDS` | `30` | Сколько ждать ответа сайта |
+| `TNAV_POSTHOG_API_KEY` | пусто | Ключ проекта PostHog (`phc_...`) для продуктовой аналитики. Пусто значит аналитика выключена: ни бэкенд, ни фронтенд ничего не отправляют. См. [analytics.md](analytics.md) |
+| `TNAV_POSTHOG_HOST` | `https://eu.i.posthog.com` | Адрес PostHog: облако EU или свой сервер |
 
 `docker compose` дополнительно понимает переменные из файла `.env` в корне репозитория
 (образец в `.env.example`): `POSTGRES_PASSWORD`, `POSTGRES_PORT` (для dev), `REDIS_PORT`, `API_PORT`.

@@ -118,6 +118,7 @@ SQLAlchemy, Litestar, Taskiq, настроек и обращений к базе
 | `tnavigator/app.py` | Сборка приложения Litestar, обработка ошибок, OpenAPI |
 | `tnavigator/worker.py` | Точка входа обработчика задач и планировщика |
 | `tnavigator/models.py` | Импорт всех моделей для Alembic |
+| `tnavigator/analytics.py` | События продуктовой аналитики в PostHog. Без ключа ничего не отправляет, см. [analytics.md](analytics.md) |
 
 ## Как проходит запрос
 
