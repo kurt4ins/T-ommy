@@ -6,7 +6,7 @@ fails is sent back to the model once and is replaced by words written by code if
 """
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -24,6 +24,15 @@ _LIST_MARKER = re.compile(r"^\s*\d+[.)]\s", re.MULTILINE)
 _NO_EXAMS = re.compile(r"\bБВИ\b|без\s+вступительных|без\s+экзаменов", re.IGNORECASE)
 _UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}(?::\d+)?", re.IGNORECASE)
 _PERCENT_SHARE_MAX = 1.0
+_FIELD_NAME = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b")
+_URL = re.compile(r"\bhttps?://\S+|\b[\w.-]+\.(?:ru|com|org|online)/\S*", re.IGNORECASE)
+_JARGON: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(?:None|null|true|false)\b"), "служебное значение «{}»"),
+    (re.compile(r"[её]мкост\w*", re.IGNORECASE), "служебное слово «{}»: скажи «у тебя N часов в неделю»"),
+    (re.compile(r"(?<![\d.,])(?:0\.\d+|1\.0+)(?!\d|[.,]\d)"), "доля «{}»: скажи в процентах или словами"),
+    (re.compile(r"\bденьги:?\s+0\b", re.IGNORECASE), "«{}»: скажи «бесплатно»"),
+    (re.compile(r"(?<![\d.,])0\s+час\w*", re.IGNORECASE), "«{}»: если часы неизвестны, так и скажи"),
+)
 _TWO_DIGIT_YEAR = 100
 OUTCOME_NO_EXAMS = "admission_without_exams"
 
@@ -44,6 +53,8 @@ class FactLedger:
     dates: set[tuple[int, int]] = field(default_factory=set)
     """(day, month) pairs; the year is checked against ``numbers``."""
     outcome_types: set[str] = field(default_factory=set)
+    field_names: set[str] = field(default_factory=set)
+    """Keys of the tool results: a text that names them was copied from a result, not written for a person."""
 
     def add(self, value: Any) -> None:
         """Takes in a tool result: any JSON-like value."""
@@ -60,6 +71,7 @@ class FactLedger:
                 self.add_text(value)
         elif isinstance(value, Mapping):
             for key, item in value.items():
+                self.field_names.add(str(key))
                 if key == "type" and isinstance(item, str):
                     self.outcome_types.add(item)
                 self.add(item)
@@ -129,3 +141,15 @@ class FactLedger:
         if _NO_EXAMS.search(text) and OUTCOME_NO_EXAMS not in self.outcome_types:
             found.append("льгота «без вступительных испытаний»")
         return list(dict.fromkeys(found))
+
+
+def jargon(text: str, field_names: Collection[str] = ()) -> list[str]:
+    """Words a person should not read: field names, raw shares, zeros instead of "free" or "unknown".
+
+    The model copies tool output into its text when it has nothing better to say; such a text is
+    sent back to be written in plain words, like a text with a made-up number.
+    """
+    words = _URL.sub(" ", text)  # a link is copied as it is, underscores and all
+    found = [f"служебное имя «{name}»" for name in _FIELD_NAME.findall(words) if name in field_names]
+    found += [hint.format(match.group(0)) for pattern, hint in _JARGON for match in pattern.finditer(words)]
+    return list(dict.fromkeys(found))

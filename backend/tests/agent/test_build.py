@@ -666,3 +666,24 @@ async def test_a_change_asked_in_the_dialog_for_a_goal_out_of_reach_is_answered_
         "«tbank_internship»: она для студентов колледжей. Поменяй это в профиле или выбери другую цель"
     )
     assert len(model.asked) == 1
+
+
+async def test_explanation_that_copies_tool_fields_is_sent_back_for_plain_words(
+    client: Client, schoolgirl: uuid.UUID, use_model: UseModel, db_session: AsyncSession
+) -> None:
+    await create_university_goal(client)
+    copied = answer(message="Через экзамены: деньги 0, доля общих шагов 1.0, hours_per_week_capacity 12.", routes=[])
+    model = use_model(*BUILD_SCRIPT, copied, explain_routes)
+
+    run_id = await start(client)
+    run = await run_view(client, run_id)
+
+    assert run["status"] == "succeeded"
+    assert "Текст читает человек, а не программа" in model.instructions()[-1]
+    checks = [r.output for r in await steps_of(db_session, run_id) if r.tool == "grounding_check"]
+    assert checks[0]["jargon"] == [
+        "служебное имя «hours_per_week_capacity»",
+        "доля «1.0»: скажи в процентах или словами",
+        "«деньги 0»: скажи «бесплатно»",
+    ]
+    assert checks[1] == {"violations": []}

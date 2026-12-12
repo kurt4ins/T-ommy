@@ -204,9 +204,13 @@ def _metrics(
 
 
 def _summary(strategy: Strategy, metrics: dict[str, Any], *, variants: int) -> str:
-    summary = (
-        f"{_STRATEGY_NAMES[strategy]}: шагов {metrics['steps_total']}, до {metrics['hours_per_week']:g} ч в неделю"
-    )
+    steps = metrics["steps_total"]
+    if steps and len(metrics.get("hours_unknown") or ()) >= steps:
+        # Every step's hours are unknown: "up to 0 h a week" would read as no work at all.
+        hours = "часы на них пока не оценены"
+    else:
+        hours = f"до {metrics['hours_per_week']:g} ч в неделю"
+    summary = f"{_STRATEGY_NAMES[strategy]}: шагов {steps}, {hours}"
     if variants < 2:  # noqa: PLR2004 - a step is shared between two variants or more
         # With one variant no step can serve several: "0% shared" would read as a bad mark.
         return summary

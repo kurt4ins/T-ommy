@@ -132,7 +132,15 @@ export function Strategies() {
       <PageHeader
         title={single ? 'Твой маршрут' : 'Сравни маршруты'}
         lead={`Цель: ${goal.data.title}. Выбранный маршрут потом можно перестроить, сделанное не пропадёт.`}
+        action={
+          // After the catalog or the profile changed, the routes proposed before stay as they were until rebuilt.
+          <Button loading={start.isPending || propose.isPending} onClick={() => (byAgent ? start.mutate() : propose.mutate())}>
+            Собрать заново
+          </Button>
+        }
       />
+      {propose.isError && <Alert tone="error">{errorText(propose.error)}</Alert>}
+      {Boolean(startError.data) && <Alert tone={isAgentNotNow(startError.data) ? 'info' : 'error'}>{errorText(startError.data)}</Alert>}
       <DomainSampleNotice />
       <TrackView event="route_viewed" properties={{ screen: 'strategies', routes_count: comparison.strategies.length, by_agent: byAgent }} />
       {byAgent && last.message && (

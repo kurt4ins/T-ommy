@@ -134,6 +134,8 @@ def _with_repair(graph: Any, rt: Runtime, *, then: str) -> None:
 
 
 def _route_summary(route: dict[str, Any]) -> str:
+    if route["steps_count"] and route.get("steps_with_unknown_hours") == route["steps_count"]:
+        return f"«{route['name']}»: шагов {route['steps_count']}, часы на них пока не оценены"
     return f"«{route['name']}»: шагов {route['steps_count']}, до {route['hours_per_week']:g} ч в неделю"
 
 
@@ -175,7 +177,8 @@ def build_graph(rt: Runtime) -> Any:
             stage["note"] = await tool_loop(
                 rt,
                 "Этап «сравнить стратегии». Вызови compare_strategies и сравни маршруты по часам в неделю, "
-                "деньгам, ближайшим срокам и доле общих шагов. Для каждого назови риск словами, без новых чисел.",
+                "деньгам, ближайшим срокам и доле общих шагов. Для каждого назови риск словами, без новых чисел. "
+                "hours_per_week_capacity — это сколько часов в неделю есть у человека.",
                 ("compare_strategies", "get_admission"),
             )
             await ensure(rt, "compare_strategies")
@@ -191,7 +194,10 @@ def build_graph(rt: Runtime) -> Any:
                 '"routes": [{"strategy": "код стратегии", "summary": "одна строка о маршруте", '
                 '"risk": "риск словами"}]}\n'
                 f"Стратегии: {', '.join(r['strategy'] for r in routes)}. Числа и даты только из ответов "
-                "инструментов. Если чего-то в каталоге нет, скажи об этом прямо.",
+                "инструментов. Если чего-то в каталоге нет, скажи об этом прямо. Пиши для школьника, а не "
+                "пересказывай ответ инструмента: без названий полей и служебных слов, долю общих шагов в "
+                "процентах или словами («все шаги общие»), ноль рублей словом «бесплатно». Если часы шагов "
+                "неизвестны (steps_with_unknown_hours), скажи, что нагрузку пока не оценить, а не «0 часов».",
             )
             data = await grounded(rt, asked, _build_texts)
             if data is None:
