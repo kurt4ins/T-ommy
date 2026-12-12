@@ -67,6 +67,7 @@ ignore = [
 "migrations/**" = ["E501", "PLR0915"]
 "scripts/export_schema_docs.py" = ["E501"]
 "evaluation/__main__.py" = ["T201"]
+"evaluation/analytics_demo.py" = ["T201"]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"

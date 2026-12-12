@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 COMPOSE_DEV := docker compose -f compose.yml -f compose.dev.yml
 
-.PHONY: help up local local-down dev down logs infra migrate seed demo demo-remove migration test lint format typecheck check schema-docs openapi eval frontend-install frontend-dev frontend-check frontend-mock
+.PHONY: help up local local-down dev down logs infra migrate seed demo demo-remove migration test lint format typecheck check schema-docs openapi eval analytics-demo frontend-install frontend-dev frontend-check frontend-mock
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -65,6 +65,9 @@ openapi: ## Refresh docs/api/openapi.json and the frontend API types
 
 eval: ## Measure quality on the synthetic data set and write docs/evaluation/report.md (needs PostgreSQL)
 	cd backend && uv run python -m evaluation
+
+analytics-demo: ## Send demo events (is_demo=true) to PostHog by playing the synthetic set (needs PostgreSQL and TNAV_POSTHOG_API_KEY)
+	cd backend && uv run python -m evaluation.analytics_demo
 
 frontend-install: ## Install frontend dependencies
 	cd frontend && npm ci
