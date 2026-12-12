@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>.sm{font-size:15px}.sm b{font-size:18px}.note{border:none;background:transparent;color:#4A4F57;font-size:16px;align-items:flex-start;text-align:left}
+.vleg{position:absolute;left:1620px;top:175px;z-index:3;display:flex;flex-direction:column;gap:14px;font-size:16px;color:#4A4F57}
+.vleg span{display:flex;align-items:center;gap:10px}.vleg i{display:inline-block;width:26px;height:18px;border-radius:5px;border:2px solid}</style>
+</head><body><div id="canvas">
+<div class="title"><h1>Т-Навигатор: контейнеры</h1><p>C4, уровень 2. <strong>Маршрут собирает и проверяет код, модель выбирает возможности и объясняет.</strong></p></div>
+<div class="vleg"><span><i style="background:#FFF6C2;border-color:#C9A800"></i>Работает с моделью</span>
+<span><i style="background:#E8F6EE;border-color:#2A9D62"></i>Детерминированный код</span>
+<span><i style="background:#fff;border-color:#336FEE"></i>Контейнер или модуль</span>
+<span><i style="background:#EEF3FE;border-color:#336FEE;border-radius:9px"></i>Хранилище</span>
+<span><i style="background:#F0F1F3;border-color:#858B94;border-style:dashed"></i>Внешняя система</span></div>
+</div>
+<script src="render.js"></script><script>
+const T=(n,t,d)=>`<b>${n}</b><div class="t">${t}</div><div>${d}</div>`;
+render({
+ groups:[{x:60,y:300,w:1500,h:560,label:'Т-Навигатор · модульный монолит: один репозиторий, один образ бэкенда, одна база',right:1},
+         {x:470,y:510,w:1060,h:260,label:'Worker · Taskiq: фоновые задачи',cls:'worker'}],
+ boxes:[
+  {x:90,y:165,w:300,h:110,cls:'person',html:T('Школьник или студент','[Человек]','Строит маршрут к цели в ИТ')},
+  {x:470,y:175,w:320,h:95,cls:'ext',html:T('Календарь человека','[подписка ICS]','Любое приложение календаря')},
+  {x:90,y:340,w:300,h:120,html:T('Веб-приложение','[React 19, Vite, React Flow]','Анкета, лента, граф маршрута, диалог с агентом')},
+  {x:470,y:340,w:320,h:120,html:T('API','[Python 3.13, Litestar, JWT]','REST и OpenAPI, ставит запуски агента в очередь')},
+  {x:870,y:340,w:280,h:120,cls:'store',html:T('Redis 7','[Redis Streams]','Очередь задач с подтверждением')},
+  {x:1230,y:340,w:300,h:120,html:T('Планировщик задач','[Taskiq scheduler]','Обход источников, напоминания')},
+  {x:90,y:510,w:300,h:260,cls:'store',html:T('PostgreSQL 17','[SQLAlchemy, Alembic]','Профили и анкеты<br>Каталог с версиями и проверками<br>Планы и их версии<br>Запуски агента по шагам<br>События и outbox')},
+  {x:484,y:560,w:232,h:190,cls:'model sm',html:T('Агент','[LangGraph, 19 инструментов]','Выбирает возможности и объясняет маршрут')},
+  {x:748,y:560,w:232,h:190,cls:'code sm',html:T('Планировщик маршрутов','[чистый Python, без LLM]','Строит граф шагов и проверяет план')},
+  {x:1012,y:560,w:232,h:190,cls:'sm',html:T('Сопровождение','[события, outbox]','Перестройка плана, напоминания')},
+  {x:1276,y:560,w:232,h:190,cls:'sm',html:T('Сборщик каталога','[httpx, 4 проверки]','Извлекает записи, публикует или в карантин')},
+  {x:470,y:790,w:1060,h:50,cls:'note',html:'Все процессы бэкенда собраны из одного образа и отличаются только командой запуска'},
+  {x:1620,y:520,w:270,h:130,cls:'ext',html:T('Языковая модель','[OpenAI-совместимый API]','Агент и извлечение записей')},
+  {x:1620,y:680,w:270,h:110,cls:'ext',html:T('Сайты источников','[вузы, олимпиады, курсы]','robots.txt, пауза 3 с')},
+ ],
+ edges:[
+  {pts:[[240,275],[240,340]],label:'HTTPS',l:[250,284]},
+  {pts:[[630,270],[630,340]],label:'GET plan.ics',l:[640,284]},
+  {pts:[[390,400],[470,400]],label:'JSON',l:[430,378],la:1},
+  {pts:[[790,400],[870,400]],label:'запуск<br>агента',l:[830,370],la:1},
+  {pts:[[1230,400],[1150,400]],label:'cron',l:[1190,378],la:1},
+  {pts:[[1010,460],[1010,510]],label:'задачи',l:[1020,472]},
+  {pts:[[520,460],[520,485],[240,485],[240,510]],label:'SQL',l:[360,474]},
+  {pts:[[470,640],[390,640]],label:'SQL',l:[430,618],la:1},
+  {pts:[[716,655],[748,655]],c:'g'},
+  {pts:[[1012,655],[980,655]],c:'g'},
+  {pts:[[1530,585],[1620,585]]},
+  {pts:[[1530,735],[1620,735]]},
+ ]});
+</script></body></html>

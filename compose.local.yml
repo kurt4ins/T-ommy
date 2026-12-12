@@ -1,0 +1,132 @@
+# Local start, as before the production setup: make local
+# (or docker compose -f compose.local.yml up --build), then open http://localhost:5173.
+# compose.yml is for the server, see docs/deployment.md.
+
+x-backend: &backend
+  build:
+    context: backend
+  image: tnavigator-backend
+  environment: &backend-env
+    TNAV_ENVIRONMENT: ${TNAV_ENVIRONMENT:-dev}
+    TNAV_DATABASE_URL: postgresql+asyncpg://tnav:${POSTGRES_PASSWORD:-tnav}@postgres:5432/tnavigator
+    TNAV_REDIS_URL: redis://redis:6379/0
+    TNAV_JWT_SECRET: ${TNAV_JWT_SECRET:-dev-insecure-secret-change-me}
+    TNAV_COOKIE_SECURE: ${TNAV_COOKIE_SECURE:-false}
+    TNAV_CORS_ORIGINS: ${TNAV_CORS_ORIGINS:-["http://localhost:5173"]}
+    TNAV_PUBLIC_BASE_URL: ${TNAV_PUBLIC_BASE_URL:-http://localhost:8000}
+    # Without a token the bot idles and reminders are not sent; everything else works.
+    TNAV_TELEGRAM_BOT_TOKEN: ${TNAV_TELEGRAM_BOT_TOKEN:-}
+    TNAV_TELEGRAM_BOT_USERNAME: ${TNAV_TELEGRAM_BOT_USERNAME:-}
+    TNAV_NOTIFICATIONS_TIMEZONE: ${TNAV_NOTIFICATIONS_TIMEZONE:-Europe/Moscow}
+    # Language model (OpenAI-compatible API). Empty means "not configured": the crawler extracts nothing,
+    # the agent answers that the result is unavailable.
+    TNAV_LLM_BASE_URL: ${TNAV_LLM_BASE_URL:-}
+    TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
+    TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
+    # Product analytics (PostHog). Empty key: nothing is sent; the frontend gets the key from the API.
+    TNAV_POSTHOG_API_KEY: ${TNAV_POSTHOG_API_KEY:-}
+    TNAV_POSTHOG_HOST: ${TNAV_POSTHOG_HOST:-https://eu.i.posthog.com}
+  restart: unless-stopped
+
+services:
+  # Built frontend; /api and /schema are passed to the API (frontend/Caddyfile).
+  web:
+    build:
+      context: frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:80"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tnav
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tnav}
+      POSTGRES_DB: tnavigator
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tnav -d tnavigator"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Applies migrations and exits; the other backend services wait for it.
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    <<: *backend
+    command: ["taskiq", "worker", "tnavigator.worker:broker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  # Sends periodic tasks (crawling, reminders) to the queue. Exactly one instance must run.
+  scheduler:
+    <<: *backend
+    command: ["taskiq", "scheduler", "tnavigator.worker:scheduler"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  # Receives messages and button taps from Telegram by long polling. Exactly one instance must run.
+  bot:
+    <<: *backend
+    command: ["python", "-m", "tnavigator.modules.accompaniment.infrastructure.bot"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
+  redis-data:

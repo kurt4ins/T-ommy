@@ -1,0 +1,285 @@
+[project]
+name = "tnavigator"
+version = "0.1.0"
+description = "T-Navigator backend: a modular monolith that builds and maintains routes to an IT goal"
+authors = [
+    { name = "kurt4ins", email = "128615912+kurt4ins@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aiogram>=3.34.0",
+    "alembic>=1.20.1",
+    "argon2-cffi>=25.1.0",
+    "asyncpg>=0.32.0",
+    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
+    "langgraph>=1.3.2",
+    "litestar[jwt]>=2.25.0",
+    "openai>=3.66.0",
+    "posthog>=8.16.1",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "taskiq>=0.13.0",
+    "taskiq-redis>=1.2.4",
+    "tzdata>=2026.6",
+    "uvicorn>=0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "import-linter>=2.17",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = ["src", "tests", "."]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4", "DTZ", "S", "BLE", "SIM", "RET", "PTH", "PL", "RUF", "ASYNC", "T20",
+    "TID", "TC",
+]
+ignore = [
+    "PLR0913", # use cases take explicit keyword arguments
+    "RUF001",  # Russian text in strings is intended
+    "RUF002",
+    "RUF003",
+    "TC001",   # Litestar and SQLAlchemy read annotations at runtime
+    "TC002",
+    "TC003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR2004"]
+"tests/conftest.py" = ["E402", "S101", "S105"]
+# The agent runs in the worker's thread of the test client: tests wait for it by polling.
+"tests/agent/**" = ["ASYNC109", "ASYNC110"]
+"migrations/**" = ["E501", "PLR0915"]
+"scripts/export_schema_docs.py" = ["E501"]
+"evaluation/__main__.py" = ["T201"]
+"evaluation/analytics_demo.py" = ["T201"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+files = ["src", "tests", "migrations", "scripts", "evaluation"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+addopts = "-ra --strict-markers"
+filterwarnings = ["error"]
+
+# Architecture rules, checked by `lint-imports`.
+[tool.importlinter]
+root_package = "tnavigator"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Domain layers are pure: no frameworks, no other layers"
+type = "forbidden"
+source_modules = [
+    "tnavigator.modules.accounts.domain",
+    "tnavigator.modules.profile.domain",
+    "tnavigator.modules.catalog.domain",
+    "tnavigator.modules.planning.domain",
+    "tnavigator.modules.agent.domain",
+    "tnavigator.modules.accompaniment.domain",
+]
+forbidden_modules = [
+    "sqlalchemy",
+    "litestar",
+    "taskiq",
+    "msgspec",
+    "pydantic",
+    "tnavigator.db",
+    "tnavigator.config",
+    "tnavigator.broker",
+    "tnavigator.app",
+    "tnavigator.modules.accounts.application",
+    "tnavigator.modules.accounts.infrastructure",
+    "tnavigator.modules.accounts.interface",
+    "tnavigator.modules.profile.application",
+    "tnavigator.modules.profile.infrastructure",
+    "tnavigator.modules.profile.interface",
+    "tnavigator.modules.catalog.application",
+    "tnavigator.modules.catalog.infrastructure",
+    "tnavigator.modules.catalog.interface",
+    "tnavigator.modules.planning.application",
+    "tnavigator.modules.planning.infrastructure",
+    "tnavigator.modules.planning.interface",
+    "tnavigator.modules.agent.application",
+    "tnavigator.modules.agent.infrastructure",
+    "tnavigator.modules.agent.interface",
+    "tnavigator.modules.accompaniment.application",
+    "tnavigator.modules.accompaniment.infrastructure",
+    "tnavigator.modules.accompaniment.interface",
+]
+
+[[tool.importlinter.contracts]]
+name = "Application layers do not depend on HTTP"
+type = "forbidden"
+source_modules = [
+    "tnavigator.modules.accounts.application",
+    "tnavigator.modules.profile.application",
+    "tnavigator.modules.catalog.application",
+    "tnavigator.modules.planning.application",
+    "tnavigator.modules.agent.application",
+    "tnavigator.modules.accompaniment.application",
+]
+forbidden_modules = ["litestar", "tnavigator.app"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "accounts uses other modules only through their interface"
+type = "forbidden"
+source_modules = ["tnavigator.modules.accounts"]
+forbidden_modules = [
+    "tnavigator.modules.profile.domain",
+    "tnavigator.modules.profile.application",
+    "tnavigator.modules.profile.infrastructure",
+    "tnavigator.modules.catalog.domain",
+    "tnavigator.modules.catalog.application",
+    "tnavigator.modules.catalog.infrastructure",
+    "tnavigator.modules.planning.domain",
+    "tnavigator.modules.planning.application",
+    "tnavigator.modules.planning.infrastructure",
+    "tnavigator.modules.agent.domain",
+    "tnavigator.modules.agent.application",
+    "tnavigator.modules.agent.infrastructure",
+    "tnavigator.modules.accompaniment.domain",
+    "tnavigator.modules.accompaniment.application",
+    "tnavigator.modules.accompaniment.infrastructure",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "profile uses other modules only through their interface"
+type = "forbidden"
+source_modules = ["tnavigator.modules.profile"]
+forbidden_modules = [
+    "tnavigator.modules.accounts.domain",
+    "tnavigator.modules.accounts.application",
+    "tnavigator.modules.accounts.infrastructure",
+    "tnavigator.modules.catalog.domain",
+    "tnavigator.modules.catalog.application",
+    "tnavigator.modules.catalog.infrastructure",
+    "tnavigator.modules.planning.domain",
+    "tnavigator.modules.planning.application",
+    "tnavigator.modules.planning.infrastructure",
+    "tnavigator.modules.agent.domain",
+    "tnavigator.modules.agent.application",
+    "tnavigator.modules.agent.infrastructure",
+    "tnavigator.modules.accompaniment.domain",
+    "tnavigator.modules.accompaniment.application",
+    "tnavigator.modules.accompaniment.infrastructure",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "catalog uses other modules only through their interface"
+type = "forbidden"
+source_modules = ["tnavigator.modules.catalog"]
+forbidden_modules = [
+    "tnavigator.modules.accounts.domain",
+    "tnavigator.modules.accounts.application",
+    "tnavigator.modules.accounts.infrastructure",
+    "tnavigator.modules.profile.domain",
+    "tnavigator.modules.profile.application",
+    "tnavigator.modules.profile.infrastructure",
+    "tnavigator.modules.planning.domain",
+    "tnavigator.modules.planning.application",
+    "tnavigator.modules.planning.infrastructure",
+    "tnavigator.modules.agent.domain",
+    "tnavigator.modules.agent.application",
+    "tnavigator.modules.agent.infrastructure",
+    "tnavigator.modules.accompaniment.domain",
+    "tnavigator.modules.accompaniment.application",
+    "tnavigator.modules.accompaniment.infrastructure",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "planning uses other modules only through their interface"
+type = "forbidden"
+source_modules = ["tnavigator.modules.planning"]
+forbidden_modules = [
+    "tnavigator.modules.accounts.domain",
+    "tnavigator.modules.accounts.application",
+    "tnavigator.modules.accounts.infrastructure",
+    "tnavigator.modules.profile.domain",
+    "tnavigator.modules.profile.application",
+    "tnavigator.modules.profile.infrastructure",
+    "tnavigator.modules.catalog.domain",
+    "tnavigator.modules.catalog.application",
+    "tnavigator.modules.catalog.infrastructure",
+    "tnavigator.modules.agent.domain",
+    "tnavigator.modules.agent.application",
+    "tnavigator.modules.agent.infrastructure",
+    "tnavigator.modules.accompaniment.domain",
+    "tnavigator.modules.accompaniment.application",
+    "tnavigator.modules.accompaniment.infrastructure",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "agent uses other modules only through their interface"
+type = "forbidden"
+source_modules = ["tnavigator.modules.agent"]
+forbidden_modules = [
+    "tnavigator.modules.accounts.domain",
+    "tnavigator.modules.accounts.application",
+    "tnavigator.modules.accounts.infrastructure",
+    "tnavigator.modules.profile.domain",
+    "tnavigator.modules.profile.application",
+    "tnavigator.modules.profile.infrastructure",
+    "tnavigator.modules.catalog.domain",
+    "tnavigator.modules.catalog.application",
+    "tnavigator.modules.catalog.infrastructure",
+    "tnavigator.modules.planning.domain",
+    "tnavigator.modules.planning.application",
+    "tnavigator.modules.planning.infrastructure",
+    "tnavigator.modules.accompaniment.domain",
+    "tnavigator.modules.accompaniment.application",
+    "tnavigator.modules.accompaniment.infrastructure",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "accompaniment uses other modules only through their interface"
+type = "forbidden"
+source_modules = ["tnavigator.modules.accompaniment"]
+forbidden_modules = [
+    "tnavigator.modules.accounts.domain",
+    "tnavigator.modules.accounts.application",
+    "tnavigator.modules.accounts.infrastructure",
+    "tnavigator.modules.profile.domain",
+    "tnavigator.modules.profile.application",
+    "tnavigator.modules.profile.infrastructure",
+    "tnavigator.modules.catalog.domain",
+    "tnavigator.modules.catalog.application",
+    "tnavigator.modules.catalog.infrastructure",
+    "tnavigator.modules.planning.domain",
+    "tnavigator.modules.planning.application",
+    "tnavigator.modules.planning.infrastructure",
+    "tnavigator.modules.agent.domain",
+    "tnavigator.modules.agent.application",
+    "tnavigator.modules.agent.infrastructure",
+]
+allow_indirect_imports = true

@@ -1,0 +1,91 @@
+/* Design tokens of T-Navigator. The only source of colours, sizes and radii: components never hard-code them.
+   A project reconstruction, not the official T-Bank UI kit. See docs/design/. */
+:root {
+  color-scheme: light;
+  --nav-brand: #FFDD2D;
+  --nav-brand-hover: #FCC521;
+  --nav-bg: #F6F7F8;
+  --nav-surface: #FFFFFF;
+  --nav-text: #333333;
+  --nav-muted: #696F78;
+  --nav-link: #336FEE;
+  --nav-link-text: #245BCB;
+  --nav-success: #2A9D62;
+  --nav-success-text: #176E40;
+  --nav-error: #D93643;
+  --nav-error-text: #B42330;
+  --nav-warning-text: #805700;
+  --nav-border: #E1E3E6;
+  --nav-control-border: #858B94;
+  --nav-focus: #245BCB;
+  --nav-font: Inter, system-ui, sans-serif;
+  --nav-space-1: 4px; --nav-space-2: 8px; --nav-space-3: 12px;
+  --nav-space-4: 16px; --nav-space-6: 24px; --nav-space-8: 32px;
+  --nav-space-12: 48px; --nav-space-16: 64px;
+  --nav-radius-control: 12px; --nav-radius-card: 20px; --nav-radius-panel: 24px;
+  --nav-control-sm: 40px; --nav-control-md: 48px; --nav-control-lg: 56px;
+  --nav-content-max: 1280px;
+  --nav-motion-fast: 150ms; --nav-motion-normal: 200ms; --nav-motion-slow: 250ms;
+  --nav-shadow-overlay: 0 8px 24px rgb(0 0 0 / 10%);
+  --nav-display: 48px; --nav-h1: 36px; --nav-h2: 24px; --nav-h3: 17px;
+  --nav-body: 15px; --nav-caption: 13px;
+}
+@media (max-width: 767px) { :root { --nav-display: 36px; --nav-h1: 28px; } }
+@media (prefers-reduced-motion: reduce) { :root { --nav-motion-fast: 0ms; --nav-motion-normal: 0ms; --nav-motion-slow: 0ms; } }
+
+/* Added with the frontend work: surfaces and accents the screens need on top of the base set. */
+:root {
+  --nav-brand-soft: #FFF5BF;
+  --nav-brand-border: #E0B400;
+  --nav-field: #F0F1F3;
+  --nav-field-hover: #E7E8EB;
+  --nav-neutral: #ECEDEF;
+  --nav-neutral-hover: #E1E3E6;
+  --nav-success-soft: #E3F4EB;
+  --nav-error-soft: #FBE6E8;
+  --nav-warning-soft: #FFF1CC;
+  --nav-info-soft: #E6EEFD;
+  --nav-font: 'Inter Variable', Inter, system-ui, sans-serif;
+  --nav-header-h: 64px;
+  --nav-tabbar-h: 60px;
+  --nav-panel-w: 380px;
+}
+
+/* Added with the redesign by the "T-Budushchee" prototype: the side menu, the questionnaire, the route cards. */
+:root {
+  --nav-side-w: 224px;
+  --nav-side-w-compact: 190px;
+  --nav-header-h: 76px;
+  --nav-radius-quiz: 32px;
+  --nav-radius-choice: 16px;
+  --nav-radius-node: 16px;
+  --nav-border-soft: #ECEEF0;
+  --nav-brand-tint: #FFFBEE;
+  --nav-brand-pale: #FFF7D1;
+  --nav-brand-paper: #FFFDF6;
+  --nav-brand-line: #EFDF9D;
+  --nav-brand-disabled: #FFEF9A;
+  --nav-success-border: #A9D8B8;
+  --nav-canvas: #F9FAFB;
+  --nav-canvas-dot: #D7DCE1;
+  --nav-shadow-card: 0 3px 9px rgb(32 42 53 / 6%);
+  --nav-shadow-card-hover: 0 6px 16px rgb(32 42 53 / 13%);
+  --nav-shadow-panel: 0 20px 48px rgb(32 37 43 / 2%);
+}
+
+/* The working screens of the prototype: sidebar, top bar, hero, stats, calendar, map. */
+:root {
+  --nav-text-strong: #24272B;
+  --nav-nav-text: #51575F;
+  --nav-nav-label: #8B9199;
+  --nav-hero: #FFF2AD;
+  --nav-hero-text: #514B32;
+  --nav-hero-eyebrow: #756331;
+  --nav-notice: #FFF9DC;
+  --nav-notice-border: #F4E9A1;
+  --nav-notice-text: #665D3C;
+  --nav-row-line: #EDF0F2;
+  --nav-tabs-bg: #E9ECEF;
+  --nav-radius-card-lg: 22px;
+  --nav-letter-tight: -0.04em;
+}
