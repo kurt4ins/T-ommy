@@ -36,6 +36,11 @@ export interface Comparison {
   leastHours: string[]
   leastMoney: string[]
   mostShared: string[]
+  /**
+   * Whether the goal has several variants. With one variant no step can serve several of them,
+   * so the share of shared steps is always zero and is not shown.
+   */
+  sharedMatters: boolean
 }
 
 export function summarizeStrategy(
@@ -95,5 +100,6 @@ export function compareStrategies(
     leastHours: best(strategies, (item) => item.hoursPerWeek, 'min'),
     leastMoney: best(strategies, (item) => item.money, 'min'),
     mostShared: best(strategies, (item) => (item.totalSteps > 0 ? Math.round(item.sharedShare * 100) : null), 'max'),
+    sharedMatters: variants.length > 1,
   }
 }

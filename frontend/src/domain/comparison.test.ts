@@ -72,6 +72,11 @@ describe('compareStrategies', () => {
     expect(compareStrategies([a], variants, 8, today)).toMatchObject({ leastHours: [], leastMoney: [], mostShared: [] })
   })
 
+  it('counts shared steps as worth showing only when the goal has several variants', () => {
+    expect(compareStrategies([a, b], variants, 8, today).sharedMatters).toBe(true)
+    expect(compareStrategies([a, b], variants.slice(0, 1), 8, today).sharedMatters).toBe(false)
+  })
+
   it('does not let a strategy with unknown numbers win', () => {
     const unknown = version({ id: 'u', number: 4, metrics: null, steps: [step('s4')] })
     const comparison = compareStrategies([a, b, unknown], variants, 8, today)

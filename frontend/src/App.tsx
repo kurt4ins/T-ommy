@@ -11,6 +11,7 @@ import { Admission } from './screens/Admission'
 import { Conditions } from './screens/Conditions'
 import { Login, Register } from './screens/Auth'
 import { Feed } from './screens/Feed'
+import { GoalDetails } from './screens/GoalDetails'
 import { GoalSetup } from './screens/GoalSetup'
 import { Home as HomeScreen } from './screens/Home'
 import { Onboarding } from './screens/Onboarding'
@@ -57,6 +58,7 @@ export function AppRoutes() {
         <Route path="/home" element={<HomeScreen />} />
         <Route path="/achievements" element={<Achievements />} />
         <Route path="/goal" element={<GoalSetup />} />
+        <Route path="/goal/details" element={<GoalDetails />} />
         <Route path="/strategies" element={<Strategies />} />
         <Route path="/route" element={<RouteScreen />} />
         <Route path="/replan" element={<Replan />} />

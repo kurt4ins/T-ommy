@@ -45,7 +45,7 @@ function ProgramPicker({ organizationId, selection, paid, onToggle }: { organiza
 function UniversityGoal({ paid }: { paid: boolean }) {
   const navigate = useNavigate()
   const organizations = useOrganizations()
-  const createGoal = useCreateGoal()
+  const createGoal = useCreateGoal({ build: false })
   const [open, setOpen] = useState<string | null>(null)
   const [selection, setSelection] = useState<Selection>([])
   const [limit, setLimit] = useState<string | null>(null)
@@ -120,7 +120,8 @@ function UniversityGoal({ paid }: { paid: boolean }) {
           onClick={() =>
             createGoal.mutate(
               { type: 'university', title: 'Поступить в вуз на ИТ-направление', program_ids: selection.map((program) => program.id), opportunity_id: null },
-              { onSuccess: () => navigate('/strategies') },
+              // Scores and diplomas first: they make the forecast exact, and a final score takes a subject off the route.
+              { onSuccess: () => navigate('/goal/details') },
             )
           }
         >

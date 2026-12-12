@@ -105,6 +105,8 @@ export interface PlanMetrics {
   uncovered?: UncoveredNeed[]
   /** Set when steps were taken out because the rebuilt plan did not fit the person's hours. */
   overload?: PlanOverload
+  /** Why some programs of the goal got no olympiad benefit: none in the catalog, registration over, or not for the person. Ready to show. */
+  benefit_gaps?: string[]
 }
 
 export interface UncoveredNeed {

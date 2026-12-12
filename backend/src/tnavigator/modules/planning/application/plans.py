@@ -15,6 +15,7 @@ from tnavigator.modules.planning.application.context import (
     load_context,
     load_goal_context,
 )
+from tnavigator.modules.planning.domain.benefit_gaps import describe
 from tnavigator.modules.planning.domain.builder import (
     BuildRequest,
     ExistingStep,
@@ -33,6 +34,7 @@ from tnavigator.modules.planning.domain.errors import (
 from tnavigator.modules.planning.domain.graph import PlanGraph
 from tnavigator.modules.planning.domain.ownprep import OWN_PREP_KIND, stored_opportunity_id
 from tnavigator.modules.planning.domain.recommendations import check_recommendation
+from tnavigator.modules.planning.domain.seasons import LAST_GRADE, SCHOOL_TRACK
 from tnavigator.modules.planning.domain.validation import PlanError, PlanErrorCode, SkippedStrategy, validate_plan
 from tnavigator.modules.planning.domain.values import (
     Feasibility,
@@ -181,22 +183,34 @@ async def build_draft(
     options = options or BuildOptions()
     context = await load_context(session, user_id, candidate_ids=options.candidate_ids)
     draft = build_plan(_request(context, strategy, options, await existing_steps(session, context)))
-    metrics = compute_metrics(
-        draft,
-        draft.graph,
-        opportunities=context.opportunities,
-        today=context.today,
-        previous=await _base_graph(session, context),
-    )
+    metrics = _metrics(context, draft, draft.graph, previous=await _base_graph(session, context))
     return DraftReport(strategy, draft, _check(context, draft), metrics)
 
 
-def _summary(strategy: Strategy, metrics: dict[str, Any]) -> str:
-    shared = round(metrics["shared_step_share"] * 100)
-    return (
-        f"{_STRATEGY_NAMES[strategy]}: шагов {metrics['steps_total']}, "
-        f"до {metrics['hours_per_week']:g} ч в неделю, общих шагов {shared}%"
+def _benefit_gaps(context: PlanningContext, draft: PlanDraft) -> tuple[str, ...]:
+    """Why the programs the olympiads did not cover have no olympiad route, in words for the person."""
+    person = context.person
+    return describe(draft.benefit_gaps, last_grade=person.track == SCHOOL_TRACK and person.grade >= LAST_GRADE)
+
+
+def _metrics(
+    context: PlanningContext, draft: PlanDraft, graph: PlanGraph, *, previous: PlanGraph | None
+) -> dict[str, Any]:
+    metrics = compute_metrics(draft, graph, opportunities=context.opportunities, today=context.today, previous=previous)
+    gaps = _benefit_gaps(context, draft)
+    if gaps:
+        metrics["benefit_gaps"] = list(gaps)
+    return metrics
+
+
+def _summary(strategy: Strategy, metrics: dict[str, Any], *, variants: int) -> str:
+    summary = (
+        f"{_STRATEGY_NAMES[strategy]}: шагов {metrics['steps_total']}, до {metrics['hours_per_week']:g} ч в неделю"
     )
+    if variants < 2:  # noqa: PLR2004 - a step is shared between two variants or more
+        # With one variant no step can serve several: "0% shared" would read as a bad mark.
+        return summary
+    return f"{summary}, общих шагов {round(metrics['shared_step_share'] * 100)}%"
 
 
 def _replan_summary(reason: str, diff: dict[str, Any]) -> str:
@@ -235,7 +249,6 @@ async def _store(
     session: AsyncSession, context: PlanningContext, draft: PlanDraft, extras: _VersionExtras
 ) -> PlanVersionModel:
     """Writes a checked draft as a new proposed version. Steps the plan already has are reused, never copied."""
-    opportunities = context.opportunities
     by_key = draft.graph.by_key()
     created: dict[uuid.UUID, uuid.UUID] = {}
     for key in sorted(draft.new_keys, key=str):
@@ -259,11 +272,13 @@ async def _store(
         "reason": extras.reason,
         "source_url": extras.source_url,
     }
-    metrics = compute_metrics(draft, graph, opportunities=opportunities, today=context.today, previous=base)
+    metrics = _metrics(context, draft, graph, previous=base)
     if extras.risk is not None:
         metrics["risk"] = extras.risk
     summary = extras.summary or (
-        _replan_summary(extras.reason, diff) if extras.reason else _summary(draft.strategy, metrics)
+        _replan_summary(extras.reason, diff)
+        if extras.reason
+        else _summary(draft.strategy, metrics, variants=len(context.targets))
     )
     turned_down = [fact.detail for fact in draft.unconfirmed if fact.kind is FactKind.TARGET]
     if extras.reason and turned_down:
@@ -382,7 +397,8 @@ async def propose_strategies(
         chosen = frozenset(step.opportunity_id for step in draft.graph.steps)
         errors = _check(context, draft)
         if not draft.graph.steps:
-            skipped.append(SkippedStrategy(strategy, SkipReason.EMPTY))
+            gaps = _benefit_gaps(context, draft)
+            skipped.append(SkippedStrategy(strategy, SkipReason.EMPTY, detail=". ".join(gaps) or None))
             continue
         if chosen in seen:
             skipped.append(SkippedStrategy(strategy, SkipReason.DUPLICATE))

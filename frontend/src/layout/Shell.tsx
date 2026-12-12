@@ -73,11 +73,6 @@ function SideBottom({ email, onGo }: { email: string; onGo?: () => void }) {
   const profile = useProfile()
   return (
     <div className="side-bottom">
-      <div className="side-note">
-        <strong>Твои цели — твой выбор</strong>
-        <br />
-        Маршрут меняется вместе с тобой. Прогресс сохраняется.
-      </div>
       <Link to="/profile" className="profile-btn" onClick={onGo}>
         <span className="avatar" aria-hidden>
           {email.slice(0, 1).toUpperCase()}

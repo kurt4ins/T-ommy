@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { PlanMetrics } from '../api/types'
-import { overloadView, pendingFacts, skillGaps, targetNotes } from './caveats'
+import { benefitGaps, overloadView, pendingFacts, skillGaps, targetNotes } from './caveats'
 
 const metrics = (patch: Partial<PlanMetrics>): PlanMetrics => ({ hours_per_week: 6, money: 0, ...patch })
 
@@ -16,6 +16,14 @@ describe('plan caveats', () => {
     expect(skillGaps(metrics({ uncovered }))[0]).toMatch(/средний уровень/)
     expect(skillGaps(metrics({}))).toEqual([])
     expect(skillGaps(null)).toEqual([])
+  })
+
+  it('passes on why the olympiads do not cover every program, without empty lines', () => {
+    expect(benefitGaps(metrics({ benefit_gaps: ['Для «ПИ» в каталоге нет олимпиад с льготами при поступлении', ' '] }))).toEqual([
+      'Для «ПИ» в каталоге нет олимпиад с льготами при поступлении',
+    ])
+    expect(benefitGaps(metrics({}))).toEqual([])
+    expect(benefitGaps(null)).toEqual([])
   })
 
   it('offers the three ways out of an overloaded plan with the hours that would be enough', () => {

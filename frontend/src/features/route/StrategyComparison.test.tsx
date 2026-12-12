@@ -40,6 +40,28 @@ describe('StrategyComparison', () => {
     expect(card.getByText(/1 из 2 шагов/)).toBeInTheDocument()
   })
 
+  it('explains that the share of shared steps is not a chance of admission', () => {
+    renderComparison()
+    const card = within(screen.getByRole('article', { name: 'Через ЕГЭ' }))
+    expect(card.getByText(/Это не шанс поступления/)).toBeInTheDocument()
+  })
+
+  it('does not show shared steps when the goal has a single variant: they would always be zero', () => {
+    const comparison = compareStrategies([exams, olympiads], variants.slice(0, 1), 8, '2027-01-10')
+    render(<StrategyComparison comparison={comparison} onChoose={vi.fn()} busyId={null} />)
+    expect(screen.queryByText('Общие шаги')).toBeNull()
+  })
+
+  it('says for which programs the olympiads give no benefit and why', () => {
+    const partial = version({
+      ...olympiads,
+      metrics: { hours_per_week: 6, money: 0, benefit_gaps: ['Для «Компьютерные технологии» в каталоге нет олимпиад с льготами при поступлении'] },
+    })
+    render(<StrategyComparison comparison={compareStrategies([partial], variants, 8, '2027-01-10')} onChoose={vi.fn()} busyId={null} />)
+    expect(screen.getByText('Олимпиады с льготами есть не для всех вариантов цели')).toBeInTheDocument()
+    expect(screen.getByText(/Для «Компьютерные технологии» в каталоге нет олимпиад/)).toBeInTheDocument()
+  })
+
   it('says in words when a strategy does not fit the hours of the person', () => {
     renderComparison()
     expect(within(screen.getByRole('article', { name: 'Через ЕГЭ' })).getByText('На 3 часа больше, чем у тебя есть')).toBeInTheDocument()

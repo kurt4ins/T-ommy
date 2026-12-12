@@ -8,7 +8,7 @@ the rest go in order of priority, each finishing as early as the free hours allo
 import math
 import uuid
 from collections import defaultdict
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 
@@ -61,15 +61,41 @@ def _fit(item: WorkItem, earliest: date, latest: date | None, load: dict[date, f
     return None
 
 
-type _Order = Callable[[WorkItem], tuple[object, ...]]
+type _Order = Callable[[WorkItem, date], tuple[object, ...]]
+"""Order among the steps ready to be placed. The date is the nearest deadline of the step or of anything after it."""
 
 
-def _by_deadline(item: WorkItem) -> tuple[object, ...]:
-    return (item.due_on or date.max, -item.priority, item.title, str(item.key))
+def _by_deadline(item: WorkItem, urgent_by: date) -> tuple[object, ...]:
+    return (urgent_by, -item.priority, item.title, str(item.key))
 
 
-def _by_priority(item: WorkItem) -> tuple[object, ...]:
-    return (-item.priority, item.due_on or date.max, item.title, str(item.key))
+def _by_priority(item: WorkItem, urgent_by: date) -> tuple[object, ...]:
+    return (-item.priority, urgent_by, item.title, str(item.key))
+
+
+def _urgency(items: Sequence[WorkItem], after: Mapping[uuid.UUID, list[uuid.UUID]]) -> dict[uuid.UUID, date]:
+    """The nearest deadline among a step and every step that waits for it.
+
+    A step with no deadline of its own that opens the way to an olympiad is as urgent as the
+    olympiad: otherwise a course due in May takes the free hours of December first, and the
+    olympiad chain, ready only later, finds no room before its own date.
+    """
+    due = {item.key: item.due_on or date.max for item in items}
+    found: dict[uuid.UUID, date] = {}
+
+    def visit(key: uuid.UUID, trail: frozenset[uuid.UUID]) -> date:
+        if key in found:
+            return found[key]
+        nearest = due[key]
+        for follower in after.get(key, ()):
+            if follower in due and follower not in trail:
+                nearest = min(nearest, visit(follower, trail | {key}))
+        found[key] = nearest
+        return nearest
+
+    for item in items:
+        visit(item.key, frozenset())
+    return found
 
 
 def _place(
@@ -100,8 +126,13 @@ def _place(
         if item.fixed is not None or item.finished:
             occupy(item, item.fixed or (this_week, this_week))
 
+    urgency = _urgency(items, after)
+
+    def rank(item: WorkItem) -> tuple[object, ...]:
+        return order(item, urgency[item.key])
+
     waiting = {item.key: len(before[item.key]) for item in items}
-    ready = sorted((item for item in items if waiting[item.key] == 0), key=order)
+    ready = sorted((item for item in items if waiting[item.key] == 0), key=rank)
     while ready:
         item = ready.pop(0)
         if item.key not in slots:
@@ -120,7 +151,7 @@ def _place(
             waiting[follower] -= 1
             if waiting[follower] == 0:
                 ready.append(by_key[follower])
-        ready.sort(key=order)
+        ready.sort(key=rank)
     # Steps caught in a cycle never become ready; the validator reports the cycle itself.
     for item in items:
         slots.setdefault(item.key, (this_week, this_week))

@@ -63,6 +63,22 @@ def test_nearest_deadline_goes_first_while_everything_fits() -> None:
     assert slots == {"urgent": (week(0), week(0)), "shared": (week(1), week(1))}
 
 
+def test_step_that_opens_the_way_to_an_urgent_one_is_as_urgent() -> None:
+    # The course has no deadline of its own but the olympiad after it does; the essay is due much later.
+    slots = plan(
+        [
+            item("course", 10),
+            item("olympiad", 10, due_on=week(1) + timedelta(days=4), not_after=week(1)),
+            item("essay", 10, due_on=week(10)),
+        ],
+        edges=[("course", "olympiad")],
+    )
+
+    assert slots["course"] == (week(0), week(0))
+    assert slots["olympiad"] == (week(1), week(1))
+    assert slots["essay"] == (week(2), week(2))
+
+
 def test_higher_priority_gets_the_hours_when_there_is_not_enough_for_everything() -> None:
     last_week = week(1)
     slots = plan(

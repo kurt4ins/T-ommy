@@ -25,6 +25,7 @@ from datetime import date
 from enum import StrEnum
 
 from tnavigator.modules.planning.domain.admission import benefit_applies, calculate_admission, effective_scores
+from tnavigator.modules.planning.domain.benefit_gaps import BenefitGap, benefit_gaps
 from tnavigator.modules.planning.domain.facts import (
     BENEFIT_OUTCOMES,
     EXAM_EGE,
@@ -173,6 +174,8 @@ class PlanDraft:
     """Steps in progress that lead to no variant anymore. The person decides what to do with them."""
     hours_unknown: tuple[uuid.UUID, ...] = ()
     """Steps whose effort the catalog does not know; they are planned with zero hours."""
+    benefit_gaps: tuple[BenefitGap, ...] = ()
+    """For the programs no olympiad covered: the olympiads that would, and why each is out of reach."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -772,6 +775,21 @@ class _Builder:
                 )
             ),
             hours_unknown=tuple(hours_unknown),
+            benefit_gaps=self._benefit_gaps(),
+        )
+
+    def _benefit_gaps(self) -> tuple[BenefitGap, ...]:
+        waiting = {need.variant_id for need in self.selection.uncovered if need.kind is NeedKind.BENEFIT}
+        programs = [v.program for v in self.programs if v.id in waiting and v.program is not None]
+        if not programs:
+            return ()
+        return benefit_gaps(
+            programs,
+            self.catalog.values(),
+            self.person,
+            self.request.today,
+            capacity=self.capacity,
+            excluded=self.request.excluded,
         )
 
     @staticmethod
