@@ -14,7 +14,9 @@ MAX_HOURS_PER_WEEK = 100
 MAX_REGION_LENGTH = 128
 
 # Changing these answers changes what a feasible plan looks like, so a change is reported as an event.
-PLAN_RELEVANT_FIELDS = ("track", "grade", "region", "paid_prep", "paid_tuition", "prep_budget_monthly", "format")
+PLAN_RELEVANT_FIELDS = (
+    "track", "grade", "region", "paid_prep", "paid_tuition", "prep_budget_monthly", "format", "ready_to_relocate",
+)  # fmt: skip
 
 
 class InvalidGradeError(InvalidInputError):
@@ -52,6 +54,7 @@ class OnboardingAnswers:
     paid_tuition: bool
     prep_budget_monthly: int | None = None
     format: StudyFormat = StudyFormat.ANY
+    ready_to_relocate: bool | None = None
 
 
 def validated(answers: OnboardingAnswers) -> OnboardingAnswers:
@@ -77,4 +80,5 @@ def validated(answers: OnboardingAnswers) -> OnboardingAnswers:
         paid_tuition=answers.paid_tuition,
         prep_budget_monthly=budget,
         format=answers.format,
+        ready_to_relocate=answers.ready_to_relocate,
     )

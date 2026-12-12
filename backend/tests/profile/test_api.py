@@ -49,7 +49,7 @@ async def test_onboarding_answers_are_saved_after_registration(client: Client, d
     response = await client.put("/api/profile", json=ANSWERS)
 
     assert response.status_code == 200
-    assert response.json() == {**ANSWERS, "prep_budget_monthly": None, "format": "any"}
+    assert response.json() == {**ANSWERS, "prep_budget_monthly": None, "format": "any", "ready_to_relocate": None}
     assert (await client.get("/api/profile")).json() == response.json()
     stored = await profile.get_profile(db_session, user_id)
     assert stored is not None
@@ -128,6 +128,19 @@ async def test_changed_hours_are_reported_as_an_event(client: Client, db_session
     assert (event.origin, event.user_id) == ("user", user_id)
     assert event.payload == {"hours_per_week": {"old": 8, "new": 4}}
     assert len((await db_session.scalars(select(OutboxModel))).all()) == 1
+
+
+async def test_readiness_to_move_is_stored_and_reported_as_news_for_the_plan(
+    client: Client, db_session: AsyncSession
+) -> None:
+    await register(client)
+    await client.put("/api/profile", json={**ANSWERS, "ready_to_relocate": False})
+
+    response = await client.patch("/api/profile", json={"ready_to_relocate": True})
+
+    assert response.json()["ready_to_relocate"] is True
+    (event,) = await events_of(db_session, "profile_changed")
+    assert event.payload == {"changed": {"ready_to_relocate": {"old": False, "new": True}}}
 
 
 async def test_changed_plan_relevant_answers_are_reported_as_an_event(client: Client, db_session: AsyncSession) -> None:

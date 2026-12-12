@@ -84,7 +84,8 @@ class CatalogController(Controller):
             grade=answers.grade if answers and answers.track == profile.Track.SCHOOL else None,
             free_only=bool(answers and not answers.paid_prep),
             format=answers.format if answers else None,
-            region=answers.region if answers else None,
+            # A person ready to move sees what other regions offer as well.
+            region=answers.region if answers and not answers.ready_to_relocate else None,
             exclude_ids=list(reactions),
             limit=limit,
         )

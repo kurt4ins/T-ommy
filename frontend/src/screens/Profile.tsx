@@ -239,6 +239,12 @@ function moneyShort(paidPrep: boolean, paidTuition: boolean, school: boolean): s
   return school ? `${prep}, ${paidTuition ? 'вуз и платно' : 'вуз на бюджет'}` : prep
 }
 
+/** The answer about moving, short: a missing one is asked for, since the questionnaire requires it now. */
+function relocationShort(ready: boolean | null): string {
+  if (ready === null) return 'ответь про переезд'
+  return ready ? 'готов к переезду' : 'без переезда'
+}
+
 /**
  * The profile as a settings page: who the person is on top, then two short lists. The left one is about the route
  * (goal, time, money, achievements), the right one about reminders (Telegram, calendar, what to send).
@@ -276,6 +282,7 @@ export function Profile() {
           <ul className="settings">
             <SettingRow title="Анкета" value={value ? studyLabel(value) : 'Не заполнена'} to="/start" />
             <SettingRow title="Цель" value={goal.data?.title ?? 'Не выбрана'} to="/goal" />
+            <SettingRow title="Регион" value={value ? `${value.region} · ${relocationShort(value.ready_to_relocate)}` : 'Не задано'} to="/conditions" />
             <SettingRow title="Время в неделю" value={value ? (hoursRangeLabel(value.hours_per_week) ?? formatHours(value.hours_per_week)) : 'Не задано'} to="/conditions" />
             <SettingRow title="Финансы" value={value ? moneyShort(value.paid_prep, value.paid_tuition, value.track === 'school') : 'Не задано'} to="/conditions" />
             <SettingRow title="Достижения" value={achieved ? String(achieved) : 'Пока нет'} to="/achievements" />

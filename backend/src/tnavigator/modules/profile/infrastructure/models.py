@@ -40,6 +40,7 @@ class ProfileModel(UpdatedAtMixin, Base):
     paid_tuition: Mapped[bool]
     prep_budget_monthly: Mapped[int | None]  # roubles
     format: Mapped[str] = mapped_column(String(16), default=StudyFormat.ANY, server_default=StudyFormat.ANY)
+    ready_to_relocate: Mapped[bool | None]  # NULL: not asked yet
 
 
 class SkillModel(Base):

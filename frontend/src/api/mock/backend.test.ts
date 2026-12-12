@@ -26,9 +26,11 @@ describe('sample backend', () => {
     const fit = await domain.getFit(['opp-intern-vk', 'opp-intern-tbank', 'nothing'])
 
     expect(fit).toEqual({
-      'opp-intern-vk': ['она только для регионов Санкт-Петербург, Ленинградская область, а в профиле у тебя Москва'],
+      'opp-intern-vk': ['она только для регионов Санкт-Петербург, Ленинградская область, а в профиле у тебя Москва, и переезд ты не рассматриваешь'],
       'opp-intern-tbank': [],
     })
+    await domain.saveProfile({ track: 'spo', grade: 3, region: 'Москва', hours_per_week: 10, paid_prep: false, paid_tuition: false, ready_to_relocate: true })
+    expect(await domain.getFit(['opp-intern-vk'])).toEqual({ 'opp-intern-vk': [] })
   })
 
   it('proposes two or three strategies and accepting one withdraws the others', async () => {

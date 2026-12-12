@@ -27,6 +27,8 @@ class Profile:
     paid_tuition: bool
     prep_budget_monthly: int | None
     format: StudyFormat
+    ready_to_relocate: bool | None = None
+    """Ready to study or work in another city. ``None``: the question was not answered yet."""
 
 
 @dataclass(frozen=True, slots=True)
