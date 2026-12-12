@@ -415,6 +415,13 @@ textarea.input {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+/* Two columns of long names ("Нижегородская область") do not fit a phone: one column there. */
+@media (max-width: 480px) {
+  .choice-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .choice-option {
   position: relative;
   display: flex;
@@ -1111,6 +1118,13 @@ textarea.input {
 
   .wizard-main {
     margin-top: var(--nav-space-1);
+  }
+
+  /* A long label wraps inside the button instead of pushing it past the card. */
+  .wizard-actions .btn-primary,
+  .quiz-actions .btn-primary {
+    min-width: 0;
+    white-space: normal;
   }
 
   .landing {
