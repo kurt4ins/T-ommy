@@ -10,7 +10,17 @@
 
 ## Быстрый старт для разработки
 
-Нужен Docker. Из корня проекта выполните `make dev` и откройте http://localhost:5173.
+Проще всего запустить всё как раньше, одной командой:
+
+```bash
+make local     # или: docker compose -f compose.local.yml up --build -d --wait
+```
+
+Сайт откроется на http://localhost:5173, API на http://localhost:8000/api/health.
+Остановить: `make local-down`. Файл `compose.yml` теперь для сервера, без `-f compose.local.yml`
+он локально не запустится.
+
+Нужен только Docker. Вариант с перезагрузкой бэкенда при изменении кода: `make dev`, адреса те же.
 API доступен на http://localhost:8000/api/health. Фронтенд собирается при запуске;
 после его изменения перезапустите `make dev`, чтобы пересобрать его.
 
