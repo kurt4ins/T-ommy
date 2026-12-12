@@ -9,6 +9,7 @@ import { formatHours } from '../domain/format'
 import { orderForList, progressOf } from '../domain/graph'
 import { stepKindLabel, strategyLabels } from '../domain/labels'
 import { type GraphLevel, overviewGraph, stagesGraph } from '../domain/levels'
+import { TrackView } from '../features/analytics/TrackView'
 import { PlanCaveats } from '../features/route/PlanCaveats'
 import { StepCard } from '../features/route/StepCard'
 import { StepList } from '../features/route/StepList'
@@ -79,6 +80,7 @@ export function RouteScreen() {
         }
       />
       <DomainSampleNotice />
+      <TrackView event="route_viewed" properties={{ screen: 'route', strategy: version.strategy, progress_percent: percent }} />
       <div className="stack route-alerts">
         {proposal.data && (
           <Alert tone="warning" title="Есть новая версия маршрута" action={<Link to="/replan" className="btn btn-sm btn-primary">Посмотреть</Link>}>

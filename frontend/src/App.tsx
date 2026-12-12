@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { useAcceptedVersion, useGoal, useMe, useProfile } from './api/hooks'
+import { AnalyticsIdentity } from './features/analytics/AnalyticsIdentity'
 import { readDraft, readIntent } from './features/onboarding/draft'
 import { NotFound, Shell } from './layout/Shell'
 import { Achievements } from './screens/Achievements'
@@ -75,6 +76,7 @@ export function App() {
   )
   return (
     <QueryClientProvider client={client}>
+      <AnalyticsIdentity />
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>

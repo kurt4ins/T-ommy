@@ -12,6 +12,7 @@ For every plan the event touches:
 """
 
 import logging
+import time
 import uuid
 from dataclasses import dataclass, field
 from typing import Any
@@ -19,6 +20,7 @@ from typing import Any
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tnavigator import analytics
 from tnavigator.errors import AppError
 from tnavigator.modules.accompaniment.domain import impact as impacts
 from tnavigator.modules.accompaniment.domain.events import Event
@@ -254,6 +256,37 @@ async def _store_reported_hours(session: AsyncSession, event: Event) -> None:
         await savepoint.commit()
 
 
+def _report_rebuild(
+    session: AsyncSession,
+    event: Event,
+    owner: uuid.UUID,
+    before: planning.PlanVersion | None,
+    rebuilt: _Rebuilt,
+    *,
+    seconds: float,
+) -> None:
+    """``replan_requested`` and ``replan_finished`` for the "replanning success" metric, sent once this commits.
+
+    Both go out together, so a rebuild that broke the whole transaction is counted on its next attempt.
+    """
+    context = {"event_type": event.type, "event_origin": event.origin}
+    analytics.capture_after_commit(session, owner, analytics.REPLAN_REQUESTED, context)
+    done = [s.id for s in before.steps if s.status is planning.StepStatus.DONE] if before else []
+    report = impacts.replan_report(
+        rebuilt.outcome,
+        rebuilt.failure,
+        done_before=done,
+        steps_after=[s.id for s in rebuilt.version.steps] if rebuilt.version else None,
+    )
+    error_codes = sorted({str(e["code"]) for e in rebuilt.errors if e.get("code")})
+    analytics.capture_after_commit(
+        session,
+        owner,
+        analytics.REPLAN_FINISHED,
+        {**context, **report, "error_codes": error_codes, "duration_ms": round(seconds * 1000)},
+    )
+
+
 async def rebuild_affected_plans(session: AsyncSession, event: Event) -> None:
     """The reaction to every event: rebuild the plans it touches and tell their owners.
 
@@ -267,7 +300,10 @@ async def rebuild_affected_plans(session: AsyncSession, event: Event) -> None:
         owner = await planning.get_plan_owner(session, plan_id)
         if owner is None:
             continue
+        before = await planning.get_accepted_version(session, owner)
+        started = time.monotonic()
         rebuilt = await _rebuild(session, event, plan_id, owner)
+        _report_rebuild(session, event, owner, before, rebuilt, seconds=time.monotonic() - started)
         if rebuilt.failure is not None:
             await _note_failure(session, event, plan_id, rebuilt.failure, rebuilt.errors)
         resolution = ImpactResolution.NO_CHANGE if rebuilt.failure else ImpactResolution(rebuilt.outcome.value)

@@ -2,7 +2,7 @@
 
 import json
 import uuid
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any
@@ -99,3 +99,30 @@ def proposal_signature(diff: Mapping[str, Any] | None) -> str | None:
         for entry in diff["changed"]
     )
     return json.dumps([diff.get("base_version"), changed])
+
+
+def replan_report(
+    outcome: ChangeOutcome,
+    failure: FailureKind | None,
+    *,
+    done_before: Collection[uuid.UUID],
+    steps_after: Collection[uuid.UUID] | None,
+) -> dict[str, Any]:
+    """How one rebuild went, for the "replanning success" metric (``replan_finished`` in product analytics).
+
+    ``done_before`` are the finished steps of the accepted version before the rebuild, ``steps_after`` the
+    steps of the version the rebuild led to (``None`` when the accepted version stays as it was).
+    Progress is kept when every finished step is still in the plan. A rebuild succeeded when it gave a plan
+    that passed the check (or rightly changed nothing) and kept the progress.
+    """
+    failed = outcome is ChangeOutcome.FAILED
+    kept = steps_after is None or set(done_before) <= set(steps_after)
+    return {
+        "outcome": outcome.value,
+        "failure": failure.value if failure else None,
+        "changed": outcome in (ChangeOutcome.PROPOSED, ChangeOutcome.AUTO_APPLIED),
+        "validation_passed": not failed,
+        "progress_kept": kept,
+        "done_steps_before": len(done_before),
+        "success": not failed and kept,
+    }

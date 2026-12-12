@@ -20,7 +20,7 @@ from litestar.status_codes import (
 )
 from sqlalchemy import text
 
-from tnavigator import errors
+from tnavigator import analytics, errors
 from tnavigator.broker import broker
 from tnavigator.config import get_settings
 from tnavigator.db import get_engine, get_sessionmaker
@@ -75,6 +75,22 @@ async def health() -> Response[HealthResponse]:
     return Response(HealthResponse(status="ok"))
 
 
+class AnalyticsConfigResponse(msgspec.Struct):
+    """Product analytics for the frontend. Both empty when it is off: the frontend then sends nothing."""
+
+    posthog_key: str | None
+    posthog_host: str | None
+
+
+@get("/api/analytics/config", tags=["system"], summary="Product analytics settings for the frontend")
+async def analytics_config() -> AnalyticsConfigResponse:
+    settings = get_settings()
+    if not settings.posthog_api_key:
+        return AnalyticsConfigResponse(posthog_key=None, posthog_host=None)
+    # The project key is public by design: PostHog accepts events with it but gives nothing back.
+    return AnalyticsConfigResponse(posthog_key=settings.posthog_api_key, posthog_host=settings.posthog_host)
+
+
 @asynccontextmanager
 async def _lifespan(_: Litestar) -> AsyncIterator[None]:
     # The API only sends tasks; the worker process starts the broker itself.
@@ -86,6 +102,7 @@ async def _lifespan(_: Litestar) -> AsyncIterator[None]:
         if not broker.is_worker_process:
             await broker.shutdown()
         await get_engine().dispose()
+        analytics.shutdown()
 
 
 def create_app() -> Litestar:
@@ -93,6 +110,7 @@ def create_app() -> Litestar:
     return Litestar(
         route_handlers=[
             health,
+            analytics_config,
             AccountsController,
             ProfileController,
             CatalogController,

@@ -46,7 +46,12 @@ class Settings(BaseSettings):
                 return "postgresql+asyncpg://" + value.removeprefix("postgres://")
         return value
 
-    @field_validator("telegram_bot_token", "telegram_bot_username", mode="before")
+    # Product analytics (PostHog). Without the key nothing is sent; see docs/analytics.md.
+    posthog_api_key: str | None = None
+    # EU cloud by default; a self-hosted PostHog works the same way.
+    posthog_host: str = "https://eu.i.posthog.com"
+
+    @field_validator("telegram_bot_token", "telegram_bot_username", "posthog_api_key", mode="before")
     @classmethod
     def _empty_means_unset(cls, value: object) -> object:
         # Compose passes unset variables as empty strings.

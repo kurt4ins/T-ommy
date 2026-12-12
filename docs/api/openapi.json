@@ -346,6 +346,36 @@
         "title": "AdmissionStat",
         "type": "object"
       },
+      "AnalyticsConfigResponse": {
+        "properties": {
+          "posthog_host": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "posthog_key": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "posthog_host",
+          "posthog_key"
+        ],
+        "title": "AnalyticsConfigResponse",
+        "type": "object"
+      },
       "AudienceTrack": {
         "description": "Who an opportunity is for. Stored in ``opportunities.audience_track``.",
         "enum": [
@@ -4734,6 +4764,29 @@
         "summary": "A run: its state, the stage in progress and the stages passed",
         "tags": [
           "agent"
+        ]
+      }
+    },
+    "/api/analytics/config": {
+      "get": {
+        "deprecated": false,
+        "operationId": "ApiAnalyticsConfigAnalyticsConfig",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsConfigResponse"
+                }
+              }
+            },
+            "description": "Request fulfilled, document follows",
+            "headers": {}
+          }
+        },
+        "summary": "Product analytics settings for the frontend",
+        "tags": [
+          "system"
         ]
       }
     },
