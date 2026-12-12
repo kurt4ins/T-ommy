@@ -26,12 +26,14 @@ interface Section {
   icon: LucideIcon
   /** Shown in the bottom bar on phones; the rest are in the menu. */
   mobile: boolean
+  /** A shorter name for the bottom bar, where five names share a phone's width. */
+  short?: string
 }
 
 /** The sections of the prototype, in its order. */
 const sections: Section[] = [
   { to: '/home', label: 'Главная', icon: House, mobile: true },
-  { to: '/route', label: 'Мой маршрут', icon: RouteIcon, mobile: true },
+  { to: '/route', label: 'Мой маршрут', icon: RouteIcon, mobile: true, short: 'Маршрут' },
   { to: '/feed', label: 'Возможности', icon: LayoutGrid, mobile: true },
   { to: '/admission', label: 'Поступление', icon: GraduationCap, mobile: true },
   { to: '/achievements', label: 'Достижения', icon: Award, mobile: false },
@@ -151,10 +153,10 @@ export function Shell() {
       <nav className="navmobile" aria-label="Разделы">
         {sections
           .filter((item) => item.mobile)
-          .map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to}>
+          .map(({ to, label, short, icon: Icon }) => (
+            <NavLink key={to} to={to} aria-label={label}>
               <Icon size={20} aria-hidden />
-              {label}
+              <span className="navmobile-label">{short ?? label}</span>
             </NavLink>
           ))}
       </nav>

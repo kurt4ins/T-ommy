@@ -1217,13 +1217,22 @@ a.hero-route:focus-visible {
 
   .navmobile a {
     display: grid;
+    flex: 0 1 auto;
     justify-items: center;
     gap: 3px;
-    padding: 7px;
+    min-width: 0;
+    padding: 7px 6px;
     border-radius: 12px;
     font-size: 10px;
+    white-space: nowrap;
     color: var(--nav-muted);
     text-decoration: none;
+  }
+
+  .navmobile-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .navmobile a[aria-current='page'] {
@@ -1306,7 +1315,7 @@ a.hero-route:focus-visible {
 }
 
 .infotip:hover .infotip-text,
-.infotip-btn:focus-visible + .infotip-text {
+.infotip-btn:focus + .infotip-text {
   opacity: 1;
   visibility: visible;
 }
@@ -1670,4 +1679,53 @@ a.hero-route:focus-visible {
   white-space: normal;
   overflow-wrap: anywhere;
   line-height: 17px;
+}
+
+/* Phones (checked at 375 and 390 px wide) */
+@media (max-width: 767px) {
+  /* The calendar card opens under the top bar across the screen: hung from its button it went past the left edge. */
+  .cal-pop {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100dvh - 70px - var(--nav-tabbar-h) - 12px);
+    overflow-y: auto;
+  }
+
+  /* The hint opens to the left of its "i": centred on it, it stuck out past the right edge and the page scrolled sideways. */
+  .infotip-text {
+    left: auto;
+    right: -8px;
+    max-width: min(280px, calc(100vw - 48px));
+    transform: none;
+  }
+
+  /* Most addresses fit on one line instead of breaking before the last letters. */
+  .profile-name {
+    font-size: 20px;
+  }
+
+  /* The close button stays beside the title. */
+  .cal-pop .row-between {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  /* Wheel and drag are words for a mouse. */
+  .legend-hint {
+    display: none;
+  }
+}
+
+/* On the narrowest phones a status and its button go under the name instead of being cut. */
+@media (max-width: 380px) {
+  .navmobile a {
+    padding: 7px 3px;
+  }
+
+  .setting-row:has(.textbtn) {
+    flex-wrap: wrap;
+  }
 }
