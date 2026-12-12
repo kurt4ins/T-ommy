@@ -21,7 +21,7 @@ from tnavigator.modules.planning.domain.facts import (
     Person,
 )
 from tnavigator.modules.planning.domain.ownprep import subject_name
-from tnavigator.modules.planning.domain.requirements import Unmet, unmet_personal
+from tnavigator.modules.planning.domain.requirements import Unmet, movable, unmet_personal
 
 _TRACKS = {"school": "для школьников", "spo": "для студентов колледжей"}
 _FORMATS = {"online": "онлайн", "offline": "очно"}
@@ -74,4 +74,11 @@ def target_problems(target: OpportunityFacts, person: Person, *, today: date) ->
         return ["её сейчас нет в каталоге"]
     if target.due_on is not None and target.due_on < today:
         return [f"приём заявок закончился {target.due_on:%d.%m.%Y}"]
-    return [describe(problem, person) for problem in unmet_personal(target, person, capacity=person.hours_per_week)]
+    problems: list[str] = []
+    for problem in unmet_personal(target, person, capacity=person.hours_per_week):
+        phrase = describe(problem, person)
+        if problem.type == REQUIREMENT_REGION and movable(target):
+            # Moving is the person's own answer in the profile: it is named as what can be changed.
+            phrase += ", и переезд ты не рассматриваешь"
+        problems.append(phrase)
+    return problems

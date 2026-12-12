@@ -39,6 +39,8 @@ class ProfileRequest(msgspec.Struct):
     """Considers paid tuition."""
     prep_budget_monthly: int | None = None
     format: StudyFormat = StudyFormat.ANY
+    ready_to_relocate: bool | None = None
+    """Ready to study or work in another city. ``null``: not answered yet."""
 
 
 class ProfilePatchRequest(msgspec.Struct, omit_defaults=True):
@@ -52,6 +54,7 @@ class ProfilePatchRequest(msgspec.Struct, omit_defaults=True):
     paid_tuition: bool | msgspec.UnsetType = msgspec.UNSET
     prep_budget_monthly: int | msgspec.UnsetType | None = msgspec.UNSET
     format: StudyFormat | msgspec.UnsetType = msgspec.UNSET
+    ready_to_relocate: bool | msgspec.UnsetType | None = msgspec.UNSET
 
 
 class ProfileResponse(msgspec.Struct):
@@ -63,6 +66,7 @@ class ProfileResponse(msgspec.Struct):
     paid_tuition: bool
     prep_budget_monthly: int | None
     format: StudyFormat
+    ready_to_relocate: bool | None
 
 
 class SkillResponse(msgspec.Struct):
@@ -151,6 +155,7 @@ def _profile_response(profile: Profile) -> ProfileResponse:
         paid_tuition=profile.paid_tuition,
         prep_budget_monthly=profile.prep_budget_monthly,
         format=profile.format,
+        ready_to_relocate=profile.ready_to_relocate,
     )
 
 
@@ -211,6 +216,7 @@ class ProfileController(Controller):
             paid_tuition=data.paid_tuition,
             prep_budget_monthly=data.prep_budget_monthly,
             format=data.format,
+            ready_to_relocate=data.ready_to_relocate,
         )
         return _profile_response(await onboarding.save_answers(db_session, request.user.id, answers))
 

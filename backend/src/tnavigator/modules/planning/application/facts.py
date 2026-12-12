@@ -90,6 +90,7 @@ def person_facts(
         paid_tuition=answers.paid_tuition,
         prep_budget_monthly=answers.prep_budget_monthly,
         format=answers.format.value,
+        ready_to_relocate=bool(answers.ready_to_relocate),
         skill_levels=dict(skill_levels),
         scores=tuple(Score(s.subject, s.score, s.kind.value, s.taken_on) for s in scores),
         achievements=tuple(

@@ -1428,6 +1428,7 @@ export interface components {
             paid_prep?: boolean;
             paid_tuition?: boolean;
             prep_budget_monthly?: number | null;
+            ready_to_relocate?: boolean | null;
             region?: string;
             track?: components["schemas"]["Track"];
         };
@@ -1439,6 +1440,7 @@ export interface components {
             paid_prep: boolean;
             paid_tuition: boolean;
             prep_budget_monthly?: number | null;
+            ready_to_relocate?: boolean | null;
             region: string;
             track: components["schemas"]["Track"];
         };
@@ -1450,6 +1452,7 @@ export interface components {
             paid_prep: boolean;
             paid_tuition: boolean;
             prep_budget_monthly: number | null;
+            ready_to_relocate: boolean | null;
             region: string;
             track: components["schemas"]["Track"];
         };

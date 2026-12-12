@@ -38,6 +38,7 @@ def to_profile(row: ProfileModel) -> Profile:
         paid_tuition=row.paid_tuition,
         prep_budget_monthly=row.prep_budget_monthly,
         format=StudyFormat(row.format),
+        ready_to_relocate=row.ready_to_relocate,
     )
 
 

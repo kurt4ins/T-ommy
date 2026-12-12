@@ -278,7 +278,7 @@ export function createMockBackend(
       return load().profile
     },
     async saveProfile(profile) {
-      return update((state) => (state.profile = { format: 'any', prep_budget_monthly: null, ...profile }))
+      return update((state) => (state.profile = { format: 'any', prep_budget_monthly: null, ready_to_relocate: null, ...profile }))
     },
 
     async searchAchievementOptions(text) {
@@ -374,8 +374,8 @@ export function createMockBackend(
           const item = known.get(id)
           if (!item) return []
           const regions = item.requirements.flatMap((requirement) => (requirement.type === 'region' ? ((requirement.value?.regions as string[] | undefined) ?? []) : []))
-          const away = profile && regions.length > 0 && !regions.includes(profile.region)
-          return [[id, away ? [`она только для ${regions.length > 1 ? 'регионов' : 'региона'} ${regions.join(', ')}, а в профиле у тебя ${profile.region}`] : []]]
+          const away = profile && !profile.ready_to_relocate && regions.length > 0 && !regions.includes(profile.region)
+          return [[id, away ? [`она только для ${regions.length > 1 ? 'регионов' : 'региона'} ${regions.join(', ')}, а в профиле у тебя ${profile.region}, и переезд ты не рассматриваешь`] : []]]
         }),
       )
     },

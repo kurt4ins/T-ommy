@@ -17,6 +17,8 @@ const STEPS = 3
 interface Answers {
   /** A region of the list. An old answer typed by hand that matches none is asked again. */
   region: string | null
+  /** Ready to study or work in another city. Asked of everyone, also of those who answered before it was asked. */
+  relocate: 'yes' | 'no' | null
   hours: string | null
   paidPrep: 'yes' | 'no' | null
   paidTuition: 'yes' | 'no' | null
@@ -49,6 +51,7 @@ export function Conditions() {
   if (answers === null) {
     setAnswers({
       region: profile ? knownRegion(profile.region) : null,
+      relocate: profile?.ready_to_relocate == null ? null : profile.ready_to_relocate ? 'yes' : 'no',
       hours: profile ? hoursOption(profile.hours_per_week) : null,
       paidPrep: profile ? (profile.paid_prep ? 'yes' : 'no') : null,
       paidTuition: profile ? (profile.paid_tuition ? 'yes' : 'no') : null,
@@ -61,7 +64,7 @@ export function Conditions() {
   // Paid tuition is a question about a university.
   const tuitionAsked = intent ? intent === 'university' : study.track === 'school'
   const complete = [
-    answers.region !== null,
+    answers.region !== null && answers.relocate !== null,
     answers.hours !== null,
     answers.paidPrep !== null && (!tuitionAsked || answers.paidTuition !== null),
   ]
@@ -75,6 +78,7 @@ export function Conditions() {
       track: study.track,
       grade: study.grade,
       region: answers.region,
+      ready_to_relocate: answers.relocate === 'yes',
       hours_per_week: Number(answers.hours),
       paid_prep: answers.paidPrep === 'yes',
       paid_tuition: tuitionAsked && answers.paidTuition === 'yes',
@@ -89,15 +93,22 @@ export function Conditions() {
   const screens = [
     {
       title: 'В каком ты регионе?',
-      why: 'От региона зависят очные стажировки и занятия рядом с домом, региональные олимпиады.',
+      why: 'От этого зависят очные стажировки и курсы, которые мы предложим, и региональные олимпиады.',
       body: (
         <div className="stack" {...advance.wrapperProps}>
-          <RegionPicker
-            value={answers.region}
-            onChange={(region) => {
-              set({ region })
-              advance.chosen(null)
+          <RegionPicker value={answers.region} onChange={(region) => set({ region })} />
+          <Choice
+            legend="Готов учиться или стажироваться в другом городе?"
+            marks
+            value={answers.relocate}
+            onChange={(relocate) => {
+              set({ relocate })
+              if (answers.region !== null) advance.chosen(null)
             }}
+            options={[
+              { value: 'yes', label: 'Да, готов переехать', hint: 'Покажем очные курсы и стажировки в других регионах' },
+              { value: 'no', label: 'Нет, только в своём регионе', hint: 'Очное — рядом с домом, остальное онлайн' },
+            ]}
           />
         </div>
       ),
