@@ -76,6 +76,10 @@
     {
       "name": "Яндекс",
       "kind": "employer"
+    },
+    {
+      "name": "Совет межвузовских олимпиад",
+      "kind": "olympiad_org"
     }
   ],
   "programs": [
@@ -535,7 +539,7 @@
       "grade_min": 10,
       "grade_max": 11,
       "price": 0,
-      "hours_total": 36,
+      "hours_total": 24,
       "hours_per_week": 2,
       "starts_on": null,
       "deadline_on": null,
@@ -2546,6 +2550,582 @@
       ],
       "excerpt": [],
       "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась"
+    },
+    {
+      "organization": "Совет межвузовских олимпиад",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Межвузовская олимпиада по информатике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 8,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 16,
+      "hours_per_week": 2,
+      "starts_on": "2027-02-01",
+      "deadline_on": "2027-01-25",
+      "ends_on": "2027-02-28",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 8,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Компьютерные науки и анализ данных"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Информационная безопасность"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Университет ИТМО",
+            "name": "Компьютерные технологии"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Университет ИТМО",
+            "name": "Компьютерные технологии"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Университет ИТМО",
+            "name": "Разработка программного обеспечения / Software Engineering"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Центральный университет",
+            "name": "Разработка программного обеспечения"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Центральный университет",
+            "name": "Разработка программного обеспечения"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "МФТИ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Уральский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Казанский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Казанский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Новосибирский государственный университет",
+            "name": "Математика и компьютерные науки"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "ННГУ им. Н. И. Лобачевского",
+            "name": "Фундаментальная информатика и информационные технологии"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Кубанский государственный университет",
+            "name": "Прикладная информатика"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Кубанский государственный университет",
+            "name": "Прикладная информатика"
+          },
+          "subject": "informatics",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_informatics",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась. Льготы привязаны и к настоящим программам ВШЭ и ИТМО, чтобы показать маршрут через олимпиады; это не сведения вузов"
+    },
+    {
+      "organization": "Совет межвузовских олимпиад",
+      "source_url": null,
+      "kind": "olympiad",
+      "title": "Межвузовская олимпиада по математике",
+      "url": null,
+      "audience_track": "school",
+      "format": "online",
+      "grade_min": 8,
+      "grade_max": 11,
+      "price": 0,
+      "hours_total": 16,
+      "hours_per_week": 2,
+      "starts_on": "2027-02-15",
+      "deadline_on": "2027-02-10",
+      "ends_on": "2027-03-15",
+      "requirements": [
+        {
+          "type": "grade",
+          "skill_code": null,
+          "min_level": null,
+          "value": {
+            "min": 8,
+            "max": 11
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Программная инженерия"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Компьютерные науки и анализ данных"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "НИУ ВШЭ",
+            "name": "Информационная безопасность"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Университет ИТМО",
+            "name": "Компьютерные технологии"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Университет ИТМО",
+            "name": "Разработка программного обеспечения / Software Engineering"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Центральный университет",
+            "name": "Разработка программного обеспечения"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "МФТИ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "МФТИ",
+            "name": "Прикладная математика и информатика"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Уральский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Казанский федеральный университет",
+            "name": "Программная инженерия"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Новосибирский государственный университет",
+            "name": "Математика и компьютерные науки"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Новосибирский государственный университет",
+            "name": "Математика и компьютерные науки"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "admission_without_exams",
+          "condition": "winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "ННГУ им. Н. И. Лобачевского",
+            "name": "Фундаментальная информатика и информационные технологии"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "ННГУ им. Н. И. Лобачевского",
+            "name": "Фундаментальная информатика и информационные технологии"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "exam_100",
+          "condition": "prize_winner",
+          "confirm_min_score": 75,
+          "skill_code": null,
+          "level": null,
+          "program": {
+            "organization": "Кубанский государственный университет",
+            "name": "Прикладная информатика"
+          },
+          "subject": "math",
+          "points": null,
+          "next_title": null
+        },
+        {
+          "type": "skill",
+          "condition": "participation",
+          "confirm_min_score": null,
+          "skill_code": "olymp_math",
+          "level": 2,
+          "program": null,
+          "subject": null,
+          "points": null,
+          "next_title": null
+        }
+      ],
+      "excerpt": [],
+      "note": "Синтетическая запись демо-набора: придумана для показа, с источником не сверялась. Льготы привязаны и к настоящим программам ВШЭ и ИТМО, чтобы показать маршрут через олимпиады; это не сведения вузов"
     }
   ]
 }

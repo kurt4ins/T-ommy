@@ -148,14 +148,18 @@ function useRunEnd(active: boolean, onEnd: () => void) {
   }, [active])
 }
 
-/** Creates the goal and at once asks the agent for routes to compare, so the next screen has something to show. */
-export function useCreateGoal() {
+/**
+ * Creates the goal and at once asks the agent for routes to compare, so the next screen has something to show.
+ * With `build: false` the routes wait: the person first adds what makes them more exact (scores, diplomas).
+ */
+export function useCreateGoal({ build = true }: { build?: boolean } = {}) {
   const client = useQueryClient()
   return useMutation({
     mutationFn: async (body: NewGoal) => {
       const goal = await domain.createGoal(body)
       client.setQueryData(keys.goal, goal)
       client.setQueryData(keys.skipped, [])
+      if (!build) return goal
       // The goal is saved either way. If the agent does not take the request, the next screen says why
       // and offers to ask again or to build the routes without it.
       await domain.startBuild().then(

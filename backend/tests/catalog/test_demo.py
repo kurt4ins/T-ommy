@@ -48,7 +48,7 @@ def test_the_set_shares_no_record_with_the_verified_set() -> None:
     assert verified_programs.isdisjoint({(p["organization"], p["name"]) for p in DEMO["programs"]})
 
 
-def test_the_set_names_only_real_regions_and_ties_benefits_to_its_own_programs() -> None:
+def test_the_set_names_only_real_regions_and_ties_benefits_to_programs_that_exist() -> None:
     regions = {
         region
         for entry in DEMO["opportunities"]
@@ -57,14 +57,15 @@ def test_the_set_names_only_real_regions_and_ties_benefits_to_its_own_programs()
         for region in requirement["value"]["regions"]
     }
     assert regions <= REAL_REGIONS
-    own = {(p["organization"], p["name"]) for p in DEMO["programs"]}
+    # Benefits may point at the verified programs too (decision 95): they go away with the demo set.
+    known = {(p["organization"], p["name"]) for p in [*DEMO["programs"], *VERIFIED["programs"]]}
     named = {
         (o["program"]["organization"], o["program"]["name"])
         for entry in DEMO["opportunities"]
         for o in entry["outcomes"]
         if o["program"]
     }
-    assert named <= own
+    assert named <= known
     assert all(not e["url"] and not e["source_url"] for e in DEMO["opportunities"])
 
 
@@ -72,7 +73,7 @@ async def test_loaded_records_are_never_shown_as_verified(db_session: AsyncSessi
     counts = await filled(db_session)
 
     assert counts == {
-        "organizations": 11,
+        "organizations": 12,  # the demo organizations that the verified set does not have
         "restored": 0,
         "programs": len(DEMO["programs"]),
         "opportunities": len(DEMO["opportunities"]),
@@ -143,3 +144,18 @@ async def test_feed_leaves_out_offers_tied_to_other_regions(db_session: AsyncSes
     assert "Математика ЕГЭ: очные занятия, Москва" not in {o.title for o in kazan}
     anywhere = {o.title for o in await catalog.get_feed(db_session, today=TODAY, limit=200)}
     assert {o.title for o in kazan} | {o.title for o in moscow} <= anywhere
+
+
+async def test_verified_programs_get_olympiad_benefits_only_while_the_set_is_loaded(db_session: AsyncSession) -> None:
+    await filled(db_session)
+    hse = next(p for p in await catalog.search_programs(db_session, limit=500) if p.organization_name == "НИУ ВШЭ")
+
+    def benefit_titles(opportunities: list[catalog.Opportunity]) -> set[str]:
+        return {o.title for o in opportunities for outcome in o.outcomes if outcome.program_id == hse.id}
+
+    assert "Межвузовская олимпиада по информатике" in benefit_titles(await everything(db_session))
+
+    await remove_demo(db_session)
+    await db_session.commit()
+
+    assert benefit_titles(await everything(db_session)) <= {e["title"] for e in VERIFIED["opportunities"]}
