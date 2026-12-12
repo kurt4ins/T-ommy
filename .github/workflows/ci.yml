@@ -83,9 +83,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Start everything
-        run: docker compose -f compose.yml -f compose.dev.yml up --build -d --wait
+        run: docker compose up --build -d --wait
       - name: Check the API
         run: curl --fail --silent --show-error http://localhost:8000/api/health
+      - name: Check the site and the API behind it
+        run: curl --fail --silent --show-error http://localhost:5173/ > /dev/null && curl --fail --silent --show-error http://localhost:5173/api/health
+      - name: Check the production file
+        run: docker compose -f compose.prod.yml config --quiet
       - name: Show logs
         if: failure()
-        run: docker compose -f compose.yml -f compose.dev.yml logs
+        run: docker compose logs

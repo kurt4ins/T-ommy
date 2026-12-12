@@ -10,17 +10,21 @@
 
 ## Быстрый старт для разработки
 
-Нужен Docker. Из корня проекта выполните `make dev` и откройте http://localhost:5173.
-API доступен на http://localhost:8000/api/health. Фронтенд собирается при запуске;
-после его изменения перезапустите `make dev`, чтобы пересобрать его.
+Нужен только Docker. Из корня проекта выполните `docker compose up --build` (или `make up`)
+и откройте http://localhost:5173. API доступен на http://localhost:8000/api/health,
+документация API на http://localhost:8000/schema. `make dev` делает то же самое, но перезапускает
+бэкенд при изменении кода. Фронтенд собирается при запуске; после его изменения перезапустите
+команду, чтобы пересобрать его. Для разработки фронтенда с горячей перезагрузкой есть
+`make frontend-dev`: он тоже слушает порт 5173, поэтому задайте `WEB_PORT` в `.env` или остановите `web`.
 
 Для заполнения каталога:
 
 ```bash
-docker compose -f compose.yml -f compose.dev.yml run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
+docker compose run --rm api python -m tnavigator.modules.catalog.infrastructure.seed_cli
 ```
 
-Производственный запуск описан в [docs/deployment.md](docs/deployment.md).
+Производственный запуск на сервере (`compose.prod.yml`, внешний PostgreSQL и Caddy) описан
+в [docs/deployment.md](docs/deployment.md).
 
 ## Состав репозитория
 
@@ -31,7 +35,9 @@ backend/            Модульный монолит на Python (Litestar, SQL
   tests/            Тесты pytest на настоящем PostgreSQL
 frontend/           Фронтенд (React, TypeScript, Vite). Пока только заготовка
 docs/               Документация
-compose.yml         Запуск всего одной командой
+compose.yml         Локальный запуск всего одной командой
+compose.dev.yml     Добавка для make dev: перезапуск бэкенда при изменении кода
+compose.prod.yml    Запуск на сервере, см. docs/deployment.md
 .github/workflows/  Автоматические проверки при каждом изменении
 ```
 
@@ -56,7 +62,8 @@ compose.yml         Запуск всего одной командой
 Частые действия собраны в `Makefile`, список выводит `make help`.
 
 ```bash
-make up        # поднять production (нужны внешний PostgreSQL и proxy_net)
+make up        # поднять всё локально в Docker
+make prod      # на сервере: поднять production (нужны .env, внешний PostgreSQL и proxy_net)
 make infra     # поднять только PostgreSQL и Redis, чтобы запускать код и тесты с хоста
 make check     # всё, что проверяет CI для бэкенда: линтер, границы модулей, типы, тесты
 make openapi   # обновить описание API и типы для фронтенда

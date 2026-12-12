@@ -1,0 +1,115 @@
+# Production on the server: docker compose -f compose.prod.yml up --build -d --wait (or make prod).
+# Needs .env with TNAV_DATABASE_URL, an external PostgreSQL and the external proxy_net network; see docs/deployment.md.
+# Local start uses compose.yml instead.
+
+x-backend: &backend
+  build:
+    context: backend
+  image: tnavigator-backend
+  environment: &backend-env
+    TNAV_ENVIRONMENT: ${TNAV_ENVIRONMENT:-dev}
+    TNAV_DATABASE_URL: ${TNAV_DATABASE_URL:-}
+    TNAV_REDIS_URL: redis://redis:6379/0
+    TNAV_JWT_SECRET: ${TNAV_JWT_SECRET:-dev-insecure-secret-change-me}
+    TNAV_COOKIE_SECURE: ${TNAV_COOKIE_SECURE:-false}
+    TNAV_CORS_ORIGINS: ${TNAV_CORS_ORIGINS:-["http://localhost:5173"]}
+    TNAV_PUBLIC_BASE_URL: ${TNAV_PUBLIC_BASE_URL:-http://localhost:8000}
+    # Without a token the bot idles and reminders are not sent; everything else works.
+    TNAV_TELEGRAM_BOT_TOKEN: ${TNAV_TELEGRAM_BOT_TOKEN:-}
+    TNAV_TELEGRAM_BOT_USERNAME: ${TNAV_TELEGRAM_BOT_USERNAME:-}
+    TNAV_NOTIFICATIONS_TIMEZONE: ${TNAV_NOTIFICATIONS_TIMEZONE:-Europe/Moscow}
+    # Language model (OpenAI-compatible API). Empty means "not configured": the crawler extracts nothing,
+    # the agent answers that the result is unavailable.
+    TNAV_LLM_BASE_URL: ${TNAV_LLM_BASE_URL:-}
+    TNAV_LLM_API_KEY: ${TNAV_LLM_API_KEY:-}
+    TNAV_LLM_MODEL: ${TNAV_LLM_MODEL:-}
+  restart: unless-stopped
+  networks:
+    - default
+    - proxy_net
+
+services:
+  web:
+    build:
+      context: frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      default:
+      proxy_net:
+        aliases:
+          - tnavigator-web
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Applies migrations and exits; the other backend services wait for it.
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    <<: *backend
+    command: ["taskiq", "worker", "tnavigator.worker:broker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  # Sends periodic tasks (crawling, reminders) to the queue. Exactly one instance must run.
+  scheduler:
+    <<: *backend
+    command: ["taskiq", "scheduler", "tnavigator.worker:scheduler"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  # Receives messages and button taps from Telegram by long polling. Exactly one instance must run.
+  bot:
+    <<: *backend
+    command: ["python", "-m", "tnavigator.modules.accompaniment.infrastructure.bot"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  redis-data:
+
+networks:
+  proxy_net:
+    external: true
+    name: proxy_net
