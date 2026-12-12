@@ -191,23 +191,25 @@ export function RouteScreen() {
             </Suspense>
           </div>
         )}
-        <div className="graphlegend">
-          <span className="row">
-            <i className="legendline" aria-hidden /> Обязательная зависимость
-          </span>
-          <span className="row">
-            <i className="legendline dotline" aria-hidden /> Принадлежность к цели
-          </span>
-          <span className="row">
-            <span className="legend-swatch" aria-hidden /> Общий шаг для нескольких вариантов
-          </span>
-          <span className="row legend-done">
-            <Check size={15} aria-hidden /> Выполнено
-          </span>
-          <span>Колесо — масштаб · перетаскивание — расположение</span>
-        </div>
+        {!showList && (
+          <div className="graphlegend">
+            <span className="row">
+              <i className="legendline" aria-hidden /> Обязательная зависимость
+            </span>
+            <span className="row">
+              <i className="legendline dotline" aria-hidden /> Принадлежность к цели
+            </span>
+            <span className="row">
+              <span className="legend-swatch" aria-hidden /> Общий шаг для нескольких вариантов
+            </span>
+            <span className="row legend-done">
+              <Check size={15} aria-hidden /> Выполнено
+            </span>
+            <span className="legend-hint">Колесо — масштаб · перетаскивание — расположение</span>
+          </div>
+        )}
       </section>
-      <p className="footer-note">Перемещение карточек меняет только вид карты, а не порядок выполнения. Общая подготовка учитывается один раз.</p>
+      {!showList && <p className="footer-note">Перемещение карточек меняет только вид карты, а не порядок выполнения. Общая подготовка учитывается один раз.</p>}
       <StepCard node={stepNode} onClose={() => setSelected(null)} />
       <Sheet open={group !== null} onClose={() => setSelected(null)} title={group?.title ?? ''} side>
         {group && (

@@ -204,6 +204,8 @@ class Person:
     paid_tuition: bool = False
     prep_budget_monthly: int | None = None
     format: str = "any"
+    ready_to_relocate: bool = False
+    """Ready to study or work in another city: a requirement of where one lives does not stop them."""
     skill_levels: Mapping[str, int] = field(default_factory=dict)
     scores: tuple[Score, ...] = ()
     achievements: tuple[AchievementFact, ...] = ()

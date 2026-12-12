@@ -32,6 +32,7 @@ def _answers_of(row: ProfileModel) -> OnboardingAnswers:
         paid_tuition=profile.paid_tuition,
         prep_budget_monthly=profile.prep_budget_monthly,
         format=profile.format,
+        ready_to_relocate=profile.ready_to_relocate,
     )
 
 

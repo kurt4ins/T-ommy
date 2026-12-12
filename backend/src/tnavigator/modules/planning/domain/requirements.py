@@ -19,6 +19,7 @@ from typing import Any
 
 from tnavigator.modules.planning.domain.admission import effective_scores
 from tnavigator.modules.planning.domain.facts import (
+    KINDS_WITH_TIMETABLE,
     REQUIREMENT_GRADE,
     REQUIREMENT_MONEY,
     REQUIREMENT_REGION,
@@ -158,10 +159,20 @@ def unmet_personal(opportunity: OpportunityFacts, person: Person, *, capacity: i
     if opportunity.has_timetable and (opportunity.hours_per_week or 0) > capacity:
         unmet.append(Unmet(REQUIREMENT_TIME, {"hours_per_week": opportunity.hours_per_week, "actual": capacity}))
     for requirement in opportunity.requirements:
+        if requirement.type == REQUIREMENT_REGION and person.ready_to_relocate and movable(opportunity):
+            continue
         problem = _fixed(requirement, person, capacity)
         if problem is not None:
             unmet.append(problem)
     return unmet
+
+
+def movable(opportunity: OpportunityFacts) -> bool:
+    """Whether moving to the region is enough: a course or an internship asks where one is during it.
+
+    An olympiad or an exam limited to a region asks where one lives and studies, which moving for it does not change.
+    """
+    return opportunity.kind in KINDS_WITH_TIMETABLE
 
 
 def skill_gaps(opportunity: OpportunityFacts, person: Person) -> list[RequirementFacts]:

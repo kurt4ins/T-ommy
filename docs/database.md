@@ -102,6 +102,7 @@
 | `paid_tuition` | boolean | нет |  |
 | `prep_budget_monthly` | integer | да |  |
 | `format` | varchar(16) | нет | по умолчанию `any` |
+| `ready_to_relocate` | boolean | да |  |
 | `created_at` | timestamp with time zone | нет | по умолчанию `now()` |
 | `updated_at` | timestamp with time zone | нет | по умолчанию `now()` |
 

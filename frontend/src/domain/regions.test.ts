@@ -8,8 +8,10 @@ describe('regions', () => {
     expect(new Set(ALL_REGIONS).size).toBe(89)
   })
 
-  it('offers the popular regions before anything is typed', () => {
-    expect(searchRegions('  ').map((match) => match.region)).toContain('Москва')
+  it('offers every region in alphabetical order before anything is typed', () => {
+    const all = searchRegions('  ').map((match) => match.region)
+    expect(all).toHaveLength(89)
+    expect(all.slice(0, 2)).toEqual(['Алтайский край', 'Амурская область'])
   })
 
   it('finds a region by the start of its name or of any word in it', () => {

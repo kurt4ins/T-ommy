@@ -2057,6 +2057,16 @@
               }
             ]
           },
+          "ready_to_relocate": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "region": {
             "oneOf": [
               {
@@ -2097,6 +2107,16 @@
             "oneOf": [
               {
                 "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ready_to_relocate": {
+            "oneOf": [
+              {
+                "type": "boolean"
               },
               {
                 "type": "null"
@@ -2148,6 +2168,16 @@
               }
             ]
           },
+          "ready_to_relocate": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "region": {
             "type": "string"
           },
@@ -2162,6 +2192,7 @@
           "paid_prep",
           "paid_tuition",
           "prep_budget_monthly",
+          "ready_to_relocate",
           "region",
           "track"
         ],
